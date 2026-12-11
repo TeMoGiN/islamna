@@ -51,11 +51,65 @@ object Basmalah {
      * The body with its leading basmalah paragraph centred, when it has one.
      * Anything else is returned untouched.
      */
-    fun centreLeading(body: CharSequence): CharSequence {
-        if (!opensWithOwnLine(body)) return body
-        val nl = body.indexOf('\n')
-        val sp = SpannableString(body)
-        centre(sp, 0, nl)
+    fun centreLeading(body: CharSequence): CharSequence = layout(body)
+
+    /** Where the basmalah that ends [line] starts, or -1 when it does not end with one. */
+    private fun trailingBasmalaStart(line: String): Int {
+        val target = skeleton(TEXT).length
+        var count = 0
+        var i = line.length - 1
+        while (i >= 0 && count < target) {
+            val c = line[i]
+            val code = c.code
+            val skip = code == 0x0640 || code in 0x064B..0x0652 ||
+                code == 0x0670 || code in 0x06D6..0x06ED || c.isWhitespace()
+            if (!skip) count++
+            i--
+        }
+        if (count < target) return -1
+        val start = i + 1
+        if (start >= line.length) return -1
+        return if (skeleton(line.substring(start)) == skeleton(TEXT)) start else -1
+    }
+
+    /**
+     * The body laid out for reading: every basmalah that opens a Quranic passage
+     * sits on its own line, centred, with the passage under it keeping the
+     * column's alignment.
+     *
+     * A source text sometimes glues that basmalah to the end of the line before
+     * it, so that it reads as part of the previous verse and wraps wherever the
+     * width leaves it. When a line ends with the basmalah and the next line
+     * opens a passage, the basmalah is lifted onto its own line first.
+     */
+    fun layout(body: CharSequence): CharSequence {
+        val lines = body.toString().split('\n').toMutableList()
+        var i = 0
+        while (i < lines.size - 1) {
+            val next = lines[i + 1].trimStart()
+            if (next.startsWith('\uFD3F')) {
+                val start = trailingBasmalaStart(lines[i])
+                if (start > 0) {
+                    val basmala = lines[i].substring(start).trim()
+                    val before = lines[i].substring(0, start).trimEnd()
+                    if (before.isEmpty()) {
+                        lines[i] = basmala
+                    } else {
+                        lines[i] = before
+                        lines.add(i + 1, basmala)
+                        i++
+                    }
+                }
+            }
+            i++
+        }
+
+        val sp = SpannableString(lines.joinToString("\n"))
+        var offset = 0
+        for (line in lines) {
+            if (skeleton(line) == skeleton(TEXT)) centre(sp, offset, offset + line.length)
+            offset += line.length + 1
+        }
         return sp
     }
 }

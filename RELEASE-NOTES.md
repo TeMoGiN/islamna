@@ -1,5 +1,17 @@
 # Release notes
 
+## v0.25.30 - the basmalah on its own line
+
+In «أذكار النوم» the hadith that quotes the three surahs carries the basmalah
+that opens each surah, and the text had it glued to the end of the verse before
+it: it read as part of that verse and wrapped wherever the line had room, so it
+came out split and uncentred.
+
+The basmalah that opens a passage now stands on its own line, centred, and the
+passage under it keeps the column's alignment. One shared helper lays it out, so
+the same rule holds on every adhkar screen and on the ruqyah screen. The basmalah
+quoted inside a sentence, with no passage under it, is left where it is.
+
 ## v0.25.29 - the first published build
 
 The first build whose update check has somewhere to look, and the round of work
