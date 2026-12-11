@@ -36,13 +36,13 @@ class MushafShellRenderTest {
         return sb.toString()
     }
 
-    private fun draw(name: String, night: Boolean) {
+    private fun draw(name: String, night: Boolean, sizeSp: Float = 24f) {
         val app = RuntimeEnvironment.getApplication()
         // Material components need the app's own theme to inflate.
         val ctx = android.view.ContextThemeWrapper(app, R.style.Theme_Nadi)
         val view = LayoutInflater.from(ctx).inflate(R.layout.activity_mushaf, null)
         val body = view.findViewById<TextView>(R.id.tvMushafBody)
-        body.setTextSize(TypedValue.COMPLEX_UNIT_SP, 24f)   // baseSp 18 + 3 steps
+        body.setTextSize(TypedValue.COMPLEX_UNIT_SP, sizeSp)
         body.text = pageText()
         view.findViewById<TextView>(R.id.tvHeaderJuz).text = "الجزء ١"
         view.findViewById<TextView>(R.id.tvHeaderPage).text = "صفحة ٢"
@@ -82,4 +82,8 @@ class MushafShellRenderTest {
     @Test
     @Config(qualifiers = "ar-rEG-w411dp-h891dp-night-xxhdpi")
     fun mushafNight() = draw("mushaf-shell-night", true)
+
+    /** The top of the new range, so he can judge whether it is big enough. */
+    @Test
+    fun mushafLargest() = draw("mushaf-largest", false, 44f)
 }

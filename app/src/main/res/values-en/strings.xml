@@ -105,7 +105,7 @@
     <string name="sources_adhkar_body">The text of Hisn al-Muslim by Imam al-Qahtani, taken from a dataset on GitHub, revision d793023 of 10 May 2026.</string>
     <string name="sources_adhkar_licence">Licence: MIT.</string>
     <string name="sources_font_title">The mushaf typeface</string>
-    <string name="sources_font_body">Amiri Quran, from the Amiri project, with its licence text bundled inside the app.</string>
+    <string name="sources_font_body">Amiri Quran, from the Amiri project, with its licence text bundled inside the app. The faces you can read in are Amiri Quran, Scheherazade New and Noto Naskh Arabic, all under SIL OFL 1.1, with their licence texts in the licences folder of the repository.</string>
     <string name="sources_font_licence">Licence: SIL Open Font License 1.1.</string>
     <string name="sources_ornament_title">The mushaf ornaments</string>
     <string name="sources_ornament_body">The frame, the ornaments and the ayah markers are drawn inside the app. No image is copied from any printed mushaf.</string>
@@ -200,6 +200,12 @@
     <string name="preview_stop">Stop</string>
         <string name="update_banner_title">A new version is available</string>
     <string name="update_banner_body">Version %1$s is ready. Tap to update.</string>
+    <string name="fonts_title">Quran font</string>
+    <string name="fonts_note">The face you read in. The choice is remembered and used on the Quran page.</string>
+        <string name="fonts_label">Font %1$s</string>
+    <string name="fonts_label_new">Font new</string>
+<string name="fonts_selected">In use</string>
+    <string name="fonts_close">Done</string>
 <string name="update_title">Check for updates</string>
     <string name="update_no_address">There is no release address yet, so the check cannot run.</string>
     <string name="update_checking">Looking for the latest version…</string>

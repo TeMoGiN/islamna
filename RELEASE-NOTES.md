@@ -1,5 +1,20 @@
 # Release notes
 
+## v0.25.32 - four faces, and a bigger text
+
+**اختيار الخط.** A new screen, «خط المصحف», from the side menu: four faces, each
+shown with the same ayah in that face, and the current one marked «مختار». The
+choice is remembered. The faces are named by number only, خط ١ to خط ٣ and
+«خط new», because the face itself is the thing to look at.
+
+**Text size.** The Quran page has its own range now, fifteen steps instead of
+seven, from a small text up to a size that fills the screen. The smallest is
+12sp and the largest 44sp; the page's own base size still follows how many ayat
+the page holds.
+
+The three faces from aliftype, SIL and Noto are OFL 1.1 and are credited on the
+sources screen with their licence texts in `licences/`.
+
 ## v0.25.31 - the update announces itself
 
 The app now says when there is a new version without being asked. When it opens

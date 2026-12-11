@@ -101,6 +101,9 @@
             android:exported="false" />
 
         <activity
+            android:name=".FontsActivity"
+            android:exported="false" />
+        <activity
             android:name=".MoreActivity"
             android:exported="false" />
 

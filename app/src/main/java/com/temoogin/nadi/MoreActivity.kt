@@ -15,6 +15,9 @@ class MoreActivity : AppCompatActivity() {
         findViewById<View>(R.id.scrim).setOnClickListener { close() }
         findViewById<View>(R.id.btnCloseMore).setOnClickListener { close() }
         findViewById<View>(R.id.rowAbout).setOnClickListener { openAbout() }
+        findViewById<View>(R.id.rowFonts).setOnClickListener {
+            startActivity(android.content.Intent(this, FontsActivity::class.java))
+        }
         findViewById<View>(R.id.rowUpdate).setOnClickListener { UpdateCheck.run(this) }
 
         val resume = findViewById<android.widget.TextView>(R.id.rowResume)

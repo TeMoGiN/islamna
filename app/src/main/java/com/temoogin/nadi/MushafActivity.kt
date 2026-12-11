@@ -89,17 +89,17 @@ class MushafActivity : AppCompatActivity() {
         }
 
         try {
-            ResourcesCompat.getFont(this, R.font.amiri_quran)?.let { tvBody.typeface = it }
+            QuranFonts.typeface(this, prefs.quranFont())?.let { tvBody.typeface = it }
         } catch (t: Throwable) {
             // fall back to the system font rather than failing the screen
         }
 
         findViewById<TextView>(R.id.btnFontUp).setOnClickListener {
-            prefs.setFontStep(prefs.fontStep() + 1)
+            prefs.setQuranStep(prefs.quranStep() + 1)
             recreate()
         }
         findViewById<TextView>(R.id.btnFontDown).setOnClickListener {
-            prefs.setFontStep(prefs.fontStep() - 1)
+            prefs.setQuranStep(prefs.quranStep() - 1)
             recreate()
         }
 
@@ -214,7 +214,10 @@ class MushafActivity : AppCompatActivity() {
             ayahCountOf(page) <= 13 -> 18.5f
             else -> 17.5f
         }
-        tvBody.textSize = baseSp + prefs.fontStep() * 2f
+        // The reader's own size overrides the page's base, over a wider range than
+        // the rest of the app: eleven steps up from the default, floored at a size
+        // that is still readable and topped where the page fills the screen.
+        tvBody.textSize = (baseSp + prefs.quranStep() * 2.5f).coerceIn(12f, 44f)
         // The basmalah is drawn by its own ornament box above the page text, so
         // nothing is added to the body here.
 

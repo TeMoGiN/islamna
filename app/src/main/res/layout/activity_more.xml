@@ -62,6 +62,17 @@
             android:textSize="16sp" />
 
         <TextView
+            android:id="@+id/rowFonts"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:background="@drawable/bg_tezhip_card"
+            android:padding="16dp"
+            android:text="@string/fonts_title"
+            android:textColor="@color/tezhip_ink"
+            android:textSize="16sp" />
+
+        <TextView
             android:id="@+id/rowUpdate"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
