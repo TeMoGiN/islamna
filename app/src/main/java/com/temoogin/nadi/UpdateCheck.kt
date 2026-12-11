@@ -1,6 +1,7 @@
 package com.temoogin.nadi
 
 import android.app.AlertDialog
+import android.content.Context
 import android.content.Intent
 import android.os.Build
 import android.os.Handler
@@ -22,6 +23,11 @@ import java.net.URL
  * there is a newer one it downloads that APK and hands it to Android's own
  * installer. Nothing is installed silently: the system install screen always
  * comes up and he taps install.
+ *
+ * It also asks by itself when the app opens, so he hears about a new version
+ * without pressing anything. That check never blocks the screen: it runs on its
+ * own thread, keeps the answer for the next open, asks at most once every six
+ * hours, and says nothing at all when there is no connection.
  *
  * The feed address is a string resource and is empty until the code is
  * published. With it empty the row says it cannot check, rather than pointing
@@ -63,6 +69,73 @@ object UpdateCheck {
                 }
             }
         }.start()
+    }
+
+    // ---- the quiet check ----
+
+    private const val PREFS = "update"
+    private const val KEY_TAG = "newer_tag"
+    private const val KEY_APK = "newer_apk"
+    private const val KEY_AT = "checked_at"
+
+    /** How long an answer stands before asking again. Six hours: often enough to
+     *  hear about a release the same day, rare enough to leave the network alone. */
+    private const val EVERY = 6L * 60L * 60L * 1000L
+
+    /**
+     * Asks the feed in the background and calls [onNewer] with the version when
+     * there is a newer one than the one installed. Called with the last known
+     * answer straight away, so the strip appears on the next open without the
+     * network, and called again if the fresh answer is newer.
+     *
+     * Anything else, a missing connection included, is silence.
+     */
+    fun quiet(activity: AppCompatActivity, onNewer: (String) -> Unit) {
+        val feed = activity.getString(R.string.update_check_url).trim()
+        if (feed.isEmpty()) return
+        val current = versionName(activity)
+        val sp = activity.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+
+        val known = sp.getString(KEY_TAG, null)
+        if (!known.isNullOrEmpty()) {
+            if (compare(known, current) > 0) {
+                onNewer(known)
+            } else {
+                // The version we were waiting on is the one now installed.
+                sp.edit().remove(KEY_TAG).remove(KEY_APK).apply()
+            }
+        }
+
+        val last = sp.getLong(KEY_AT, 0L)
+        if (System.currentTimeMillis() - last < EVERY) return
+
+        Thread {
+            try {
+                val json = fetch(feed)
+                val tag = json.optString("tag_name").trim().removePrefix("v").removePrefix("V")
+                val apk = firstApk(json)
+                sp.edit().putLong(KEY_AT, System.currentTimeMillis()).apply()
+                if (tag.isNotEmpty() && apk != null && compare(tag, current) > 0) {
+                    sp.edit().putString(KEY_TAG, tag).putString(KEY_APK, apk).apply()
+                    main.post {
+                        if (!activity.isFinishing && !activity.isDestroyed) onNewer(tag)
+                    }
+                } else {
+                    sp.edit().remove(KEY_TAG).remove(KEY_APK).apply()
+                }
+            } catch (t: Throwable) {
+                // No connection, or the feed is down: the app carries on as if
+                // it had never asked.
+            }
+        }.start()
+    }
+
+    /** The strip was tapped: the same download-and-install flow as the menu row. */
+    fun open(activity: AppCompatActivity) {
+        val sp = activity.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+        val tag = sp.getString(KEY_TAG, null) ?: return
+        val apk = sp.getString(KEY_APK, null) ?: return
+        proceed(activity, tag, apk)
     }
 
     // ---- the feed ----

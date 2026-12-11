@@ -97,7 +97,7 @@ class AdhkarActivity : AppCompatActivity() {
             card.layoutParams = lp
 
             val text = TextView(this)
-            text.text = Basmalah.centreLeading(dhikr.text)
+            text.text = Basmalah.layout(dhikr.text, plain = true)
             // The dhikr itself is Arabic religious text, so it is set in the
             // same face as the mushaf. Counters and numerals stay in the
             // interface font, where digits read more clearly.

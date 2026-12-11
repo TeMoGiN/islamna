@@ -112,7 +112,7 @@
     <string name="sources_hadith_title">Hadith references</string>
     <string name="sources_hadith_body">The virtues and references for each dhikr are not in yet, pending a reply from sunnah.com to a permission request.</string>
     <string name="sources_app_title">The app</string>
-    <string name="sources_app_body">Islamna is free and open source under GPL-3.0. Everything in it works without internet; it only reaches the network when you ask it to check for an update.</string>
+    <string name="sources_app_body">Islamna is free and open source under GPL-3.0. Everything in it works without internet. The one thing that uses the network is the update check: it asks by itself when the app opens, and when you ask it to. With no connection it stays quiet and carries on.</string>
     <string name="sources_link_tanzil">tanzil.net</string>
     <string name="sources_link_adhkar">github.com/YousefAsalya/Islamic-Pro-azkar-API</string>
     <string name="sources_link_font">github.com/aliftype/amiri</string>
@@ -198,7 +198,9 @@
     <string name="channel_reminder_desc">A quiet alert before each prayer</string>
     <string name="preview_play">Play</string>
     <string name="preview_stop">Stop</string>
-    <string name="update_title">Check for updates</string>
+        <string name="update_banner_title">A new version is available</string>
+    <string name="update_banner_body">Version %1$s is ready. Tap to update.</string>
+<string name="update_title">Check for updates</string>
     <string name="update_no_address">There is no release address yet, so the check cannot run.</string>
     <string name="update_checking">Looking for the latest version…</string>
     <string name="update_latest">You are on the latest version (%1$s).</string>

@@ -71,6 +71,22 @@ class BasmalahLayoutTest {
     }
 
     @Test
+    fun explanationAfterAPassageStartsOnItsOwnLine() {
+        val body = "\uFD3Fقُلْ هُوَ ٱللَّهُ أَحَدٌ\uFD3E ثُمَّ قَالَ وَذَلِكَ فِي كُلِّ لَيْلَةٍ"
+        val lines = Basmalah.layout(body).toString().split("\n")
+        assertEquals(2, lines.size)
+        assertEquals("\uFD3Fقُلْ هُوَ ٱللَّهُ أَحَدٌ\uFD3E", lines[0])
+        assertEquals("ثُمَّ قَالَ وَذَلِكَ فِي كُلِّ لَيْلَةٍ", lines[1])
+    }
+
+    @Test
+    fun plainTakesTheOrnateBracketsOff() {
+        val body = "\uFD3Fقُلْ هُوَ ٱللَّهُ أَحَدٌ\uFD3E"
+        assertEquals("قُلْ هُوَ ٱللَّهُ أَحَدٌ", Basmalah.layout(body, plain = true).toString())
+        assertEquals(body, Basmalah.layout(body).toString())
+    }
+
+    @Test
     fun everySleepAdhkarBasmalahStandsAlone() {
         val json = JSONObject(File("src/main/assets/adhkar.json").readText())
         val sleep = json.getJSONArray("sleep")

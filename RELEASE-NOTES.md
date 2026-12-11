@@ -1,5 +1,21 @@
 # Release notes
 
+## v0.25.31 - the update announces itself
+
+The app now says when there is a new version without being asked. When it opens
+with a connection it asks the release feed quietly in the background, and if a
+newer version exists a gold strip appears under the prayer card: the version
+number and one tap to update. The tap runs the same download-and-install flow as
+the menu row, including Android's install permission the first time.
+
+The check never blocks the screen. It runs on its own thread, keeps its answer
+so the strip appears on the next open without the network, asks at most once
+every six hours, and says nothing at all when there is no connection. After
+installing the new version the strip disappears by itself.
+
+The About text now says this plainly: the network is used for one thing, the
+update check, and it asks by itself when the app opens as well as when asked.
+
 ## v0.25.30 - the basmalah on its own line
 
 In «أذكار النوم» the hadith that quotes the three surahs carries the basmalah

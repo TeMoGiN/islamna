@@ -111,7 +111,7 @@
     <string name="sources_hadith_title">مراجع الأحاديث</string>
     <string name="sources_hadith_body">فضل الأذكار ومراجعها لم تُضف بعد، في انتظار رد موقع sunnah.com على طلب الإذن.</string>
     <string name="sources_app_title">التطبيق</string>
-    <string name="sources_app_body">إسلامنا تطبيق حر مفتوح المصدر برخصة GPL-3.0. كل حاجة فيه شغالة بدون إنترنت، ومش بيتصل بالنت غير لما تطلب منه يتأكد من وجود تحديث.</string>
+    <string name="sources_app_body">إسلامنا تطبيق حر مفتوح المصدر برخصة GPL-3.0. كل حاجة فيه شغالة بدون إنترنت، والنت بيتستخدم في حاجة واحدة بس: إنه يسأل لو فيه نسخة أحدث — بيسأل لوحده لما تفتح التطبيق، ولمن تطلب منه، ولو مفيش اتصال بيسكت ويكمّل عادي.</string>
     <string name="sources_link_tanzil">tanzil.net</string>
     <string name="sources_link_adhkar">github.com/YousefAsalya/Islamic-Pro-azkar-API</string>
     <string name="sources_link_font">github.com/aliftype/amiri</string>
@@ -185,7 +185,9 @@
     <string name="channel_reminder_desc">تنبيه خفيف قبل كل صلاة</string>
     <string name="preview_play">تشغيل</string>
     <string name="preview_stop">إيقاف</string>
-    <string name="update_title">التحقق من وجود تحديث</string>
+        <string name="update_banner_title">يتوفر تحديث جديد</string>
+    <string name="update_banner_body">النسخة %1$s جاهزة — اضغط عشان تحدّث.</string>
+<string name="update_title">التحقق من وجود تحديث</string>
     <string name="update_no_address">لسه مفيش عنوان للنشر، فمش ممكن التحقق من التحديث دلوقتي.</string>
     <string name="update_checking">بيدور على آخر نسخة…</string>
     <string name="update_latest">إنت على آخر نسخة (%1$s).</string>
