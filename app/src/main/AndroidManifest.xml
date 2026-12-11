@@ -2,8 +2,16 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <!-- Asked once, on the first run, to choose the nearest bundled city. The fix
+         is compared against the city list on the device; nothing is sent anywhere. -->
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+    <!-- Granted at install, no prompt: this app is an alarm (the adhan). Without
+         it Android 13+ refuses the exact alarm and the adhan arrives late or not
+         at all. -->
+    <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
 
@@ -33,6 +41,19 @@
             android:name=".PrayerReceiver"
             android:exported="false" />
 
+        <receiver
+            android:name=".AdhkarReceiver"
+            android:exported="false" />
+
+        <activity
+            android:name=".AdhanScreenActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:launchMode="singleInstance"
+            android:showOnLockScreen="true"
+            android:turnScreenOn="true"
+            android:theme="@style/Theme.Nadi" />
+
         <service
             android:name=".AdhanService"
             android:exported="false"
@@ -58,11 +79,6 @@
 
         <activity
             android:name=".QuranActivity"
-            android:exported="false"
-            android:screenOrientation="portrait" />
-
-        <activity
-            android:name=".ReaderActivity"
             android:exported="false"
             android:screenOrientation="portrait" />
 

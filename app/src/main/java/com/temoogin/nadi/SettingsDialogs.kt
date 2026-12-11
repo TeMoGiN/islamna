@@ -14,30 +14,14 @@ import com.google.android.material.button.MaterialButton
 object SettingsDialogs {
 
     fun country(activity: AppCompatActivity, prefs: Prefs, onChanged: () -> Unit) {
-        val countries = Cities.countries()
-        AlertDialog.Builder(activity)
-            .setTitle(R.string.choose_country)
-            .setItems(countries.toTypedArray()) { _, which -> city(activity, prefs, countries[which], onChanged) }
-            .show()
-    }
-
-    fun city(activity: AppCompatActivity, prefs: Prefs, country: String, onChanged: () -> Unit) {
-        val list = Cities.inCountry(country)
-        val names = list.map { it.name }.toTypedArray()
-        AlertDialog.Builder(activity)
-            .setTitle(R.string.choose_city)
-            .setItems(names) { _, which ->
-                prefs.setCity(list[which])
-                onChanged()
-            }
-            .show()
+        CityPicker.open(activity, prefs, onChanged)
     }
 
     fun method(activity: AppCompatActivity, prefs: Prefs, onChanged: () -> Unit) {
         val methods = CalcMethod.values()
         AlertDialog.Builder(activity)
             .setTitle(R.string.choose_method)
-            .setItems(methods.map { it.label }.toTypedArray()) { _, which ->
+            .setItems(methods.map { it.label(activity) }.toTypedArray()) { _, which ->
                 prefs.setMethod(methods[which])
                 onChanged()
             }
@@ -222,6 +206,139 @@ object SettingsDialogs {
             }
             .setNegativeButton(R.string.cancel, null)
             .show()
+    }
+
+    /**
+     * One choice out of a short list, drawn the way the settings screen draws
+     * itself: a card per option with a tick on the current one, not a stock list.
+     * Nothing is written until an option is tapped; dismissing leaves it alone.
+     */
+    private fun chooser(
+        activity: AppCompatActivity,
+        titleRes: Int,
+        options: List<String>,
+        current: Int,
+        onPick: (Int) -> Unit
+    ) {
+        val density = activity.resources.displayMetrics.density
+        fun dp(v: Int) = (v * density).toInt()
+        val column = LinearLayout(activity).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(14), dp(14), dp(14), dp(6))
+            minimumWidth = (activity.resources.displayMetrics.widthPixels * 0.82f).toInt()
+            setBackgroundResource(R.drawable.bg_tezhip_dialog)
+        }
+        val head = TextView(activity).apply {
+            text = activity.getString(titleRes)
+            textSize = 15f
+            setTextColor(activity.getColor(R.color.tezhip_ink))
+            gravity = Gravity.CENTER
+        }
+        val headLp = LinearLayout.LayoutParams(
+            LinearLayout.LayoutParams.MATCH_PARENT,
+            LinearLayout.LayoutParams.WRAP_CONTENT
+        )
+        headLp.bottomMargin = dp(12)
+        column.addView(head, headLp)
+        val checks = mutableListOf<TextView>()
+        for (i in options.indices) {
+            val card = LinearLayout(activity).apply {
+                orientation = LinearLayout.HORIZONTAL
+                gravity = Gravity.CENTER_VERTICAL
+                setBackgroundResource(R.drawable.bg_tezhip_card)
+                setPadding(dp(14), dp(12), dp(14), dp(12))
+            }
+            val lp = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT
+            )
+            lp.bottomMargin = dp(8)
+            card.layoutParams = lp
+            val check = TextView(activity).apply {
+                textSize = 16f
+                setTextColor(activity.getColor(R.color.nadi_accent))
+                width = dp(26)
+            }
+            val label = TextView(activity).apply {
+                text = options[i]
+                textSize = 16f
+                setTextColor(activity.getColor(R.color.tezhip_ink))
+            }
+            card.addView(check)
+            card.addView(
+                label,
+                LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
+            )
+            card.isClickable = true
+            checks.add(check)
+            column.addView(card)
+        }
+        for (i in checks.indices) checks[i].text = if (i == current) "\u2713" else ""
+
+        val cancel = TextView(activity).apply {
+            text = activity.getString(R.string.update_cancel)
+            textSize = 14f
+            setTextColor(activity.getColor(R.color.nadi_accent))
+            gravity = Gravity.CENTER
+            setPadding(0, dp(10), 0, dp(6))
+        }
+        column.addView(cancel)
+
+        val dialog = AlertDialog.Builder(activity)
+            .setView(column)
+            .create()
+        for (i in options.indices) {
+            // the heading sits at index 0, so the options start at 1
+            column.getChildAt(i + 1).setOnClickListener {
+                onPick(i)
+                dialog.dismiss()
+            }
+        }
+        cancel.setOnClickListener { dialog.dismiss() }
+        // The panel is the card itself, so the platform's sheet behind it goes away.
+        dialog.window?.setBackgroundDrawable(
+            android.graphics.drawable.ColorDrawable(android.graphics.Color.TRANSPARENT)
+        )
+        dialog.show()
+    }
+
+    /** عربي or English, applied on the choice and not before. */
+    fun language(activity: AppCompatActivity, english: Boolean, onPick: (Boolean) -> Unit) {
+        chooser(
+            activity,
+            R.string.choose_language,
+            listOf(
+                activity.getString(R.string.language_ar),
+                activity.getString(R.string.language_en)
+            ),
+            if (english) 1 else 0
+        ) { which -> onPick(which == 1) }
+    }
+
+    /** ١٢ ساعة or ٢٤ ساعة, applied on the choice. */
+    fun clock(activity: AppCompatActivity, hour24: Boolean, onPick: (Boolean) -> Unit) {
+        chooser(
+            activity,
+            R.string.choose_clock,
+            listOf(
+                activity.getString(R.string.clock_12),
+                activity.getString(R.string.clock_24)
+            ),
+            if (hour24) 1 else 0
+        ) { which -> onPick(which == 1) }
+    }
+
+    /** Whether the adhan takes the screen when the phone is locked, or only notifies. */
+    fun fullScreen(activity: AppCompatActivity, on: Boolean, onPick: (Boolean) -> Unit) {
+        chooser(
+            activity,
+            R.string.set_fullscreen,
+            listOf(
+                activity.getString(R.string.set_fullscreen_on),
+                activity.getString(R.string.set_fullscreen_off)
+            ),
+            if (on) 0 else 1
+        ) { which -> onPick(which == 0) }
     }
 
     fun asr(activity: AppCompatActivity, prefs: Prefs, onChanged: () -> Unit) {

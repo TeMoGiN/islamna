@@ -20,6 +20,10 @@ class MushafActivity : AppCompatActivity() {
     private lateinit var tvHeaderSurah: TextView
     private lateinit var tvHeaderPage: TextView
     private lateinit var tvSurahBand: TextView
+    /** Character ranges of the verses drawn on this page, for tap-to-mark. */
+    private val ayahRanges = mutableListOf<IntArray>()
+    private var lastTap: Pair<Float, Float>? = null
+
     private lateinit var tvBasmalah: TextView
     private lateinit var boxSurahBand: android.view.View
     private lateinit var boxBasmalah: android.view.View
@@ -44,6 +48,17 @@ class MushafActivity : AppCompatActivity() {
         boxBasmalah = findViewById(R.id.boxBasmalah)
         tvFooterJuz = findViewById(R.id.tvFooterJuz)
         tvBody = findViewById(R.id.tvMushafBody)
+        tvBody.setOnTouchListener { _, event ->
+            if (event.actionMasked == android.view.MotionEvent.ACTION_UP) {
+                lastTap = event.x to event.y
+            }
+            false
+        }
+        tvBody.setOnClickListener {
+            val (x, y) = lastTap ?: return@setOnClickListener
+            val verse = verseAt(x, y) ?: return@setOnClickListener
+            markDialog(verse[3], verse[4], x, y)
+        }
         tvFooter = findViewById(R.id.tvFooterPage)
 
         findViewById<android.view.View>(R.id.btnReadingMode).setOnClickListener {
@@ -64,7 +79,14 @@ class MushafActivity : AppCompatActivity() {
             return
         }
 
-        pageIndex = (prefs.lastPage() - 1).coerceIn(0, all.lastIndex)
+        // Opened from the surah list or the resume row: go straight to that page.
+        // Otherwise carry on from the page he last read.
+        val wanted = intent.getIntExtra(EXTRA_PAGE, 0)
+        pageIndex = if (wanted > 0) {
+            all.indexOfFirst { it.number == wanted }.let { if (it >= 0) it else 0 }
+        } else {
+            (prefs.lastPage() - 1).coerceIn(0, all.lastIndex)
+        }
 
         try {
             ResourcesCompat.getFont(this, R.font.amiri_quran)?.let { tvBody.typeface = it }
@@ -196,6 +218,7 @@ class MushafActivity : AppCompatActivity() {
         // The basmalah is drawn by its own ornament box above the page text, so
         // nothing is added to the body here.
 
+        ayahRanges.clear()
         val spanned = android.text.SpannableStringBuilder()
         val narrow = androidx.core.content.ContextCompat.getDrawable(this, R.drawable.tezhip_rosette)
         val wide = androidx.core.content.ContextCompat.getDrawable(this, R.drawable.tezhip_rosette_wide)
@@ -210,6 +233,7 @@ class MushafActivity : AppCompatActivity() {
                 return
             }
             if (ayah - 1 in ayahs.indices) {
+                val verseStart = spanned.length
                 spanned.append(ayahs[ayah - 1])
                 spanned.append("  ")
                 val start = spanned.length
@@ -226,6 +250,11 @@ class MushafActivity : AppCompatActivity() {
                     )
                 }
                 spanned.append("  ")
+                ayahRanges.add(
+                    intArrayOf(
+                        verseStart, verseStart + ayahs[ayah - 1].length, spanned.length, surah, ayah
+                    )
+                )
             }
             if (surah == page.lastSurah && ayah == page.lastAyah) break
             if (ayah < ayahs.size) {
@@ -236,7 +265,53 @@ class MushafActivity : AppCompatActivity() {
                 if (surah > page.lastSurah) break
             }
         }
+        val mark = prefs.bookmark()
+        if (mark != null) {
+            for (r in ayahRanges) {
+                if (r[3] == mark.first && r[4] == mark.second) {
+                    spanned.setSpan(
+                        VerseBand(
+                            r[0], r[1],
+                            androidx.core.content.ContextCompat.getColor(this, R.color.mark_tint),
+                            tvBody
+                        ),
+                        r[0], r[1], android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
+                    )
+                }
+            }
+        }
         tvBody.text = spanned
+    }
+
+    /** The verse under a tap in the page text, or null outside any verse. */
+    private fun verseAt(x: Float, y: Float): IntArray? {
+        val offset = tvBody.getOffsetForPosition(x, y)
+        return ayahRanges.firstOrNull { offset >= it[0] && offset < it[2] }
+    }
+
+    /** وضع علامة / إزالة العلامة, on the verse he tapped in the page view. */
+    private fun markDialog(surah: Int, ayah: Int, tapX: Float, tapY: Float) {
+        val current = prefs.bookmark()
+        val marked = current != null && current.first == surah && current.second == ayah
+        if (marked) {
+            MarkPopup.show(this, tvBody, tapX, tapY, getString(R.string.bookmark_remove)) {
+                prefs.clearBookmark()
+                android.widget.Toast.makeText(
+                    this, getString(R.string.bookmark_removed),
+                    android.widget.Toast.LENGTH_SHORT
+                ).show()
+                render()
+            }
+        } else {
+            MarkPopup.show(this, tvBody, tapX, tapY, getString(R.string.bookmark_put)) {
+                prefs.setBookmark(surah, ayah)
+                android.widget.Toast.makeText(
+                    this, getString(R.string.bookmark_set, TimeFormat.arabic(ayah)),
+                    android.widget.Toast.LENGTH_SHORT
+                ).show()
+                render()
+            }
+        }
     }
 
     /**
@@ -293,5 +368,10 @@ class MushafActivity : AppCompatActivity() {
         val loaded = Quran.ayahs(this, surah) ?: return null
         cache[surah] = loaded
         return loaded
+    }
+
+    companion object {
+        /** Ask the page view for a particular printed page. */
+        const val EXTRA_PAGE = "page"
     }
 }

@@ -16,6 +16,26 @@ class MoreActivity : AppCompatActivity() {
         findViewById<View>(R.id.btnCloseMore).setOnClickListener { close() }
         findViewById<View>(R.id.rowAbout).setOnClickListener { openAbout() }
         findViewById<View>(R.id.rowUpdate).setOnClickListener { UpdateCheck.run(this) }
+
+        val resume = findViewById<android.widget.TextView>(R.id.rowResume)
+        val mark = Prefs(this).bookmark()
+        if (mark != null) {
+            val name = Quran.index(this).firstOrNull { it.number == mark.first }?.name ?: ""
+            val digits = StringBuilder()
+            for (c in mark.second.toString()) digits.append(if (c in '0'..'9') ('\u0660' + (c - '0')) else c)
+            resume.text = getString(R.string.resume_title) + " · " +
+                getString(R.string.resume_line, name, digits.toString())
+            resume.visibility = View.VISIBLE
+            resume.setOnClickListener {
+                val intent = Intent(this, MushafActivity::class.java)
+                intent.putExtra(
+                    MushafActivity.EXTRA_PAGE,
+                    Mushaf.pageOf(this, mark.first, mark.second)
+                )
+                startActivity(intent)
+                close()
+            }
+        }
         findViewById<View>(R.id.rowSettings).setOnClickListener {
             startActivity(Intent(this, SettingsActivity::class.java))
             close()

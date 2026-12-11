@@ -22,10 +22,22 @@
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:gravity="center"
             android:text="@string/more_title"
             android:textColor="@color/tezhip_ink"
             android:textSize="21sp"
             android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/rowResume"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:background="@drawable/bg_tezhip_card"
+            android:padding="16dp"
+            android:textColor="@color/nadi_accent_dark"
+            android:textSize="15sp"
+            android:visibility="gone" />
 
         <TextView
             android:id="@+id/rowSettings"

@@ -12,6 +12,13 @@
     <!-- Every row on the home list is a solid panel in this green with this ink. -->
     <color name="row_fill">#1B7F4B</color>
     <color name="row_ink">#FBF4E3</color>
+    <!-- The bookmark tint behind a marked verse: translucent, so the page still
+         reads through it. Never use a solid colour here. -->
+    <color name="mark_tint">#551B7F4B</color>
+    <!-- The finished card in daylight is the pale green he knows, laid over the
+         card as a wash rather than painted as a new fill. White read as a
+         different card to him, so the green is back. -->
+    <color name="card_done_wash">#F2E4F1DA</color>
     <color name="card_done">#E4F1DA</color>
     <color name="card_done_stroke">#9CC9A8</color>
     <color name="nadi_text">#15201A</color>

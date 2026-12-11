@@ -44,6 +44,10 @@ class SkyCard @JvmOverloads constructor(
         val h = height.toFloat()
         if (w <= 0f || h <= 0f) return
 
+        // The paint is reused: its alpha still holds whatever the last colour in
+        // the previous frame left there (the scrim), which drew the whole sky at
+        // that opacity. Put it back to opaque before the shader goes on.
+        paint.alpha = 255
         paint.shader = LinearGradient(0f, 0f, 0f, h, l.top, l.bottom, Shader.TileMode.CLAMP)
         canvas.drawRect(0f, 0f, w, h, paint)
 
@@ -62,6 +66,7 @@ class SkyCard @JvmOverloads constructor(
             // A small, defined moon: a pale disc with the faintest edge, and no
             // wide halo, because a wash on navy reads as a smudge rather than light.
             val r = 0.034f * w
+            paint.alpha = 255
             paint.shader = RadialGradient(
                 cx, cy, r * 1.6f,
                 intArrayOf(0x18DCE4F0, Color.TRANSPARENT),
@@ -74,6 +79,7 @@ class SkyCard @JvmOverloads constructor(
             canvas.drawCircle(cx, cy, r, paint)
         } else {
             val r = l.sunSize * w / 2f
+            paint.alpha = 255
             paint.shader = RadialGradient(
                 cx, cy, r,
                 intArrayOf(l.sun, l.sun, Color.TRANSPARENT),

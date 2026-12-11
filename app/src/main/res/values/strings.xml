@@ -118,8 +118,23 @@
     <string name="sources_link_sunnah">sunnah.com</string>
     <string name="home_ayah">رَبِّ ٱجْعَلْنِى مُقِيمَ ٱلصَّلَوٰةِ وَمِن ذُرِّيَّتِى رَبَّنَا وَتَقَبَّلْ دُعَآءِ</string>
     <string name="home_ayah_ref">إبراهيم ٤٠</string>
+    <string name="alarm_on">أذان</string>
+    <string name="alarm_off">صامت</string>
+    <string name="city_search_hint">ابحث عن مدينة أو دولة</string>
+    <string name="set_notifications_off">الإشعارات مقفولة</string>
+    <string name="set_notifications_off_hint">تنبيه الصلاة مش هيظهر — اضغط للسماح بيه</string>
+    <string name="city_search_none">مفيش نتايج بالاسم ده</string>
+    <string name="place_title">تحديد مكانك</string>
+    <string name="place_message">عشان نحدد مدينتك وأوقات الصلاة والأذان تلقائيًا، محتاجين نعرف مكانك مرة واحدة. المكان بيتحدد على الموبايل نفسه، ومش بيتبعت لأي جهة.</string>
+    <string name="place_allow">اسمح بالموقع</string>
+    <string name="place_manual">أختار مدينتي بنفسي</string>
+    <string name="sources_cities_title">بيانات المدن</string>
+    <string name="sources_cities_body">قائمة المدن والبلديات ومناطقها الزمنية مأخوذة من GeoNames، وأسماء الدول بالعربية من بيانات Unicode CLDR. القائمة مدمجة داخل التطبيق، واختيار أقرب مدينة بيتم على الجهاز نفسه بدون إنترنت.</string>
+    <string name="sources_cities_terms">الترخيص: CC BY 4.0 — GeoNames. بيانات CLDR: Unicode License.</string>
+    <string name="sources_link_geonames">geonames.org</string>
     <string name="about_title">عن التطبيق</string>
-    <string name="about_dedication">هذا البرنامج صدقة جارية لوجه الله تعالى</string>
+    <string name="about_dedication">هذا البرنامج مجاني تمامًا وخالي من الإعلانات، وهو صدقة جارية لوجه الله تعالى.</string>
+    <string name="about_signature">Mio</string>
     <string name="about_credit">By: AdelSaied</string>
     <string name="about_version">النسخة %1$s</string>
     <string name="more_title">المزيد</string>
@@ -154,6 +169,18 @@
     <string name="notif_reminder_label">الصلاة القادمة</string>
     <string name="notif_reminder_in">بعد %1$s دقايق</string>
     <string name="notif_reminder_in_long">بعد %1$s دقيقة</string>
+    <string name="adhan_screen_lead">حان الآن وقت صلاة</string>
+    <string name="adhan_open_app">فتح التطبيق</string>
+    <string name="set_fullscreen">شاشة الأذان</string>
+    <string name="set_fullscreen_on">تُعرض عند القفل</string>
+    <string name="set_fullscreen_off">الإشعار فقط</string>
+    <string name="set_fullscreen_missing">السماح بالشاشة الكاملة</string>
+    <string name="set_fullscreen_missing_hint">لمنح التطبيق أن يعرض شاشة الأذان على القفل</string>
+    <string name="set_adhkar_head">تذكير الأذكار</string>
+    <string name="set_adhkar_hint">اضغط على الوقت لتغييره، والمفتاح للتشغيل أو الإيقاف</string>
+    <string name="channel_adhkar">تذكير الأذكار</string>
+    <string name="channel_adhkar_desc">تذكير يومي بأذكار الصباح والمساء والنوم والاستيقاظ</string>
+    <string name="notif_adhkar_body">اضغط لفتح الأذكار</string>
     <string name="channel_reminder">تذكير قبل الصلاة</string>
     <string name="channel_reminder_desc">تنبيه خفيف قبل كل صلاة</string>
     <string name="preview_play">تشغيل</string>
@@ -175,5 +202,27 @@
     <string name="update_close">تمام</string>
     <!-- The release feed. Empty until the code is published: with it empty the row
          says it cannot check rather than pointing at an address that is not there. -->
-    <string name="update_check_url" translatable="false"></string>
+    <string name="update_check_url" translatable="false">https://api.github.com/repos/TeMoGiN/islamna/releases/latest</string>
+    <string name="bookmark_mark">علامة</string>
+    <string name="bookmark_set">تم وضع العلامة على آية %1$s. لو حطيت علامة تانية، دي هي اللي هتتغيّر.</string>
+    <string name="resume_title">متابعة القراءة</string>
+    <string name="resume_line">%1$s · آية %2$s</string>
+    <string name="bookmark_put">وضع علامة</string>
+    <string name="bookmark_remove">إزالة العلامة</string>
+    <string name="bookmark_removed">تم إزالة العلامة.</string>
+    <string name="method_egyptian">الهيئة المصرية العامة للمساحة</string>
+    <string name="method_umm_al_qura">أم القرى (مكة المكرمة)</string>
+    <string name="method_mwl">رابطة العالم الإسلامي</string>
+    <string name="method_isna">الجمعية الإسلامية لأمريكا الشمالية</string>
+    <string name="method_karachi">جامعة العلوم الإسلامية بكراتشي</string>
+    <string name="method_dubai">دبي</string>
+    <string name="method_kuwait">الكويت</string>
+    <string name="method_qatar">قطر</string>
+    <string name="method_singapore">سنغافورة</string>
+    <string name="method_turkey">تركيا (ديانت)</string>
+    <string name="tomorrow">غدًا</string>
+    <string name="allow">السماح</string>
+    <string name="required">مطلوب</string>
+    <string name="choose_language">اللغة</string>
+    <string name="choose_clock">شكل الوقت</string>
 </resources>

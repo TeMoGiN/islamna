@@ -132,6 +132,11 @@ class AdhkarActivity : AppCompatActivity() {
                 card.setBackgroundResource(
                     if (reached) R.drawable.bg_tezhip_card_done else R.drawable.bg_tezhip_card
                 )
+                // the finished count takes the accent, so the word and the number say
+                // "done" as well as the panel does
+                counter.setTextColor(
+                    getColor(if (reached) R.color.nadi_accent else R.color.tezhip_ink)
+                )
             }
 
             fun bump() {

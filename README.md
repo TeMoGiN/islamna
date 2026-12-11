@@ -1,5 +1,7 @@
 # إسلامنا (Islamna)
 
+برنامج إسلامي للصلوات والقرآن والأذكار بدون إعلانات ومجاني
+
 An Arabic-first app for prayer times and remembrance: the five daily prayers
 computed on the device, the adhkar from Hisn al-Muslim with a counter for each
 dhikr, and the full Quran in the Uthmani script. The interface is Arabic by

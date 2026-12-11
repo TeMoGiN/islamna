@@ -95,6 +95,13 @@ object Sources {
             "https://tanzil.net"
         ),
         Entry(
+            activity.getString(R.string.sources_cities_title),
+            activity.getString(R.string.sources_cities_body),
+            activity.getString(R.string.sources_cities_terms),
+            activity.getString(R.string.sources_link_geonames),
+            "https://www.geonames.org/"
+        ),
+        Entry(
             activity.getString(R.string.sources_adhkar_title),
             activity.getString(R.string.sources_adhkar_body),
             activity.getString(R.string.sources_adhkar_licence),

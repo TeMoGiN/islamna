@@ -1,8 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- A panel whose repetitions are finished: the paper itself takes a pale green
-     wash, so it reads as done without looking like a filled button. -->
-<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
-    <solid android:color="@color/card_done" />
-    <stroke android:width="1dp" android:color="@color/card_done_stroke" />
-    <corners android:radius="6dp" />
-</shape>
+<!-- A card whose repetitions are finished: the card itself is untouched, with a
+     light wash laid over it. Nothing about the surface underneath changes. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@drawable/bg_tezhip_card" />
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="@color/card_done_wash" />
+            <corners android:radius="6dp" />
+        </shape>
+    </item>
+</layer-list>

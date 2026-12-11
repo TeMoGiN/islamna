@@ -23,8 +23,11 @@ object PrayerAlarm {
     const val CH_ADHAN = "prayer_adhan"
     const val CH_NOTIFY = "prayer_notify"
     const val CH_SILENT = "prayer_silent"
-    const val CH_REMINDER = "prayer_reminder"
+    const val CH_REMINDER = "prayer_reminder_high"
     private const val REQ_BASE = 4200
+
+    /** The same keys Prefs uses for the per-prayer switch, in scheduling order. */
+    val PRAYER_KEYS = listOf("fajr", "dhuhr", "asr", "maghrib", "isha")
 
     /** Which channel a given sound choice uses. */
     fun channelFor(sound: String): String = when (sound) {
@@ -74,14 +77,22 @@ object PrayerAlarm {
         }
         if (manager.getNotificationChannel(CH_REMINDER) == null) {
             val sound = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION)
+            // HIGH, so the ten-minute reminder is a banner over whatever is on
+            // screen rather than a card waiting in the shade. A new id, because a
+            // channel's importance is fixed once it exists.
             manager.createNotificationChannel(
-                NotificationChannel(CH_REMINDER, context.getString(R.string.channel_reminder), NotificationManager.IMPORTANCE_DEFAULT).apply {
+                NotificationChannel(CH_REMINDER, context.getString(R.string.channel_reminder), NotificationManager.IMPORTANCE_HIGH).apply {
                     description = context.getString(R.string.channel_reminder_desc)
                     if (sound != null) setSound(sound, attrs)
                     enableVibration(false)
                 }
             )
         }
+        // 0.25.24 shipped this one at IMPORTANCE_DEFAULT. An existing channel's
+        // importance can be lowered but never raised, so the reminder moved to a
+        // new id and the old entry is only a dead line in the phone's settings.
+        manager.deleteNotificationChannel("prayer_reminder")
+
         if (manager.getNotificationChannel(CH_SILENT) == null) {
             manager.createNotificationChannel(
                 NotificationChannel(CH_SILENT, context.getString(R.string.sound_silent), NotificationManager.IMPORTANCE_HIGH).apply {
@@ -133,18 +144,24 @@ object PrayerAlarm {
             }
             // No honest times for this date and place (polar day or night).
             if (!times.valid) return
+            // Umm al-Qura and Qatar fix isha 90 minutes after maghrib instead of by
+            // a twilight angle. The home screen already honours that; the alarm has
+            // to fire on the same time the screen shows.
+            val ishaHours =
+                if (method.ishaAngle <= 0.0) PrayerMath.fixHour(times.maghrib + 1.5) else times.isha
             val prayers = listOf(
                 Triple(0, context.getString(R.string.fajr), times.fajr),
                 Triple(1, context.getString(R.string.dhuhr), times.dhuhr),
                 Triple(2, context.getString(R.string.asr), times.asr),
                 Triple(3, context.getString(R.string.maghrib), times.maghrib),
-                Triple(4, context.getString(R.string.isha), times.isha)
+                Triple(4, context.getString(R.string.isha), ishaHours)
             )
             for ((idx, name, hours) in prayers) {
                 val at = midnight + Math.round(hours * 3_600_000.0)
                 if (at <= now + 30_000L) continue
                 if (dayShift == 1 && idx != 0) continue
                 val intent = Intent(context, PrayerReceiver::class.java).apply {
+                    putExtra("key", PRAYER_KEYS[idx])
                     putExtra("name", name)
                     putExtra("place", city.name)
                     putExtra("time", TimeFormat.clock(hours, Prefs(context).hour24()))
@@ -154,11 +171,7 @@ object PrayerAlarm {
                     context, REQ_BASE + idx + dayShift * 10, intent,
                     PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
                 )
-                try {
-                    manager.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, pending)
-                } catch (t: Throwable) {
-                    manager.set(AlarmManager.RTC_WAKEUP, at, pending)
-                }
+                book(context, manager, at, pending, alarmClockFallback = true)
 
                 // The reminder ten minutes before, on the same exact path, so it
                 // survives the phone sleeping just as the adhan does. Its time is
@@ -177,17 +190,54 @@ object PrayerAlarm {
                             context, REQ_BASE + 50 + idx + dayShift * 10, remindIntent,
                             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
                         )
-                        try {
-                            manager.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, remindAt, remindPending)
-                        } catch (t: Throwable) {
-                            manager.set(AlarmManager.RTC_WAKEUP, remindAt, remindPending)
-                        }
+                        book(context, manager, remindAt, remindPending, alarmClockFallback = false)
                     }
                 }
             }
         }
         book(0)
         book(1)
+    }
+
+    /**
+     * Books one alarm.
+     *
+     * An exact alarm is what the adhan needs, and on Android 12+ it is also what
+     * lets the receiver start AdhanService from the background: the system allows a
+     * foreground service start when it comes from an exact alarm, and refuses it
+     * otherwise. So when the app may not set an exact alarm, the prayer alarm falls
+     * back to setAlarmClock, which needs no permission and is always exact. A plain
+     * set() would be delivered late by Doze and would not carry the exemption.
+     */
+    internal fun book(
+        context: Context,
+        manager: AlarmManager,
+        at: Long,
+        pending: PendingIntent,
+        alarmClockFallback: Boolean
+    ) {
+        val canExact = Build.VERSION.SDK_INT < Build.VERSION_CODES.S || manager.canScheduleExactAlarms()
+        if (canExact) {
+            try {
+                manager.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, pending)
+                return
+            } catch (t: Throwable) {
+                // the permission was revoked between the check and the call
+            }
+        }
+        if (alarmClockFallback) {
+            try {
+                val show = PendingIntent.getActivity(
+                    context, 1, Intent(context, MainActivity::class.java),
+                    PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+                )
+                manager.setAlarmClock(AlarmManager.AlarmClockInfo(at, show), pending)
+                return
+            } catch (t: Throwable) {
+                // fall through to the inexact alarm
+            }
+        }
+        manager.set(AlarmManager.RTC_WAKEUP, at, pending)
     }
 
     fun cancelAll(context: Context) {
@@ -247,13 +297,24 @@ private fun showReminder(context: Context, name: String, time: String, lead: Int
 }
 
 /** Fires at the prayer time and puts the alert on screen. */
-class PrayerReceiver : BroadcastReceiver() {
+open class PrayerReceiver : BroadcastReceiver() {
+
+    /**
+     * The one thing a test stands in for: starting the audio. Everything else in
+     * this receiver is the real path.
+     */
+    protected open fun startAdhan(context: Context) {
+        AdhanService.start(context)
+    }
+
     override fun onReceive(context: Context, intent: Intent) {
         val name = intent.getStringExtra("name") ?: return
         val place = intent.getStringExtra("place") ?: ""
         val nightRule = intent.getBooleanExtra("nightRule", false)
         val time = intent.getStringExtra("time") ?: ""
         PrayerAlarm.ensureChannels(context)
+        // Re-book first: whatever happens below, tomorrow's chain is already in place.
+        PrayerAlarm.scheduleAll(context)
 
         val lead = intent.getIntExtra("remind", 0)
         if (lead > 0) {
@@ -261,6 +322,9 @@ class PrayerReceiver : BroadcastReceiver() {
             return
         }
         val prefs = Prefs(context)
+        val key = intent.getStringExtra("key") ?: ""
+        val wantsAdhan = prefs.sound() == Prefs.SOUND_ADHAN &&
+            (key.isEmpty() || prefs.alarmOn(key))
         val channel = PrayerAlarm.channelFor(prefs.sound())
 
         val open = Intent(context, MainActivity::class.java)
@@ -269,11 +333,32 @@ class PrayerReceiver : BroadcastReceiver() {
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )
 
-        if (prefs.sound() == Prefs.SOUND_ADHAN) AdhanService.start(context)
+        // The takeover is decided here, from what the phone is doing right now:
+        // locked or asleep gets the adhan as a screen, in his hand gets a banner.
+        // If the system will not allow the screen, the notification still goes out
+        // on the same high channel, so the floor is a heads-up banner.
+        val takeover = wantsAdhan &&
+            prefs.fullScreenAdhan() &&
+            ScreenPolicy.canFullScreen(context) &&
+            ScreenPolicy.isIdle(context)
 
         val notification = NotificationCompat.Builder(context, channel)
             .setSmallIcon(R.drawable.ic_notification)
             .setContentTitle(context.getString(R.string.alert_title, name))
+            .apply {
+                if (takeover) {
+                    val screen = PendingIntent.getActivity(
+                        context, 4,
+                        Intent(context, AdhanScreenActivity::class.java)
+                            .putExtra(AdhanScreenActivity.EXTRA_NAME, name)
+                            .putExtra(AdhanScreenActivity.EXTRA_PLACE, place)
+                            .putExtra(AdhanScreenActivity.EXTRA_TIME, time)
+                            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
+                        PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+                    )
+                    setFullScreenIntent(screen, true)
+                }
+            }
             .setContentText(
                 if (nightRule) context.getString(R.string.alert_body_night_rule, place, time)
                 else context.getString(R.string.alert_body, place, time)
@@ -294,6 +379,8 @@ class PrayerReceiver : BroadcastReceiver() {
             }
             .build()
 
+        // The alert goes out before the audio: it is what tells him the prayer came,
+        // and it must not depend on the service starting.
         try {
             val manager = context.getSystemService(NotificationManager::class.java)
             manager?.notify(name.hashCode(), notification)
@@ -301,14 +388,53 @@ class PrayerReceiver : BroadcastReceiver() {
             // notification permission not granted; nothing else to do here
         }
 
-        // Re-book the next day's alarms so the chain never stops.
-        PrayerAlarm.scheduleAll(context)
+        if (wantsAdhan) {
+            try {
+                startAdhan(context)
+            } catch (t: Throwable) {
+                // Android 12+ can refuse a foreground service started from the
+                // background. The card is already on screen; give it a sound so the
+                // prayer is still heard.
+                audibleFallback(context, name, place, time, nightRule, contentIntent)
+            }
+        }
+    }
+
+    /** The prayer card again, this time on the channel that carries the alarm tone. */
+    private fun audibleFallback(
+        context: Context,
+        name: String,
+        place: String,
+        time: String,
+        nightRule: Boolean,
+        contentIntent: PendingIntent
+    ) {
+        val text = if (nightRule) context.getString(R.string.alert_body_night_rule, place, time)
+        else context.getString(R.string.alert_body, place, time)
+        val fallback = NotificationCompat.Builder(context, PrayerAlarm.CH_NOTIFY)
+            .setSmallIcon(R.drawable.ic_notification)
+            .setContentTitle(context.getString(R.string.alert_title, name))
+            .setContentText(text)
+            .setPriority(NotificationCompat.PRIORITY_HIGH)
+            .setCategory(NotificationCompat.CATEGORY_ALARM)
+            .setAutoCancel(true)
+            .setContentIntent(contentIntent)
+            .build()
+        try {
+            context.getSystemService(NotificationManager::class.java)
+                ?.notify(name.hashCode() + 1, fallback)
+        } catch (t: Throwable) {
+            // nothing left to try
+        }
     }
 }
 
 /** After a reboot the alarm queue is empty, so put it back. */
 class BootReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
-        if (intent.action == Intent.ACTION_BOOT_COMPLETED) PrayerAlarm.scheduleAll(context)
+        if (intent.action == Intent.ACTION_BOOT_COMPLETED) {
+            PrayerAlarm.scheduleAll(context)
+            AdhkarAlarm.scheduleAll(context)
+        }
     }
 }

@@ -5,46 +5,85 @@ import android.content.Context
 /** Remembers the chosen place and calculation settings. Nothing leaves the device. */
 class Prefs(context: Context) {
 
-    private val sp = context.getSharedPreferences("nadi", Context.MODE_PRIVATE)
+    private val app = context.applicationContext
+    private val sp = app.getSharedPreferences("nadi", Context.MODE_PRIVATE)
 
     fun city(): City {
-        val saved = sp.getString(KEY_CITY, null) ?: return Cities.default()
-        return Cities.all.firstOrNull { "${it.country}|${it.name}" == saved } ?: Cities.default()
+        val saved = sp.getString(KEY_CITY, null) ?: return Cities.default(app)
+        return Cities.all(app).firstOrNull { "${it.country}|${it.name}" == saved }
+            ?: Cities.default(app)
     }
 
+    /** True once a place is settled, by location or by hand. */
+    fun hasCity(): Boolean =
+        sp.getBoolean(KEY_CITY_SET, false) || sp.getString(KEY_CITY, null) != null
+
     fun setCity(city: City) {
-        sp.edit().putString(KEY_CITY, "${city.country}|${city.name}").apply()
+        sp.edit()
+            .putString(KEY_CITY, "${city.country}|${city.name}")
+            .putBoolean(KEY_CITY_SET, true)
+            .commit()
     }
 
     fun method(): CalcMethod = CalcMethod.byId(sp.getString(KEY_METHOD, null))
 
     fun setMethod(method: CalcMethod) {
-        sp.edit().putString(KEY_METHOD, method.id).apply()
+        sp.edit().putString(KEY_METHOD, method.id).commit()
     }
 
     fun hanafi(): Boolean = sp.getBoolean(KEY_HANAFI, false)
 
     fun setHanafi(value: Boolean) {
-        sp.edit().putBoolean(KEY_HANAFI, value).apply()
+        sp.edit().putBoolean(KEY_HANAFI, value).commit()
     }
 
     // ---- adhkar: one count per dhikr, per set, per day. A new day starts from zero. ----
 
+    /** The device's own calendar day, in the device's own timezone (not UTC). */
     fun today(): String = java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.US)
+        .apply { timeZone = java.util.TimeZone.getDefault() }
         .format(java.util.Date())
 
     /** Minutes before the prayer to remind, 0 for no reminder. */
     fun reminderMinutes(): Int = sp.getInt(KEY_REMINDER, 10)
 
     fun setReminderMinutes(value: Int) {
-        sp.edit().putInt(KEY_REMINDER, value).apply()
+        sp.edit().putInt(KEY_REMINDER, value).commit()
+    }
+
+    /** Whether the adhan may take over the screen when the phone is locked or asleep. */
+    fun fullScreenAdhan(): Boolean = sp.getBoolean("adhan_full_screen", true)
+
+    fun setFullScreenAdhan(value: Boolean) {
+        sp.edit().putBoolean("adhan_full_screen", value).commit()
+    }
+
+    // ---- adhkar reminders: one switch and one time for each of the four ----
+
+    fun adhkarOn(key: String): Boolean = sp.getBoolean("adhkar_on_$key", true)
+
+    fun setAdhkarOn(key: String, value: Boolean) {
+        // commit(): a switch that is lost on the next process start would put the
+        // reminder back on after he turned it off.
+        sp.edit().putBoolean("adhkar_on_$key", value).commit()
+    }
+
+    fun adhkarHour(key: String, def: Int): Int = sp.getInt("adhkar_h_$key", def)
+
+    fun adhkarMinute(key: String, def: Int): Int = sp.getInt("adhkar_m_$key", def)
+
+    fun setAdhkarTime(key: String, hour: Int, minute: Int) {
+        sp.edit().putInt("adhkar_h_$key", hour).putInt("adhkar_m_$key", minute).commit()
     }
 
     fun count(kind: String, index: Int): Int =
         sp.getInt("adhkar:${kind}:${today()}:$index", 0)
 
     fun setCount(kind: String, index: Int, value: Int) {
-        sp.edit().putInt("adhkar:${kind}:${today()}:$index", value).apply()
+        // commit(), not apply(). A count is a few bytes, and this phone kills the
+        // process without warning: an apply() that has not reached the disk yet
+        // goes with it, and the counter is back at zero on the next open.
+        sp.edit().putInt("adhkar:${kind}:${today()}:$index", value).commit()
     }
 
     /**
@@ -58,7 +97,7 @@ class Prefs(context: Context) {
         val today = today()
         val edit = sp.edit()
         sp.all.keys.filter { it.startsWith("adhkar:") && it.contains(today) }.forEach { edit.remove(it) }
-        edit.putInt(KEY_ADHKAR_LAYOUT, LAYOUT_ADHKAR).apply()
+        edit.putInt(KEY_ADHKAR_LAYOUT, LAYOUT_ADHKAR).commit()
     }
 
     /** True when every dhikr in the set reached its number today. */
@@ -72,7 +111,7 @@ class Prefs(context: Context) {
         for (key in sp.all.keys) {
             if (key.startsWith("adhkar:") && !key.contains(":$today:")) edit.remove(key)
         }
-        edit.apply()
+        edit.commit()
     }
 
     // ---- per-prayer minute adjustments ----
@@ -80,7 +119,17 @@ class Prefs(context: Context) {
     fun adjust(prayer: String): Int = sp.getInt("adj_$prayer", 0)
 
     fun setAdjust(prayer: String, minutes: Int) {
-        sp.edit().putInt("adj_$prayer", minutes).apply()
+        sp.edit().putInt("adj_$prayer", minutes).commit()
+    }
+
+    // ---- per-prayer adhan on or off ----
+
+    /** True unless he turned this prayer's adhan off. All five start on. */
+    fun alarmOn(key: String): Boolean = sp.getBoolean("alarm_$key", true)
+
+    fun setAlarmOn(key: String, on: Boolean) {
+        // commit(): a switch he just moved must survive the phone killing the app.
+        sp.edit().putBoolean("alarm_$key", on).commit()
     }
 
     // ---- prayer alert sound ----
@@ -89,7 +138,7 @@ class Prefs(context: Context) {
     fun sound(): String = sp.getString("alert_sound", SOUND_ADHAN) ?: SOUND_ADHAN
 
     fun setSound(value: String) {
-        sp.edit().putString("alert_sound", value).apply()
+        sp.edit().putString("alert_sound", value).commit()
     }
 
     // ---- theme ----
@@ -97,13 +146,13 @@ class Prefs(context: Context) {
     fun hour24(): Boolean = sp.getBoolean("clock_24", false)
 
     fun setHour24(value: Boolean) {
-        sp.edit().putBoolean("clock_24", value).apply()
+        sp.edit().putBoolean("clock_24", value).commit()
     }
 
     fun dark(): Boolean = sp.getBoolean("dark_theme", false)
 
     fun setDark(value: Boolean) {
-        sp.edit().putBoolean("dark_theme", value).apply()
+        sp.edit().putBoolean("dark_theme", value).commit()
     }
 
     // ---- reading size, shared by the adhkar and the Quran ----
@@ -111,33 +160,46 @@ class Prefs(context: Context) {
     fun fontStep(): Int = sp.getInt("font_step", 0).coerceIn(-3, 3)
 
     fun setFontStep(value: Int) {
-        sp.edit().putInt("font_step", value.coerceIn(-3, 3)).apply()
+        sp.edit().putInt("font_step", value.coerceIn(-3, 3)).commit()
     }
 
     // ---- Quran: where the reader stopped ----
 
-    fun lastPosition(): Pair<Int, Int>? {
-        val surah = sp.getInt("quran_surah", 0)
-        val ayah = sp.getInt("quran_ayah", 0)
+    // ---- the reading bookmark: one verse, replaced when he marks another ----
+
+    fun bookmark(): Pair<Int, Int>? {
+        val surah = sp.getInt(KEY_BOOKMARK_SURAH, 0)
+        val ayah = sp.getInt(KEY_BOOKMARK_AYAH, 0)
         return if (surah > 0 && ayah > 0) surah to ayah else null
     }
+
+    fun setBookmark(surah: Int, ayah: Int) {
+        sp.edit().putInt(KEY_BOOKMARK_SURAH, surah).putInt(KEY_BOOKMARK_AYAH, ayah).commit()
+    }
+
+    fun clearBookmark() {
+        sp.edit().remove(KEY_BOOKMARK_SURAH).remove(KEY_BOOKMARK_AYAH).commit()
+    }
+
 
     fun lastPage(): Int = sp.getInt("quran_page", 1)
 
     fun setLastPage(page: Int) {
-        sp.edit().putInt("quran_page", page).apply()
+        // commit(), not apply(): the page has to be on disk before the process can
+        // be killed, or the next open lands a page back from where he stopped.
+        sp.edit().putInt("quran_page", page).commit()
     }
 
-    fun setLastPosition(surah: Int, ayah: Int) {
-        sp.edit().putInt("quran_surah", surah).putInt("quran_ayah", ayah).apply()
-    }
 
     companion object {
         private const val KEY_REMINDER = "reminder_minutes"
+        private const val KEY_BOOKMARK_SURAH = "bookmark_surah"
+        private const val KEY_BOOKMARK_AYAH = "bookmark_ayah"
         private const val KEY_ADHKAR_LAYOUT = "adhkar:layout"
         private const val LAYOUT_ADHKAR = 2
 
         private const val KEY_CITY = "city"
+        private const val KEY_CITY_SET = "city_set"
         private const val KEY_METHOD = "method"
         private const val KEY_HANAFI = "asr_hanafi"
         const val SOUND_ADHAN = "adhan"

@@ -36,6 +36,12 @@ class AdhanService : Service() {
             stopEverything()
             return START_NOT_STICKY
         }
+        // The system gives a service started with startForegroundService five
+        // seconds to call startForeground, and kills the app if it does not. Do it
+        // before the player is built, so a slow or failing prepare cannot turn into
+        // a crash with no adhan and no card.
+        createChannel()
+        startForeground(NOTIF_ID, notification())
         if (player == null) start()
         return START_NOT_STICKY
     }
@@ -46,7 +52,6 @@ class AdhanService : Service() {
         .build()
 
     private fun start() {
-        createChannel()
         // Not MediaPlayer.create(): that prepares the player, and audio attributes
         // cannot be set on a prepared player. Build it, set the attributes, then
         // hand it the raw resource.
@@ -90,9 +95,7 @@ class AdhanService : Service() {
             }
         }
 
-        startForeground(NOTIF_ID, notification())
-        p.start()
-    }
+        p.start()    }
 
     private fun stopIntent(): PendingIntent = PendingIntent.getService(
         this, 1,

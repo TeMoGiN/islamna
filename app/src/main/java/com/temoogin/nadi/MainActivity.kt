@@ -16,6 +16,8 @@ import java.util.Locale
 import java.util.TimeZone
 import kotlin.math.floor
 
+private const val REQ_LOCATION = 2
+
 class MainActivity : AppCompatActivity() {
 
     private lateinit var prefs: Prefs
@@ -86,15 +88,24 @@ class MainActivity : AppCompatActivity() {
             startActivity(Intent(this, AdhkarActivity::class.java).putExtra(AdhkarActivity.EXTRA_KIND, Adhkar.KIND_PROPHETIC))
         }
         findViewById<MaterialButton>(R.id.btnQuran).setOnClickListener {
-            // The page view is what he asked for, so it opens first; the surah
-            // list is one tap away from inside it.
-            startActivity(Intent(this, MushafActivity::class.java))
+            // One reference only: the bookmark. Looking at another page, or opening
+            // a surah from the index, must not move where this button takes him.
+            // Until he places a mark, it falls back to the page he was last on.
+            val intent = Intent(this, MushafActivity::class.java)
+            prefs.bookmark()?.let { mark ->
+                intent.putExtra(
+                    MushafActivity.EXTRA_PAGE,
+                    Mushaf.pageOf(this, mark.first, mark.second)
+                )
+            }
+            startActivity(intent)
         }
         findViewById<android.view.View>(R.id.btnMenu).setOnClickListener { MoreActivity.open(this) }
 
         render()
         PrayerAlarm.scheduleAll(this)
         askNotificationPermission()
+        ensurePlace()
     }
 
     /** If the last run ended in a crash, offer to send the report once. */
@@ -104,6 +115,66 @@ class MainActivity : AppCompatActivity() {
                 android.content.pm.PackageManager.PERMISSION_GRANTED
             if (!granted) requestPermissions(arrayOf("android.permission.POST_NOTIFICATIONS"), 1)
         }
+    }
+
+    /**
+     * First run only: work out where the phone is, so the times and the adhan are
+     * right before he touches anything. The fix is compared against the bundled
+     * city list in memory; nothing is sent anywhere and no service is called.
+     */
+    private fun ensurePlace() {
+        if (prefs.hasCity()) return
+        if (Locator.hasPermission(this)) {
+            resolvePlace()
+            return
+        }
+        androidx.appcompat.app.AlertDialog.Builder(this)
+            .setTitle(R.string.place_title)
+            .setMessage(R.string.place_message)
+            .setPositiveButton(R.string.place_allow) { _, _ ->
+                requestPermissions(arrayOf(android.Manifest.permission.ACCESS_COARSE_LOCATION), REQ_LOCATION)
+            }
+            .setNegativeButton(R.string.place_manual) { _, _ -> pickCountry() }
+            .show()
+    }
+
+    override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        if (requestCode != REQ_LOCATION) return
+        if (grantResults.isNotEmpty() && grantResults[0] == android.content.pm.PackageManager.PERMISSION_GRANTED) {
+            resolvePlace()
+        } else {
+            // No permission: fall back to the phone's timezone, then to the list.
+            placeFromTimeZone()
+        }
+    }
+
+    private fun resolvePlace() {
+        val fix = Locator.lastFix(this)
+        if (fix != null) {
+            placeAt(fix.latitude, fix.longitude)
+            return
+        }
+        Locator.requestFix(this) { loc ->
+            if (loc != null) placeAt(loc.latitude, loc.longitude) else placeFromTimeZone()
+        }
+    }
+
+    private fun placeAt(latitude: Double, longitude: Double) {
+        val city = Cities.nearest(this, latitude, longitude) ?: return
+        applyPlace(city)
+    }
+
+    private fun placeFromTimeZone() {
+        val city = Cities.forTimeZone(this, java.util.TimeZone.getDefault().id) ?: Cities.default(this)
+        applyPlace(city)
+    }
+
+    private fun applyPlace(city: City) {
+        prefs.setCity(city)
+        prefs.setMethod(CalcMethod.forCountry(city.code))
+        render()
+        PrayerAlarm.scheduleAll(this)
     }
 
     override fun onResume() {
@@ -206,40 +277,170 @@ class MainActivity : AppCompatActivity() {
         }
         slots = buildSlots(t)
 
+        // the Hijri date under the heading, from the phone's own Umm al-Qura calendar
+        findViewById<TextView>(R.id.tvHijri)?.text =
+            Hijri.today(this, arabicDigits = java.util.Locale.getDefault().language != "en")
+
         val tomorrow = midnight(tz, 1)
         val t2 = timesFor(city, method, hanafi, tomorrow)
         tomorrowFirst = t2?.let { buildSlots(it).first { s -> s.isPrayer } }
 
         listTimes.removeAllViews()
         val now = System.currentTimeMillis()
+
+        // Which prayer is next. If none of today's is still ahead, it is tomorrow's
+        // fajr, and the list says so instead of leaving nothing marked.
+        var nextKey: String? = null
+        for (s in slots) {
+            if (!s.isPrayer) continue
+            if (instantOf(today.timeInMillis, s.hours) > now) {
+                nextKey = s.key
+                break
+            }
+        }
+        val nextIsTomorrow = nextKey == null
+        if (nextIsTomorrow) nextKey = tomorrowFirst?.key
+
         for (s in slots) {
             val row = LinearLayout(this)
             row.orientation = LinearLayout.HORIZONTAL
             row.gravity = Gravity.CENTER_VERTICAL
             row.setPadding(0, dp(11), 0, dp(11))
 
+            val at = instantOf(today.timeInMillis, s.hours)
+            val passed = at <= now
+            val isNext = s.isPrayer && !nextIsTomorrow && s.key == nextKey
+
+            val rowSp = 17f + prefs.fontStep() * 2f
+
             val nameView = TextView(this)
             val fallback = t.usedNightRule && (s.key == "fajr" || s.key == "isha")
             nameView.text = if (fallback) s.name + "  ·  " + getString(R.string.night_rule_short) else s.name
-            nameView.textSize = 17f
-            nameView.setTextColor(getColor(if (s.isPrayer) R.color.nadi_text else R.color.nadi_text_secondary))
-            row.addView(nameView, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f))
+            nameView.textSize = rowSp
+            nameView.setTypeface(nameView.typeface, android.graphics.Typeface.BOLD)
+            // Sunrise is a time in the list, not a prayer: it is never marked, and
+            // it only takes the same faded look once its time has gone.
+            nameView.setTextColor(
+                getColor(
+                    when {
+                        isNext -> R.color.nadi_accent
+                        s.isPrayer -> R.color.nadi_text
+                        else -> R.color.nadi_text_secondary
+                    }
+                )
+            )
+            // The name keeps only the width its text needs, so the switch can sit right
+            // beside it; the time is pushed to the far edge by the spacer below.
+            row.addView(
+                nameView,
+                LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.WRAP_CONTENT,
+                    LinearLayout.LayoutParams.WRAP_CONTENT
+                )
+            )
+
+            // The adhan marker: a circle holding a crescent, with the word beside it.
+            // Tapping the whole thing flips the state. It grows with the font size.
+            if (s.isPrayer) {
+                val on = prefs.alarmOn(s.key)
+                val mark = LinearLayout(this)
+                mark.orientation = LinearLayout.HORIZONTAL
+                mark.gravity = Gravity.CENTER_VERTICAL
+                mark.isClickable = true
+                mark.isFocusable = true
+                // the padding is invisible but it is what makes the whole marker easy to
+                // hit without making the circle itself heavy
+                mark.setPadding(dp(8), dp(8), dp(8), dp(8))
+                mark.minimumHeight = dp(44)
+
+                val side = dp(19 + prefs.fontStep() * 2)
+                val icon = AdhanMark(this)
+                icon.on = on
+                icon.accentColor = getColor(R.color.nadi_accent)
+                icon.quietColor = getColor(R.color.nadi_text_secondary)
+                mark.addView(icon, LinearLayout.LayoutParams(side, side))
+
+                val word = TextView(this)
+                word.text = getString(if (on) R.string.alarm_on else R.string.alarm_off)
+                word.textSize = 11f + prefs.fontStep()
+                word.setTextColor(
+                    getColor(if (on) R.color.nadi_accent else R.color.nadi_text_secondary)
+                )
+                val wlp = LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.WRAP_CONTENT,
+                    LinearLayout.LayoutParams.WRAP_CONTENT
+                )
+                wlp.marginStart = dp(6)
+                mark.addView(word, wlp)
+
+                val lp = LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.WRAP_CONTENT,
+                    LinearLayout.LayoutParams.WRAP_CONTENT
+                )
+                lp.marginStart = dp(4)
+                mark.layoutParams = lp
+                mark.setOnClickListener {
+                    prefs.setAlarmOn(s.key, !prefs.alarmOn(s.key))
+                    render()
+                }
+                row.addView(mark)
+            }
+
+            val spacer = View(this)
+            row.addView(spacer, LinearLayout.LayoutParams(0, 1, 1f))
 
             val timeView = TextView(this)
             timeView.text = TimeFormat.clock(s.hours, prefs.hour24())
-            timeView.textSize = 17f
-            timeView.setTextColor(getColor(R.color.nadi_accent))
+            timeView.textSize = rowSp
+            timeView.setTextColor(getColor(if (isNext) R.color.nadi_accent else R.color.nadi_text))
+            if (isNext) timeView.setTypeface(timeView.typeface, android.graphics.Typeface.BOLD)
             row.addView(timeView)
 
-            if (s.isPrayer && instantOf(today.timeInMillis, s.hours) <= now) {
-                nameView.alpha = 0.55f
-                timeView.alpha = 0.55f
+            if (passed) {
+                nameView.alpha = 0.5f
+                timeView.alpha = 0.5f
             }
             listTimes.addView(row)
 
             val line = View(this)
             line.setBackgroundColor(getColor(R.color.nadi_outline))
             listTimes.addView(line, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 1))
+        }
+
+        // After isha the next prayer is tomorrow's fajr, which has no row of its own.
+        val tomorrowSlot = if (nextIsTomorrow) tomorrowFirst else null
+        if (tomorrowSlot != null) {
+            val row = LinearLayout(this)
+            row.orientation = LinearLayout.HORIZONTAL
+            row.gravity = Gravity.CENTER_VERTICAL
+            row.setPadding(0, dp(11), 0, dp(11))
+
+            val nameView = TextView(this)
+            nameView.text = getString(R.string.tomorrow) + "  ·  " + tomorrowSlot.name
+            nameView.textSize = 17f + prefs.fontStep() * 2f
+            nameView.setTypeface(nameView.typeface, android.graphics.Typeface.BOLD)
+            nameView.setTextColor(getColor(R.color.nadi_accent))
+            // The name keeps only the width its text needs, so the switch can sit right
+            // beside it; the time is pushed to the far edge by the spacer below.
+            row.addView(
+                nameView,
+                LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.WRAP_CONTENT,
+                    LinearLayout.LayoutParams.WRAP_CONTENT
+                )
+            )
+
+            // same gap as the rows above, so tomorrow's fajr reads the same way
+            val spacer = View(this)
+            row.addView(spacer, LinearLayout.LayoutParams(0, 1, 1f))
+
+            val timeView = TextView(this)
+            timeView.text = TimeFormat.clock(tomorrowSlot.hours, prefs.hour24())
+            timeView.textSize = 17f + prefs.fontStep() * 2f
+            timeView.setTextColor(getColor(R.color.nadi_accent))
+            timeView.setTypeface(timeView.typeface, android.graphics.Typeface.BOLD)
+            row.addView(timeView)
+            listTimes.addView(row)
         }
 
         updateCountdown()
@@ -411,30 +612,17 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun pickCountry() {
-        val countries = Cities.countries()
-        AlertDialog.Builder(this)
-            .setTitle(R.string.choose_country)
-            .setItems(countries.toTypedArray()) { _, which -> pickCity(countries[which]) }
-            .show()
-    }
-
-    private fun pickCity(country: String) {
-        val list = Cities.inCountry(country)
-        val names = list.map { it.name }.toTypedArray()
-        AlertDialog.Builder(this)
-            .setTitle(R.string.choose_city)
-            .setItems(names) { _, which ->
-                prefs.setCity(list[which])
-                render()
-            }
-            .show()
+        CityPicker.open(this, prefs) {
+            render()
+            PrayerAlarm.scheduleAll(this)
+        }
     }
 
     private fun pickMethod() {
         val methods = CalcMethod.values()
         AlertDialog.Builder(this)
             .setTitle(R.string.choose_method)
-            .setItems(methods.map { it.label }.toTypedArray()) { _, which ->
+            .setItems(methods.map { it.label(this) }.toTypedArray()) { _, which ->
                 prefs.setMethod(methods[which])
                 render()
             }

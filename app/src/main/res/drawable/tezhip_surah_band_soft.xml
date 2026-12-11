@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Night colourway candidate: the same ornament with a darker ground and panel,
+     so the band stops being the brightest thing on a black page. Comparison only.
+     Colours are resources so the dark colourway is a values-night swap. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="1000dp"
+    android:height="150dp"
+    android:viewportWidth="1000"
+    android:viewportHeight="150">
+    <path
+        android:pathData="M2.00 2.00 L998.00 2.00 L998.00 148.00 L2.00 148.00 Z"
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="@color/tezhip_ink"
+        android:strokeWidth="2.40"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M6.00 6.00 L994.00 6.00 L994.00 144.00 L6.00 144.00 Z"
+        android:fillColor="@color/band_soft_ground" />
+    <path
+        android:pathData="M6.00 6.00 L994.00 6.00 L994.00 15.00 L6.00 15.00 Z"
+        android:fillColor="@color/tezhip_gold" />
+    <path
+        android:pathData="M6.00 135.00 L994.00 135.00 L994.00 144.00 L6.00 144.00 Z"
+        android:fillColor="@color/tezhip_gold" />
+    <path
+        android:pathData="M6.00 16.60 L994.00 16.60 L994.00 18.40 L6.00 18.40 Z"
+        android:fillColor="@color/tezhip_gold_deep" />
+    <path
+        android:pathData="M6.00 131.60 L994.00 131.60 L994.00 133.40 L6.00 133.40 Z"
+        android:fillColor="@color/tezhip_gold_deep" />
+    <path
+        android:pathData="M285.00 75.00 C285.00 58.20 303.48 33.00 318.60 33.00 C327.67 33.00 327.67 28.81 336.74 28.81 C345.81 28.81 345.81 25.52 354.88 25.52 C363.95 25.52 363.95 23.87 373.02 23.87 C382.09 23.87 382.09 24.21 391.16 24.21 C400.23 24.21 400.23 26.47 409.30 26.47 C418.37 26.47 418.37 30.14 427.44 30.14 C436.51 30.14 436.51 34.45 445.58 34.45 C454.65 34.45 454.65 38.43 463.72 38.43 C472.79 38.43 472.79 41.23 481.86 41.23 C490.93 41.23 490.93 42.24 500.00 42.24 C509.07 42.24 509.07 41.23 518.14 41.23 C527.21 41.23 527.21 38.43 536.28 38.43 C545.35 38.43 545.35 34.45 554.42 34.45 C563.49 34.45 563.49 30.14 572.56 30.14 C581.63 30.14 581.63 26.47 590.70 26.47 C599.77 26.47 599.77 24.21 608.84 24.21 C617.91 24.21 617.91 23.87 626.98 23.87 C636.05 23.87 636.05 25.52 645.12 25.52 C654.19 25.52 654.19 28.81 663.26 28.81 C672.33 28.81 672.33 33.00 681.40 33.00 C696.52 33.00 715.00 58.20 715.00 75.00 C715.00 91.80 696.52 117.00 681.40 117.00 C672.33 117.00 672.33 121.19 663.26 121.19 C654.19 121.19 654.19 124.48 645.12 124.48 C636.05 124.48 636.05 126.13 626.98 126.13 C617.91 126.13 617.91 125.79 608.84 125.79 C599.77 125.79 599.77 123.53 590.70 123.53 C581.63 123.53 581.63 119.86 572.56 119.86 C563.49 119.86 563.49 115.55 554.42 115.55 C545.35 115.55 545.35 111.57 536.28 111.57 C527.21 111.57 527.21 108.77 518.14 108.77 C509.07 108.77 509.07 107.76 500.00 107.76 C490.93 107.76 490.93 108.77 481.86 108.77 C472.79 108.77 472.79 111.57 463.72 111.57 C454.65 111.57 454.65 115.55 445.58 115.55 C436.51 115.55 436.51 119.86 427.44 119.86 C418.37 119.86 418.37 123.53 409.30 123.53 C400.23 123.53 400.23 125.79 391.16 125.79 C382.09 125.79 382.09 126.13 373.02 126.13 C363.95 126.13 363.95 124.48 354.88 124.48 C345.81 124.48 345.81 121.19 336.74 121.19 C327.67 121.19 327.67 117.00 318.60 117.00 C303.48 117.00 285.00 91.80 285.00 75.00 Z"
+        android:fillColor="@color/band_soft_panel"
+        android:strokeColor="@color/band_soft_deep"
+        android:strokeWidth="5.00"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M302.00 75.00 C302.00 62.60 315.64 44.00 326.80 44.00 C335.46 44.00 335.46 41.47 344.12 41.47 C352.78 41.47 352.78 39.49 361.44 39.49 C370.10 39.49 370.10 38.49 378.76 38.49 C387.42 38.49 387.42 38.69 396.08 38.69 C404.74 38.69 404.74 40.05 413.40 40.05 C422.06 40.05 422.06 42.28 430.72 42.28 C439.38 42.28 439.38 44.87 448.04 44.87 C456.70 44.87 456.70 47.28 465.36 47.28 C474.02 47.28 474.02 48.97 482.68 48.97 C491.34 48.97 491.34 49.58 500.00 49.58 C508.66 49.58 508.66 48.97 517.32 48.97 C525.98 48.97 525.98 47.28 534.64 47.28 C543.30 47.28 543.30 44.87 551.96 44.87 C560.62 44.87 560.62 42.28 569.28 42.28 C577.94 42.28 577.94 40.05 586.60 40.05 C595.26 40.05 595.26 38.69 603.92 38.69 C612.58 38.69 612.58 38.49 621.24 38.49 C629.90 38.49 629.90 39.49 638.56 39.49 C647.22 39.49 647.22 41.47 655.88 41.47 C664.54 41.47 664.54 44.00 673.20 44.00 C684.36 44.00 698.00 62.60 698.00 75.00 C698.00 87.40 684.36 106.00 673.20 106.00 C664.54 106.00 664.54 108.53 655.88 108.53 C647.22 108.53 647.22 110.51 638.56 110.51 C629.90 110.51 629.90 111.51 621.24 111.51 C612.58 111.51 612.58 111.31 603.92 111.31 C595.26 111.31 595.26 109.95 586.60 109.95 C577.94 109.95 577.94 107.72 569.28 107.72 C560.62 107.72 560.62 105.13 551.96 105.13 C543.30 105.13 543.30 102.72 534.64 102.72 C525.98 102.72 525.98 101.03 517.32 101.03 C508.66 101.03 508.66 100.42 500.00 100.42 C491.34 100.42 491.34 101.03 482.68 101.03 C474.02 101.03 474.02 102.72 465.36 102.72 C456.70 102.72 456.70 105.13 448.04 105.13 C439.38 105.13 439.38 107.72 430.72 107.72 C422.06 107.72 422.06 109.95 413.40 109.95 C404.74 109.95 404.74 111.31 396.08 111.31 C387.42 111.31 387.42 111.51 378.76 111.51 C370.10 111.51 370.10 110.51 361.44 110.51 C352.78 110.51 352.78 108.53 344.12 108.53 C335.46 108.53 335.46 106.00 326.80 106.00 C315.64 106.00 302.00 87.40 302.00 75.00 Z"
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="@color/tezhip_gold_deep"
+        android:strokeWidth="1.80"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M767.37 63.83 C776.46 66.19 776.46 83.81 767.37 86.17 C767.94 95.54 751.18 100.99 746.13 93.07 C737.39 96.50 727.03 82.25 733.00 75.00 C727.03 67.75 737.39 53.50 746.13 56.93 C751.18 49.01 767.94 54.46 767.37 63.83 Z"
+        android:fillColor="@color/band_soft_panel"
+        android:strokeColor="@color/band_soft_deep"
+        android:strokeWidth="3.60"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M759.50 75.00 C759.50 79.14 756.14 82.50 752.00 82.50 C747.86 82.50 744.50 79.14 744.50 75.00 C744.50 70.86 747.86 67.50 752.00 67.50 C756.14 67.50 759.50 70.86 759.50 75.00 Z"
+        android:fillColor="@color/tezhip_crimson" />
+    <path
+        android:pathData="M755.00 75.00 C755.00 76.66 753.66 78.00 752.00 78.00 C750.34 78.00 749.00 76.66 749.00 75.00 C749.00 73.34 750.34 72.00 752.00 72.00 C753.66 72.00 755.00 73.34 755.00 75.00 Z"
+        android:fillColor="@color/band_soft_panel" />
+    <path
+        android:pathData="M784.00 69.00 C812.00 41.00 852.00 49.00 852.00 73.00 C852.00 95.00 826.00 101.00 822.00 85.00 C820.00 75.00 830.00 67.00 838.00 72.00"
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="@color/band_soft_panel"
+        android:strokeWidth="4.60"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M875.60 97.00 C875.60 98.99 873.99 100.60 872.00 100.60 C870.01 100.60 868.40 98.99 868.40 97.00 C868.40 95.01 870.01 93.40 872.00 93.40 C873.99 93.40 875.60 95.01 875.60 97.00 Z"
+        android:fillColor="@color/band_soft_panel" />
+    <path
+        android:pathData="M895.60 97.00 C895.60 98.99 893.99 100.60 892.00 100.60 C890.01 100.60 888.40 98.99 888.40 97.00 C888.40 95.01 890.01 93.40 892.00 93.40 C893.99 93.40 895.60 95.01 895.60 97.00 Z"
+        android:fillColor="@color/band_soft_panel" />
+    <path
+        android:pathData="M940.00 47.00 L949.00 73.00 L940.00 99.00 L931.00 73.00 Z"
+        android:fillColor="@color/band_soft_panel"
+        android:strokeColor="@color/tezhip_gold_deep"
+        android:strokeWidth="1.30"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M940.00 62.00 L943.60 73.00 L940.00 84.00 L936.40 73.00 Z"
+        android:fillColor="@color/tezhip_crimson" />
+    <path
+        android:pathData="M263.37 63.83 C272.46 66.19 272.46 83.81 263.37 86.17 C263.94 95.54 247.18 100.99 242.13 93.07 C233.39 96.50 223.03 82.25 229.00 75.00 C223.03 67.75 233.39 53.50 242.13 56.93 C247.18 49.01 263.94 54.46 263.37 63.83 Z"
+        android:fillColor="@color/band_soft_panel"
+        android:strokeColor="@color/band_soft_deep"
+        android:strokeWidth="3.60"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M255.50 75.00 C255.50 79.14 252.14 82.50 248.00 82.50 C243.86 82.50 240.50 79.14 240.50 75.00 C240.50 70.86 243.86 67.50 248.00 67.50 C252.14 67.50 255.50 70.86 255.50 75.00 Z"
+        android:fillColor="@color/tezhip_crimson" />
+    <path
+        android:pathData="M251.00 75.00 C251.00 76.66 249.66 78.00 248.00 78.00 C246.34 78.00 245.00 76.66 245.00 75.00 C245.00 73.34 246.34 72.00 248.00 72.00 C249.66 72.00 251.00 73.34 251.00 75.00 Z"
+        android:fillColor="@color/band_soft_panel" />
+    <path
+        android:pathData="M216.00 69.00 C188.00 41.00 148.00 49.00 148.00 73.00 C148.00 95.00 174.00 101.00 178.00 85.00 C180.00 75.00 170.00 67.00 162.00 72.00"
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="@color/band_soft_panel"
+        android:strokeWidth="4.60"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M131.60 97.00 C131.60 98.99 129.99 100.60 128.00 100.60 C126.01 100.60 124.40 98.99 124.40 97.00 C124.40 95.01 126.01 93.40 128.00 93.40 C129.99 93.40 131.60 95.01 131.60 97.00 Z"
+        android:fillColor="@color/band_soft_panel" />
+    <path
+        android:pathData="M111.60 97.00 C111.60 98.99 109.99 100.60 108.00 100.60 C106.01 100.60 104.40 98.99 104.40 97.00 C104.40 95.01 106.01 93.40 108.00 93.40 C109.99 93.40 111.60 95.01 111.60 97.00 Z"
+        android:fillColor="@color/band_soft_panel" />
+    <path
+        android:pathData="M60.00 47.00 L69.00 73.00 L60.00 99.00 L51.00 73.00 Z"
+        android:fillColor="@color/band_soft_panel"
+        android:strokeColor="@color/tezhip_gold_deep"
+        android:strokeWidth="1.30"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M60.00 62.00 L63.60 73.00 L60.00 84.00 L56.40 73.00 Z"
+        android:fillColor="@color/tezhip_crimson" />
+</vector>

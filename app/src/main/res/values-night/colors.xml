@@ -13,8 +13,12 @@
          as a fill would glare, with cream text for contrast. -->
     <color name="row_fill">#2E6B55</color>
     <color name="row_ink">#EAF6EE</color>
-    <color name="card_done">#23422F</color>
-    <color name="card_done_stroke">#43705A</color>
+    <color name="mark_tint">#4D6EE7A0</color>
+    <!-- The same filter at night: pale green laid over the deep card, kept
+         quiet enough that the dhikr's words stay the brightest thing on it. -->
+    <color name="card_done_wash">#22B7E3C6</color>
+    <color name="card_done">#13231B</color>
+    <color name="card_done_stroke">#2E503C</color>
     <color name="nadi_text">#F2F7F3</color>
     <color name="nadi_text_secondary">#B4C9BC</color>
     <color name="nadi_outline">#2A4636</color>
@@ -32,4 +36,8 @@
     <color name="tezhip_panel">#3E3520</color>
     <color name="tezhip_ink_on_panel">#F3E3B4</color>
     <color name="tezhip_crimson">#C4695C</color>
+    <!-- Comparison colours for the softer night surah band. -->
+    <color name="band_soft_ground">#14352C</color>
+    <color name="band_soft_deep">#1D4A3D</color>
+    <color name="band_soft_panel">#2E2718</color>
 </resources>

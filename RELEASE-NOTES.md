@@ -1,5 +1,43 @@
 # Release notes
 
+## v0.25.29 - the first published build
+
+The first build whose update check has somewhere to look, and the round of work
+that followed the first look at 0.25.7.
+
+**Hijri date.** Today's Hijri date now sits under «أوقات الصلاة اليوم» on the
+home screen, in Arabic month names with Arabic-Indic digits and «هـ». It comes
+from the phone's own Umm al-Qura calendar, not from arithmetic in the app, and
+the English interface shows the same date in Latin digits.
+
+**The prayer alert, on a locked phone.** When the phone is locked or the screen
+is off, the adhan takes the screen: the prayer's name, the place, the time, and
+two buttons, «إيقاف الأذان» and «فتح التطبيق». When the phone is in his hand it
+arrives as a banner instead. On Android 14 and later the app checks whether the
+system still allows a full-screen alert, says so on the settings screen when it
+does not, and falls back to a banner rather than failing silently.
+
+**The reminder before prayer.** Ten minutes before each prayer, by default, on
+its own notification channel at high importance, so it is a banner over whatever
+is on screen and never a full screen. It does not compete with the adhan: if the
+prayer arrives while the reminder is still up, the adhan takes the top of the
+screen.
+
+**Adhkar reminders.** Four daily reminders, waking, morning, evening and sleep,
+each with its own time and its own switch, on a high-importance channel, opening
+the matching adhkar set. The reminder lines are the two verses from سورة الكهف
+(الكهف ٢٤), read from the bundled text, not typed.
+
+**The finished dhikr.** A dhikr whose repetitions are done now shows a wash over
+its own card rather than a different card: pale green in daylight, a quiet lift
+at night, with the words staying the brightest thing on the panel.
+
+**Settings.** اللغة, شكل الوقت and شاشة الأذان open a chooser in the app's own
+style and change nothing until a choice is made; backing out leaves the setting
+as it was. A row whose value was a whole sentence no longer collapses its label
+into a column of letters, and the explanation now sits under the title where it
+belongs.
+
 ## v0.25.7 - first public release
 
 The first tagged build: an Arabic-first app for prayer times, adhkar and the

@@ -36,13 +36,44 @@ class QuranActivity : AppCompatActivity() {
             startActivity(Intent(this, MushafActivity::class.java))
         }
 
+        // «متابعة القراءة»: straight back to the verse he marked, if he marked one.
+        val resume = findViewById<TextView>(R.id.rowResume)
+        val mark = prefs.bookmark()
+        if (mark != null) {
+            val name = surahs.firstOrNull { it.number == mark.first }?.name ?: ""
+            resume.text = getString(R.string.resume_title) + " · " +
+                getString(R.string.resume_line, name, arabicNumber(mark.second))
+            resume.visibility = View.VISIBLE
+            resume.setOnClickListener {
+                // Reading is paged by the printed mushaf, so the mark opens its page.
+                val intent = Intent(this, MushafActivity::class.java)
+                intent.putExtra(
+                    MushafActivity.EXTRA_PAGE,
+                    Mushaf.pageOf(this, mark.first, mark.second)
+                )
+                startActivity(intent)
+            }
+        } else {
+            resume.visibility = View.GONE
+        }
+
         val labels = surahs.map { "${it.name}  ·  ${it.ayahCount}" }
         list.adapter = ArrayAdapter(this, R.layout.row_surah, labels)
         list.setOnItemClickListener { _, _, position, _ ->
-            val intent = Intent(this, ReaderActivity::class.java)
-            intent.putExtra(ReaderActivity.EXTRA_SURAH, surahs[position].number)
+            // A surah opens on its own first printed page.
+            val intent = Intent(this, MushafActivity::class.java)
+            intent.putExtra(
+                MushafActivity.EXTRA_PAGE,
+                Mushaf.pageOf(this, surahs[position].number, 1)
+            )
             startActivity(intent)
         }
+    }
+
+    private fun arabicNumber(n: Int): String {
+        val sb = StringBuilder()
+        for (c in n.toString()) sb.append(if (c in '0'..'9') ('\u0660' + (c - '0')) else c)
+        return sb.toString()
     }
 
     /** The band keeps its drawn proportions and its title fits inside it. */

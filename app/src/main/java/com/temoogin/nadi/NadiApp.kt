@@ -8,12 +8,23 @@ import androidx.appcompat.app.AppCompatDelegate
  * on disk so the reader can send it back. There is no crash reporting service in
  * this app, by design, so the file is the only way a crash can be seen.
  */
-class NadiApp : Application() {
+open class NadiApp : Application() {
 
     override fun onCreate() {
         super.onCreate()
         installCrashHandler()
         Prefs(this).migrateAdhkarLayout()
+        // The city list is 11,000 rows: read it off the main thread at startup so the
+        // first screen never waits on it. By the time anyone opens the picker it is
+        // already in memory; Cities.all() is safe to call from any thread.
+        Thread {
+            try {
+                Cities.all(this)
+            } catch (t: Throwable) {
+                // an unreadable asset must not crash the app; the picker will show
+                // what it can and the last resort place still works
+            }
+        }.start()
         val dark = Prefs(this).dark()
         AppCompatDelegate.setDefaultNightMode(
             if (dark) AppCompatDelegate.MODE_NIGHT_YES else AppCompatDelegate.MODE_NIGHT_NO
