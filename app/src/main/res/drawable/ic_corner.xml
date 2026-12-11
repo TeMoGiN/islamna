@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Corner floret, rotated in the layout for the other three corners. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="34dp"
+    android:height="34dp"
+    android:viewportWidth="40"
+    android:viewportHeight="40">
+    <path
+        android:pathData="M2,18 C2,8 8,2 18,2"
+        android:strokeColor="@color/nadi_orn"
+        android:strokeWidth="1.4"
+        android:fillColor="@android:color/transparent" />
+    <path
+        android:pathData="M8,18 C8,12 12,8 18,8"
+        android:strokeColor="@color/nadi_orn"
+        android:strokeWidth="1.4"
+        android:fillColor="@android:color/transparent" />
+    <path
+        android:pathData="M18,18 m-2.4,0 a2.4,2.4 0 1,0 4.8,0 a2.4,2.4 0 1,0 -4.8,0"
+        android:fillColor="@color/nadi_orn" />
+</vector>

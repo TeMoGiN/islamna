@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pick_city">المدينة</string>
+    <string name="pick_method">طريقة الحساب</string>
+    <string name="pick_asr">العصر</string>
+    <string name="asr_standard">شافعي (الظل مثله)</string>
+    <string name="asr_hanafi">حنفي (الظل مثليه)</string>
+    <string name="choose_country">اختر الدولة</string>
+    <string name="choose_city">اختر المدينة</string>
+    <string name="choose_method">اختر طريقة الحساب</string>
+    <string name="choose_asr">اختر مذهب العصر</string>
+    <string name="note_format">%1$s • %2$s</string>
+    <string name="countdown_format">%1$s ساعة %2$s دقيقة %3$s ثانية</string>
+    <string name="cancel">إلغاء</string>
+</resources>

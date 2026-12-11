@@ -1,0 +1,12 @@
+*.iml
+.gradle/
+build/
+local.properties
+.idea/
+.kotlin/
+# never commit signing material
+*.jks
+*.keystore
+nadi-signing.properties
+# gradle.properties is part of the build and is committed
+!gradle.properties

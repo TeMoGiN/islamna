@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- White base, green accent: calm and readable, as he asked. -->
+    <color name="nadi_bg">#FFFFFF</color>
+    <color name="nadi_surface">#F4FAF6</color>
+    <color name="nadi_surface_light">#E8F5EC</color>
+    <color name="nadi_accent">#1B7F4B</color>
+    <color name="nadi_accent_dark">#0F5C34</color>
+    <color name="nadi_accent_soft">#DFF3E6</color>
+    <!-- An entry whose repetitions are finished: the card itself goes a pale
+         green, light enough to read as "done" rather than as a button. -->
+    <!-- Every row on the home list is a solid panel in this green with this ink. -->
+    <color name="row_fill">#1B7F4B</color>
+    <color name="row_ink">#FBF4E3</color>
+    <color name="card_done">#E4F1DA</color>
+    <color name="card_done_stroke">#9CC9A8</color>
+    <color name="nadi_text">#15201A</color>
+    <color name="nadi_text_secondary">#5E6F65</color>
+    <color name="nadi_outline">#E4EEE8</color>
+    <color name="nadi_icon_bg">#FFFFFF</color>
+    <color name="nadi_orn">#1B7F4B</color>
+    <color name="nadi_orn_fill">#F4FAF6</color>
+    <!-- Ottoman ornament colourway from the design handoff (tokens.json). -->
+    <color name="tezhip_paper">#FBF4E3</color>
+    <color name="tezhip_ink">#2A2118</color>
+    <color name="tezhip_gold">#C9A24B</color>
+    <color name="tezhip_gold_light">#E9D49B</color>
+    <color name="tezhip_gold_deep">#8A6A28</color>
+    <color name="tezhip_ground">#13584C</color>
+    <color name="tezhip_ground_deep">#0B3A32</color>
+    <color name="tezhip_panel">#E9D49B</color>
+    <color name="tezhip_ink_on_panel">#2B2216</color>
+    <color name="tezhip_crimson">#9E3B32</color>
+</resources>

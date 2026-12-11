@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <View
+        android:id="@+id/scrim"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#66000000" />
+
+    <LinearLayout
+        android:layout_width="300dp"
+        android:layout_height="match_parent"
+        android:layout_gravity="right"
+        android:background="@color/tezhip_paper"
+        android:orientation="vertical"
+        android:paddingTop="28dp"
+        android:paddingStart="18dp"
+        android:paddingEnd="18dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/more_title"
+            android:textColor="@color/tezhip_ink"
+            android:textSize="21sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/rowSettings"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:background="@drawable/bg_tezhip_card"
+            android:padding="16dp"
+            android:text="@string/settings_title"
+            android:textColor="@color/tezhip_ink"
+            android:textSize="16sp" />
+
+        <TextView
+            android:id="@+id/rowSources"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:background="@drawable/bg_tezhip_card"
+            android:padding="16dp"
+            android:text="@string/sources_title"
+            android:textColor="@color/tezhip_ink"
+            android:textSize="16sp" />
+
+        <TextView
+            android:id="@+id/rowUpdate"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:background="@drawable/bg_tezhip_card"
+            android:padding="16dp"
+            android:text="@string/update_title"
+            android:textColor="@color/tezhip_ink"
+            android:textSize="16sp" />
+
+        <TextView
+            android:id="@+id/rowAbout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:background="@drawable/bg_tezhip_card"
+            android:padding="16dp"
+            android:text="@string/about_title"
+            android:textColor="@color/tezhip_ink"
+            android:textSize="16sp" />
+
+        <TextView
+            android:id="@+id/btnCloseMore"
+            android:layout_width="match_parent"
+            android:layout_height="44dp"
+            android:layout_marginTop="18dp"
+            android:gravity="center"
+            android:text="@string/more_close"
+            android:textColor="@color/nadi_accent"
+            android:textSize="13sp" />
+    </LinearLayout>
+</FrameLayout>

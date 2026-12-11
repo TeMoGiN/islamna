@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generated from the Ottoman ornament handoff by tools/svg2vector.py.
+     Colours are resources so the dark colourway is a values-night swap. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="100dp"
+    android:height="100dp"
+    android:viewportWidth="100"
+    android:viewportHeight="100">
+    <path
+        android:pathData="M82.34 36.61 C97.37 39.61 97.37 60.39 82.34 63.39 C90.85 76.15 76.15 90.85 63.39 82.34 C60.39 97.37 39.61 97.37 36.61 82.34 C23.85 90.85 9.15 76.15 17.66 63.39 C2.63 60.39 2.63 39.61 17.66 36.61 C9.15 23.85 23.85 9.15 36.61 17.66 C39.61 2.63 60.39 2.63 63.39 17.66 C76.15 9.15 90.85 23.85 82.34 36.61 Z"
+        android:fillColor="@color/tezhip_panel"
+        android:strokeColor="@color/tezhip_ground"
+        android:strokeWidth="5.00"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M76.50 50.00 C76.50 64.64 64.64 76.50 50.00 76.50 C35.36 76.50 23.50 64.64 23.50 50.00 C23.50 35.36 35.36 23.50 50.00 23.50 C64.64 23.50 76.50 35.36 76.50 50.00 Z M70.00 50.00 C70.00 61.05 61.05 70.00 50.00 70.00 C38.95 70.00 30.00 61.05 30.00 50.00 C30.00 38.95 38.95 30.00 50.00 30.00 C61.05 30.00 70.00 38.95 70.00 50.00 Z"
+        android:fillColor="@color/tezhip_ground"
+        android:fillType="evenOdd" />
+    <path
+        android:pathData="M70.00 50.00 C70.00 61.05 61.05 70.00 50.00 70.00 C38.95 70.00 30.00 61.05 30.00 50.00 C30.00 38.95 38.95 30.00 50.00 30.00 C61.05 30.00 70.00 38.95 70.00 50.00 Z"
+        android:fillColor="@color/tezhip_paper" />
+</vector>

@@ -1,0 +1,297 @@
+package com.temoogin.nadi
+
+import android.os.Bundle
+import android.view.GestureDetector
+import android.view.MotionEvent
+import android.widget.LinearLayout
+import android.widget.TextView
+import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.res.ResourcesCompat
+
+/**
+ * The mushaf page view: one page of the 604-page Madinah division on screen,
+ * with a frame, a header carrying the surah, the juz and the page number, and
+ * ayah numbers as rosettes. Swipe or use the buttons to turn the page.
+ */
+class MushafActivity : AppCompatActivity() {
+
+    private lateinit var prefs: Prefs
+    private lateinit var tvHeaderJuz: TextView
+    private lateinit var tvHeaderSurah: TextView
+    private lateinit var tvHeaderPage: TextView
+    private lateinit var tvSurahBand: TextView
+    private lateinit var tvBasmalah: TextView
+    private lateinit var boxSurahBand: android.view.View
+    private lateinit var boxBasmalah: android.view.View
+    private lateinit var tvFooterJuz: TextView
+    private lateinit var tvBody: TextView
+    private lateinit var tvFooter: TextView
+    private var pageIndex = 0
+    private var all: List<Mushaf.Page> = emptyList()
+    private var cache = HashMap<Int, List<String>>()
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_mushaf)
+        prefs = Prefs(this)
+
+        tvHeaderJuz = findViewById(R.id.tvHeaderJuz)
+        tvHeaderSurah = findViewById(R.id.tvHeaderSurah)
+        tvHeaderPage = findViewById(R.id.tvHeaderPage)
+        tvSurahBand = findViewById(R.id.tvSurahBand)
+        tvBasmalah = findViewById(R.id.tvBasmalah)
+        boxSurahBand = findViewById(R.id.boxSurahBand)
+        boxBasmalah = findViewById(R.id.boxBasmalah)
+        tvFooterJuz = findViewById(R.id.tvFooterJuz)
+        tvBody = findViewById(R.id.tvMushafBody)
+        tvFooter = findViewById(R.id.tvFooterPage)
+
+        findViewById<android.view.View>(R.id.btnReadingMode).setOnClickListener {
+            startActivity(android.content.Intent(this, QuranActivity::class.java))
+        }
+
+        try {
+            open()
+        } catch (t: Throwable) {
+            showError(t)
+        }
+    }
+
+    private fun open() {
+        all = Mushaf.pages(this)
+        if (all.isEmpty()) {
+            showError(IllegalStateException("pages asset: " + (Mushaf.error() ?: "empty")))
+            return
+        }
+
+        pageIndex = (prefs.lastPage() - 1).coerceIn(0, all.lastIndex)
+
+        try {
+            ResourcesCompat.getFont(this, R.font.amiri_quran)?.let { tvBody.typeface = it }
+        } catch (t: Throwable) {
+            // fall back to the system font rather than failing the screen
+        }
+
+        findViewById<TextView>(R.id.btnFontUp).setOnClickListener {
+            prefs.setFontStep(prefs.fontStep() + 1)
+            recreate()
+        }
+        findViewById<TextView>(R.id.btnFontDown).setOnClickListener {
+            prefs.setFontStep(prefs.fontStep() - 1)
+            recreate()
+        }
+
+        findViewById<android.view.View>(R.id.btnPrevPage).setOnClickListener { turn(-1) }
+        findViewById<android.view.View>(R.id.btnNextPage).setOnClickListener { turn(1) }
+
+        val detector = GestureDetector(this, object : GestureDetector.SimpleOnGestureListener() {
+            override fun onFling(e1: MotionEvent?, e2: MotionEvent, velocityX: Float, velocityY: Float): Boolean {
+                if (e1 == null) return false
+                val dx = e2.x - e1.x
+                val dy = e2.y - e1.y
+                // A vertical scroll must never be read as a page turn, so the
+                // horizontal movement has to dominate.
+                if (kotlin.math.abs(dx) > 90 && kotlin.math.abs(velocityX) > 200 &&
+                    kotlin.math.abs(dx) > kotlin.math.abs(dy) * 1.5f
+                ) {
+                    // right-to-left swipe goes forward, as a mushaf is read
+                    turn(if (dx < 0) 1 else -1)
+                    return true
+                }
+                return false
+            }
+        })
+        // The gesture detector sits on the scroll view, not the text, so a
+        // vertical scroll keeps working while a sideways swipe turns the page.
+        findViewById<android.widget.ScrollView>(R.id.scrollPage).setOnTouchListener { _, event ->
+            // Feed the detector but return false, so the scroll view still
+            // handles vertical scrolling itself.
+            detector.onTouchEvent(event)
+            false
+        }
+
+        render()
+    }
+
+    /** The phone is the only place this can be observed, so the reason goes on screen. */
+    private fun showError(t: Throwable) {
+        val trace = buildString {
+            val version = try {
+                packageManager.getPackageInfo(packageName, 0).versionName
+            } catch (e: Throwable) {
+                "?"
+            }
+            append(getString(R.string.app_name)).append(' ').append(version).append(" · mushaf\n")
+            append(t.javaClass.name).append(": ").append(t.message).append("\n\n")
+            for (line in t.stackTrace.take(20)) append(line.toString()).append("\n")
+        }
+        tvBody.textSize = 13f
+        tvBody.text = getString(R.string.quran_error) + "\n\n" + trace
+        val button = findViewById<android.view.View>(R.id.btnShareTrace)
+        button.visibility = android.view.View.VISIBLE
+        button.setOnClickListener {
+            try {
+                val dir = getExternalFilesDir(null) ?: filesDir
+                val file = java.io.File(dir, "nadi-mushaf-error.txt")
+                file.writeText(trace)
+                val share = android.content.Intent(android.content.Intent.ACTION_SEND).apply {
+                    type = "text/plain"
+                    putExtra(android.content.Intent.EXTRA_TEXT, trace)
+                }
+                startActivity(android.content.Intent.createChooser(share, getString(R.string.share_trace)))
+            } catch (inner: Throwable) {
+                // the text is already on screen, which is the important part
+            }
+        }
+    }
+
+    private fun turn(delta: Int) {
+        val next = (pageIndex + delta).coerceIn(0, all.lastIndex)
+        if (next == pageIndex) return
+        pageIndex = next
+        render()
+    }
+
+    private fun render() {
+        val page = all[pageIndex]
+        prefs.setLastPage(page.number)
+
+        tvHeaderJuz.text = getString(R.string.mushaf_juz, TimeFormat.arabic(page.juz))
+        tvHeaderPage.text = getString(R.string.mushaf_page, TimeFormat.arabic(page.number))
+        tvFooterJuz.text = getString(R.string.mushaf_juz, TimeFormat.arabic(page.juz))
+        tvFooter.text = getString(R.string.mushaf_page, TimeFormat.arabic(page.number))
+
+        val startsSurah = page.firstAyah == 1
+        // One rule everywhere: the band carries the surah name when a surah
+        // starts on this page, and the header carries it when one continues.
+        if (startsSurah) {
+            boxSurahBand.visibility = android.view.View.VISIBLE
+            tvSurahBand.text = page.surahNames.first()
+            tvHeaderSurah.visibility = android.view.View.GONE
+            boxBasmalah.visibility =
+                if (Quran.hasBasmalah(page.firstSurah)) android.view.View.VISIBLE else android.view.View.GONE
+        } else {
+            boxSurahBand.visibility = android.view.View.GONE
+            boxBasmalah.visibility = android.view.View.GONE
+            tvHeaderSurah.visibility = android.view.View.VISIBLE
+            tvHeaderSurah.text = page.surahNames.joinToString(" · ")
+        }
+        // the ornament pieces keep their designed proportions
+        sizeBox(boxSurahBand, 0.15f, tvSurahBand, 0.052f)
+        sizeBox(boxBasmalah, 0.217f, tvBasmalah, 0.08f)
+        sizeBox(findViewById(R.id.boxFoot), 0.13f)
+
+        // A printed page holds a fixed amount of text, so the default size
+        // follows the ayah count and the reader's own size overrides it.
+        // A readable floor, then the page scrolls: 17.5sp is the smallest we
+        // will set Quran text, because unreadable type is worse than a scroll.
+        val baseSp = when {
+            ayahCountOf(page) <= 6 -> 24f
+            ayahCountOf(page) <= 8 -> 22f
+            ayahCountOf(page) <= 10 -> 20f
+            ayahCountOf(page) <= 13 -> 18.5f
+            else -> 17.5f
+        }
+        tvBody.textSize = baseSp + prefs.fontStep() * 2f
+        // The basmalah is drawn by its own ornament box above the page text, so
+        // nothing is added to the body here.
+
+        val spanned = android.text.SpannableStringBuilder()
+        val narrow = androidx.core.content.ContextCompat.getDrawable(this, R.drawable.tezhip_rosette)
+        val wide = androidx.core.content.ContextCompat.getDrawable(this, R.drawable.tezhip_rosette_wide)
+        val inkColor = androidx.core.content.ContextCompat.getColor(this, R.color.tezhip_ink)
+
+        var surah = page.firstSurah
+        var ayah = page.firstAyah
+        while (true) {
+            val ayahs = ayahsOf(surah)
+            if (ayahs == null) {
+                showError(IllegalStateException("surah " + surah + ": " + (Quran.lastError ?: "?")))
+                return
+            }
+            if (ayah - 1 in ayahs.indices) {
+                spanned.append(ayahs[ayah - 1])
+                spanned.append("  ")
+                val start = spanned.length
+                val number = TimeFormat.arabic(ayah)
+                spanned.append(number)
+                val source = if (number.length >= 3) wide else narrow
+                if (source != null) {
+                    spanned.setSpan(
+                        AyahSpan(
+                            source.constantState!!.newDrawable().mutate(),
+                            number, inkColor, number.length
+                        ),
+                        start, spanned.length, android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
+                    )
+                }
+                spanned.append("  ")
+            }
+            if (surah == page.lastSurah && ayah == page.lastAyah) break
+            if (ayah < ayahs.size) {
+                ayah += 1
+            } else {
+                surah += 1
+                ayah = 1
+                if (surah > page.lastSurah) break
+            }
+        }
+        tvBody.text = spanned
+    }
+
+    /**
+     * Give an ornament box the aspect ratio it was drawn at, and set its text to
+     * the share of the box width the ornament was designed for, so the piece and
+     * its text keep their proportions on any screen.
+     */
+    private fun sizeBox(box: android.view.View, ratio: Float, label: TextView? = null, textRatio: Float = 0f) {
+        box.post {
+            val width = (box.parent as? android.view.View)?.width ?: box.width
+            if (width > 0) {
+                val params = box.layoutParams
+                params.height = (width * ratio).toInt()
+                box.layoutParams = params
+                if (label != null && textRatio > 0f) {
+                    label.setTextSize(
+                        android.util.TypedValue.COMPLEX_UNIT_PX,
+                        width * textRatio
+                    )
+                    // The words must sit inside the gold field, not on the rule
+                    // around it: shrink until they fit the width and the height.
+                    val probe = android.text.TextPaint(label.paint)
+                    var size = label.textSize
+                    val text = label.text.toString()
+                    val maxWidth = width * 0.72f
+                    val maxHeight = width * ratio * 0.62f
+                    while (size > 8f) {
+                        probe.textSize = size
+                        val fm = probe.fontMetrics
+                        if (probe.measureText(text) <= maxWidth && (fm.descent - fm.ascent) <= maxHeight) break
+                        size -= 0.5f
+                    }
+                    label.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, size)
+                }
+            }
+        }
+    }
+
+    private fun ayahCountOf(page: Mushaf.Page): Int {
+        var count = 0
+        var surah = page.firstSurah
+        var ayah = page.firstAyah
+        while (true) {
+            count += 1
+            if (surah == page.lastSurah && ayah == page.lastAyah) break
+            val size = ayahsOf(surah)?.size ?: break
+            if (ayah < size) ayah += 1 else { surah += 1; ayah = 1; if (surah > page.lastSurah) break }
+        }
+        return count
+    }
+
+    private fun ayahsOf(surah: Int): List<String>? {
+        cache[surah]?.let { return it }
+        val loaded = Quran.ayahs(this, surah) ?: return null
+        cache[surah] = loaded
+        return loaded
+    }
+}

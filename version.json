@@ -1,0 +1,8 @@
+{
+  "versionName": "0.25.6",
+  "versionCode": 33,
+  "applicationId": "com.temoogin.nadi",
+  "minSdk": 24,
+  "targetSdk": 34,
+  "compileSdk": 34
+}

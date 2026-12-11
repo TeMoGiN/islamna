@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Dark set. The greens are lighter than the light theme's so they keep
+         their contrast against a dark surface; the caption text is checked
+         against the surface, not just the headings. -->
+    <color name="nadi_bg">#0E1F1A</color>
+    <color name="nadi_surface">#15291F</color>
+    <color name="nadi_surface_light">#1C3527</color>
+    <color name="nadi_accent">#6EE7A0</color>
+    <color name="nadi_accent_dark">#9BF0BE</color>
+    <color name="nadi_accent_soft">#1E3D2C</color>
+    <!-- The same filled row at night: a deep green, because the bright accent
+         as a fill would glare, with cream text for contrast. -->
+    <color name="row_fill">#2E6B55</color>
+    <color name="row_ink">#EAF6EE</color>
+    <color name="card_done">#23422F</color>
+    <color name="card_done_stroke">#43705A</color>
+    <color name="nadi_text">#F2F7F3</color>
+    <color name="nadi_text_secondary">#B4C9BC</color>
+    <color name="nadi_outline">#2A4636</color>
+    <color name="nadi_icon_bg">#0E1F1A</color>
+    <color name="nadi_orn">#6EE7A0</color>
+    <color name="nadi_orn_fill">#15291F</color>
+    <!-- Ottoman ornament colourway from the design handoff (tokens.json). -->
+    <color name="tezhip_paper">#101715</color>
+    <color name="tezhip_ink">#E9E1CE</color>
+    <color name="tezhip_gold">#D9B863</color>
+    <color name="tezhip_gold_light">#F2DFA8</color>
+    <color name="tezhip_gold_deep">#A9873C</color>
+    <color name="tezhip_ground">#2F7F6B</color>
+    <color name="tezhip_ground_deep">#4FA98F</color>
+    <color name="tezhip_panel">#3E3520</color>
+    <color name="tezhip_ink_on_panel">#F3E3B4</color>
+    <color name="tezhip_crimson">#C4695C</color>
+</resources>
