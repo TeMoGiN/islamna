@@ -389,6 +389,8 @@ class MushafActivity : AppCompatActivity() {
         // Where he is is where he is: the position is written for every page he
         // lands on, so the resume chip and the marks list always read live state.
         prefs.setLastPage(page.number)
+        // The daily wird counts the page the first time he opens it today.
+        Wird.record(this, page.number)
         updateMarkChips(page)
 
         tvHeaderJuz.text = getString(R.string.mushaf_juz, TimeFormat.arabic(page.juz))

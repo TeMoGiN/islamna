@@ -311,4 +311,20 @@
     <string name="resume_page">page %1$s</string>
     <string name="resume_done">Back to page %1$s</string>
     <string name="mark_close">Done</string>
+    <string name="wird_title">My daily wird</string>
+    <string name="wird_count">%1$s of %2$s pages</string>
+    <string name="wird_off">Pick your target below</string>
+    <string name="wird_done">Today\'s wird is done ✓</string>
+    <string name="wird_done_streak">Done today · %1$s days in a row</string>
+    <string name="wird_streak">%1$s days in a row</string>
+    <string name="wird_streak_none">Not started yet — begin today</string>
+    <string name="wird_target_label">Daily target</string>
+    <string name="wird_one">1</string>
+    <string name="wird_two">2</string>
+    <string name="wird_five">5</string>
+    <string name="wird_ten">10</string>
+    <string name="wird_juz">Juz</string>
+    <string name="wird_note">The wird counts the mushaf pages you open on this device, once per page per day. It starts again every day, and the streak grows when you finish your target.</string>
+    <string name="wird_read">Open the mushaf</string>
+    <string name="more_wird">My daily wird</string>
 </resources>
