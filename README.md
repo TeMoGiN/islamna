@@ -103,12 +103,17 @@ above.
 
 The code is licensed under the GNU General Public License v3.0. See `LICENSE`.
 
-## No network permission, by design
+## Updates
 
-This app declares no `INTERNET` permission and makes no network request. That is
-not an oversight: builds that declared it were blocked by Google Play Protect on
-the maintainer's device as a harmful app, even when the only thing the app did
-with the permission was fetch a version number. The app is offline on purpose.
+The app checks GitHub for a newer release and, if there is one, downloads the
+APK and hands it to Android's installer, with the user's permission. That needs
+`INTERNET` and `REQUEST_INSTALL_PACKAGES`, and a `FileProvider` for the file.
+It is the same mechanism 0.25.30 used, and 0.25.30 installs and updates on the
+maintainer's phone without a Play Protect warning.
 
-Updates are installed by hand from the releases page. `v0.25.40` is the last
-build known to install cleanly.
+Builds in between (0.25.41 to 0.25.43) were blocked by Play Protect on that
+phone. Why is not established; the signing certificate was ruled out. 0.25.44
+restores 0.25.30's updater code exactly and keeps all later interface work.
+
+Nothing else in the app touches the network: the Quran, the adhkar, the adhan
+times and the ruqyah are all local.

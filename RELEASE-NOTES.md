@@ -12,25 +12,24 @@ the mushaf, the adhkar, the ruqyah screen and the home list; short adhkar centre
 and bold; a sentence per line; the four Quran faces; the adhkar without the
 ornate brackets.
 
-## v0.25.40 is the last good build
+## Superseded: the "no INTERNET" theory
 
-Three builds after it were tests, and Play Protect on his phone blocked every one
-of them:
+For a while the record here said that declaring `INTERNET` at all got the
+package blocked by Play Protect on the maintainer's phone, and that 0.25.40 was
+therefore the last good build. Three builds after 0.25.40 were blocked:
+0.25.41/0.25.42 (INTERNET plus a background download) and 0.25.43 (INTERNET plus
+a single HTTPS request, nothing downloaded, no service).
 
-- **0.25.41 / 0.25.42** — INTERNET plus the version check and a background
-  download of the APK. Blocked.
-- **0.25.43** — INTERNET plus one HTTPS request for the version check, nothing
-  downloaded, no background service. Blocked.
+That theory is wrong. 0.25.30 — which declares `INTERNET` and
+`REQUEST_INSTALL_PACKAGES`, downloads the APK inside its own update dialog and
+installs it through a FileProvider — runs on the same phone with its automatic
+update working and no Play Protect warning. So the permission set is not the
+cause, and 0.25.40 is not the last good build. 0.25.44 is built on 0.25.30's
+update mechanism.
 
-The certificate was ruled out first: 0.25.39 carried the same debug certificate
-as the builds that install, and was blocked anyway. So the finding is a fact
-about this package on this phone, not a theory: **declaring the INTERNET
-permission at all gets the package blocked by Play Protect**, whatever the app
-does with it.
-
-Everything from 0.25.40 onward therefore ships with no INTERNET permission, no
-version check and no download: updates are installed by hand from the releases
-page. Do not add the permission back.
+What is still not established is why the builds in between were blocked. The
+signing certificate was ruled out early (0.25.39 carried the same debug
+certificate as the builds that install, and was blocked anyway).
 
 ## v0.25.42 - the update check, with a way in
 
