@@ -76,14 +76,12 @@ class MarksLiveStateTest {
         val a = openAt(11)
         val chip = a.findViewById<TextView>(R.id.btnMarksList)
         assertEquals(a.getString(R.string.mark_list, TimeFormat.arabic(0)), chip.text.toString())
-        // add one from the page
-        a.findViewById<TextView>(R.id.btnPageMark).performClick()
+        // The page button is gone: a page mark is no longer added from the page, so the
+        // chip only counts what is already in the store.
+        prefs.togglePageMark(11)
         assertEquals(1, prefs.pageMarks().size)
-        assertEquals(a.getString(R.string.mark_list, TimeFormat.arabic(1)), chip.text.toString())
-        // remove it again
-        a.findViewById<TextView>(R.id.btnPageMark).performClick()
+        prefs.togglePageMark(11)
         assertEquals(0, prefs.pageMarks().size)
-        assertEquals(a.getString(R.string.mark_list, TimeFormat.arabic(0)), chip.text.toString())
         a.finish()
     }
 

@@ -17,7 +17,6 @@ class MushafActivity : AppCompatActivity() {
 
     private lateinit var prefs: Prefs
     private var shownFont = ""
-    private lateinit var btnPageMark: TextView
     private lateinit var btnMarksList: TextView
     private lateinit var btnResume: TextView
     private lateinit var boxPage: android.view.View
@@ -145,19 +144,8 @@ class MushafActivity : AppCompatActivity() {
             render()
         }
 
-        btnPageMark = findViewById(R.id.btnPageMark)
         btnMarksList = findViewById(R.id.btnMarksList)
         btnResume = findViewById(R.id.btnResume)
-        btnPageMark.setOnClickListener {
-            val page = all[pageIndex].number
-            val marked = prefs.togglePageMark(page)
-            Toast.makeText(
-                this,
-                if (marked) getString(R.string.mark_added) else getString(R.string.mark_deleted, TimeFormat.arabic(page)),
-                Toast.LENGTH_SHORT
-            ).show()
-            render()
-        }
         btnMarksList.setOnClickListener { showMarks() }
         btnResume.setOnClickListener { jumpTo(leftAt) }
 
@@ -212,8 +200,6 @@ class MushafActivity : AppCompatActivity() {
 
     /** The two mark chips and the resume chip, from the page actually on screen. */
     private fun updateMarkChips(page: Mushaf.Page) {
-        val marked = prefs.isPageMarked(page.number)
-        btnPageMark.text = getString(if (marked) R.string.mark_added else R.string.mark_add)
         btnMarksList.text = getString(
             R.string.mark_list, TimeFormat.arabic(prefs.pageMarks().size)
         )

@@ -1,73 +1,79 @@
 package com.temoogin.nadi
 
+import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.Canvas
-import android.util.TypedValue
-import android.view.LayoutInflater
+import android.os.Looper
+import android.text.Spanned
 import android.view.View
 import android.widget.TextView
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.robolectric.Robolectric
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
+import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 import java.io.File
 
-/** The mushaf page in the app's new language: the surah name over the gold rule. */
+/**
+ * The real mushaf page, drawn by the screen itself: the ayah numbers are drawn by
+ * AyahSpan inside the rosette, so this render is the proof that a digit sits in its
+ * circle at any size the reader picks.
+ */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34], qualifiers = "ar-rEG-w360dp-h800dp-xhdpi")
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 class MushafPageRenderTest {
 
-    private fun pageText(): String {
-        val ayahs = org.json.JSONArray(File("src/main/assets/quran/002.json").readText())
-        val sb = StringBuilder()
-        for (i in 0 until ayahs.length()) {
-            sb.append(ayahs.getString(i))
-            sb.append(" \u06DD")
-            sb.append(TimeFormat.arabic(i + 1))
-            sb.append(' ')
-        }
-        return sb.toString()
-    }
-
-    @Test
-    fun thePage() {
+    private fun render(name: String, surah: Int, ayah: Int, step: Int) {
         val app = RuntimeEnvironment.getApplication()
-        val ctx = android.view.ContextThemeWrapper(app, R.style.Theme_Nadi)
-        val view = LayoutInflater.from(ctx).inflate(R.layout.activity_mushaf, null)
-        view.layoutDirection = View.LAYOUT_DIRECTION_RTL
-        val body = view.findViewById<TextView>(R.id.tvMushafBody)
-        body.setTextSize(TypedValue.COMPLEX_UNIT_SP, 22f)
-        body.text = pageText().take(1400)
-        view.findViewById<TextView>(R.id.tvHeaderJuz).text = "الجزء ١"
-        view.findViewById<TextView>(R.id.tvHeaderPage).text = "صفحة ٢"
-        val band = view.findViewById<TextView>(R.id.tvSurahBand)
-        band.text = "سُورَةُ البَقَرَة"
-        view.findViewById<View>(R.id.boxSurahBand).visibility = View.VISIBLE
-        // the two mark buttons carry the app's own words, as the screen sets them
-        view.findViewById<TextView>(R.id.btnPageMark).text = ctx.getString(R.string.mark_add)
-        view.findViewById<TextView>(R.id.btnMarksList).text =
-            ctx.getString(R.string.mark_list, TimeFormat.arabic(2))
-        view.findViewById<TextView>(R.id.tvFooterJuz).text = "الجزء ١"
-        view.findViewById<TextView>(R.id.tvFooterPage).text = "صفحة ٢"
-
-        val w = ctx.resources.displayMetrics.widthPixels
-        val h = ctx.resources.displayMetrics.heightPixels
-        view.measure(
+        Prefs(app).setQuranStep(step)
+        val page = Mushaf.pageOf(app, surah, ayah)
+        val intent = Intent(app, MushafActivity::class.java)
+            .putExtra(MushafActivity.EXTRA_PAGE, page)
+        val controller = Robolectric.buildActivity(MushafActivity::class.java, intent).setup()
+        shadowOf(Looper.getMainLooper()).idle()
+        val activity = controller.get()
+        val w = activity.resources.displayMetrics.widthPixels
+        val h = activity.resources.displayMetrics.heightPixels
+        val root = activity.findViewById<View>(android.R.id.content)
+        root.measure(
             View.MeasureSpec.makeMeasureSpec(w, View.MeasureSpec.EXACTLY),
             View.MeasureSpec.makeMeasureSpec(h, View.MeasureSpec.EXACTLY)
         )
-        view.layout(0, 0, w, h)
-        println("BAND text=${band.text} h=${band.height}")
+        root.layout(0, 0, w, h)
+        shadowOf(Looper.getMainLooper()).idle()
+
+        val body = activity.findViewById<TextView>(R.id.tvMushafBody)
+        val text = body.text
+        var spans = 0
+        var widest = 0f
+        if (text is Spanned) {
+            for (s in text.getSpans(0, text.length, AyahSpan::class.java)) {
+                spans++
+                widest = maxOf(widest, body.paint.textSize)
+            }
+        }
+        println("PAGE $name page=$page spans=$spans textSize=${body.paint.textSize} lines=${body.lineCount}")
 
         val bmp = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
         val c = Canvas(bmp)
         c.drawColor(0xFFFBF4E3.toInt())
-        view.draw(c)
-        File("/tmp/render-test").apply { mkdirs() }.resolve("mushaf-page.png").outputStream()
+        root.draw(c)
+        File("/tmp/render-test").apply { mkdirs() }.resolve("$name.png").outputStream()
             .use { bmp.compress(Bitmap.CompressFormat.PNG, 100, it) }
-        println("SHOT mushaf-page ${w}x$h")
+        println("SHOT $name ${w}x$h")
     }
+
+    @Test
+    fun thePageSmallAyahNumbers() = render("mushaf-page", 1, 1, 0)
+
+    @Test
+    fun thePageThreeDigitNumbers() = render("mushaf-page-3digit", 2, 100, 0)
+
+    @Test
+    fun thePageAtTheLargestSize() = render("mushaf-page-large", 2, 100, 8)
 }

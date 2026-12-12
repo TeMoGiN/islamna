@@ -34,21 +34,12 @@
             android:layout_marginTop="2dp"
             android:orientation="horizontal">
 
-            <TextView
-                android:id="@+id/btnPageMark"
-                android:layout_width="0dp"
-                android:layout_height="22dp"
-                android:layout_weight="1"
-                android:background="@drawable/bg_tezhip_card"
-                android:gravity="center"
-                android:textColor="@color/tezhip_gold_deep"
-                android:textSize="11.5sp" />
-
+            <!-- No page bookmark: the mushaf opens where he left off, so a page mark
+                 only repeats that. What stays is the ayah mark and its list. -->
             <TextView
                 android:id="@+id/btnMarksList"
                 android:layout_width="0dp"
                 android:layout_height="22dp"
-                android:layout_marginStart="8dp"
                 android:layout_weight="1"
                 android:background="@drawable/bg_tezhip_card"
                 android:gravity="center"

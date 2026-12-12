@@ -33,7 +33,6 @@ class ChipsRenderTest {
         AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO)
         val intent = Intent(app, MushafActivity::class.java).putExtra(MushafActivity.EXTRA_PAGE, 11)
         val a = Robolectric.buildActivity(MushafActivity::class.java, intent).setup().get()
-        a.findViewById<android.widget.TextView>(R.id.btnPageMark).performClick()
         if (turn) a.findViewById<View>(R.id.btnNextPage).performClick()
         val root = a.findViewById<View>(android.R.id.content)
         val d = a.resources.displayMetrics.density
