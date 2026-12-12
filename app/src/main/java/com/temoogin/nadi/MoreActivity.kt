@@ -42,6 +42,7 @@ class MoreActivity : AppCompatActivity() {
             startActivity(Intent(this, SettingsActivity::class.java))
             close()
         }
+        findViewById<View>(R.id.rowUpdate).setOnClickListener { UpdateCheck.run(this) }
         findViewById<View>(R.id.rowSources).setOnClickListener {
             startActivity(Intent(this, SourcesActivity::class.java))
             close()
