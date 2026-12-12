@@ -517,11 +517,22 @@ class MushafActivity : AppCompatActivity() {
 
     /** «تم تحقيق الورد اليومي»: said once, on the page that completes the wird. */
     private fun showWirdDone() {
-        android.app.AlertDialog.Builder(this)
-            .setTitle(R.string.wird_title)
-            .setMessage(R.string.wird_done_message)
-            .setPositiveButton(R.string.wird_done_ok, null)
-            .show()
+        val dialog = android.app.Dialog(this)
+        dialog.requestWindowFeature(android.view.Window.FEATURE_NO_TITLE)
+        dialog.setContentView(R.layout.dialog_wird_done)
+        dialog.window?.setBackgroundDrawableResource(android.R.color.transparent)
+        dialog.setCanceledOnTouchOutside(true)
+        val status = Wird.status(this)
+        val streak = dialog.findViewById<TextView>(R.id.tvDoneStreak)
+        if (status.streak > 1) {
+            streak.text = getString(R.string.wird_streak, TimeFormat.arabic(status.streak))
+        } else {
+            streak.visibility = android.view.View.GONE
+        }
+        dialog.findViewById<android.view.View>(R.id.btnDoneOk).setOnClickListener {
+            dialog.dismiss()
+        }
+        dialog.show()
     }
 
     /** The verse under a tap in the page text, or null outside any verse. */

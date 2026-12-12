@@ -14,7 +14,7 @@ import org.robolectric.RuntimeEnvironment
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
-import org.robolectric.shadows.ShadowAlertDialog
+import org.robolectric.shadows.ShadowDialog
 import java.io.File
 
 /** The moment the tenth page of a ten page wird is reached. */
@@ -50,9 +50,9 @@ class WirdDoneRenderTest {
             MushafActivity::class.java,
             Intent(app, MushafActivity::class.java).putExtra(MushafActivity.EXTRA_PAGE, 10)
         ).setup().get()
-        val dialog = ShadowAlertDialog.getLatestAlertDialog()
+        val dialog = ShadowDialog.getLatestDialog()
         assertNotNull("no completion dialog", dialog)
-        println("DIALOG " + ShadowAlertDialog.getLatestAlertDialog()?.let { shadowOf(it).title })
+        println("DIALOG " + dialog!!.javaClass.name)
         val decor = dialog!!.window!!.decorView
         val d = a.resources.displayMetrics.density
         val w = (411 * d).toInt()
