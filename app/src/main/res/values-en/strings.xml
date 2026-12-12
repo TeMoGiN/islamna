@@ -136,7 +136,7 @@
     <string name="about_title">About the app</string>
     <string name="about_dedication">هذا البرنامج مجاني تمامًا وخالي من الإعلانات، وهو صدقة جارية لوجه الله تعالى.</string>
     <string name="about_signature">Mio</string>
-    <string name="about_credit">By: AdelSaied</string>
+    <string name="about_credit">By: AdelSaiedOrabi</string>
     <string name="about_version">Version %1$s</string>
     <string name="more_title">More</string>
     <string name="more_close">Close</string>
@@ -213,7 +213,7 @@
     <string name="adhan_sounds_title">The adhan sound</string>
     <string name="adhan_sounds_note">Choose what plays at prayer time. A recording you have not downloaded is fetched once and kept on the device.</string>
     <string name="adhan_bundled_name">The bundled adhan</string>
-    <string name="adhan_bundled_note">Inside the app. Works with no internet.</string>
+    <string name="adhan_bundled_note">Muezzin Abdul Basit Abdus Samad. Inside the app, works with no internet.</string>
     <string name="adhan_at_mosque">Muezzin %1$s · %2$s mosque</string>
     <string name="adhan_download">Download</string>
     <string name="adhan_use">Use</string>

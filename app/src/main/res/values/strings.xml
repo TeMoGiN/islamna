@@ -135,7 +135,7 @@
     <string name="about_title">عن التطبيق</string>
     <string name="about_dedication">هذا البرنامج مجاني تمامًا وخالي من الإعلانات، وهو صدقة جارية لوجه الله تعالى.</string>
     <string name="about_signature">Mio</string>
-    <string name="about_credit">By: AdelSaied</string>
+    <string name="about_credit">By: AdelSaiedOrabi</string>
     <string name="about_version">النسخة %1$s</string>
     <string name="more_title">المزيد</string>
     <string name="more_close">إغلاق</string>
@@ -200,7 +200,7 @@
     <string name="adhan_sounds_title">صوت الأذان</string>
     <string name="adhan_sounds_note">اختار الأذان اللي بيتشغّل وقت الصلاة. اللي مش منزّل بيتنزّل مرة واحدة ويفضل على الجهاز.</string>
     <string name="adhan_bundled_name">الأذان المرفق</string>
-    <string name="adhan_bundled_note">موجود جوه التطبيق، شغال من غير إنترنت.</string>
+    <string name="adhan_bundled_note">مؤذن عبد الباسط عبد الصمد. موجود جوه التطبيق، شغال من غير إنترنت.</string>
     <string name="adhan_at_mosque">مؤذن %1$s · جامع %2$s</string>
     <string name="adhan_download">تنزيل</string>
     <string name="adhan_use">استخدام</string>
