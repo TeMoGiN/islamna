@@ -9,7 +9,7 @@ import android.graphics.Path
 import android.graphics.RadialGradient
 import android.graphics.Shader
 import android.util.AttributeSet
-import android.view.View
+import android.widget.FrameLayout
 
 /**
  * Draws the sky: a two-stop gradient, the sun-path arc, and the sun or moon
@@ -19,7 +19,14 @@ import android.view.View
 class SkyCard @JvmOverloads constructor(
     context: Context,
     attrs: AttributeSet? = null
-) : View(context, attrs) {
+) : FrameLayout(context, attrs) {
+
+    init {
+        // A FrameLayout does not draw itself by default, and this one has a sky to
+        // paint behind the text it holds.
+        setWillNotDraw(false)
+        setWillNotDraw(false)
+    }
 
     private val paint = Paint(Paint.ANTI_ALIAS_FLAG)
     private val arcPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
@@ -28,6 +35,7 @@ class SkyCard @JvmOverloads constructor(
         strokeCap = Paint.Cap.ROUND
     }
     private val arc = Path()
+    private val clip = Path()
     private var look: Sky.Look? = null
     private var key = Int.MIN_VALUE
 
@@ -38,6 +46,12 @@ class SkyCard @JvmOverloads constructor(
         invalidate()
     }
 
+    /**
+     * The card's height comes from the text it holds, never from the sky. The sky
+     * used to be a match_parent child of a wrap_content card, so the card took
+     * every pixel the screen offered and the entries below went off the first
+     * screen; now the sky is the card itself and only paints behind the text.
+     */
     override fun onDraw(canvas: Canvas) {
         val l = look ?: return
         val w = width.toFloat()
@@ -47,20 +61,35 @@ class SkyCard @JvmOverloads constructor(
         // The paint is reused: its alpha still holds whatever the last colour in
         // the previous frame left there (the scrim), which drew the whole sky at
         // that opacity. Put it back to opaque before the shader goes on.
+        // The card's own corners: the sky is painted, not a child view, so it has to
+        // clip itself to the panel it fills.
+        clip.reset()
+        clip.addRoundRect(
+            android.graphics.RectF(0f, 0f, w, h),
+            6f * resources.displayMetrics.density,
+            6f * resources.displayMetrics.density,
+            Path.Direction.CW
+        )
+        canvas.save()
+        canvas.clipPath(clip)
+
         paint.alpha = 255
         paint.shader = LinearGradient(0f, 0f, 0f, h, l.top, l.bottom, Shader.TileMode.CLAMP)
         canvas.drawRect(0f, 0f, w, h, paint)
 
-        // The arc itself, a hairline that reads as the sun's path.
+        // The arc itself, a hairline that reads as the sun's path. It is drawn in a
+        // band at the top of the card rather than across the whole height, so a
+        // short card cannot put the arc, the sun or the moon on the prayer name.
+        val band = minOf(h, 78f * resources.displayMetrics.density)
         arc.reset()
-        arc.moveTo(Sky.ARC_X0 * w, Sky.ARC_Y * h)
-        arc.quadTo(0.5f * w, Sky.ARC_APEX_Y * h, Sky.ARC_X1 * w, Sky.ARC_Y * h)
+        arc.moveTo(Sky.ARC_X0 * w, Sky.ARC_Y * band)
+        arc.quadTo(0.5f * w, Sky.ARC_APEX_Y * band, Sky.ARC_X1 * w, Sky.ARC_Y * band)
         arcPaint.color = if (l.dark) 0x55C9D3E2 else 0x55FFFFFF
         canvas.drawPath(arc, arcPaint)
 
         val (fx, fy) = Sky.arcPoint(l.f)
         val cx = fx * w
-        val cy = fy * h
+        val cy = fy * band
 
         if (l.moon) {
             // A small, defined moon: a pale disc with the faintest edge, and no
@@ -94,5 +123,6 @@ class SkyCard @JvmOverloads constructor(
             paint.color = Color.argb((l.scrim * 255f).toInt(), 0, 0, 0)
             canvas.drawRect(0f, 0f, w, h, paint)
         }
+        canvas.restore()
     }
 }

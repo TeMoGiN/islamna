@@ -523,7 +523,7 @@ class MainActivity : AppCompatActivity() {
         val hour = cal.get(Calendar.HOUR_OF_DAY) + cal.get(Calendar.MINUTE) / 60.0 +
             cal.get(Calendar.SECOND) / 3600.0
         val look = Sky.forHours(hour, dayTimes)
-        findViewById<SkyCard>(R.id.sky).setLook(look)
+        findViewById<SkyCard>(R.id.cardSky).setLook(look)
         val ink = if (look.dark) 0xFFF7F3E9.toInt() else 0xFF15201A.toInt()
         val dim = if (look.dark) 0xFFC9D3E2.toInt() else 0xFF5E6F65.toInt()
         val accent = if (look.dark) 0xFF8FD3BA.toInt() else 0xFF1B7F4B.toInt()

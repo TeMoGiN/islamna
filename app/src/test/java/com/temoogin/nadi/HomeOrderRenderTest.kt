@@ -17,7 +17,7 @@ import java.io.File
 
 /** The main screen in its new order, and the side menu without the two rows. */
 @RunWith(RobolectricTestRunner::class)
-@Config(sdk = [34], qualifiers = "ar-rEG-w411dp-h891dp-xxhdpi")
+@Config(sdk = [34], qualifiers = "ar-rEG-w360dp-h800dp-xhdpi")
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 class HomeOrderRenderTest {
 
@@ -58,6 +58,43 @@ class HomeOrderRenderTest {
             { true }, null
         )
         view.findViewById<TextView>(R.id.tvHijri).text = Hijri.today(app, arabicDigits = true)
+
+        // The card's own paint path, copied from MainActivity.paintSky: the sky, the
+        // arc and the colours of the text are what his phone shows, so the render has
+        // to go through the same code rather than leave the card blank.
+        val calNow = java.util.Calendar.getInstance(java.util.TimeZone.getTimeZone(city.timeZone))
+        val hour = calNow.get(java.util.Calendar.HOUR_OF_DAY) +
+            calNow.get(java.util.Calendar.MINUTE) / 60.0
+        val look = Sky.forHours(hour, times)
+        view.findViewById<SkyCard>(R.id.cardSky).setLook(look)
+        val ink = if (look.dark) 0xFFF7F3E9.toInt() else 0xFF15201A.toInt()
+        val dim = if (look.dark) 0xFFC9D3E2.toInt() else 0xFF5E6F65.toInt()
+        val accent = if (look.dark) 0xFF8FD3BA.toInt() else 0xFF1B7F4B.toInt()
+        view.findViewById<TextView>(R.id.tvNextLabel).setTextColor(dim)
+        view.findViewById<TextView>(R.id.tvNextName).setTextColor(ink)
+        view.findViewById<TextView>(R.id.tvNextTime).setTextColor(dim)
+        view.findViewById<TextView>(R.id.tvCountdown).setTextColor(accent)
+
+        // The prayer-time digits must be the same size as the prayer names, and the
+        // countdown label must actually be laid out with room, not pushed off the edge.
+        val chips = view.findViewById<android.widget.LinearLayout>(R.id.rowTodayTimes)
+        for (i in 0 until chips.childCount) {
+            val col = chips.getChildAt(i) as android.widget.LinearLayout
+            val nameView = col.getChildAt(0) as TextView
+            val timeView = col.getChildAt(1) as TextView
+            println("CHIP ${nameView.text}: name=${nameView.textSize} time=${timeView.textSize} " +
+                "nameH=${nameView.paint.textSize} timeH=${timeView.paint.textSize}")
+            org.junit.Assert.assertEquals(
+                "time is not the same size as the name in column $i", nameView.textSize, timeView.textSize, 0.01f)
+        }
+        val card = view.findViewById<android.view.View>(R.id.cardSky)
+        println("CARD h=${card.height}px screen=${view.height}px ratio=${card.height.toFloat() / view.height}")
+        org.junit.Assert.assertTrue(
+            "the card takes more than half the screen: ${card.height} of ${view.height}",
+            card.height <= view.height / 2
+        )
+        val label = view.findViewById<TextView>(R.id.tvCountdownLabel)
+        println("LABEL text=${label.text} vis=${label.visibility} width=${label.width} lines=${label.lineCount} size=${label.textSize}")
         val d = ctx.resources.displayMetrics.density
         val w = (411 * d).toInt()
         val h = (891 * d).toInt()
