@@ -1,5 +1,18 @@
 # Release notes
 
+## v0.25.35 - one permission fewer
+
+The app no longer declares `UPDATE_PACKAGES_WITHOUT_USER_ACTION`, the permission
+that was there for a silent install. It was never confirmed to work, and its name
+alone tells any security scanner that this app can replace packages without
+asking. With it gone the updater does what it does best and what was verified:
+download in the background, notification, the installer opens by itself, one tap
+to install.
+
+The code that would use a silent session is still there and still guarded: if the
+permission is ever granted to this app, it is used, and if it is not, the
+one-tap installer path runs. Nothing about the updater breaks without it.
+
 ## v0.25.34 - the build is signed properly
 
 Every build up to now was signed with the Android debug key. It was the same key
