@@ -85,19 +85,6 @@ class MainActivity : AppCompatActivity() {
         findViewById<MaterialButton>(R.id.btnRuqyah).setOnClickListener {
             startActivity(Intent(this, RuqyahActivity::class.java))
         }
-        val themeButton = findViewById<MaterialButton>(R.id.btnTheme)
-        // the label names the next tap, not the state we are already in
-        themeButton.setText(
-            if (prefs.dark()) R.string.theme_to_light else R.string.theme_to_dark
-        )
-        themeButton.setOnClickListener {
-            prefs.setDark(!prefs.dark())
-            androidx.appcompat.app.AppCompatDelegate.setDefaultNightMode(
-                if (prefs.dark()) androidx.appcompat.app.AppCompatDelegate.MODE_NIGHT_YES
-                else androidx.appcompat.app.AppCompatDelegate.MODE_NIGHT_NO
-            )
-            recreate()
-        }
         findViewById<MaterialButton>(R.id.btnJawami).setOnClickListener {
             startActivity(Intent(this, AdhkarActivity::class.java).putExtra(AdhkarActivity.EXTRA_KIND, Adhkar.KIND_JAWAMI))
         }
@@ -110,13 +97,10 @@ class MainActivity : AppCompatActivity() {
         findViewById<android.view.View>(R.id.btnHomeQibla).setOnClickListener {
             startActivity(android.content.Intent(this, QiblaActivity::class.java))
         }
-        val wirdStatus = Wird.status(this)
+        // The entry carries the name only; progress («٣ من ٥») lives inside the wird
+        // screen, per Adel.
         findViewById<android.widget.TextView>(R.id.btnHomeWird).text =
-            if (wirdStatus.target > Wird.TARGET_OFF) getString(
-                R.string.wird_home,
-                TimeFormat.arabic(wirdStatus.read),
-                TimeFormat.arabic(wirdStatus.target)
-            ) else getString(R.string.wird_title)
+            getString(R.string.wird_title)
         findViewById<MaterialButton>(R.id.btnQuran).setOnClickListener {
             // One reference only: the bookmark. Looking at another page, or opening
             // a surah from the index, must not move where this button takes him.

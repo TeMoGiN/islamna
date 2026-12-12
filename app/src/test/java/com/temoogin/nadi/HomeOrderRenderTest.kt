@@ -39,8 +39,8 @@ class HomeOrderRenderTest {
         view.findViewById<TextView>(R.id.tvNextName).text = "العشاء"
         view.findViewById<TextView>(R.id.tvNextTime).text = "٦:٢٢ م"
         view.findViewById<TextView>(R.id.tvCountdown).text = "١ ساعة ١٠ دقيقة"
-        view.findViewById<TextView>(R.id.btnHomeWird).text =
-            ctx.getString(R.string.wird_home, TimeFormat.arabic(3), TimeFormat.arabic(5))
+        // Name only on the entry; the progress stays inside the wird screen.
+        view.findViewById<TextView>(R.id.btnHomeWird).text = ctx.getString(R.string.wird_title)
         val d = ctx.resources.displayMetrics.density
         val w = (411 * d).toInt()
         val h = (891 * d).toInt()

@@ -84,6 +84,8 @@
     <string name="channel_adhan_play_desc">تنبيه الصلاة أثناء تشغيل الأذان</string>
     <string name="theme_to_dark">الوضع الليلي</string>
     <string name="theme_to_light">الوضع النهاري</string>
+    <string name="set_theme_on">مفعّل</string>
+    <string name="set_theme_off">متوقّف</string>
     <string name="mushaf_juz">الجزء %1$s</string>
     <string name="mushaf_page">صفحة %1$s</string>
     <string name="mushaf_footer">الجزء %1$s · صفحة %2$s</string>
@@ -318,7 +320,6 @@
     <string name="wird_field_hint">أو اكتب عدد الصفحات</string>
     <string name="wird_field_save">حفظ</string>
     <string name="wird_field_bad">اكتب رقم من ١ إلى ٦٠٤</string>
-    <string name="wird_home">الورد اليومي · %1$s من %2$s</string>
     <string name="reminder_field_hint">أو اكتب عدد الدقايق</string>
     <string name="reminder_field_bad">اكتب عدد دقايق من ١ إلى ١٢٠</string>
     <string name="reminder_field_label">أو اكتب عدد الدقايق اللي تحبها</string>

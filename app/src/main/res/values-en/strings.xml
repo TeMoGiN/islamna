@@ -86,6 +86,8 @@
     <string name="channel_adhan_play_desc">The prayer alert while the adhan plays</string>
     <string name="theme_to_dark">Dark mode</string>
     <string name="theme_to_light">Light mode</string>
+    <string name="set_theme_on">On</string>
+    <string name="set_theme_off">Off</string>
     <string name="mushaf_juz">Juz %1$s</string>
     <string name="mushaf_page">Page %1$s</string>
     <string name="mushaf_footer">Juz %1$s · Page %2$s</string>
@@ -340,7 +342,6 @@
     <string name="wird_field_hint">Or type a number of pages</string>
     <string name="wird_field_save">Save</string>
     <string name="wird_field_bad">Type a number from 1 to 604</string>
-    <string name="wird_home">Wird · %1$s of %2$s</string>
     <string name="reminder_field_hint">Or type a number of minutes</string>
     <string name="reminder_field_bad">Type a number of minutes from 1 to 120</string>
     <string name="reminder_field_label">Or type the number of minutes you want</string>

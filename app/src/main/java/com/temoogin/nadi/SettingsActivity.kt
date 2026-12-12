@@ -153,6 +153,20 @@ class SettingsActivity : AppCompatActivity() {
                 recreate()
             }
         }
+        // Night mode lives here and only here: the main screen carries no theme
+        // button any more, per Adel.
+        row(
+            getString(R.string.theme_toggle),
+            if (prefs.dark()) getString(R.string.set_theme_on)
+            else getString(R.string.set_theme_off)
+        ) {
+            prefs.setDark(!prefs.dark())
+            androidx.appcompat.app.AppCompatDelegate.setDefaultNightMode(
+                if (prefs.dark()) androidx.appcompat.app.AppCompatDelegate.MODE_NIGHT_YES
+                else androidx.appcompat.app.AppCompatDelegate.MODE_NIGHT_NO
+            )
+            recreate()
+        }
         addFootNote()
         addCrashRow()
         addClose()
