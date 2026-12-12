@@ -29,7 +29,7 @@ class VerseBandRenderTest {
     private fun render(name: String, text: String, from: Int, to: Int) {
         val ctx = RuntimeEnvironment.getApplication()
         // The same call the app makes, so the harness shapes with the real font.
-        val tf = androidx.core.content.res.ResourcesCompat.getFont(ctx, R.font.amiri_quran)
+        val tf = androidx.core.content.res.ResourcesCompat.getFont(ctx, R.font.quran_face_new)
         assertTrue("font did not load", tf != null)
 
         val tv = TextView(ctx)

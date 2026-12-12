@@ -50,7 +50,6 @@ class PageFontRenderTest {
         activity.finish()
     }
 
-    @Test fun page594Amiri() = shot("p594-amiri-quran", QuranFonts.AMIRI, QuranScripts.UTHMANI, 594)
     @Test fun page594Scheherazade() = shot("p594-scheherazade", QuranFonts.SCHEHERAZADE, QuranScripts.UTHMANI, 594)
     @Test fun page594Noto() = shot("p594-noto", QuranFonts.NOTO, QuranScripts.UTHMANI, 594)
     @Test fun page594Lateef() = shot("p594-lateef", QuranFonts.LATEEF, QuranScripts.UTHMANI, 594)

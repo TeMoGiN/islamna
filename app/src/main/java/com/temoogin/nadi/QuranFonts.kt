@@ -14,7 +14,6 @@ import androidx.core.content.res.ResourcesCompat
  */
 object QuranFonts {
 
-    const val AMIRI = "amiri"
     const val SCHEHERAZADE = "scheherazade"
     const val NOTO = "noto"
     const val NEW = "new"
@@ -24,14 +23,14 @@ object QuranFonts {
      *  belongs to that script, and the Uthmani faces do not carry its marks. */
     const val INDOPAK_FACE = "indopak-face"
 
-    val all = listOf(AMIRI, SCHEHERAZADE, NOTO, LATEEF, NEW)
+    val all = listOf(SCHEHERAZADE, NOTO, LATEEF, NEW)
 
     fun label(id: String): String = when (id) {
         SCHEHERAZADE -> "Scheherazade New"
         NOTO -> "Noto Naskh Arabic"
         NEW -> "new"
         LATEEF -> "Lateef"
-        else -> "Amiri Quran"
+        else -> "KFGQPC Uthmanic Script"
     }
 
     /**
@@ -43,7 +42,7 @@ object QuranFonts {
         NOTO -> R.string.fonts_name_noto
         LATEEF -> R.string.fonts_name_lateef
         NEW -> R.string.fonts_name_kfgqpc
-        else -> R.string.fonts_name_amiri_quran
+        else -> R.string.fonts_name_kfgqpc
     }
 
     fun res(id: String): Int = when (id) {
@@ -52,7 +51,7 @@ object QuranFonts {
         NOTO -> R.font.noto_naskh_arabic
         NEW -> R.font.quran_face_new
         LATEEF -> R.font.lateef
-        else -> R.font.amiri_quran
+        else -> R.font.quran_face_new
     }
 
     /**
@@ -67,7 +66,8 @@ object QuranFonts {
     fun typeface(context: Context, id: String): Typeface? =
         runCatching { ResourcesCompat.getFont(context, res(id)) }.getOrNull()
 
-    /** The stored id. A fresh install opens in the fourth face; anything unknown
-     *  falls back to it too. Amiri stays available as خط ١. */
+    /** The stored id. A fresh install opens in the KFGQPC face; anything unknown
+     *  falls back to it too, including a stored «amiri» from a build that
+     *  offered Amiri Quran: it drew empty boxes on a real phone, so it is gone. */
     fun of(id: String?): String = if (id != null && all.contains(id)) id else NEW
 }

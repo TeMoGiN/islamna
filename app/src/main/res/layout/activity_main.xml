@@ -40,7 +40,7 @@
             android:id="@+id/tvAyah"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:fontFamily="@font/amiri_quran"
+            android:fontFamily="@font/quran_face_new"
             android:gravity="center"
             android:lineSpacingExtra="9dp"
             android:paddingStart="20dp"

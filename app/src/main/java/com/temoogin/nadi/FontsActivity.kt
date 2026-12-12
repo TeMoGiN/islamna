@@ -12,7 +12,6 @@ import androidx.appcompat.app.AppCompatActivity
 class FontsActivity : AppCompatActivity() {
 
     private val rows = listOf(
-        Triple(QuranFonts.AMIRI, R.id.fontAmiri, R.id.previewAmiri),
         Triple(QuranFonts.SCHEHERAZADE, R.id.fontScheherazade, R.id.previewScheherazade),
         Triple(QuranFonts.NOTO, R.id.fontNoto, R.id.previewNoto),
         Triple(QuranFonts.LATEEF, R.id.fontLateef, R.id.previewLateef),
@@ -20,7 +19,6 @@ class FontsActivity : AppCompatActivity() {
     )
 
     private val names = listOf(
-        R.id.nameAmiri to QuranFonts.AMIRI,
         R.id.nameScheherazade to QuranFonts.SCHEHERAZADE,
         R.id.nameNoto to QuranFonts.NOTO,
         R.id.nameLateef to QuranFonts.LATEEF,
@@ -28,7 +26,6 @@ class FontsActivity : AppCompatActivity() {
     )
 
     private val picked = listOf(
-        R.id.pickedAmiri to QuranFonts.AMIRI,
         R.id.pickedScheherazade to QuranFonts.SCHEHERAZADE,
         R.id.pickedNoto to QuranFonts.NOTO,
         R.id.pickedLateef to QuranFonts.LATEEF,

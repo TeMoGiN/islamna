@@ -113,7 +113,7 @@ object Sources {
             activity.getString(R.string.sources_font_body),
             activity.getString(R.string.sources_font_licence),
             activity.getString(R.string.sources_link_font),
-            "https://github.com/aliftype/amiri"
+            "https://github.com/silnrsi/font-scheherazade"
         ),
         Entry(
             activity.getString(R.string.sources_ornament_title),

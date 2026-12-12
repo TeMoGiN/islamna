@@ -79,7 +79,6 @@ class AllFontsSpacingRenderTest {
         save("fonts-adhkar-$font", bmp)
     }
 
-    @Test fun amiri() { mushaf(QuranFonts.AMIRI); adhkar(QuranFonts.AMIRI) }
     @Test fun scheherazade() { mushaf(QuranFonts.SCHEHERAZADE); adhkar(QuranFonts.SCHEHERAZADE) }
     @Test fun noto() { mushaf(QuranFonts.NOTO); adhkar(QuranFonts.NOTO) }
     @Test fun newFace() { mushaf(QuranFonts.NEW); adhkar(QuranFonts.NEW) }

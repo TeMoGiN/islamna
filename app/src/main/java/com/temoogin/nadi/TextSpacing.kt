@@ -59,4 +59,19 @@ object TextSpacing {
         val fontHeight = metrics.descent - metrics.ascent + metrics.leading
         view.setLineSpacing(pitch(paint) - fontHeight, 1f)
     }
+
+    /**
+     * The room the text needs above the first line, in pixels.
+     *
+     * The view's first baseline sits one font ascent below its top edge, and a
+     * mark drawn above that ascent is cut off by the top of the page. The mark
+     * that decides it is the highest one in the text being drawn, so this asks
+     * the same paint that draws it: nothing here is an estimate.
+     */
+    fun roomAboveFirstLine(paint: Paint, text: CharSequence): Int {
+        val ink = Rect()
+        paint.getTextBounds(text, 0, text.length, ink)
+        val room = paint.fontMetrics.top - ink.top
+        return if (room > 0f) kotlin.math.ceil(room.toDouble()).toInt() else 0
+    }
 }

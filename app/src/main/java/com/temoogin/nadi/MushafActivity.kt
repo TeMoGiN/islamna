@@ -40,6 +40,9 @@ class MushafActivity : AppCompatActivity() {
     private lateinit var boxBasmalah: android.view.View
     private lateinit var tvFooterJuz: TextView
     private lateinit var tvBody: TextView
+
+    /** The page's own top padding, before the marks are given their room. */
+    private var basePadTop = 0
     private lateinit var tvFooter: TextView
     private var pageIndex = 0
     private var all: List<Mushaf.Page> = emptyList()
@@ -59,6 +62,7 @@ class MushafActivity : AppCompatActivity() {
         boxBasmalah = findViewById(R.id.boxBasmalah)
         tvFooterJuz = findViewById(R.id.tvFooterJuz)
         tvBody = findViewById(R.id.tvMushafBody)
+        basePadTop = tvBody.paddingTop
         tvBody.setOnTouchListener { _, event ->
             if (event.actionMasked == android.view.MotionEvent.ACTION_UP) {
                 lastTap = event.x to event.y
@@ -481,6 +485,16 @@ class MushafActivity : AppCompatActivity() {
                 }
             }
         }
+        // The page's first line carries marks that reach above the face's own
+        // ascent, and the top of the frame cut them. The room comes out of the
+        // page's padding only: the line pitch and the Madinah match are not
+        // touched.
+        val room = TextSpacing.roomAboveFirstLine(tvBody.paint, spanned) +
+            (4 * resources.displayMetrics.density).toInt()
+        tvBody.setPaddingRelative(
+            tvBody.paddingStart, basePadTop + room, tvBody.paddingEnd, tvBody.paddingBottom
+        )
+
         tvBody.text = spanned
     }
 

@@ -104,7 +104,7 @@
     <string name="sources_adhkar_body">نصوص حصن المسلم للإمام القحطاني، مأخوذة من مجموعة بيانات على GitHub، إصدار d793023 بتاريخ 10 مايو 2026.</string>
     <string name="sources_adhkar_licence">الرخصة: MIT.</string>
     <string name="sources_font_title">خط المصحف</string>
-    <string name="sources_font_body">الخطوط المتاحة للقراءة خمسة: أميري قرآن، شهرزاد، نوتو نسخ، لاتيف، ومجمع الملك فهد. كلها برخصة SIL OFL 1.1 ونصوصها في مجلد licences في المستودع، ما عدا خط مجمع الملك فهد فله نص رخصته معه. والنص ثلاثة أنماط: عثماني (تنزيل)، إملائي (تنزيل)، وإندوباك (risan/quran-json)، وكل واحد بمصدره ورخصته في QURAN-DATA.md.</string>
+    <string name="sources_font_body">الخطوط المتاحة للقراءة أربعة: شهرزاد، نوتو نسخ، لاتيف، ومجمع الملك فهد. كلها برخصة SIL OFL 1.1 ونصوصها في مجلد licences في المستودع، ما عدا خط مجمع الملك فهد فله نص رخصته معه. والنص ثلاثة أنماط: عثماني (تنزيل)، إملائي (تنزيل)، وإندوباك (risan/quran-json)، وكل واحد بمصدره ورخصته في QURAN-DATA.md.</string>
     <string name="sources_font_licence">الرخصة: SIL Open Font License 1.1.</string>
     <string name="sources_ornament_title">زخارف المصحف</string>
     <string name="sources_ornament_body">الإطار والزخارف وعلامات الآيات مرسومة داخل التطبيق، ولا صورة منسوخة من أي مصحف مطبوع.</string>
@@ -114,7 +114,7 @@
     <string name="sources_app_body">إسلامنا تطبيق حر مفتوح المصدر برخصة GPL-3.0. كل حاجة فيه شغالة بدون إنترنت، والتطبيق مش بيطلب صلاحية إنترنت من الأساس ومش بيتصل بأي سيرفر.</string>
     <string name="sources_link_tanzil">tanzil.net</string>
     <string name="sources_link_adhkar">github.com/YousefAsalya/Islamic-Pro-azkar-API</string>
-    <string name="sources_link_font">github.com/aliftype/amiri</string>
+    <string name="sources_link_font">github.com/silnrsi/font-scheherazade</string>
     <string name="sources_link_sunnah">sunnah.com</string>
     <string name="home_ayah">رَبِّ ٱجْعَلْنِى مُقِيمَ ٱلصَّلَوٰةِ وَمِن ذُرِّيَّتِى رَبَّنَا وَتَقَبَّلْ دُعَآءِ</string>
     <string name="home_ayah_ref">إبراهيم ٤٠</string>
@@ -264,7 +264,6 @@
     <string name="required">مطلوب</string>
     <string name="choose_language">اللغة</string>
     <string name="choose_clock">شكل الوقت</string>
-    <string name="fonts_name_amiri_quran">أميري قرآن</string>
     <string name="fonts_name_scheherazade">شهرزاد</string>
     <string name="fonts_name_noto">نوتو نسخ</string>
     <string name="fonts_name_lateef">لاتيف</string>
