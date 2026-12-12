@@ -103,28 +103,20 @@
             android:orientation="vertical"
             android:visibility="gone">
 
-            <ImageView
-                android:layout_width="match_parent"
-                android:layout_height="12dp"
-                android:contentDescription="@null"
-                android:scaleType="fitXY"
-                android:src="@drawable/tezhip_foot_rule" />
-
+            <!-- The name on a gold cartouche, echoing the basmala plate under it.
+                 The band keeps the height the page allots it, so the text area is
+                 exactly what it was before: no line is pushed off the page. -->
             <TextView
                 android:id="@+id/tvSurahBand"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                android:layout_height="match_parent"
+                android:layout_marginStart="26dp"
+                android:layout_marginEnd="26dp"
+                android:background="@drawable/bg_surah_cartouche"
                 android:fontFamily="@font/scheherazade_new"
                 android:gravity="center"
                 android:textColor="@color/tezhip_ink"
                 android:textSize="22sp" />
-
-            <ImageView
-                android:layout_width="match_parent"
-                android:layout_height="12dp"
-                android:contentDescription="@null"
-                android:scaleType="fitXY"
-                android:src="@drawable/tezhip_foot_rule" />
         </LinearLayout>
 
         <FrameLayout
