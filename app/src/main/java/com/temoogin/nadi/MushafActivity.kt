@@ -22,10 +22,11 @@ class MushafActivity : AppCompatActivity() {
     private lateinit var btnResume: TextView
     private lateinit var boxPage: android.view.View
     /** The page he stopped on before this screen opened, for «أكمل من …». */
-    private var resumePage = 1
+    /** The place he was at before this screen opened: what «أكمل من» offers. */
+    private var leftAt = 1
     /** True while the page was asked for by number, from the surah index. */
-    private var openedFromIndex = false
-    private var firstRender = true
+    /** The page he jumped to from the index, while that jump is still a visit. */
+    private var visitPage = 0
     private var shownScript = ""
     private lateinit var tvHeaderJuz: TextView
     private lateinit var tvHeaderSurah: TextView
@@ -43,6 +44,7 @@ class MushafActivity : AppCompatActivity() {
 
     /** The page's own top padding, before the marks are given their room. */
     private var basePadTop = 0
+    private var basePadBottom = 0
     private lateinit var tvFooter: TextView
     private var pageIndex = 0
     private var all: List<Mushaf.Page> = emptyList()
@@ -63,6 +65,7 @@ class MushafActivity : AppCompatActivity() {
         tvFooterJuz = findViewById(R.id.tvFooterJuz)
         tvBody = findViewById(R.id.tvMushafBody)
         basePadTop = tvBody.paddingTop
+        basePadBottom = tvBody.paddingBottom
         tvBody.setOnTouchListener { _, event ->
             if (event.actionMasked == android.view.MotionEvent.ACTION_UP) {
                 lastTap = event.x to event.y
@@ -118,8 +121,8 @@ class MushafActivity : AppCompatActivity() {
         }
 
         // Where he actually stopped, read before this screen moves the position.
-        resumePage = prefs.lastPage()
-        openedFromIndex = intent.getIntExtra(EXTRA_PAGE, 0) > 0
+        leftAt = prefs.lastPage()
+        visitPage = intent.getIntExtra(EXTRA_PAGE, 0)
 
         // Opened from the surah list or the resume row: go straight to that page.
         // Otherwise carry on from the page he last read.
@@ -152,7 +155,7 @@ class MushafActivity : AppCompatActivity() {
             render()
         }
         btnMarksList.setOnClickListener { showMarks() }
-        btnResume.setOnClickListener { jumpTo(resumePage) }
+        btnResume.setOnClickListener { jumpTo(leftAt) }
 
         findViewById<TextView>(R.id.btnFontUp).setOnClickListener {
             prefs.setQuranStep(prefs.quranStep() + 1)
@@ -210,11 +213,16 @@ class MushafActivity : AppCompatActivity() {
         btnMarksList.text = getString(
             R.string.mark_list, TimeFormat.arabic(prefs.pageMarks().size)
         )
-        val canResume = resumePage > 1 && resumePage != page.number
+        // «أكمل من» is the place he left, offered only while he is still standing
+        // on the page he jumped to: turning a page makes that page his place and
+        // the chip goes. Both numbers are read from the live state, never from a
+        // copy taken when the screen opened.
+        val canResume = visitPage > 0 && page.number == visitPage &&
+            leftAt > 1 && leftAt != page.number
         btnResume.visibility = if (canResume) android.view.View.VISIBLE else android.view.View.GONE
         if (canResume) {
             btnResume.text = getString(
-                R.string.resume_chip, getString(R.string.resume_page, TimeFormat.arabic(resumePage))
+                R.string.resume_chip, getString(R.string.resume_page, TimeFormat.arabic(leftAt))
             )
         }
     }
@@ -374,8 +382,9 @@ class MushafActivity : AppCompatActivity() {
         val page = all[pageIndex]
         // Opened from the index to look at another page: that is a visit, not a
         // move of his place, so the position he stopped on stays where it was.
-        if (!(openedFromIndex && firstRender)) prefs.setLastPage(page.number)
-        firstRender = false
+        // Where he is is where he is: the position is written for every page he
+        // lands on, so the resume chip and the marks list always read live state.
+        prefs.setLastPage(page.number)
         updateMarkChips(page)
 
         tvHeaderJuz.text = getString(R.string.mushaf_juz, TimeFormat.arabic(page.juz))
@@ -492,7 +501,7 @@ class MushafActivity : AppCompatActivity() {
         val room = TextSpacing.roomAboveFirstLine(tvBody.paint, spanned) +
             (4 * resources.displayMetrics.density).toInt()
         tvBody.setPaddingRelative(
-            tvBody.paddingStart, basePadTop + room, tvBody.paddingEnd, tvBody.paddingBottom
+            tvBody.paddingStart, basePadTop + room, tvBody.paddingEnd, basePadBottom
         )
 
         tvBody.text = spanned
