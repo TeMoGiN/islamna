@@ -1,5 +1,16 @@
 # Release notes
 
+## v0.25.40 - no internet permission at all
+
+One variable, to find out what Play Protect is objecting to: the INTERNET
+permission is gone, and with it everything that used it — the version check, the
+release-page link, the update strip on the home screen and the update row in the
+menu. The app is now completely offline, which is what it always claimed to be.
+
+Everything else is exactly as it was in 0.25.39: the adhan service, the
+full-screen adhan, the exact alarms, the notifications, the boot receiver, the
+coarse location, and the same signing certificate.
+
 ## v0.25.39 - the revert test
 
 Same app as 0.25.38 — one reading size everywhere, short adhkar centred and bold,

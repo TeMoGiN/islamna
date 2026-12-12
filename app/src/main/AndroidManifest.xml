@@ -17,7 +17,6 @@
 
     <!-- The only network use in the app: the update check he asks for by tapping
          التحقق من وجود تحديث. Nothing else reaches the internet. -->
-    <uses-permission android:name="android.permission.INTERNET" />
 
     <application
         android:name=".NadiApp"

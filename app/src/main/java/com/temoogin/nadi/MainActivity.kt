@@ -50,15 +50,6 @@ class MainActivity : AppCompatActivity() {
         tvNextTime = findViewById(R.id.tvNextTime)
         listTimes = findViewById(R.id.listTimes)
 
-        // A new version, if the quiet check has found one: the strip sits under
-        // the prayer card, and tapping it runs the same install flow as the menu.
-        val updateBanner = findViewById<LinearLayout>(R.id.updateBanner)
-        val updateVersion = findViewById<TextView>(R.id.tvUpdateVersion)
-        UpdateCheck.quiet(this) { tag ->
-            updateVersion.text = getString(R.string.update_banner_body, tag)
-            updateBanner.visibility = View.VISIBLE
-        }
-        updateBanner.setOnClickListener { UpdateCheck.open(this) }
 
         findViewById<MaterialButton>(R.id.btnMorning).setOnClickListener {
             startActivity(Intent(this, AdhkarActivity::class.java).putExtra(AdhkarActivity.EXTRA_KIND, Adhkar.KIND_MORNING))

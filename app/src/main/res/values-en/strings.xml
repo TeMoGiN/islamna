@@ -112,7 +112,7 @@
     <string name="sources_hadith_title">Hadith references</string>
     <string name="sources_hadith_body">The virtues and references for each dhikr are not in yet, pending a reply from sunnah.com to a permission request.</string>
     <string name="sources_app_title">The app</string>
-    <string name="sources_app_body">Islamna is free and open source under GPL-3.0. Everything in it works without internet. The one thing that uses the network is the update check: it asks by itself when the app opens, and when you ask it to. With no connection it stays quiet and carries on.</string>
+    <string name="sources_app_body">Islamna is free and open source under GPL-3.0. Everything in it works without internet: the app does not even request the internet permission, and it never contacts a server.</string>
     <string name="sources_link_tanzil">tanzil.net</string>
     <string name="sources_link_adhkar">github.com/YousefAsalya/Islamic-Pro-azkar-API</string>
     <string name="sources_link_font">github.com/aliftype/amiri</string>

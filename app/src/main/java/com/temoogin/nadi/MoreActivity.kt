@@ -18,7 +18,6 @@ class MoreActivity : AppCompatActivity() {
         findViewById<View>(R.id.rowFonts).setOnClickListener {
             startActivity(android.content.Intent(this, FontsActivity::class.java))
         }
-        findViewById<View>(R.id.rowUpdate).setOnClickListener { UpdateCheck.run(this) }
 
         val resume = findViewById<android.widget.TextView>(R.id.rowResume)
         val mark = Prefs(this).bookmark()

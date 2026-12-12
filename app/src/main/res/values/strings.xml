@@ -111,7 +111,7 @@
     <string name="sources_hadith_title">مراجع الأحاديث</string>
     <string name="sources_hadith_body">فضل الأذكار ومراجعها لم تُضف بعد، في انتظار رد موقع sunnah.com على طلب الإذن.</string>
     <string name="sources_app_title">التطبيق</string>
-    <string name="sources_app_body">إسلامنا تطبيق حر مفتوح المصدر برخصة GPL-3.0. كل حاجة فيه شغالة بدون إنترنت، والنت بيتستخدم في حاجة واحدة بس: إنه يسأل لو فيه نسخة أحدث — بيسأل لوحده لما تفتح التطبيق، ولمن تطلب منه، ولو مفيش اتصال بيسكت ويكمّل عادي.</string>
+    <string name="sources_app_body">إسلامنا تطبيق حر مفتوح المصدر برخصة GPL-3.0. كل حاجة فيه شغالة بدون إنترنت، والتطبيق مش بيطلب صلاحية إنترنت من الأساس ومش بيتصل بأي سيرفر.</string>
     <string name="sources_link_tanzil">tanzil.net</string>
     <string name="sources_link_adhkar">github.com/YousefAsalya/Islamic-Pro-azkar-API</string>
     <string name="sources_link_font">github.com/aliftype/amiri</string>
