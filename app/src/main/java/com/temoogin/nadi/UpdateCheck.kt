@@ -18,10 +18,10 @@ import java.net.URL
  * التحقق من وجود تحديث: asks the release feed for the latest version and, when
  * there is a newer one, offers to download it in the background.
  *
- * What this app does NOT do: it never installs anything. There is no
- * PackageInstaller session, no installer intent, no REQUEST_INSTALL_PACKAGES and
- * no FileProvider handing the APK to another app. The download lands in the
- * phone's Downloads folder and he installs it from there himself.
+ * What this app does NOT do: it does not download an APK and it does not install
+ * anything. No download service, no PackageInstaller session, no installer
+ * intent, no REQUEST_INSTALL_PACKAGES. When there is a newer version it says so
+ * and opens the release page in the browser; he gets the file from there.
  *
  * It also asks by itself when the app opens, so he hears about a new version
  * without pressing anything. That check never blocks the screen: it runs on its
@@ -35,7 +35,7 @@ object UpdateCheck {
 
     private const val PREFS = "update"
     private const val KEY_TAG = "newer_tag"
-    private const val KEY_APK = "newer_apk"
+    private const val KEY_PAGE = "newer_page"
     private const val KEY_AT = "checked_at"
 
     /** How long an answer stands before asking again. Six hours: often enough to
@@ -63,7 +63,7 @@ object UpdateCheck {
                         compare(tag, current) <= 0 ->
                             message(activity, activity.getString(R.string.update_latest, current))
                         apk == null -> message(activity, activity.getString(R.string.update_no_apk, tag))
-                        else -> offer(activity, tag, apk)
+                        else -> offer(activity, tag, apk, pageOf(json, tag))
                     }
                 }
             } catch (t: Throwable) {
@@ -91,7 +91,7 @@ object UpdateCheck {
             if (compare(known, current) > 0) {
                 onNewer(known)
             } else {
-                sp.edit().remove(KEY_TAG).remove(KEY_APK).apply()
+                sp.edit().remove(KEY_TAG).remove(KEY_PAGE).apply()
             }
         }
 
@@ -105,12 +105,12 @@ object UpdateCheck {
                 val apk = firstApk(json)
                 sp.edit().putLong(KEY_AT, System.currentTimeMillis()).apply()
                 if (tag.isNotEmpty() && apk != null && compare(tag, current) > 0) {
-                    sp.edit().putString(KEY_TAG, tag).putString(KEY_APK, apk).apply()
+                    sp.edit().putString(KEY_TAG, tag).putString(KEY_PAGE, pageOf(json, tag)).apply()
                     main.post {
                         if (!activity.isFinishing && !activity.isDestroyed) onNewer(tag)
                     }
                 } else {
-                    sp.edit().remove(KEY_TAG).remove(KEY_APK).apply()
+                    sp.edit().remove(KEY_TAG).remove(KEY_PAGE).apply()
                 }
             } catch (t: Throwable) {
                 // No connection, or the feed is down: the app carries on as if
@@ -123,8 +123,9 @@ object UpdateCheck {
     fun open(activity: AppCompatActivity) {
         val sp = activity.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
         val tag = sp.getString(KEY_TAG, null) ?: return
-        val apk = sp.getString(KEY_APK, null) ?: return
-        offer(activity, tag, apk)
+        val page = sp.getString(KEY_PAGE, null)
+            ?: activity.getString(R.string.update_releases_page)
+        offer(activity, tag, "", page)
     }
 
     // ---- the feed ----
@@ -142,6 +143,13 @@ object UpdateCheck {
         } finally {
             conn.disconnect()
         }
+    }
+
+    /** Where he goes to get the build: the release's own page. */
+    private fun pageOf(json: JSONObject, tag: String): String {
+        val page = json.optString("html_url").trim()
+        if (page.startsWith("http")) return page
+        return "https://github.com/TeMoGiN/islamna/releases/tag/v$tag"
     }
 
     private fun tagOf(json: JSONObject): String =
@@ -176,16 +184,24 @@ object UpdateCheck {
 
     // ---- the answer ----
 
-    private fun offer(activity: AppCompatActivity, tag: String, apkUrl: String) {
+    private fun offer(activity: AppCompatActivity, tag: String, apkUrl: String, page: String) {
         AlertDialog.Builder(activity)
             .setTitle(activity.getString(R.string.update_available_title, tag))
             .setMessage(activity.getString(R.string.update_available_body))
-            .setPositiveButton(activity.getString(R.string.update_download_now)) { _, _ ->
-                UpdateDownloadService.start(activity, tag, apkUrl)
-                message(activity, activity.getString(R.string.update_started, tag))
+            .setPositiveButton(activity.getString(R.string.update_open_page)) { _, _ ->
+                openPage(activity, page)
             }
             .setNegativeButton(activity.getString(R.string.update_close), null)
             .show()
+    }
+
+    private fun openPage(activity: AppCompatActivity, page: String) {
+        runCatching {
+            activity.startActivity(
+                Intent(Intent.ACTION_VIEW, Uri.parse(page))
+                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            )
+        }
     }
 
     private fun message(activity: AppCompatActivity, text: String) {

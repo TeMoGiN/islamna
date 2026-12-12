@@ -23,8 +23,8 @@ android {
         applicationId = "com.temoogin.nadi"
         minSdk = 24
         targetSdk = 34
-        versionCode = 70
-        versionName = "0.25.42"
+        versionCode = 71
+        versionName = "0.25.43"
     }
 
     signingConfigs {

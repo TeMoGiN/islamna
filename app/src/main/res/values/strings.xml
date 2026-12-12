@@ -200,7 +200,7 @@
     <string name="update_open_page">افتح صفحة التحديث</string>
     <string name="update_releases_page" translatable="false">https://github.com/TeMoGiN/islamna/releases/latest</string>
     <string name="update_available_title">النسخة %1$s متاحة</string>
-    <string name="update_available_body">فيه نسخة أحدث. أقدر أنزّلها في الخلفية وتحفظها في مجلد التنزيلات، وبعدها تثبّتها إنت من هناك.</string>
+    <string name="update_available_body">فيه نسخة أحدث. هفتح صفحة التحديث في المتصفح، تنزّل الـ APK وتثبّتها من عندك.</string>
     <string name="update_download_now">نزّل التحديث</string>
     <string name="update_started">بنزّل النسخة %1$s في الخلفية. تقدر تخرج من الصفحة، وهقولك لما تخلص.</string>
     <string name="update_saved">الملف اتحفظ في %1$s. افتحه من هناك عشان تثبّته.</string>

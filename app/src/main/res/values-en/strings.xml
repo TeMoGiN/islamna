@@ -212,7 +212,7 @@
     <string name="update_installing">Version %1$s has downloaded and is installing.</string>
     <string name="update_open_page">Open the release page</string>
     <string name="update_available_title">Version %1$s is available</string>
-    <string name="update_available_body">A newer version exists. I can download it in the background and save it to your Downloads folder; you install it from there.</string>
+    <string name="update_available_body">A newer version exists. I will open the release page in your browser; download the APK and install it from there.</string>
     <string name="update_download_now">Download it</string>
     <string name="update_started">Downloading version %1$s in the background. You can leave this screen; I will tell you when it is done.</string>
     <string name="update_saved">Saved to %1$s. Open it from there to install it.</string>
