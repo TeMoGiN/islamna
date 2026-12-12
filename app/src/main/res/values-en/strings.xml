@@ -354,4 +354,5 @@
     <string name="verse_card_ref">Surah %1$s · verse %2$s</string>
     <string name="verse_card_action">آية كصورة</string>
     <string name="countdown_label">left until the next prayer</string>
+    <string name="times_hint">Tap the crescent to silence that prayer’s adhan</string>
 </resources>

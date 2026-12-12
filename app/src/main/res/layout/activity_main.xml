@@ -34,7 +34,8 @@
             android:paddingBottom="9dp"
             android:textColor="@color/tezhip_ink"
             android:textSize="13sp"
-            android:visibility="gone" />
+            android:visibility="gone"
+                android:textStyle="bold"/>
 
         <TextView
             android:id="@+id/tvAyah"
@@ -49,7 +50,8 @@
             android:paddingBottom="0dp"
             android:text="@string/home_ayah"
             android:textColor="@color/tezhip_ink"
-            android:textSize="20sp" />
+            android:textSize="20sp"
+                android:textStyle="bold"/>
 
         <FrameLayout
             android:id="@+id/cardSky"
@@ -80,12 +82,14 @@
                 android:gravity="center"
                 android:text="@string/next_prayer"
                 android:textColor="@color/nadi_text_secondary"
-                android:textSize="15sp" />
+                android:textSize="15sp"
+                android:textStyle="bold"/>
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="2dp"
+                android:layoutDirection="rtl"
                 android:gravity="center"
                 android:orientation="horizontal">
 
@@ -105,7 +109,8 @@
                     android:layout_marginStart="8dp"
                     android:gravity="center"
                     android:textColor="@color/nadi_text_secondary"
-                    android:textSize="31sp" />
+                    android:textSize="31sp"
+                android:textStyle="bold"/>
             </LinearLayout>
 
             <LinearLayout
@@ -121,7 +126,8 @@
                     android:layout_height="wrap_content"
                     android:gravity="center"
                     android:textColor="@color/nadi_accent"
-                    android:textSize="26sp" />
+                    android:textSize="26sp"
+                android:textStyle="bold"/>
 
                 <TextView
                     android:layout_width="wrap_content"
@@ -129,7 +135,8 @@
                     android:layout_marginStart="8dp"
                     android:text="@string/countdown_label"
                     android:textColor="@color/nadi_text_secondary"
-                    android:textSize="13sp" />
+                    android:textSize="13sp"
+                android:textStyle="bold"/>
             </LinearLayout>
             <LinearLayout
                 android:id="@+id/rowTodayTimes"
@@ -137,6 +144,16 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="10dp"
                 android:orientation="horizontal" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:gravity="center"
+                android:text="@string/times_hint"
+                android:textColor="@color/nadi_text_secondary"
+                android:textSize="10.5sp"
+                android:textStyle="bold"/>
         </LinearLayout>        </FrameLayout>
 
         <TextView
@@ -146,7 +163,8 @@
             android:layout_marginTop="8dp"
             android:gravity="center"
             android:textColor="@color/nadi_text_secondary"
-            android:textSize="14sp" />
+            android:textSize="14sp"
+                android:textStyle="bold"/>
 
 
         <com.google.android.material.button.MaterialButton
@@ -164,7 +182,8 @@
             app:autoSizeTextType="uniform"
             app:autoSizeMinTextSize="11sp"
             app:autoSizeMaxTextSize="15sp"
-            app:cornerRadius="12dp" />
+            app:cornerRadius="12dp"
+                android:textStyle="bold"/>
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnAfterPrayer"
@@ -181,7 +200,8 @@
             app:autoSizeTextType="uniform"
             app:autoSizeMinTextSize="11sp"
             app:autoSizeMaxTextSize="15sp"
-            app:cornerRadius="12dp" />
+            app:cornerRadius="12dp"
+                android:textStyle="bold"/>
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -204,7 +224,8 @@
                 app:autoSizeTextType="uniform"
                 app:autoSizeMinTextSize="10sp"
                 app:autoSizeMaxTextSize="14sp"
-                app:cornerRadius="12dp" />
+                app:cornerRadius="12dp"
+                android:textStyle="bold"/>
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnEvening"
                 style="@style/Widget.MaterialComponents.Button"
@@ -221,7 +242,8 @@
                 app:autoSizeTextType="uniform"
                 app:autoSizeMinTextSize="10sp"
                 app:autoSizeMaxTextSize="14sp"
-                app:cornerRadius="12dp" />
+                app:cornerRadius="12dp"
+                android:textStyle="bold"/>
         </LinearLayout>
 
         <LinearLayout
@@ -245,7 +267,8 @@
                 app:autoSizeTextType="uniform"
                 app:autoSizeMinTextSize="10sp"
                 app:autoSizeMaxTextSize="13sp"
-                app:cornerRadius="12dp" />
+                app:cornerRadius="12dp"
+                android:textStyle="bold"/>
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnSleep"
                 style="@style/Widget.MaterialComponents.Button"
@@ -262,7 +285,8 @@
                 app:autoSizeTextType="uniform"
                 app:autoSizeMinTextSize="10sp"
                 app:autoSizeMaxTextSize="13sp"
-                app:cornerRadius="12dp" />
+                app:cornerRadius="12dp"
+                android:textStyle="bold"/>
         </LinearLayout>
 
         <com.google.android.material.button.MaterialButton
@@ -280,7 +304,8 @@
             app:autoSizeMaxTextSize="14sp"
             app:backgroundTint="@color/row_fill"
             app:cornerRadius="12dp"
-            app:elevation="0dp" />
+            app:elevation="0dp"
+                android:textStyle="bold"/>
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -304,7 +329,8 @@
                 app:autoSizeTextType="uniform"
                 app:backgroundTint="@color/row_fill"
                 app:cornerRadius="12dp"
-                app:elevation="0dp" />
+                app:elevation="0dp"
+                android:textStyle="bold"/>
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnProphetic"
@@ -322,7 +348,8 @@
                 app:autoSizeTextType="uniform"
                 app:backgroundTint="@color/row_fill"
                 app:cornerRadius="12dp"
-                app:elevation="0dp" />
+                app:elevation="0dp"
+                android:textStyle="bold"/>
         </LinearLayout>
 
         <LinearLayout
@@ -347,7 +374,8 @@
                 app:autoSizeTextType="uniform"
                 app:autoSizeMinTextSize="10sp"
                 app:autoSizeMaxTextSize="13sp"
-                app:cornerRadius="12dp" />
+                app:cornerRadius="12dp"
+                android:textStyle="bold"/>
         </LinearLayout>
 
 
@@ -365,7 +393,8 @@
             android:textSize="14sp"
             app:backgroundTint="@color/row_fill"
             app:cornerRadius="12dp"
-            app:elevation="0dp" />
+            app:elevation="0dp"
+                android:textStyle="bold"/>
 
         <TextView
             android:layout_width="match_parent"

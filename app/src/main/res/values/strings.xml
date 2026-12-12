@@ -345,4 +345,5 @@
     <string name="verse_card_ref">سورة %1$s · آية %2$s</string>
     <string name="verse_card_action">آية كصورة</string>
     <string name="countdown_label">متبقي على الصلاة القادمة</string>
+    <string name="times_hint">لعمل الأذان صامت اضغط على الهلال</string>
 </resources>
