@@ -41,7 +41,7 @@ class AboutRenderTest {
         view.draw(c)
         val dir = File("/tmp/render-test").apply { mkdirs() }
         File(dir, "$name.png").outputStream().use { bmp.compress(Bitmap.CompressFormat.PNG, 100, it) }
-        for (id in listOf(R.id.tvDedication, R.id.tvCredit, R.id.tvSignature, R.id.tvVersion)) {
+        for (id in listOf(R.id.tvDedication, R.id.tvCredit, R.id.tvVersion)) {
             val tv = view.findViewById<TextView>(id)
             println("VIEW $name ${ctx.resources.getResourceEntryName(id)} y=${tv.top}..${tv.bottom} text=${tv.text}")
         }
