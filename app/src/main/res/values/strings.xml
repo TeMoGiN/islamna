@@ -315,4 +315,6 @@
     <string name="widget_count_minute">باقي دقيقة</string>
     <string name="surah_mark_here">آخر قراءة</string>
     <string name="surah_list_count">%1$s سورة · %2$s آية</string>
+    <string name="verse_card_ref">سورة %1$s · آية %2$s</string>
+    <string name="verse_card_action">آية كصورة</string>
 </resources>

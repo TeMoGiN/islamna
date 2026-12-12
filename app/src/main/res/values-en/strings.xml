@@ -324,4 +324,6 @@
     <string name="widget_count_minute">a minute to go</string>
     <string name="surah_mark_here">last read</string>
     <string name="surah_list_count">%1$s surahs · %2$s ayahs</string>
+    <string name="verse_card_ref">Surah %1$s · ayah %2$s</string>
+    <string name="verse_card_action">Ayah as an image</string>
 </resources>
