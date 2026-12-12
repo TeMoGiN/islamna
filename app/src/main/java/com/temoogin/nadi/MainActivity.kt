@@ -104,6 +104,19 @@ class MainActivity : AppCompatActivity() {
         findViewById<MaterialButton>(R.id.btnProphetic).setOnClickListener {
             startActivity(Intent(this, AdhkarActivity::class.java).putExtra(AdhkarActivity.EXTRA_KIND, Adhkar.KIND_PROPHETIC))
         }
+        findViewById<android.view.View>(R.id.btnHomeWird).setOnClickListener {
+            startActivity(android.content.Intent(this, WirdActivity::class.java))
+        }
+        findViewById<android.view.View>(R.id.btnHomeQibla).setOnClickListener {
+            startActivity(android.content.Intent(this, QiblaActivity::class.java))
+        }
+        val wirdStatus = Wird.status(this)
+        findViewById<android.widget.TextView>(R.id.btnHomeWird).text =
+            if (wirdStatus.target > Wird.TARGET_OFF) getString(
+                R.string.wird_home,
+                TimeFormat.arabic(wirdStatus.read),
+                TimeFormat.arabic(wirdStatus.target)
+            ) else getString(R.string.wird_title)
         findViewById<MaterialButton>(R.id.btnQuran).setOnClickListener {
             // One reference only: the bookmark. Looking at another page, or opening
             // a surah from the index, must not move where this button takes him.

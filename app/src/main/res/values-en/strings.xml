@@ -335,4 +335,10 @@
     <string name="qibla_no_sensor">This phone has no compass sensor, so the number above is the bearing from north, which still finds the qibla.</string>
     <string name="qibla_note">The direction is worked out from the city you chose for the prayer times. Hold the phone flat; near metal or a magnet the compass drifts, so move it in a figure eight until the number settles.</string>
     <string name="more_qibla">Qibla</string>
+    <string name="wird_done_message">Your daily wird is complete</string>
+    <string name="wird_done_ok">Done</string>
+    <string name="wird_field_hint">Or type a number of pages</string>
+    <string name="wird_field_save">Save</string>
+    <string name="wird_field_bad">Type a number from 1 to 604</string>
+    <string name="wird_home">Wird · %1$s of %2$s</string>
 </resources>

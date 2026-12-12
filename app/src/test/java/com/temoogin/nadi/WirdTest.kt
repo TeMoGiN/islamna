@@ -63,6 +63,27 @@ class WirdTest {
     }
 
     @Test
+    fun theCompletionIsAnnouncedOnceOnThatDay() {
+        val c = ctx()
+        Wird.setTarget(c, 2)
+        assertTrue(Wird.announceOnce(c, "2026-12-12"))
+        assertFalse(Wird.announceOnce(c, "2026-12-12"))
+        // a new day says it again
+        assertTrue(Wird.announceOnce(c, "2026-12-13"))
+    }
+
+    @Test
+    fun anyNumberOfPagesCanBeTheTarget() {
+        val c = ctx()
+        Wird.setTarget(c, 7)
+        assertEquals(7, Wird.target(c))
+        for (p in 1..6) Wird.record(c, p, "2026-12-12")
+        assertFalse(Wird.status(c, "2026-12-12").doneToday)
+        Wird.record(c, 7, "2026-12-12")
+        assertTrue(Wird.status(c, "2026-12-12").doneToday)
+    }
+
+    @Test
     fun turningTheTargetOffStopsTheCounterShowingADoneWird() {
         val c = ctx()
         Wird.setTarget(c, 1)

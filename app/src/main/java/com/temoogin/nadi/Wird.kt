@@ -27,6 +27,7 @@ object Wird {
     private const val KEY_PAGES = "pages_today"
     private const val KEY_STREAK = "streak"
     private const val KEY_LAST_DONE = "last_done"
+    private const val KEY_DONE_SHOWN = "done_shown"
 
     data class Status(val target: Int, val read: Int, val streak: Int, val doneToday: Boolean)
 
@@ -78,6 +79,18 @@ object Wird {
             s.edit().putInt(KEY_STREAK, grown).putString(KEY_LAST_DONE, day).commit()
         }
         return status(context, day)
+    }
+
+    /**
+     * True the first time it is asked on the day the target was reached, false
+     * after that: the completion message shows once and does not come back until
+     * tomorrow's wird is finished.
+     */
+    fun announceOnce(context: Context, day: String = today()): Boolean {
+        val s = sp(context)
+        if (s.getString(KEY_DONE_SHOWN, "") == day) return false
+        s.edit().putString(KEY_DONE_SHOWN, day).commit()
+        return true
     }
 
     fun status(context: Context, day: String = today()): Status {

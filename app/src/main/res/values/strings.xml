@@ -313,6 +313,12 @@
     <string name="qibla_no_sensor">الموبايل ده مفيهوش حساس بوصلة، فالرقم فوق هو الاتجاه من الشمال وبرضه تقدر تعرف بيه القبلة.</string>
     <string name="qibla_note">الاتجاه محسوب من إحداثيات المدينة اللي مختارها لأوقات الصلاة. الموبايل لازم يكون مفرود أفقي، ولو حواليه حديد أو مغناطيس البوصلة بتغلط — حرّكه بشكل ٨ لما الرقم يبان مش ثابت.</string>
     <string name="more_qibla">القبلة</string>
+    <string name="wird_done_message">تم تحقيق الورد اليومي</string>
+    <string name="wird_done_ok">تمام</string>
+    <string name="wird_field_hint">أو اكتب عدد الصفحات</string>
+    <string name="wird_field_save">حفظ</string>
+    <string name="wird_field_bad">اكتب رقم من ١ إلى ٦٠٤</string>
+    <string name="wird_home">وردي · %1$s من %2$s</string>
     <string name="mark_add">علامة</string>
     <string name="mark_added">مُعلَّمة</string>
     <string name="mark_remove">حذف</string>

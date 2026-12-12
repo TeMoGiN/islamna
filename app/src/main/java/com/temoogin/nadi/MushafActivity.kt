@@ -389,8 +389,10 @@ class MushafActivity : AppCompatActivity() {
         // Where he is is where he is: the position is written for every page he
         // lands on, so the resume chip and the marks list always read live state.
         prefs.setLastPage(page.number)
-        // The daily wird counts the page the first time he opens it today.
-        Wird.record(this, page.number)
+        // The daily wird counts the page the first time he opens it today, and
+        // says so the moment the target is met — once, on that day.
+        val wird = Wird.record(this, page.number)
+        if (wird.doneToday && Wird.announceOnce(this)) showWirdDone()
         updateMarkChips(page)
 
         tvHeaderJuz.text = getString(R.string.mushaf_juz, TimeFormat.arabic(page.juz))
@@ -511,6 +513,15 @@ class MushafActivity : AppCompatActivity() {
         )
 
         tvBody.text = spanned
+    }
+
+    /** «تم تحقيق الورد اليومي»: said once, on the page that completes the wird. */
+    private fun showWirdDone() {
+        android.app.AlertDialog.Builder(this)
+            .setTitle(R.string.wird_title)
+            .setMessage(R.string.wird_done_message)
+            .setPositiveButton(R.string.wird_done_ok, null)
+            .show()
     }
 
     /** The verse under a tap in the page text, or null outside any verse. */

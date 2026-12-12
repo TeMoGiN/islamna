@@ -31,6 +31,25 @@ class WirdActivity : AppCompatActivity() {
                 refresh()
             }
         }
+        // Any number of pages he wants, not only the quick choices.
+        val field = findViewById<android.widget.EditText>(R.id.etWirdTarget)
+        val save = findViewById<View>(R.id.btnWirdSave)
+        val applyField = {
+            val pages = field.text.toString().trim().toIntOrNull()
+            if (pages == null || pages < 1 || pages > 604) {
+                android.widget.Toast.makeText(
+                    this, getString(R.string.wird_field_bad), android.widget.Toast.LENGTH_SHORT
+                ).show()
+            } else {
+                Wird.setTarget(this, pages)
+                field.text?.clear()
+                field.clearFocus()
+                refresh()
+            }
+        }
+        save.setOnClickListener { applyField() }
+        field.setOnEditorActionListener { _, _, _ -> applyField(); true }
+
         findViewById<View>(R.id.btnWirdRead).setOnClickListener {
             startActivity(Intent(this, MushafActivity::class.java))
             finish()
@@ -71,6 +90,8 @@ class WirdActivity : AppCompatActivity() {
         val streak = findViewById<TextView>(R.id.tvWirdStreak)
         val bar = findViewById<ProgressBar>(R.id.prWird)
 
+        findViewById<android.widget.EditText>(R.id.etWirdTarget).hint =
+            getString(R.string.wird_field_hint)
         if (status.target == Wird.TARGET_OFF) {
             count.text = getString(R.string.wird_off)
             bar.max = 1
