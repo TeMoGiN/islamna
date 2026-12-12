@@ -7,6 +7,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.ScrollView
 import android.widget.TextView
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -157,7 +158,7 @@ class HomeOrderRenderTest {
      * The screen as he sees it: the whole view at his own metrics, menu button
      * included, day and night. The header must not run under that button.
      */
-    private fun renderScreen(name: String, night: Boolean) {
+    private fun renderScreen(name: String, night: Boolean, bannerPercent: Int? = null) {
         val app = RuntimeEnvironment.getApplication()
         Prefs(app).setDark(night)
         val ctx = android.view.ContextThemeWrapper(
@@ -197,6 +198,12 @@ class HomeOrderRenderTest {
         view.findViewById<TextView>(R.id.tvNextTime).setTextColor(dim)
         TodayLine.recolor(view.findViewById(R.id.rowTodayTimes), ink, dim, accent, "isha")
         view.findViewById<TextView>(R.id.tvTimesHint).setTextColor(dim)
+        // While a download runs the banner shows the percentage on the same screen.
+        val banner = view.findViewById<TextView>(R.id.updateBanner)
+        if (bannerPercent != null) {
+            banner.text = ctx.getString(R.string.update_dl_inline, TimeFormat.arabic(bannerPercent))
+            banner.visibility = View.VISIBLE
+        }
         val countdown = view.findViewById<TextView>(R.id.tvCountdown)
         CountdownLine.prepare(countdown)
         countdown.setTextColor(accent)
@@ -234,6 +241,27 @@ class HomeOrderRenderTest {
         }
         println("MENU circle=[$cLeft,$cTop,$cRight,$cBottom] verseLines=${layout?.lineCount} overlap=$worst")
         assertTrue("the verse runs under the menu circle by $worst px", worst <= 0f)
+
+        // The banner is one row at the top of the scroll content: it must sit above the
+        // verse, and every other part of the screen must still be there and laid out.
+        if (bannerPercent != null) {
+            val card = view.findViewById<android.view.View>(R.id.cardSky)
+            val chips = view.findViewById<android.widget.LinearLayout>(R.id.rowTodayTimes)
+            val hijri = view.findViewById<TextView>(R.id.tvHijri)
+            var filled = 0
+            for (i in 0 until chips.childCount) {
+                val nameView = (chips.getChildAt(i) as android.widget.LinearLayout).getChildAt(0) as TextView
+                if (nameView.text.isNotEmpty()) filled++
+            }
+            println("DOWNLOAD banner=${banner.height}px bottom=${banner.bottom} verseTop=${ayah.top} " +
+                "cardH=${card.height} cardVisible=${card.visibility == View.VISIBLE} " +
+                "prayerChips=$filled hijri=${hijri.text} hijriH=${hijri.height}")
+            assertTrue("the banner did not lay out", banner.height > 0)
+            assertTrue("the banner runs into the verse", banner.bottom <= ayah.top)
+            assertTrue("the card disappeared while the banner shows", card.height > 0)
+            assertEquals("the five prayer columns are not on screen", 5, filled)
+            assertTrue("the Hijri line is empty", hijri.text.isNotEmpty())
+        }
         save("screen-$name", view, w, h)
     }
 
@@ -242,4 +270,8 @@ class HomeOrderRenderTest {
 
     @Test
     fun screenNight() = renderScreen("night", true)
+
+    /** The same screen while the update file is downloading: banner on top, nothing missing. */
+    @Test
+    fun screenDayDownloading() = renderScreen("day-download", false, 42)
 }
