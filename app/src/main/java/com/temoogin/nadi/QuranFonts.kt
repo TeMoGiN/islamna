@@ -19,6 +19,10 @@ object QuranFonts {
     const val NOTO = "noto"
     const val NEW = "new"
 
+    /** The face the IndoPak text is drawn in. Not offered in the face picker: it
+     *  belongs to that script, and the Uthmani faces do not carry its marks. */
+    const val INDOPAK_FACE = "indopak-face"
+
     val all = listOf(AMIRI, SCHEHERAZADE, NOTO, NEW)
 
     fun label(id: String): String = when (id) {
@@ -29,11 +33,21 @@ object QuranFonts {
     }
 
     fun res(id: String): Int = when (id) {
+        INDOPAK_FACE -> R.font.digitalkhatt_indopak
         SCHEHERAZADE -> R.font.scheherazade_new
         NOTO -> R.font.noto_naskh_arabic
         NEW -> R.font.quran_face_new
         else -> R.font.amiri_quran
     }
+
+    /**
+     * The face a given script must be drawn in. The IndoPak text carries marks
+     * the Uthmani faces do not have (U+0615, U+06D9, U+06DA and others), so its
+     * own face is not a preference — without it those marks would be boxes.
+     */
+    fun faceFor(context: Context, script: String, chosen: String): Typeface? =
+        if (script == QuranScripts.INDOPAK) typeface(context, INDOPAK_FACE)
+        else typeface(context, chosen)
 
     fun typeface(context: Context, id: String): Typeface? =
         runCatching { ResourcesCompat.getFont(context, res(id)) }.getOrNull()

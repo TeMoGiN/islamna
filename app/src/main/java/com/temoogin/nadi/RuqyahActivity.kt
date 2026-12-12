@@ -19,7 +19,7 @@ class RuqyahActivity : AppCompatActivity() {
         val column = findViewById<LinearLayout>(R.id.columnRuqyah)
         styleBand()
         prefs = Prefs(this)
-        val quranFont = QuranFonts.typeface(this, prefs.quranFont())
+        val quranFont = QuranFonts.faceFor(this, prefs.quranScript(), prefs.quranFont())
         val step = prefs.fontStep()
         val bodySize = (18f + step * 2f).coerceIn(14f, 34f)
         val captionSize = (12f + step).coerceIn(10f, 20f)

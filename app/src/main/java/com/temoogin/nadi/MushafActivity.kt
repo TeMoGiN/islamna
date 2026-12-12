@@ -89,7 +89,7 @@ class MushafActivity : AppCompatActivity() {
         }
 
         try {
-            QuranFonts.typeface(this, prefs.quranFont())?.let { tvBody.typeface = it }
+            QuranFonts.faceFor(this, prefs.quranScript(), prefs.quranFont())?.let { tvBody.typeface = it }
         } catch (t: Throwable) {
             // fall back to the system font rather than failing the screen
         }

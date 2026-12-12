@@ -222,6 +222,13 @@ class Prefs(context: Context) {
         sp.edit().putInt(KEY_STEP, step.coerceIn(-4, 10)).commit()
     }
 
+    /** Which writing style the Quran is read in. Uthmani until he picks another. */
+    fun quranScript(): String = QuranScripts.of(sp.getString(KEY_QURAN_SCRIPT, null))
+
+    fun setQuranScript(id: String) {
+        sp.edit().putString(KEY_QURAN_SCRIPT, QuranScripts.of(id)).commit()
+    }
+
     /** Which adhan recording plays. The bundled one until he picks another. */
     fun adhanSound(): String = sp.getString(KEY_ADHAN_SOUND, AdhanSounds.BUNDLED)
         ?: AdhanSounds.BUNDLED
@@ -266,6 +273,7 @@ class Prefs(context: Context) {
         private const val KEY_STEP = "reading_step"
         private const val KEY_UPDATE_CHECK = "update_checked_at"
         private const val KEY_ADHAN_SOUND = "adhan_sound"
+        private const val KEY_QURAN_SCRIPT = "quran_script"
         private const val KEY_CITY = "city"
         private const val KEY_CITY_SET = "city_set"
         private const val KEY_METHOD = "method"

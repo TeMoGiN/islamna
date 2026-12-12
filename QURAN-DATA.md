@@ -28,18 +28,41 @@ code. It is bundled under the Tanzil terms above, with the source indicated.
 ## Second writing style: IndoPak
 
 `app/src/main/assets/quran-indopak/NNN.json` is the same book in the IndoPak
-script, one file per surah, ayah by ayah.
+script, one file per surah, ayah by ayah, in the same shape as the Uthmani
+files.
 
-- Source: the Quran.com API v4, `quran/verses/indopak` endpoint
-  (https://api.quran.com/api/v4/quran/verses/indopak?chapter_number=NNN),
-  downloaded on 2026-12-12. The same corpus is published by the Quranic
-  Universal Library (qul.tarteel.ai), whose download page requires an account;
-  the API is the route used here.
-- **Licence: not confirmed at the source.** The QUL resource pages for the
-  IndoPak scripts show the licence field as "Not yet confirmed". This script is
-  bundled **at the author's instruction**, on his repository and his
-  responsibility. This paragraph exists so nobody later thinks the licence was
-  checked and cleared.
+- Source: `risan/quran-json`, the DigitalKhatt IndoPak text,
+  https://github.com/risan/quran-json/blob/main/data/digitalkhatt/quran.json,
+  downloaded on 2026-12-12.
+- Licence: **CC BY-SA 4.0** for that repository as stated in its licence file;
+  its licence table lists the DigitalKhatt IndoPak entry as MIT, and its manifest
+  marks the script as granted. Recorded here as stated at the source.
+- Face: the text is drawn in `digitalkhatt_indopak.otf` from
+  https://github.com/DigitalKhatt/indopakfont (release `pre-universal-2026-11-28`,
+  SIL OFL 1.1, `licences/OFL-DigitalKhattIndoPak.txt`). That face carries the
+  marks this text uses — U+0615, U+06D9, U+06DA, U+0657, U+08D6, U+08DE, U+08E2
+  and the rest — which the Uthmani faces do not, so the script and the face go
+  together.
 - Verified after download: **114 surahs, 6,236 ayahs**, and the per-surah ayah
-  counts match the Uthmani text exactly, so the ayah index — and with it the
-  bookmark, the page position and the reading size — is the same in both.
+  counts match the Uthmani text exactly.
+
+### Surah 1 is numbered differently, and is mapped explicitly
+
+That source numbers Al-Fatiha differently from the Tanzil text:
+
+- its Fatiha has **no basmala** as an ayah; the basmala is written before the
+  surah and left unnumbered;
+- its ayahs 1–5 are our ayahs 2–6;
+- its ayahs 6 and 7 — «صراط الذين أنعمت عليهم» and «غير المغضوب عليهم ولا
+  الضالين» — are one ayah in ours, our 1:7.
+
+The files are therefore written already mapped, so the app's ayah index is the
+same in both scripts and a bookmark on 1:1 stays on 1:1:
+
+| our ayah | IndoPak source |
+|---|---|
+| 1:1 | the basmala, taken verbatim from 27:30 of the same source |
+| 1:2 – 1:6 | its verses 1 – 5 |
+| 1:7 | its verses 6 and 7, joined |
+
+The other 113 surahs are identical in numbering.

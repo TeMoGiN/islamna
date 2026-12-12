@@ -187,6 +187,22 @@ object SettingsDialogs {
         dialog.show()
     }
 
+    /** The writing style: one list, the chosen one marked. */
+    fun script(activity: AppCompatActivity, prefs: Prefs, onChanged: () -> Unit) {
+        val ids = QuranScripts.all
+        val labels = ids.map { QuranScripts.label(activity, it) }.toTypedArray()
+        val current = ids.indexOf(prefs.quranScript()).let { if (it < 0) 0 else it }
+        AlertDialog.Builder(activity)
+            .setTitle(R.string.set_script)
+            .setSingleChoiceItems(labels, current) { dialog, which ->
+                prefs.setQuranScript(ids[which])
+                dialog.dismiss()
+                onChanged()
+            }
+            .setNegativeButton(R.string.cancel, null)
+            .show()
+    }
+
     fun reminder(activity: AppCompatActivity, prefs: Prefs, onChanged: () -> Unit) {
         val minutes = intArrayOf(0, 5, 10, 15, 20)
         val options = arrayOf(

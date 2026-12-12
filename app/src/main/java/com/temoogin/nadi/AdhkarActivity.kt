@@ -25,7 +25,7 @@ class AdhkarActivity : AppCompatActivity() {
 
         // The face he chose in «خط المصحف», so the adhkar read in the same face as
         // the page. Amiri until he picks another; QuranFonts owns that default.
-        quranFont = QuranFonts.typeface(this, Prefs(this).quranFont())
+        quranFont = QuranFonts.faceFor(this, Prefs(this).quranScript(), Prefs(this).quranFont())
         list = findViewById(R.id.listAdhkar)
         tvProgress = findViewById(R.id.tvProgress)
         tvDone = findViewById(R.id.tvDone)

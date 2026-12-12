@@ -194,6 +194,9 @@
     <string name="set_battery_body">أندرويد بيوقف تطبيقات كتير وهي نايمة، وساعات بيأخر الأذان دقيقتين أو أكتر. لو وافقت على الاستثناء ده، النظام مش هيأخّر المنبّه. وفي تليفونات زي OPPO وXiaomi فيه كمان مفتاح تاني اسمه «السماح بالنشاط في الخلفية» أو «التشغيل التلقائي» في إعدادات التطبيق نفسه.</string>
     <string name="set_battery_open">افتح الإعدادات</string>
     <string name="set_battery_ok">التطبيق مستثنى من توفير الطاقة.</string>
+    <string name="set_script">رسم المصحف</string>
+    <string name="script_uthmani">عثماني</string>
+    <string name="script_indopak">إندوباك</string>
     <string name="adhan_sounds_title">صوت الأذان</string>
     <string name="adhan_sounds_note">اختار الأذان اللي بيتشغّل وقت الصلاة. اللي مش منزّل بيتنزّل مرة واحدة ويفضل على الجهاز.</string>
     <string name="adhan_bundled_name">الأذان المرفق</string>

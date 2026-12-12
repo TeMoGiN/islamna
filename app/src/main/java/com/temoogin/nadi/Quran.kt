@@ -60,17 +60,26 @@ object Quran {
     fun hasBasmalah(surah: Int): Boolean = basmalahFlag[surah] ?: false
 
     /** One surah's ayahs, parsed alone. Returns null and sets [lastError] on failure. */
-    fun ayahs(context: Context, surah: Int): List<String>? = try {
-        val name = String.format(java.util.Locale.US, "quran/%03d.json", surah)
-        val text = context.assets.open(name).bufferedReader().use { it.readText() }
-        val array = JSONArray(text)
-        val out = ArrayList<String>(array.length())
-        for (i in 0 until array.length()) out.add(array.getString(i))
-        lastError = null
-        out
-    } catch (t: Throwable) {
-        lastError = t.javaClass.simpleName + ": " + (t.message ?: "")
-        null
+    fun ayahs(context: Context, surah: Int): List<String>? {
+        val chosen = QuranScripts.of(Prefs(context).quranScript())
+        // The chosen script first, then the Uthmani text: a script that is
+        // missing from the build can never leave a page blank.
+        for (script in listOf(chosen, QuranScripts.UTHMANI).distinct()) {
+            try {
+                val name = String.format(
+                    java.util.Locale.US, "%s/%03d.json", QuranScripts.dir(script), surah
+                )
+                val text = context.assets.open(name).bufferedReader().use { it.readText() }
+                val array = JSONArray(text)
+                val out = ArrayList<String>(array.length())
+                for (i in 0 until array.length()) out.add(array.getString(i))
+                lastError = null
+                return out
+            } catch (t: Throwable) {
+                lastError = t.javaClass.simpleName + ": " + (t.message ?: "")
+            }
+        }
+        return null
     }
 
     var lastError: String? = null

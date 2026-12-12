@@ -207,6 +207,9 @@
     <string name="set_battery_body">Android holds back background apps, and that can push the adhan two minutes late or more. Exempting the app stops the system delaying its alarm. On phones like OPPO and Xiaomi there is a second switch in the app\'s own settings — allow background activity, or auto-start.</string>
     <string name="set_battery_open">Open settings</string>
     <string name="set_battery_ok">The app is exempt from battery optimisation.</string>
+    <string name="set_script">Quran script</string>
+    <string name="script_uthmani">Uthmani</string>
+    <string name="script_indopak">IndoPak</string>
     <string name="adhan_sounds_title">The adhan sound</string>
     <string name="adhan_sounds_note">Choose what plays at prayer time. A recording you have not downloaded is fetched once and kept on the device.</string>
     <string name="adhan_bundled_name">The bundled adhan</string>

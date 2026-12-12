@@ -93,6 +93,9 @@ class SettingsActivity : AppCompatActivity() {
                     .show()
             }
         }
+        row(getString(R.string.set_script), QuranScripts.label(this, prefs.quranScript())) {
+            SettingsDialogs.script(this, prefs) { recreate() }
+        }
         row(getString(R.string.adhan_sounds_title), adhanSoundLabel()) {
             startActivity(android.content.Intent(this, AdhanSoundActivity::class.java))
         }
