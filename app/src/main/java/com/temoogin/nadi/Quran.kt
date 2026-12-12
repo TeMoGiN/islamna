@@ -57,7 +57,15 @@ object Quran {
     private val basmalahFlag = HashMap<Int, Boolean>()
 
     /** True when this surah opens with a basmalah that is not itself an ayah. */
-    fun hasBasmalah(surah: Int): Boolean = basmalahFlag[surah] ?: false
+    /**
+     * Whether this surah carries a basmala above its first ayah. The flag is read from
+     * the index, so the index is loaded here if nothing has loaded it yet: opening the
+     * mushaf on a cold start used to hide the basmala until the surah list was opened.
+     */
+    fun hasBasmalah(context: android.content.Context, surah: Int): Boolean {
+        if (basmalahFlag.isEmpty()) index(context)
+        return basmalahFlag[surah] ?: false
+    }
 
     /** One surah's ayahs, parsed alone. Returns null and sets [lastError] on failure. */
     fun ayahs(context: Context, surah: Int): List<String>? {

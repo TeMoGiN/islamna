@@ -261,7 +261,8 @@ class MainActivity : AppCompatActivity() {
             // Umm al-Qura and Qatar fix isha by an interval after maghrib (90 minutes)
             // instead of by a twilight angle, so honour that when the method says so.
             if (method.ishaAngle <= 0.0) {
-                raw.copy(isha = PrayerMath.fixHour(raw.maghrib + 1.5))
+                // 90 minutes after maghrib, and his own minute adjustment still applies.
+                raw.copy(isha = PrayerMath.fixHour(raw.maghrib + 1.5 + prefs.adjust("isha") / 60.0))
             } else {
                 raw
             }

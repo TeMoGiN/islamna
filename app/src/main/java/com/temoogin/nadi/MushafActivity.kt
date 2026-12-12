@@ -394,7 +394,7 @@ class MushafActivity : AppCompatActivity() {
             tvSurahBand.text = page.surahNames.first()
             tvHeaderSurah.visibility = android.view.View.GONE
             boxBasmalah.visibility =
-                if (Quran.hasBasmalah(page.firstSurah)) android.view.View.VISIBLE else android.view.View.GONE
+                if (Quran.hasBasmalah(this, page.firstSurah)) android.view.View.VISIBLE else android.view.View.GONE
         } else {
             boxSurahBand.visibility = android.view.View.GONE
             boxBasmalah.visibility = android.view.View.GONE

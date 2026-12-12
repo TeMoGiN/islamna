@@ -148,7 +148,11 @@ object PrayerAlarm {
             // a twilight angle. The home screen already honours that; the alarm has
             // to fire on the same time the screen shows.
             val ishaHours =
-                if (method.ishaAngle <= 0.0) PrayerMath.fixHour(times.maghrib + 1.5) else times.isha
+                if (method.ishaAngle <= 0.0) {
+                    PrayerMath.fixHour(times.maghrib + 1.5 + prefs.adjust("isha") / 60.0)
+                } else {
+                    times.isha
+                }
             val prayers = listOf(
                 Triple(0, context.getString(R.string.fajr), times.fajr),
                 Triple(1, context.getString(R.string.dhuhr), times.dhuhr),

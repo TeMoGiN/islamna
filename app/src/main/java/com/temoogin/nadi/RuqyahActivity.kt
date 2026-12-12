@@ -126,7 +126,7 @@ class RuqyahActivity : AppCompatActivity() {
             } else {
                 // A surah that opens with a basmalah gets it on its own centred
                 // line here too, exactly as in the adhkar and the reader.
-                val lead = if (passage.from == 1 && Quran.hasBasmalah(passage.surah)) {
+                val lead = if (passage.from == 1 && Quran.hasBasmalah(this, passage.surah)) {
                     Basmalah.TEXT + "\n"
                 } else {
                     ""
