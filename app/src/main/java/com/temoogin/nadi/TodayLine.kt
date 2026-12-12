@@ -47,18 +47,25 @@ object TodayLine {
 
             val name = TextView(context)
             name.text = context.getString(p.nameRes)
-            name.textSize = 12.5f
+            name.textSize = 14f
             name.gravity = Gravity.CENTER
             name.setTextColor(if (isNext) accent else quiet)
+            androidx.core.widget.TextViewCompat.setAutoSizeTextTypeUniformWithConfiguration(
+                name, 9, 15, 1, android.util.TypedValue.COMPLEX_UNIT_SP)
+            name.maxLines = 1
             col.addView(name, LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT))
 
             val time = TextView(context)
             time.text = TimeFormat.clock(p.hours, hour24)
             time.textSize = 14f
+            time.setTypeface(time.typeface, android.graphics.Typeface.BOLD)
             time.gravity = Gravity.CENTER
             time.setTextColor(if (isNext) accent else android.graphics.Color.parseColor("#2E3B33"))
             if (isNext) time.setTypeface(time.typeface, android.graphics.Typeface.BOLD)
+            androidx.core.widget.TextViewCompat.setAutoSizeTextTypeUniformWithConfiguration(
+                time, 9, 15, 1, android.util.TypedValue.COMPLEX_UNIT_SP)
+            time.maxLines = 1
             col.addView(time, LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT))
 
