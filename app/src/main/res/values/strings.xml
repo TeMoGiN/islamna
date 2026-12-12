@@ -193,6 +193,11 @@
     <string name="fonts_label_new">خط new</string>
 <string name="fonts_selected">مختار</string>
     <string name="fonts_close">تمام</string>
+    <string name="update_channel_title">تنزيل التحديث</string>
+    <string name="update_ready_title">التحديث نزل</string>
+    <string name="update_ready">النسخة %1$s نزلت — اضغط عشان تثبّتها.</string>
+    <string name="update_started">بنزّل النسخة %1$s في الخلفية، وهقولك لما تخلص. تقدر تخرج من الصفحة عادي.</string>
+    <string name="update_installing">النسخة %1$s نزلت وبتتثبّت.</string>
 <string name="update_title">التحقق من وجود تحديث</string>
     <string name="update_no_address">لسه مفيش عنوان للنشر، فمش ممكن التحقق من التحديث دلوقتي.</string>
     <string name="update_checking">بيدور على آخر نسخة…</string>

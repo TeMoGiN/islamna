@@ -102,7 +102,7 @@ class AdhkarActivity : AppCompatActivity() {
             // same face as the mushaf. Counters and numerals stay in the
             // interface font, where digits read more clearly.
             quranFont?.let { text.typeface = it }
-            text.textSize = 17f + prefs.fontStep() * 2f
+            text.textSize = (17f + prefs.fontStep() * 2f).coerceIn(13f, 34f)
             text.setLineSpacing(0f, 1.55f)
             text.setTextColor(getColor(R.color.tezhip_ink))
             card.addView(text)

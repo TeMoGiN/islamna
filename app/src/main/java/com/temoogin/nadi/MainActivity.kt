@@ -321,7 +321,11 @@ class MainActivity : AppCompatActivity() {
             val passed = at <= now
             val isNext = s.isPrayer && !nextIsTomorrow && s.key == nextKey
 
-            val rowSp = 17f + prefs.fontStep() * 2f
+            // The prayer row is one fixed line: the name, the adhan marker and the
+            // time share the width, so the list stops at 22sp. Above that the time
+            // is pushed off the edge, and a cut-off prayer time is worse than a
+            // smaller one.
+            val rowSp = (17f + prefs.fontStep() * 2f).coerceIn(13f, 22f)
 
             val nameView = TextView(this)
             val fallback = t.usedNightRule && (s.key == "fajr" || s.key == "isha")
@@ -363,7 +367,7 @@ class MainActivity : AppCompatActivity() {
                 mark.setPadding(dp(8), dp(8), dp(8), dp(8))
                 mark.minimumHeight = dp(44)
 
-                val side = dp(19 + prefs.fontStep() * 2)
+                val side = dp((19 + prefs.fontStep() * 2).coerceIn(15, 27))
                 val icon = AdhanMark(this)
                 icon.on = on
                 icon.accentColor = getColor(R.color.nadi_accent)
@@ -372,7 +376,7 @@ class MainActivity : AppCompatActivity() {
 
                 val word = TextView(this)
                 word.text = getString(if (on) R.string.alarm_on else R.string.alarm_off)
-                word.textSize = 11f + prefs.fontStep()
+                word.textSize = (11f + prefs.fontStep()).coerceIn(9f, 16f)
                 word.setTextColor(
                     getColor(if (on) R.color.nadi_accent else R.color.nadi_text_secondary)
                 )
@@ -427,7 +431,7 @@ class MainActivity : AppCompatActivity() {
 
             val nameView = TextView(this)
             nameView.text = getString(R.string.tomorrow) + "  ·  " + tomorrowSlot.name
-            nameView.textSize = 17f + prefs.fontStep() * 2f
+            nameView.textSize = (17f + prefs.fontStep() * 2f).coerceIn(13f, 22f)
             nameView.setTypeface(nameView.typeface, android.graphics.Typeface.BOLD)
             nameView.setTextColor(getColor(R.color.nadi_accent))
             // The name keeps only the width its text needs, so the switch can sit right
@@ -446,7 +450,7 @@ class MainActivity : AppCompatActivity() {
 
             val timeView = TextView(this)
             timeView.text = TimeFormat.clock(tomorrowSlot.hours, prefs.hour24())
-            timeView.textSize = 17f + prefs.fontStep() * 2f
+            timeView.textSize = (17f + prefs.fontStep() * 2f).coerceIn(13f, 22f)
             timeView.setTextColor(getColor(R.color.nadi_accent))
             timeView.setTypeface(timeView.typeface, android.graphics.Typeface.BOLD)
             row.addView(timeView)

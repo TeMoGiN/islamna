@@ -21,8 +21,8 @@ class RuqyahActivity : AppCompatActivity() {
         styleBand()
         prefs = Prefs(this)
         val step = prefs.fontStep()
-        val bodySize = 18f + step * 2f
-        val captionSize = 12f + step
+        val bodySize = (18f + step * 2f).coerceIn(14f, 34f)
+        val captionSize = (12f + step).coerceIn(10f, 20f)
 
         fun caption(text: String) {
             val tv = TextView(this)

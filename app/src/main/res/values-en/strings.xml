@@ -206,6 +206,11 @@
     <string name="fonts_label_new">Font new</string>
 <string name="fonts_selected">In use</string>
     <string name="fonts_close">Done</string>
+    <string name="update_channel_title">Update download</string>
+    <string name="update_ready_title">The update is ready</string>
+    <string name="update_ready">Version %1$s has downloaded. Tap to install it.</string>
+    <string name="update_started">Downloading version %1$s in the background. You can leave this screen; I will tell you when it is done.</string>
+    <string name="update_installing">Version %1$s has downloaded and is installing.</string>
 <string name="update_title">Check for updates</string>
     <string name="update_no_address">There is no release address yet, so the check cannot run.</string>
     <string name="update_checking">Looking for the latest version…</string>

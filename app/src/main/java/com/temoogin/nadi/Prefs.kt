@@ -157,10 +157,10 @@ class Prefs(context: Context) {
 
     // ---- reading size, shared by the adhkar and the Quran ----
 
-    fun fontStep(): Int = sp.getInt("font_step", 0).coerceIn(-3, 3)
+    fun fontStep(): Int = step()
 
     fun setFontStep(value: Int) {
-        sp.edit().putInt("font_step", value.coerceIn(-3, 3)).commit()
+        setStep(value)
     }
 
     // ---- Quran: where the reader stopped ----
@@ -196,10 +196,30 @@ class Prefs(context: Context) {
      * rest of the app: he asked for more steps and a bigger top end, so the page
      * goes from a small text up to a size that fills the screen.
      */
-    fun quranStep(): Int = sp.getInt(KEY_QURAN_STEP, 0).coerceIn(-4, 10)
+    fun quranStep(): Int = step()
 
     fun setQuranStep(step: Int) {
-        sp.edit().putInt(KEY_QURAN_STEP, step.coerceIn(-4, 10)).commit()
+        setStep(step)
+    }
+
+    /**
+     * One reading size for the whole app. The Quran page, the adhkar, the ruqyah
+     * screen and the home list all read it, so a step taken on any screen is the
+     * same step everywhere. Fifteen steps, −4 to +10.
+     *
+     * Before it was one setting there were two ranges; the larger of the two is
+     * carried over the first time, so nothing he had chosen is lost.
+     */
+    private fun step(): Int {
+        if (!sp.contains(KEY_STEP)) {
+            val old = maxOf(sp.getInt("font_step", 0), sp.getInt(KEY_QURAN_STEP, 0))
+            sp.edit().putInt(KEY_STEP, old).apply()
+        }
+        return sp.getInt(KEY_STEP, 0).coerceIn(-4, 10)
+    }
+
+    private fun setStep(step: Int) {
+        sp.edit().putInt(KEY_STEP, step.coerceIn(-4, 10)).commit()
     }
 
     /** Which Quran face the reading text is drawn in. Amiri until he picks another. */
@@ -218,6 +238,7 @@ class Prefs(context: Context) {
 
         private const val KEY_QURAN_FONT = "quran_font"
         private const val KEY_QURAN_STEP = "quran_step"
+        private const val KEY_STEP = "reading_step"
         private const val KEY_CITY = "city"
         private const val KEY_CITY_SET = "city_set"
         private const val KEY_METHOD = "method"
