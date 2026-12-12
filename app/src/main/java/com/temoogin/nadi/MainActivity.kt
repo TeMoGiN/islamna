@@ -50,6 +50,7 @@ class MainActivity : AppCompatActivity() {
 
         tvNextName = findViewById(R.id.tvNextName)
         tvCountdown = findViewById(R.id.tvCountdown)
+        CountdownLine.prepare(tvCountdown)
         tvNextTime = findViewById(R.id.tvNextTime)
         listTimes = findViewById(R.id.listTimes)
 
@@ -508,11 +509,12 @@ class MainActivity : AppCompatActivity() {
         val h = left / 3600
         val m = (left % 3600) / 60
         val s = left % 60
-        tvCountdown.text = if (left <= 0) {
+        val countdownText = if (left <= 0) {
             getString(R.string.now)
         } else {
             String.format(Locale.US, getString(R.string.countdown_format), h, m, s)
         }
+        tvCountdown.text = CountdownLine.build(this, countdownText)
         paintSky(now, tz)
     }
 

@@ -80,7 +80,7 @@ class SkyCard @JvmOverloads constructor(
         // The arc itself, a hairline that reads as the sun's path. It is drawn in a
         // band at the top of the card rather than across the whole height, so a
         // short card cannot put the arc, the sun or the moon on the prayer name.
-        val band = minOf(h, 78f * resources.displayMetrics.density)
+        val band = minOf(h, 58f * resources.displayMetrics.density)
         arc.reset()
         arc.moveTo(Sky.ARC_X0 * w, Sky.ARC_Y * band)
         arc.quadTo(0.5f * w, Sky.ARC_APEX_Y * band, Sky.ARC_X1 * w, Sky.ARC_Y * band)

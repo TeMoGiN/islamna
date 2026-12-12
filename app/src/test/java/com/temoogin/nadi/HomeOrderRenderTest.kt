@@ -73,7 +73,10 @@ class HomeOrderRenderTest {
         view.findViewById<TextView>(R.id.tvNextLabel).setTextColor(dim)
         view.findViewById<TextView>(R.id.tvNextName).setTextColor(ink)
         view.findViewById<TextView>(R.id.tvNextTime).setTextColor(dim)
-        view.findViewById<TextView>(R.id.tvCountdown).setTextColor(accent)
+        val countdownView = view.findViewById<TextView>(R.id.tvCountdown)
+        CountdownLine.prepare(countdownView)
+        countdownView.setTextColor(accent)
+        countdownView.text = CountdownLine.build(ctx, "١ ساعة ١٠ دقيقة")
 
         // The prayer-time digits must be the same size as the prayer names, and the
         // countdown label must actually be laid out with room, not pushed off the edge.
@@ -87,17 +90,9 @@ class HomeOrderRenderTest {
             org.junit.Assert.assertEquals(
                 "time is not the same size as the name in column $i", nameView.textSize, timeView.textSize, 0.01f)
         }
-        val card = view.findViewById<android.view.View>(R.id.cardSky)
-        println("CARD h=${card.height}px screen=${view.height}px ratio=${card.height.toFloat() / view.height}")
-        org.junit.Assert.assertTrue(
-            "the card takes more than half the screen: ${card.height} of ${view.height}",
-            card.height <= view.height / 2
-        )
-        val label = view.findViewById<TextView>(R.id.tvCountdownLabel)
-        println("LABEL text=${label.text} vis=${label.visibility} width=${label.width} lines=${label.lineCount} size=${label.textSize}")
         val d = ctx.resources.displayMetrics.density
-        val w = (411 * d).toInt()
-        val h = (891 * d).toInt()
+        val w = ctx.resources.displayMetrics.widthPixels
+        val h = ctx.resources.displayMetrics.heightPixels
         view.measure(
             View.MeasureSpec.makeMeasureSpec(w, View.MeasureSpec.EXACTLY),
             View.MeasureSpec.makeMeasureSpec(h, View.MeasureSpec.EXACTLY)
@@ -111,6 +106,25 @@ class HomeOrderRenderTest {
             View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED)
         )
         content.layout(0, 0, w, content.measuredHeight)
+        // The countdown line carries the label and the numbers in one TextView: it
+        // must stay on one line and be wide enough for its own text at any width.
+        val countdown = view.findViewById<TextView>(R.id.tvCountdown)
+        // The line shrinks its own text to fit, so the check is that it stayed on one
+        // line and that no character was dropped at the end.
+        val ellipsis = countdown.layout?.getEllipsisCount(0) ?: 0
+        println("COUNTDOWNLAYOUT layout=${countdown.layout} alpha=${countdown.alpha} " +
+            "textlen=${countdown.text.length} tsize=${countdown.textSize} pad=${countdown.paddingTop}/${countdown.paddingBottom} " +
+            "l=${countdown.left} r=${countdown.right}")
+        println("COUNTDOWN width=${countdown.width} size=${countdown.paint.textSize} " +
+            "lines=${countdown.lineCount} ellipsis=$ellipsis text=${countdown.text}")
+        org.junit.Assert.assertEquals("the countdown line wrapped", 1, countdown.lineCount)
+        org.junit.Assert.assertEquals("the countdown line was cut off", 0, ellipsis)
+        val card = view.findViewById<android.view.View>(R.id.cardSky)
+        println("CARD h=${card.height}px screen=${view.height}px ratio=${card.height.toFloat() / view.height}")
+        org.junit.Assert.assertTrue(
+            "the card takes more than half the screen: ${card.height} of ${view.height}",
+            card.height <= view.height / 2
+        )
         save("home-order", content, w, content.measuredHeight)
     }
 
