@@ -1,5 +1,28 @@
 # Release notes
 
+## The configuration that works, and must stay fixed
+
+Confirmed on the phone on 12 December 2026: the in-app check found 1.0.2,
+downloaded it, installed it over 1.0.1, and «نبذة عننا» showed 1.0.2. The update
+path is now the delivery route: a build is published, the release is announced,
+and the app updates itself.
+
+Three things make that work together, and none of them should be changed on a
+whim:
+
+1. **Package `com.temoogin.islamna`.** A new identity, after Play Protect blocked
+   every build of the old one.
+2. **Signed with the debug keystore** (`2e39a493…d300`), which is the only
+   certificate Play Protect lets install. It is backed up in the private
+   `TeMoGiN/islamna-keys` repository and must never be lost.
+3. **The in-app updater**, which reads this repository's release list, ignores
+   the old v0.25.x generation, and compares the newest v1-or-above tag with its
+   own versionName.
+
+A change to any one of the three breaks the update path: a different key means
+uninstall-and-wipe, a different package starts over, and a different version
+scheme makes the check blind.
+
 ## v1.0.1 - the same app, signed with the debug key
 
 The only change from 1.0.0 is the signing key. Play Protect blocked 1.0.0, which
