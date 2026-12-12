@@ -54,6 +54,10 @@ class MushafActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_mushaf)
         prefs = Prefs(this)
+        // Reading a page is a sit-down job: the screen stays lit while this
+        // screen is open and goes back to its own timeout when he leaves. No
+        // permission is involved, and nothing runs in the background.
+        window.addFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
 
         tvHeaderJuz = findViewById(R.id.tvHeaderJuz)
         tvHeaderSurah = findViewById(R.id.tvHeaderSurah)
