@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The widget's sky mark at night: the crescent, drawn as the app draws it. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="26dp"
+    android:height="26dp"
+    android:viewportWidth="26"
+    android:viewportHeight="26">
+    <path
+        android:pathData="M17.6,3.4 A10.2,10.2 0 1,0 22.6,16.2 A8.1,8.1 0 1,1 17.6,3.4 Z"
+        android:fillColor="@color/tezhip_gold_light" />
+</vector>

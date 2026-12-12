@@ -2,14 +2,21 @@ package com.temoogin.nadi
 
 import android.content.Intent
 import android.os.Bundle
+import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.ArrayAdapter
+import android.widget.BaseAdapter
 import android.widget.ListView
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 
-/** The surah list. Tapping one opens the reader at the last place read. */
+/**
+ * قائمة السور: the app's own band at the top, then the surahs set as a mushaf page —
+ * the rosette and its number, the name in the mushaf face, the ayah count in gold,
+ * and a gold rule between them. The surah he was last in carries «آخر قراءة» on its
+ * own row, and the bookmark sits in the line under the title, so both are on screen
+ * without a second screen.
+ */
 class QuranActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -17,56 +24,88 @@ class QuranActivity : AppCompatActivity() {
         setContentView(R.layout.activity_quran)
 
         val prefs = Prefs(this)
-        styleBand()
         val surahs = Quran.index(this)
         val list = findViewById<ListView>(R.id.listSurahs)
         val error = findViewById<TextView>(R.id.tvQuranError)
+        val subtitle = findViewById<TextView>(R.id.tvQuranSubtitle)
 
         if (surahs.isEmpty()) {
             // Say what went wrong instead of showing a dead screen.
             error.visibility = View.VISIBLE
             error.text = getString(R.string.quran_error) + "\n" + (Quran.indexError() ?: "")
             list.visibility = View.GONE
+            subtitle.visibility = View.GONE
             return
         }
         error.visibility = View.GONE
         list.visibility = View.VISIBLE
 
-        findViewById<android.view.View>(R.id.btnMushaf).setOnClickListener {
-            startActivity(Intent(this, MushafActivity::class.java))
-        }
+        // The count is the app's own index, not a number typed into a string.
+        subtitle.text = getString(
+            R.string.surah_list_count,
+            arabicNumber(surahs.size),
+            arabicNumber(surahs.sumOf { it.ayahCount })
+        )
 
-        // «متابعة القراءة»: straight back to the verse he marked, if he marked one.
+        // The surah he was last in, taken from the page he last left off at.
+        val lastPage = prefs.lastPage()
+        val lastSurah = Mushaf.pages(this).firstOrNull { it.number == lastPage }?.firstSurah ?: 0
+
+        // «متابعة القراءة»: his bookmark when there is one, and the way back into the
+        // mushaf when there is not, so the page view is never more than one tap away.
         val resume = findViewById<TextView>(R.id.rowResume)
         val mark = prefs.bookmark()
+        resume.visibility = View.VISIBLE
         if (mark != null) {
             val name = surahs.firstOrNull { it.number == mark.first }?.name ?: ""
             resume.text = getString(R.string.resume_title) + " · " +
                 getString(R.string.resume_line, name, arabicNumber(mark.second))
-            resume.visibility = View.VISIBLE
-            resume.setOnClickListener {
-                // Reading is paged by the printed mushaf, so the mark opens its page.
-                val intent = Intent(this, MushafActivity::class.java)
-                intent.putExtra(
-                    MushafActivity.EXTRA_PAGE,
-                    Mushaf.pageOf(this, mark.first, mark.second)
-                )
-                startActivity(intent)
-            }
+            resume.setOnClickListener { openMushafAt(Mushaf.pageOf(this, mark.first, mark.second)) }
         } else {
-            resume.visibility = View.GONE
+            resume.text = getString(R.string.resume_title) + " · " +
+                getString(R.string.resume_page, arabicNumber(lastPage))
+            resume.setOnClickListener { openMushafAt(lastPage) }
         }
 
-        val labels = surahs.map { "${it.name}  ·  ${it.ayahCount}" }
-        list.adapter = ArrayAdapter(this, R.layout.row_surah, labels)
+        list.adapter = SurahAdapter(surahs, lastSurah)
         list.setOnItemClickListener { _, _, position, _ ->
             // A surah opens on its own first printed page.
-            val intent = Intent(this, MushafActivity::class.java)
-            intent.putExtra(
-                MushafActivity.EXTRA_PAGE,
-                Mushaf.pageOf(this, surahs[position].number, 1)
-            )
-            startActivity(intent)
+            openMushafAt(Mushaf.pageOf(this, surahs[position].number, 1))
+        }
+    }
+
+    private fun openMushafAt(page: Int) {
+        startActivity(
+            Intent(this, MushafActivity::class.java).putExtra(MushafActivity.EXTRA_PAGE, page)
+        )
+    }
+
+    /** One surah row: the name, its ayah count, its number, and the last-read mark. */
+    private inner class SurahAdapter(
+        private val items: List<Quran.SurahInfo>,
+        private val lastSurah: Int
+    ) : BaseAdapter() {
+
+        override fun getCount(): Int = items.size
+
+        override fun getItem(position: Int): Quran.SurahInfo = items[position]
+
+        override fun getItemId(position: Int): Long = items[position].number.toLong()
+
+        override fun getView(position: Int, convertView: View?, parent: ViewGroup): View {
+            val row = convertView
+                ?: LayoutInflater.from(parent.context).inflate(R.layout.row_surah_c, parent, false)
+            val surah = items[position]
+            val here = surah.number == lastSurah
+            row.findViewById<TextView>(R.id.surahNameC).apply {
+                text = surah.name
+                setTextColor(getColor(if (here) R.color.nadi_accent_dark else R.color.tezhip_ink))
+            }
+            row.findViewById<TextView>(R.id.surahCountC).text = SurahLabels.ayahs(surah.ayahCount)
+            row.findViewById<TextView>(R.id.surahNumberC).text = arabicNumber(surah.number)
+            row.findViewById<TextView>(R.id.surahMarkC).visibility =
+                if (here) View.VISIBLE else View.GONE
+            return row
         }
     }
 
@@ -74,27 +113,5 @@ class QuranActivity : AppCompatActivity() {
         val sb = StringBuilder()
         for (c in n.toString()) sb.append(if (c in '0'..'9') ('\u0660' + (c - '0')) else c)
         return sb.toString()
-    }
-
-    /** The band keeps its drawn proportions and its title fits inside it. */
-    private fun styleBand() {
-        val box = findViewById<android.view.View>(R.id.boxBand)
-        val title = findViewById<TextView>(R.id.tvQuranTitle)
-        box.post {
-            val width = (box.parent as? android.view.View)?.width ?: box.width
-            if (width <= 0) return@post
-            val params = box.layoutParams
-            params.height = (width * 0.15f).toInt()
-            box.layoutParams = params
-            val probe = android.text.TextPaint(title.paint)
-            var size = width * 0.052f
-            val maxWidth = width * 0.72f
-            while (size > 8f) {
-                probe.textSize = size
-                if (probe.measureText(title.text.toString()) <= maxWidth) break
-                size -= 0.5f
-            }
-            title.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, size)
-        }
     }
 }

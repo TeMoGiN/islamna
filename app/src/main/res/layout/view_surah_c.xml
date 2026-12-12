@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Concept C «الصفحة المذهّبة»: the page as a mushaf opening — paper, gold and
+     ink, the title in calligraphy over the gold foot rule, the names stacked in
+     the mushaf face with nothing boxed. -->
+<com.temoogin.nadi.TezhipFrame xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/tezhip_paper"
+    android:padding="4dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:paddingStart="20dp"
+        android:paddingTop="14dp"
+        android:paddingEnd="20dp"
+        android:paddingBottom="14dp">
+
+        <TextView
+            android:id="@+id/titleC"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/scheherazade_new"
+            android:text="@string/quran_title"
+            android:textColor="@color/tezhip_ink"
+            android:textSize="28sp" />
+
+        <ImageView
+            android:layout_width="match_parent"
+            android:layout_height="16dp"
+            android:layout_marginTop="2dp"
+            android:contentDescription="@null"
+            android:scaleType="fitXY"
+            android:src="@drawable/tezhip_foot_rule" />
+
+        <TextView
+            android:id="@+id/subtitleC"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:textColor="@color/tezhip_gold_deep"
+            android:textSize="10sp" />
+
+        <LinearLayout
+            android:id="@+id/rowsC"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:orientation="vertical" />
+    </LinearLayout>
+</com.temoogin.nadi.TezhipFrame>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The prayer card on the home screen: the app's paper, a gold hairline, soft corners. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="@color/tezhip_paper" />
+    <stroke android:width="1.4dp" android:color="@color/tezhip_gold" />
+    <corners android:radius="20dp" />
+</shape>

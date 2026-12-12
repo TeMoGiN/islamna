@@ -253,11 +253,8 @@ object UpdateCheck {
             message(activity, activity.getString(R.string.update_download_failed))
             return
         }
-        AlertDialog.Builder(activity)
-            .setTitle(activity.getString(R.string.update_download_title, tag))
-            .setMessage(activity.getString(R.string.update_downloading_background))
-            .setPositiveButton(activity.getString(R.string.update_ok), null)
-            .show()
+        // No dialog: the banner's own progress line is the whole feedback, and the
+        // app telling him he may close it is telling him what he already knows.
     }
 
     /**

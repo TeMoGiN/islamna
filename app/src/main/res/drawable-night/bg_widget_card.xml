@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The same card at night: the night surface, so it reads as a card on a dark
+     launcher instead of vanishing into it. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="@color/nadi_surface_light" />
+    <stroke android:width="1.4dp" android:color="@color/tezhip_gold" />
+    <corners android:radius="20dp" />
+</shape>

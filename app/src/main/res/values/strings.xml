@@ -325,7 +325,6 @@
     <string name="reminder_field_label">أو اكتب عدد الدقائق الذي تريده</string>
     <string name="update_dl_title">تحديث إسلامنا %1$s</string>
     <string name="update_dl_desc">جارٍ التنزيل في الخلفية — يمكنك إغلاق التطبيق أو الشاشة</string>
-    <string name="update_downloading_background">التنزيل جارٍ في الخلفية الآن. يمكنك إغلاق التطبيق أو الشاشة وسيكمل تلقائيًا، وعند انتهائه سيظهر إشعار «التحديث جاهز» — افتح التطبيق وسنسألك عن تثبيته.</string>
     <string name="update_ready_body">تم تنزيل النسخة %1$s والتأكد من أنها من التطبيق نفسه. هل تريد تثبيتها الآن؟</string>
     <string name="update_install">تثبيت</string>
     <string name="update_ok">حسنًا</string>
@@ -352,4 +351,12 @@
     <string name="update_bad_file_short">الملف الذي نزل غير سليم.</string>
     <string name="update_dl_short">جارٍ تنزيل التحديث</string>
     <string name="update_dl_inline">جارٍ تنزيل التحديث… %1$s٪</string>
+    <string name="widget_description">بطاقة الصلاة القادمة ومواقيت اليوم</string>
+    <string name="widget_no_city">اختر مدينتك لعرض مواقيت الصلاة</string>
+    <string name="widget_count_now">حان الآن وقت الصلاة</string>
+    <string name="widget_count_hours">باقي %1$s ساعات</string>
+    <string name="widget_count_minutes">باقي %1$s دقيقة</string>
+    <string name="widget_count_minute">باقي دقيقة</string>
+    <string name="surah_mark_here">آخر قراءة</string>
+    <string name="surah_list_count">%1$s سورة · %2$s آية</string>
 </resources>

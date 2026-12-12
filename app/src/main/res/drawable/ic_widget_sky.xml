@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The widget's sky mark by day: the sun the card carries. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="26dp"
+    android:height="26dp"
+    android:viewportWidth="26"
+    android:viewportHeight="26">
+    <path
+        android:pathData="M13,7.6 A5.4,5.4 0 1,1 12.99,7.6 Z"
+        android:fillColor="@color/tezhip_gold" />
+    <path
+        android:pathData="M13,1.6 L13,4.2 M13,21.8 L13,24.4 M1.6,13 L4.2,13 M21.8,13 L24.4,13 M4.9,4.9 L6.8,6.8 M19.2,19.2 L21.1,21.1 M21.1,4.9 L19.2,6.8 M6.8,19.2 L4.9,21.1"
+        android:strokeColor="@color/tezhip_gold"
+        android:strokeLineCap="round"
+        android:strokeWidth="1.7" />
+</vector>

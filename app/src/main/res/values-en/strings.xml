@@ -347,7 +347,6 @@
     <string name="reminder_field_label">Or type the number of minutes you want</string>
     <string name="update_dl_title">Islamna update %1$s</string>
     <string name="update_dl_desc">Downloading in the background — you can close the app or the screen</string>
-    <string name="update_downloading_background">The download is running in the background now. You can close the app or lock the screen and it keeps going; when it finishes, open the app and it will offer to install it.</string>
     <string name="update_ready_body">Version %1$s downloaded and checked to be this app. Install it now?</string>
     <string name="update_install">Install</string>
     <string name="update_ok">OK</string>
@@ -361,4 +360,12 @@
     <string name="update_bad_file_short">The download is not valid.</string>
     <string name="update_dl_short">Downloading update</string>
     <string name="update_dl_inline">Downloading update… %1$s%%</string>
+    <string name="widget_description">The next prayer and today\'s times</string>
+    <string name="widget_no_city">Choose your city to see the prayer times</string>
+    <string name="widget_count_now">The prayer time has come</string>
+    <string name="widget_count_hours">%1$s hours to go</string>
+    <string name="widget_count_minutes">%1$s min to go</string>
+    <string name="widget_count_minute">a minute to go</string>
+    <string name="surah_mark_here">last read</string>
+    <string name="surah_list_count">%1$s surahs · %2$s ayahs</string>
 </resources>
