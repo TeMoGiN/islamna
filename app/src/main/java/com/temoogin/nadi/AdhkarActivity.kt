@@ -102,10 +102,22 @@ class AdhkarActivity : AppCompatActivity() {
             // same face as the mushaf. Counters and numerals stay in the
             // interface font, where digits read more clearly.
             quranFont?.let { text.typeface = it }
-            text.textSize = (17f + prefs.fontStep() * 2f).coerceIn(13f, 34f)
+            val bodySp = (17f + prefs.fontStep() * 2f).coerceIn(13f, 34f)
+            text.textSize = bodySp
             text.setLineSpacing(0f, 1.55f)
             text.setTextColor(getColor(R.color.tezhip_ink))
             card.addView(text)
+
+            // A short dhikr — one that fits in two lines at the size he is reading
+            // at — is centred and bold, so it sits in the middle of the card instead
+            // of hanging at the right with an empty half beside it. Anything longer
+            // keeps the right-aligned flow, because centring a full passage reads
+            // worse, not better. The line count is measured here, before layout, so
+            // the decision costs one measurement and no relayout.
+            if (isShort(text.text, text.typeface, bodySp, cardWidthPx())) {
+                text.gravity = Gravity.CENTER_HORIZONTAL
+                text.setTypeface(text.typeface, android.graphics.Typeface.BOLD)
+            }
 
             val row = LinearLayout(this)
             row.orientation = LinearLayout.HORIZONTAL
@@ -188,5 +200,29 @@ class AdhkarActivity : AppCompatActivity() {
 
     companion object {
         const val EXTRA_KIND = "kind"
+    }
+
+    /** The width a dhikr is drawn into: the page padding and the card padding off the screen. */
+    private fun cardWidthPx(): Int =
+        resources.displayMetrics.widthPixels - dp(21 * 2) - dp(16 * 2)
+
+    /** True when the text lays out in two lines or fewer at [sp] in [face]. */
+    private fun isShort(
+        body: CharSequence,
+        face: android.graphics.Typeface?,
+        sp: Float,
+        widthPx: Int
+    ): Boolean {
+        if (widthPx <= 0 || body.isEmpty()) return false
+        val paint = android.text.TextPaint().apply {
+            typeface = face
+            textSize = sp * resources.displayMetrics.scaledDensity
+        }
+        val layout = android.text.StaticLayout.Builder
+            .obtain(body, 0, body.length, paint, widthPx)
+            .setLineSpacing(0f, 1.55f)
+            .setBreakStrategy(android.text.Layout.BREAK_STRATEGY_HIGH_QUALITY)
+            .build()
+        return layout.lineCount in 1..2
     }
 }

@@ -1,5 +1,13 @@
 # Release notes
 
+## v0.25.37 - the short dhikr sits in the middle
+
+A dhikr or ayah that fits in one or two lines at the reader's own size is now
+centred in its card and set in bold, so it sits in the middle of the page instead
+of hanging at the right edge with half the card empty. Anything that needs three
+lines or more keeps the right-aligned flow, because centring a full passage reads
+worse.
+
 ## v0.25.36 - a dhikr that holds two sentences
 
 «اللَّهُمَّ عَافِنِي فِي بَدَنِي... لاَ إِلَهَ إِلاَّ أَنْتَ. اللَّهُمَّ إِنِّي أَعُوذُ بِكَ
