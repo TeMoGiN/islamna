@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Variant B: the name on a gold cartouche — paper inside, a double gold edge. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="@color/tezhip_paper" />
+            <stroke android:width="2dp" android:color="@color/tezhip_gold" />
+            <corners android:radius="24dp" />
+        </shape>
+    </item>
+    <item android:left="4dp" android:right="4dp" android:top="3dp" android:bottom="3dp">
+        <shape android:shape="rectangle">
+            <solid android:color="@android:color/transparent" />
+            <stroke android:width="0.8dp" android:color="@color/tezhip_gold_light" />
+            <corners android:radius="20dp" />
+        </shape>
+    </item>
+</layer-list>

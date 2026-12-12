@@ -18,7 +18,7 @@ import java.io.File
 @Config(sdk = [34])
 class UpdateFetchRealTest {
 
-    private val url = "https://github.com/TeMoGiN/islamna/releases/download/v1.0.28/islamna-1.0.28.apk"
+    private val url = "https://github.com/TeMoGiN/islamna/releases/download/v1.0.29/islamna-1.0.29.apk"
 
     @Test
     fun aFullDownloadLandsAValidApk() {
@@ -31,10 +31,10 @@ class UpdateFetchRealTest {
         val sha = java.security.MessageDigest.getInstance("SHA-256")
             .digest(target.readBytes()).joinToString("") { "%02x".format(it) }
         println("FULL sha=$sha")
-        assertEquals("the downloaded size is not the published one", 8567738L, target.length())
+        assertEquals("the downloaded size is not the published one", 8588358L, target.length())
         assertEquals("PK", String(target.readBytes(), 0, 2))
         assertEquals(
-            "9cfaf9700851d75e620fe7c9ca332dc32a0873b2963d5781c54dacee4c44fd1c", sha
+            "cc8600a4822d63e55e160237626e5f3c8aa28053370bd061afacf624cfede0d0", sha
         )
         target.delete()
     }
@@ -54,9 +54,9 @@ class UpdateFetchRealTest {
         val sha = java.security.MessageDigest.getInstance("SHA-256")
             .digest(target.readBytes()).joinToString("") { "%02x".format(it) }
         println("RESUME sha=$sha length=${target.length()}")
-        assertEquals("the resumed file is not the published APK", 8567738L, target.length())
+        assertEquals("the resumed file is not the published APK", 8588358L, target.length())
         assertEquals(
-            "9cfaf9700851d75e620fe7c9ca332dc32a0873b2963d5781c54dacee4c44fd1c", sha
+            "cc8600a4822d63e55e160237626e5f3c8aa28053370bd061afacf624cfede0d0", sha
         )
         head.delete(); target.delete()
     }

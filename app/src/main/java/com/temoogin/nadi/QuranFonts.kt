@@ -28,7 +28,7 @@ object QuranFonts {
     fun label(id: String): String = when (id) {
         SCHEHERAZADE -> "Scheherazade New"
         NOTO -> "Noto Naskh Arabic"
-        NEW -> "new"
+        NEW -> "KFGQPC Uthmanic Script"
         LATEEF -> "Lateef"
         else -> "KFGQPC Uthmanic Script"
     }

@@ -1,10 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">إسلامنا</string>
-    <string name="tagline">أذكار ومواقيت الصلاة</string>
-    <string name="location">الإسكندرية</string>
     <string name="next_prayer">الصلاة القادمة</string>
-    <string name="remaining">المتبقي</string>
     <string name="now">الآن</string>
     <string name="today">أوقات الصلاة اليوم</string>
     <string name="fajr">الفجر</string>
@@ -26,19 +23,15 @@
     <string name="adhkar_reset">إعادة العد من جديد</string>
     <string name="open_morning">أذكار الصباح</string>
     <string name="open_evening">أذكار المساء</string>
-    <string name="channel_prayer">تنبيه الصلاة</string>
     <string name="channel_prayer_desc">تنبيه بوقت كل صلاة</string>
     <string name="alert_title">حان الآن وقت صلاة %1$s</string>
     <string name="alert_body">%1$s — %2$s</string>
-    <string name="alerts_on">التنبيهات مفعّلة لكل صلاة</string>
-    <string name="alerts_off">التنبيهات تحتاج إذن الإشعارات</string>
     <string name="quran_title">القرآن الكريم</string>
     <string name="open_quran">القرآن الكريم</string>
     <string name="sound_adhan">الأذان كامل</string>
     <string name="sound_notify">تنبيه عادي</string>
     <string name="sound_silent">صامت</string>
     <string name="choose_sound">صوت تنبيه الصلاة</string>
-    <string name="pick_sound">صوت التنبيه</string>
     <string name="sleep_adhkar">أذكار النوم</string>
     <string name="after_prayer_adhkar">أذكار بعد الصلاة</string>
     <string name="sleep_complete">تم ورد النوم لهذا اليوم ✓</string>
@@ -46,11 +39,8 @@
     <string name="open_sleep">أذكار النوم</string>
     <string name="open_after_prayer">أذكار بعد الصلاة</string>
     <string name="choose_adjust">ضبط دقائق كل صلاة</string>
-    <string name="pick_adjust">ضبط الدقائق</string>
     <string name="minutes_short">دقيقة</string>
     <string name="done">تم</string>
-    <string name="err_no_times">الشمس لا تغيب ولا تشرق في هذا المكان في هذا اليوم، فلا يمكن حساب مواقيت صحيحة</string>
-    <string name="night_rule_note">الفجر والعشاء محسوبان بقاعدة سُبع الليل لأن الشمس لا تصل إلى الزاوية المطلوبة في هذا المكان</string>
     <string name="night_rule_short">قاعدة السُبع</string>
     <string name="alert_body_night_rule">%1$s — %2$s — حسب قاعدة السُبع في البلاد العالية</string>
     <string name="font_smaller">تصغير</string>
@@ -71,7 +61,6 @@
     <string name="ruqyah_quran">من القرآن الكريم</string>
     <string name="ruqyah_duas">من الأذكار الثابتة</string>
     <string name="ruqyah_guidance">إرشادات الرقية</string>
-    <string name="ruqyah_repeat">تُقال %1$s مرات</string>
     <string name="ruqyah_guidance_body">• اقرأ الآيات والأدعية على نفسك أو على من ترقيه بصوت مسموع.
 • تنفّس في كفّيك ثم امسح بهما على موضع الألم أو على الجسد.
 • كرّر ما ورد فيه التكرار، وكرّر الرقية ثلاثاً أو أكثر إن احتجت.
@@ -82,23 +71,16 @@
     <string name="adhan_stop">إيقاف</string>
     <string name="channel_adhan_play">الأذان قيد التشغيل</string>
     <string name="channel_adhan_play_desc">تنبيه الصلاة أثناء تشغيل الأذان</string>
-    <string name="theme_to_dark">الوضع الليلي</string>
-    <string name="theme_to_light">الوضع النهاري</string>
     <string name="set_theme_on">مفعّل</string>
     <string name="set_theme_off">متوقّف</string>
     <string name="mushaf_juz">الجزء %1$s</string>
     <string name="mushaf_page">صفحة %1$s</string>
-    <string name="mushaf_footer">الجزء %1$s · صفحة %2$s</string>
-    <string name="page_prev">الصفحة السابقة</string>
-    <string name="page_next">الصفحة التالية</string>
-    <string name="mode_page">صفحة</string>
     <string name="mode_reading">المصحف</string>
     <string name="basmalah">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</string>
     <string name="page_prev_short">السابقة</string>
     <string name="page_next_short">التالية</string>
     <string name="sources_title">المصادر</string>
     <string name="sources_intro">كل نص وصوت وخط داخل التطبيق، ومن أين جاء، وما تسمح به رخصته.</string>
-    <string name="sources_close">إغلاق</string>
     <string name="sources_quran_title">النص القرآني</string>
     <string name="sources_quran_body">النص العثماني كما هو من مشروع تنزيل، بدون أي تعديل في النص. نُزّل بتاريخ 11 ديسمبر 2026.</string>
     <string name="sources_quran_terms">شروط مشروع تنزيل: النسخ والتوزيع جائزان مع الإشارة إلى المصدر ورابط tanzil.net.</string>
@@ -119,7 +101,6 @@
     <string name="sources_link_font">github.com/silnrsi/font-scheherazade</string>
     <string name="sources_link_sunnah">sunnah.com</string>
     <string name="home_ayah">رَبِّ ٱجْعَلْنِى مُقِيمَ ٱلصَّلَوٰةِ وَمِن ذُرِّيَّتِى رَبَّنَا وَتَقَبَّلْ دُعَآءِ</string>
-    <string name="home_ayah_ref">إبراهيم ٤٠</string>
     <string name="alarm_on">أذان</string>
     <string name="alarm_off">صامت</string>
     <string name="city_search_hint">ابحث عن مدينة أو دولة</string>
@@ -148,12 +129,10 @@
     <string name="set_clock">شكل الوقت</string>
     <string name="clock_12">١٢ ساعة</string>
     <string name="clock_24">٢٤ ساعة</string>
-    <string name="city_line">المواقيت حسب %1$s — تغيير</string>
     <string name="set_adjust">ضبط دقائق الصلاة</string>
     <string name="set_adjust_hint">دقيقة لكل صلاة</string>
     <string name="set_sound">صوت التنبيه</string>
     <string name="crash_share">إرسال تقرير آخر خطأ</string>
-    <string name="crash_share_failed">تعذر إرسال التقرير</string>
     <string name="crash_subject">تقرير خطأ من تطبيق إسلامنا</string>
     <string name="set_language">اللغة</string>
     <string name="language_ar">العربية</string>
@@ -165,7 +144,6 @@
     <string name="reminder_15">١٥ دقيقة قبل</string>
     <string name="reminder_20">٢٠ دقيقة قبل</string>
     <string name="reminder_value">%1$s دقائق</string>
-    <string name="reminder_value_long">%1$s دقيقة</string>
     <string name="choose_reminder">تذكير قبل الصلاة</string>
     <string name="notif_reminder_label">الصلاة القادمة</string>
     <string name="notif_reminder_in">بعد %1$s دقائق</string>
@@ -186,7 +164,6 @@
     <string name="channel_reminder_desc">تنبيه خفيف قبل كل صلاة</string>
     <string name="preview_play">تشغيل</string>
     <string name="preview_stop">إيقاف</string>
-        <string name="update_banner_title">يتوفر تحديث جديد</string>
     <string name="update_banner_body">النسخة %1$s جاهزة — اضغط للتحديث.</string>
     <string name="adhan_preview_failed">تعذّر تشغيل هذا التسجيل على هذا الجهاز.</string>
     <string name="set_battery_manual">إن لم تُفتح الشاشة، افتحها يدويًا: الإعدادات → التطبيقات → إسلامنا → البطارية → السماح بالنشاط في الخلفية. وفي OPPO أيضًا: الإعدادات → البطارية → تشغيل التطبيقات في الخلفية.</string>
@@ -194,7 +171,6 @@
     <string name="set_battery_hint">إذن واحد حتى لا يتأخر الأذان</string>
     <string name="set_battery_body">يوقف أندرويد كثيرًا من التطبيقات وهي نائمة، وقد يؤخر الأذان دقيقتين أو أكثر. إذا وافقت على هذا الاستثناء، فلن يؤخر النظام المنبّه. وفي هواتف مثل OPPO وXiaomi يوجد مفتاح آخر باسم «السماح بالنشاط في الخلفية» أو «التشغيل التلقائي» في إعدادات التطبيق نفسه.</string>
     <string name="set_battery_open">افتح الإعدادات</string>
-    <string name="set_battery_ok">التطبيق مستثنى من توفير الطاقة.</string>
     <string name="set_script">رسم المصحف</string>
     <string name="script_uthmani">عثماني</string>
     <string name="script_indopak">إندوباك</string>
@@ -211,28 +187,17 @@
     <string name="adhan_empty">لا توجد تسجيلات أخرى متاحة الآن.</string>
     <string name="fonts_title">خط المصحف</string>
     <string name="fonts_note">الخط الذي تقرأ به. يُحفظ الاختيار ويُطبَّق على صفحة المصحف.</string>
-        <string name="fonts_label">خط %1$s</string>
-    <string name="fonts_label_new">خط جديد</string>
 <string name="fonts_selected">مختار</string>
     <string name="fonts_close">حسنًا</string>
     <string name="update_channel_title">تنزيل التحديث</string>
     <string name="update_ready_title">تم تنزيل التحديث</string>
-    <string name="update_ready">تم تنزيل النسخة %1$s — اضغط للتثبيت.</string>
-    <string name="update_installing">تم تنزيل النسخة %1$s وجارٍ تثبيتها.</string>
     <string name="update_open_page">فتح صفحة التحديث</string>
     <string name="update_releases_page" translatable="false">https://github.com/TeMoGiN/islamna/releases/latest</string>
-    <string name="update_available_title">النسخة %1$s متاحة</string>
-    <string name="update_available_body">تتوفر نسخة أحدث. ستُفتح صفحة التحديث في المتصفح لتنزيل ملف APK وتثبيته بنفسك.</string>
-    <string name="update_download_now">تنزيل التحديث</string>
-    <string name="update_started">جارٍ تنزيل النسخة %1$s في الخلفية. يمكنك مغادرة الصفحة، وسيتم إشعارك عند الانتهاء.</string>
-    <string name="update_saved">تم حفظ الملف في %1$s. افتحه من هناك لتثبيته.</string>
 <string name="update_title">التحقق من وجود تحديث</string>
     <string name="update_no_address">لا يوجد عنوان نشر بعد، فلا يمكن التحقق من التحديث الآن.</string>
     <string name="update_checking">جارٍ البحث عن آخر نسخة…</string>
     <string name="update_latest">أنت على آخر نسخة (%1$s).</string>
     <string name="update_failed">تعذّر التحقق من التحديث. تحقّق من الاتصال وحاول مرة أخرى.</string>
-    <string name="update_download_title">جارٍ تنزيل النسخة %1$s</string>
-    <string name="update_downloading">جارٍ التنزيل… %1$s٪</string>
     <string name="update_download_failed">لم يكتمل التنزيل والملف ناقص، فلن تُفتح شاشة التثبيت بملف ناقص. حاول مرة أخرى.</string>
     <string name="update_bad_file">الملف الذي نزل ليس نسخة صالحة من التطبيق، فلن يُثبَّت.</string>
     <string name="update_permission_title">يلزم إذن التثبيت</string>
@@ -244,7 +209,6 @@
     <!-- The release feed. Empty until the code is published: with it empty the row
          says it cannot check rather than pointing at an address that is not there. -->
     <string name="update_check_url" translatable="false">https://api.github.com/repos/TeMoGiN/islamna/releases?per_page=100</string>
-    <string name="bookmark_mark">علامة</string>
     <string name="bookmark_set">تم وضع العلامة على الآية %1$s. إذا وضعت علامة أخرى، فهي التي ستتغيّر.</string>
     <string name="resume_title">متابعة القراءة</string>
     <string name="resume_line">%1$s · آية %2$s</string>
@@ -306,7 +270,6 @@
     <string name="wird_juz">جزء</string>
     <string name="wird_note">يُحسب الورد من صفحات المصحف التي تفتحها على الجهاز، وتُحسب الصفحة مرة واحدة في اليوم. يعود الرقم إلى صفر كل يوم، وتزداد السلسلة عند إتمام هدفك.</string>
     <string name="wird_read">فتح المصحف</string>
-    <string name="more_wird">الورد اليومي</string>
     <string name="qibla_title">القبلة</string>
     <string name="qibla_city">اتجاه الكعبة من %1$s</string>
     <string name="qibla_degrees">%1$s° من الشمال</string>
@@ -327,22 +290,15 @@
     <string name="update_dl_desc">جارٍ التنزيل في الخلفية — يمكنك إغلاق التطبيق أو الشاشة</string>
     <string name="update_ready_body">تم تنزيل النسخة %1$s والتأكد من أنها من التطبيق نفسه. هل تريد تثبيتها الآن؟</string>
     <string name="update_install">تثبيت</string>
-    <string name="update_ok">حسنًا</string>
-    <string name="mark_add">علامة</string>
-    <string name="mark_added">مُعلَّمة</string>
     <string name="mark_remove">حذف</string>
     <string name="mark_list">العلامات (%1$s)</string>
     <string name="mark_list_title">العلامات</string>
     <string name="mark_none">لا توجد علامات بعد. اضغط «علامة» على الصفحة التي تريد العودة إليها.</string>
     <string name="mark_line">صفحة %1$s · %2$s</string>
-    <string name="mark_jump">انتقل إلى الصفحة %1$s</string>
     <string name="mark_deleted">أُزيلت علامة الصفحة %1$s</string>
     <string name="resume_chip">أكمل من %1$s</string>
     <string name="resume_page">صفحة %1$s</string>
-    <string name="resume_done">تمت العودة إلى الصفحة %1$s</string>
     <string name="mark_close">حسنًا</string>
-    <string name="verse_card_ref">سورة %1$s · آية %2$s</string>
-    <string name="verse_card_action">آية كصورة</string>
     <string name="countdown_label">المتبقي على الصلاة القادمة</string>
     <string name="times_hint">لجعل الأذان صامتًا اضغط على الهلال</string>
     <string name="update_bad_file_title">التحديث الذي نزل غير سليم</string>

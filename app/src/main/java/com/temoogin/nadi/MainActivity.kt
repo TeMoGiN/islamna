@@ -290,13 +290,7 @@ class MainActivity : AppCompatActivity() {
         Slot("isha", getString(R.string.isha), t.isha, true)
     )
 
-    private fun fmt(hours: Double): String {
-        val total = Math.round(hours * 60.0).toInt()
-        val h = (total / 60) % 24
-        val m = total % 60
-        return String.format(Locale.US, "%02d:%02d", h, m)
-    }
-
+    
     private fun instantOf(midnightMillis: Long, hours: Double): Long =
         midnightMillis + Math.round(hours * 3_600_000.0)
 
@@ -569,76 +563,6 @@ class MainActivity : AppCompatActivity() {
 
     // ---------- pickers ----------
 
-    /** Per-prayer minute offsets, for people whose local mosque runs a little off the calculation. */
-    private fun pickAdjust() {
-        val prayers = listOf(
-            "fajr" to getString(R.string.fajr),
-            "dhuhr" to getString(R.string.dhuhr),
-            "asr" to getString(R.string.asr),
-            "maghrib" to getString(R.string.maghrib),
-            "isha" to getString(R.string.isha)
-        )
-        val column = LinearLayout(this)
-        column.orientation = LinearLayout.VERTICAL
-        column.setPadding(dp(18), dp(8), dp(18), dp(4))
-
-        for ((key, label) in prayers) {
-            val row = LinearLayout(this)
-            row.orientation = LinearLayout.HORIZONTAL
-            row.gravity = Gravity.CENTER_VERTICAL
-            row.setPadding(0, dp(6), 0, dp(6))
-
-            val name = TextView(this)
-            name.text = label
-            name.textSize = 16f
-            row.addView(name, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f))
-
-            val value = TextView(this)
-            fun show() {
-                val v = prefs.adjust(key)
-                value.text = (if (v > 0) "+" else "") + digits(v) + " " + getString(R.string.minutes_short)
-            }
-            show()
-            value.textSize = 15f
-            value.gravity = Gravity.CENTER
-            value.setTextColor(getColor(R.color.nadi_accent_dark))
-            row.addView(value, LinearLayout.LayoutParams(dp(64), LinearLayout.LayoutParams.WRAP_CONTENT))
-
-            val minus = MaterialButton(this, null, com.google.android.material.R.attr.materialButtonOutlinedStyle)
-            minus.text = "−"
-            minus.textSize = 16f
-            minus.isAllCaps = false
-            minus.setOnClickListener {
-                prefs.setAdjust(key, (prefs.adjust(key) - 1).coerceIn(-30, 30))
-                show()
-            }
-            row.addView(minus, LinearLayout.LayoutParams(dp(56), LinearLayout.LayoutParams.WRAP_CONTENT))
-
-            val plus = MaterialButton(this, null, com.google.android.material.R.attr.materialButtonOutlinedStyle)
-            plus.text = "+"
-            plus.textSize = 16f
-            plus.isAllCaps = false
-            plus.setOnClickListener {
-                prefs.setAdjust(key, (prefs.adjust(key) + 1).coerceIn(-30, 30))
-                show()
-            }
-            val plusParams = LinearLayout.LayoutParams(dp(56), LinearLayout.LayoutParams.WRAP_CONTENT)
-            plusParams.marginStart = dp(6)
-            row.addView(plus, plusParams)
-
-            column.addView(row)
-        }
-
-        androidx.appcompat.app.AlertDialog.Builder(this)
-            .setTitle(R.string.choose_adjust)
-            .setView(column)
-            .setPositiveButton(R.string.done) { _, _ ->
-                render()
-                PrayerAlarm.scheduleAll(this)
-            }
-            .show()
-    }
-
     private fun digits(n: Int): String {
         val negative = n < 0
         val sb = StringBuilder()
@@ -647,34 +571,7 @@ class MainActivity : AppCompatActivity() {
         return sb.toString()
     }
 
-    private fun pickSound() {
-        val options = arrayOf(
-            getString(R.string.sound_adhan),
-            getString(R.string.sound_notify),
-            getString(R.string.sound_silent)
-        )
-        val current = when (prefs.sound()) {
-            Prefs.SOUND_ADHAN -> 0
-            Prefs.SOUND_SILENT -> 2
-            else -> 1
-        }
-        androidx.appcompat.app.AlertDialog.Builder(this)
-            .setTitle(R.string.choose_sound)
-            .setSingleChoiceItems(options, current) { dialog, which ->
-                prefs.setSound(
-                    when (which) {
-                        0 -> Prefs.SOUND_ADHAN
-                        2 -> Prefs.SOUND_SILENT
-                        else -> Prefs.SOUND_NOTIFY
-                    }
-                )
-                PrayerAlarm.ensureChannels(this)
-                dialog.dismiss()
-            }
-            .setNegativeButton(R.string.cancel, null)
-            .show()
-    }
-
+    
     private fun pickCountry() {
         CityPicker.open(this, prefs) {
             render()
@@ -682,25 +579,5 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    private fun pickMethod() {
-        val methods = CalcMethod.values()
-        AlertDialog.Builder(this)
-            .setTitle(R.string.choose_method)
-            .setItems(methods.map { it.label(this) }.toTypedArray()) { _, which ->
-                prefs.setMethod(methods[which])
-                render()
-            }
-            .show()
+    
     }
-
-    private fun pickAsr() {
-        val options = arrayOf(getString(R.string.asr_standard), getString(R.string.asr_hanafi))
-        AlertDialog.Builder(this)
-            .setTitle(R.string.choose_asr)
-            .setItems(options) { _, which ->
-                prefs.setHanafi(which == 1)
-                render()
-            }
-            .show()
-    }
-}
