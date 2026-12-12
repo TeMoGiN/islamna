@@ -1,5 +1,15 @@
 # Release notes
 
+## v0.25.39 - the revert test
+
+Same app as 0.25.38 — one reading size everywhere, short adhkar centred and bold,
+a sentence per line, and no self-installer — signed with the debug certificate
+that every build up to 0.25.33 carried, to find out whether Play Protect's block
+follows the certificate.
+
+This build can install over 0.25.33 but not over 0.25.34 to 0.25.38, which were
+signed with the release key: those need one uninstall first.
+
 ## v0.25.38 - the app no longer installs anything
 
 The self-updater is gone. The app still checks for a new version — by itself when
