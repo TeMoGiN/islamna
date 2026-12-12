@@ -117,8 +117,16 @@ object Basmalah {
             i++
         }
 
+        // A full stop ends a sentence, and a new sentence starts on its own line:
+        // one dhikr can hold two sentences, and they must not read as one run-on.
+        val stopped = lines.flatMap { line ->
+            val parts = line.split(". ")
+            if (parts.size == 1) listOf(line)
+            else parts.mapIndexed { i, part -> if (i < parts.size - 1) "$part." else part }
+        }
+
         val split = ArrayList<String>()
-        for (line in lines) {
+        for (line in stopped) {
             var rest = line
             while (true) {
                 val close = rest.indexOf('\uFD3E')

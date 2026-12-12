@@ -1,5 +1,13 @@
 # Release notes
 
+## v0.25.36 - a dhikr that holds two sentences
+
+«اللَّهُمَّ عَافِنِي فِي بَدَنِي... لاَ إِلَهَ إِلاَّ أَنْتَ. اللَّهُمَّ إِنِّي أَعُوذُ بِكَ
+مِنَ الْكُفْرِ وَالْفَقْرِ...» is one dhikr in حصن المسلم, not two: the source has both
+sentences in a single entry, recited three times. What made it read as a run-on was
+the layout, so a sentence that ends with a full stop now starts a new line. Five
+entries in the adhkar carry a full stop; all five now breathe.
+
 ## v0.25.35 - one permission fewer
 
 The app no longer declares `UPDATE_PACKAGES_WITHOUT_USER_ACTION`, the permission

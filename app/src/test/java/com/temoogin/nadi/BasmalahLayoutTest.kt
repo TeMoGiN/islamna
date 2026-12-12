@@ -71,6 +71,24 @@ class BasmalahLayoutTest {
     }
 
     @Test
+    fun aSecondSentenceStartsOnItsOwnLine() {
+        val body = "اللَّهُمَّ عَافِنِي فِي بَدَنِي، لاَ إِلَهَ إِلاَّ أَنْتَ. اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْكُفْرِ"
+        val lines = Basmalah.layout(body, plain = true).toString().split("\n")
+        assertEquals(2, lines.size)
+        assertTrue(lines[0].endsWith("أَنْتَ."))
+        assertTrue(lines[1].startsWith("اللَّهُمَّ إِنِّي"))
+    }
+
+    @Test
+    fun theRealMorningEntryIsOneItemWithTwoLines() {
+        val json = org.json.JSONObject(File("src/main/assets/adhkar.json").readText())
+        val text = json.getJSONArray("morning").getJSONObject(9).getString("text")
+        val out = Basmalah.layout(text, plain = true).toString()
+        assertEquals(2, out.split("\n").size)
+        assertTrue(out.split("\n")[1].contains("أَعُوذُ"))
+    }
+
+    @Test
     fun explanationAfterAPassageStartsOnItsOwnLine() {
         val body = "\uFD3Fقُلْ هُوَ ٱللَّهُ أَحَدٌ\uFD3E ثُمَّ قَالَ وَذَلِكَ فِي كُلِّ لَيْلَةٍ"
         val lines = Basmalah.layout(body).toString().split("\n")
