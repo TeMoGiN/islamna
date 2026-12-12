@@ -17,7 +17,7 @@
         android:layout_height="wrap_content"
         android:orientation="vertical"
         android:paddingStart="21dp"
-        android:paddingTop="58dp"
+        android:paddingTop="34dp"
         android:paddingEnd="21dp"
         android:paddingBottom="26dp">
 
@@ -45,27 +45,17 @@
             android:lineSpacingExtra="9dp"
             android:paddingStart="20dp"
             android:paddingEnd="20dp"
-            android:paddingTop="6dp"
-            android:paddingBottom="2dp"
+            android:paddingTop="2dp"
+            android:paddingBottom="0dp"
             android:text="@string/home_ayah"
             android:textColor="@color/tezhip_ink"
             android:textSize="20sp" />
-
-        <TextView
-            android:id="@+id/tvAyahRef"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:gravity="center"
-            android:paddingBottom="10dp"
-            android:text="@string/home_ayah_ref"
-            android:textColor="@color/nadi_text_secondary"
-            android:textSize="11sp" />
 
         <FrameLayout
             android:id="@+id/cardSky"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="18dp"
+            android:layout_marginTop="12dp"
             android:background="@drawable/bg_tezhip_card"
             android:clipToOutline="true">
 
@@ -90,7 +80,7 @@
                 android:gravity="center"
                 android:text="@string/next_prayer"
                 android:textColor="@color/nadi_text_secondary"
-                android:textSize="13sp" />
+                android:textSize="15sp" />
 
             <TextView
                 android:id="@+id/tvNextName"
@@ -99,7 +89,7 @@
                 android:layout_marginTop="4dp"
                 android:gravity="center"
                 android:textColor="@color/nadi_text"
-                android:textSize="26sp"
+                android:textSize="31sp"
                 android:textStyle="bold" />
 
             <TextView
@@ -109,7 +99,7 @@
                 android:layout_marginTop="2dp"
                 android:gravity="center"
                 android:textColor="@color/nadi_text_secondary"
-                android:textSize="15sp" />
+                android:textSize="17sp" />
 
             <TextView
                 android:id="@+id/tvCountdown"
@@ -118,7 +108,7 @@
                 android:layout_marginTop="6dp"
                 android:gravity="center"
                 android:textColor="@color/nadi_accent"
-                android:textSize="22sp" />
+                android:textSize="26sp" />
             <LinearLayout
                 android:id="@+id/rowTodayTimes"
                 android:layout_width="match_parent"
@@ -134,7 +124,7 @@
             android:layout_marginTop="8dp"
             android:gravity="center"
             android:textColor="@color/nadi_text_secondary"
-            android:textSize="12.5sp" />
+            android:textSize="14sp" />
 
 
         <com.google.android.material.button.MaterialButton

@@ -35,6 +35,8 @@ object TodayLine {
         onToggle: ((String) -> Unit)? = null
     ) {
         row.removeAllViews()
+        // Arabic reads right to left: الفجر on the right, العشاء last on the left.
+        row.layoutDirection = android.view.View.LAYOUT_DIRECTION_RTL
         val dp = { v: Int -> (v * context.resources.displayMetrics.density).toInt() }
         for (p in prayers(t)) {
             val isNext = p.key == nextKey
@@ -45,7 +47,7 @@ object TodayLine {
 
             val name = TextView(context)
             name.text = context.getString(p.nameRes)
-            name.textSize = 11f
+            name.textSize = 12.5f
             name.gravity = Gravity.CENTER
             name.setTextColor(if (isNext) accent else quiet)
             col.addView(name, LinearLayout.LayoutParams(
@@ -53,7 +55,7 @@ object TodayLine {
 
             val time = TextView(context)
             time.text = TimeFormat.clock(p.hours, hour24)
-            time.textSize = 12f
+            time.textSize = 14f
             time.gravity = Gravity.CENTER
             time.setTextColor(if (isNext) accent else android.graphics.Color.parseColor("#2E3B33"))
             if (isNext) time.setTypeface(time.typeface, android.graphics.Typeface.BOLD)
