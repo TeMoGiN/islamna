@@ -182,6 +182,31 @@ class Prefs(context: Context) {
     }
 
 
+    // ---- page marks: as many as he wants, in the order he made them ----
+
+    /** The pages he marked, oldest first. Stored as a list of numbers, on disk. */
+    fun pageMarks(): List<Int> = sp.getString(KEY_PAGE_MARKS, "")
+        ?.split(',')
+        ?.mapNotNull { it.trim().toIntOrNull() }
+        ?.filter { it > 0 }
+        ?: emptyList()
+
+    fun isPageMarked(page: Int): Boolean = pageMarks().contains(page)
+
+    /** Marks the page, or unmarks it when it is already marked. Returns the new state. */
+    fun togglePageMark(page: Int): Boolean {
+        val now = pageMarks().toMutableList()
+        val marked = if (now.contains(page)) {
+            now.remove(page)
+            false
+        } else {
+            now.add(page)
+            true
+        }
+        sp.edit().putString(KEY_PAGE_MARKS, now.joinToString(",")).commit()
+        return marked
+    }
+
     fun lastPage(): Int = sp.getInt("quran_page", 1)
 
     fun setLastPage(page: Int) {
@@ -269,6 +294,7 @@ class Prefs(context: Context) {
 
     companion object {
         private const val KEY_REMINDER = "reminder_minutes"
+        private const val KEY_PAGE_MARKS = "page_marks"
         private const val KEY_BOOKMARK_SURAH = "bookmark_surah"
         private const val KEY_BOOKMARK_AYAH = "bookmark_ayah"
         private const val KEY_ADHKAR_LAYOUT = "adhkar:layout"

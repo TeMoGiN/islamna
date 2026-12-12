@@ -299,4 +299,17 @@
     <string name="about_signature">Mio</string>
     <string name="tools_font">Face: %1$s</string>
     <string name="tools_script">Style: %1$s</string>
+    <string name="mark_add">Mark</string>
+    <string name="mark_added">Marked</string>
+    <string name="mark_remove">Remove</string>
+    <string name="mark_list">Marks (%1$s)</string>
+    <string name="mark_list_title">Marks</string>
+    <string name="mark_none">No marks yet. Tap «Mark» on a page you want to come back to.</string>
+    <string name="mark_line">Page %1$s · %2$s</string>
+    <string name="mark_jump">Go to page %1$s</string>
+    <string name="mark_deleted">Removed the mark on page %1$s</string>
+    <string name="resume_chip">Resume at %1$s</string>
+    <string name="resume_page">page %1$s</string>
+    <string name="resume_done">Back to page %1$s</string>
+    <string name="mark_close">Done</string>
 </resources>

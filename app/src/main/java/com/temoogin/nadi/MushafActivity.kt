@@ -5,6 +5,7 @@ import android.view.GestureDetector
 import android.view.MotionEvent
 import android.widget.LinearLayout
 import android.widget.TextView
+import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.res.ResourcesCompat
 
@@ -17,6 +18,14 @@ class MushafActivity : AppCompatActivity() {
 
     private lateinit var prefs: Prefs
     private var shownFont = ""
+    private lateinit var btnPageMark: TextView
+    private lateinit var btnMarksList: TextView
+    private lateinit var btnResume: TextView
+    /** The page he stopped on before this screen opened, for «أكمل من …». */
+    private var resumePage = 1
+    /** True while the page was asked for by number, from the surah index. */
+    private var openedFromIndex = false
+    private var firstRender = true
     private var shownScript = ""
     private lateinit var tvHeaderJuz: TextView
     private lateinit var tvHeaderSurah: TextView
@@ -104,6 +113,10 @@ class MushafActivity : AppCompatActivity() {
             return
         }
 
+        // Where he actually stopped, read before this screen moves the position.
+        resumePage = prefs.lastPage()
+        openedFromIndex = intent.getIntExtra(EXTRA_PAGE, 0) > 0
+
         // Opened from the surah list or the resume row: go straight to that page.
         // Otherwise carry on from the page he last read.
         val wanted = intent.getIntExtra(EXTRA_PAGE, 0)
@@ -120,6 +133,22 @@ class MushafActivity : AppCompatActivity() {
             applyFace()
             render()
         }
+
+        btnPageMark = findViewById(R.id.btnPageMark)
+        btnMarksList = findViewById(R.id.btnMarksList)
+        btnResume = findViewById(R.id.btnResume)
+        btnPageMark.setOnClickListener {
+            val page = all[pageIndex].number
+            val marked = prefs.togglePageMark(page)
+            Toast.makeText(
+                this,
+                if (marked) getString(R.string.mark_added) else getString(R.string.mark_deleted, TimeFormat.arabic(page)),
+                Toast.LENGTH_SHORT
+            ).show()
+            render()
+        }
+        btnMarksList.setOnClickListener { showMarks() }
+        btnResume.setOnClickListener { jumpTo(resumePage) }
 
         findViewById<TextView>(R.id.btnFontUp).setOnClickListener {
             prefs.setQuranStep(prefs.quranStep() + 1)
@@ -194,6 +223,74 @@ class MushafActivity : AppCompatActivity() {
         }
     }
 
+    /** The two mark chips and the resume chip, from the page actually on screen. */
+    private fun updateMarkChips(page: Mushaf.Page) {
+        val marked = prefs.isPageMarked(page.number)
+        btnPageMark.text = getString(if (marked) R.string.mark_added else R.string.mark_add)
+        btnMarksList.text = getString(
+            R.string.mark_list, TimeFormat.arabic(prefs.pageMarks().size)
+        )
+        val canResume = resumePage > 1 && resumePage != page.number
+        btnResume.visibility = if (canResume) android.view.View.VISIBLE else android.view.View.GONE
+        if (canResume) {
+            btnResume.text = getString(
+                R.string.resume_chip, getString(R.string.resume_page, TimeFormat.arabic(resumePage))
+            )
+        }
+    }
+
+    private fun jumpTo(pageNumber: Int) {
+        val index = all.indexOfFirst { it.number == pageNumber }
+        if (index < 0) return
+        pageIndex = index
+        render()
+    }
+
+    /** His marks, each with the surah it opens, a way to jump to it and a way to drop it. */
+    private fun showMarks() {
+        val marks = prefs.pageMarks()
+        if (marks.isEmpty()) {
+            android.app.AlertDialog.Builder(this)
+                .setTitle(R.string.mark_list_title)
+                .setMessage(R.string.mark_none)
+                .setPositiveButton(R.string.mark_close, null)
+                .show()
+            return
+        }
+        val rows = marks.map { number ->
+            number to (all.firstOrNull { it.number == number }?.surahNames?.firstOrNull() ?: "")
+        }
+        val inflater = android.view.LayoutInflater.from(this)
+        val adapter = object : android.widget.BaseAdapter() {
+            override fun getCount(): Int = rows.size
+            override fun getItem(position: Int): Any = rows[position]
+            override fun getItemId(position: Int): Long = rows[position].first.toLong()
+            override fun getView(position: Int, convertView: android.view.View?, parent: android.view.ViewGroup?): android.view.View {
+                val row = convertView ?: inflater.inflate(R.layout.item_page_mark, parent, false)
+                val (number, surah) = rows[position]
+                row.findViewById<TextView>(R.id.tvMarkLine).text = getString(
+                    R.string.mark_line, TimeFormat.arabic(number), surah
+                )
+                row.findViewById<TextView>(R.id.btnMarkRemove).setOnClickListener {
+                    prefs.togglePageMark(number)
+                    Toast.makeText(
+                        this@MushafActivity,
+                        getString(R.string.mark_deleted, TimeFormat.arabic(number)),
+                        Toast.LENGTH_SHORT
+                    ).show()
+                    render()
+                    (it.parent?.parent as? android.app.Dialog)?.dismiss()
+                }
+                return row
+            }
+        }
+        android.app.AlertDialog.Builder(this)
+            .setTitle(R.string.mark_list_title)
+            .setAdapter(adapter) { _, which -> jumpTo(rows[which].first) }
+            .setNegativeButton(R.string.mark_close, null)
+            .show()
+    }
+
     private fun turn(delta: Int) {
         val next = (pageIndex + delta).coerceIn(0, all.lastIndex)
         if (next == pageIndex) return
@@ -203,7 +300,11 @@ class MushafActivity : AppCompatActivity() {
 
     private fun render() {
         val page = all[pageIndex]
-        prefs.setLastPage(page.number)
+        // Opened from the index to look at another page: that is a visit, not a
+        // move of his place, so the position he stopped on stays where it was.
+        if (!(openedFromIndex && firstRender)) prefs.setLastPage(page.number)
+        firstRender = false
+        updateMarkChips(page)
 
         tvHeaderJuz.text = getString(R.string.mushaf_juz, TimeFormat.arabic(page.juz))
         tvHeaderPage.text = getString(R.string.mushaf_page, TimeFormat.arabic(page.number))

@@ -12,7 +12,7 @@
     <TextView
         android:id="@+id/tvToolsFont"
         android:layout_width="0dp"
-        android:layout_height="28dp"
+        android:layout_height="24dp"
         android:layout_weight="1"
         android:background="@drawable/bg_tezhip_card"
         android:gravity="center"
@@ -24,7 +24,7 @@
     <TextView
         android:id="@+id/tvToolsScript"
         android:layout_width="0dp"
-        android:layout_height="28dp"
+        android:layout_height="24dp"
         android:layout_marginStart="8dp"
         android:layout_weight="1"
         android:background="@drawable/bg_tezhip_card"

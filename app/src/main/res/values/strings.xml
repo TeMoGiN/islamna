@@ -290,4 +290,17 @@
     <string name="about_signature">Mio</string>
     <string name="tools_font">الخط: %1$s</string>
     <string name="tools_script">الرسم: %1$s</string>
+    <string name="mark_add">علامة</string>
+    <string name="mark_added">مُعلَّمة</string>
+    <string name="mark_remove">حذف</string>
+    <string name="mark_list">العلامات (%1$s)</string>
+    <string name="mark_list_title">العلامات</string>
+    <string name="mark_none">مفيش علامات لسه. دوس «علامة» على الصفحة اللي عايز ترجع لها.</string>
+    <string name="mark_line">صفحة %1$s · %2$s</string>
+    <string name="mark_jump">روح للصفحة %1$s</string>
+    <string name="mark_deleted">اتشالت علامة صفحة %1$s</string>
+    <string name="resume_chip">أكمل من %1$s</string>
+    <string name="resume_page">صفحة %1$s</string>
+    <string name="resume_done">رجعت لصفحة %1$s</string>
+    <string name="mark_close">تمام</string>
 </resources>
