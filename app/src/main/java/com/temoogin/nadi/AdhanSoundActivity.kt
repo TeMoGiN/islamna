@@ -24,6 +24,7 @@ class AdhanSoundActivity : AppCompatActivity() {
     private lateinit var prefs: Prefs
     private lateinit var list: LinearLayout
     private var playingId: String? = null
+    private var preview: android.media.MediaPlayer? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -169,12 +170,7 @@ class AdhanSoundActivity : AppCompatActivity() {
         }
 
         preview.setOnClickListener {
-            if (playingId == id) stopPreview() else {
-                stopPreview()
-                playingId = id
-                AdhanService.start(this, id)
-                build()
-            }
+            if (playingId == id) stopPreview() else startPreview(id)
         }
 
         action.setOnClickListener {
@@ -213,11 +209,62 @@ class AdhanSoundActivity : AppCompatActivity() {
         return card
     }
 
-    private fun stopPreview() {
-        playingId = null
-        startService(
-            android.content.Intent(this, AdhanService::class.java)
-                .setAction(AdhanService.ACTION_STOP)
+    /**
+     * A preview is a few seconds of sound in a screen he is looking at, so it
+     * plays here rather than in the service: no foreground-service rules, no
+     * stop-then-start race, and a failure he can see. Same USAGE_ALARM path as
+     * the real adhan, so what he hears now is what he will hear at prayer time.
+     */
+    private fun startPreview(id: String) {
+        stopPreview()
+        val player = android.media.MediaPlayer()
+        player.setAudioAttributes(
+            android.media.AudioAttributes.Builder()
+                .setUsage(android.media.AudioAttributes.USAGE_ALARM)
+                .setContentType(android.media.AudioAttributes.CONTENT_TYPE_MUSIC)
+                .build()
         )
+        try {
+            val file = AdhanSounds.playable(this, id)
+            if (file != null) {
+                player.setDataSource(file.absolutePath)
+            } else {
+                resources.openRawResourceFd(R.raw.adhan)?.use { afd ->
+                    player.setDataSource(afd.fileDescriptor, afd.startOffset, afd.length)
+                } ?: throw IllegalStateException("no recording")
+            }
+            player.prepare()
+        } catch (t: Throwable) {
+            player.release()
+            android.widget.Toast.makeText(
+                this, getString(R.string.adhan_preview_failed), android.widget.Toast.LENGTH_LONG
+            ).show()
+            return
+        }
+        player.setOnCompletionListener { stopPreview() }
+        player.setOnErrorListener { _, _, _ ->
+            stopPreview()
+            true
+        }
+        preview = player
+        playingId = id
+        player.start()
+        build()
+    }
+
+    private fun stopPreview() {
+        preview?.let { p ->
+            try {
+                if (p.isPlaying) p.stop()
+            } catch (t: Throwable) {
+                // already finished
+            }
+            p.release()
+        }
+        preview = null
+        if (playingId != null) {
+            playingId = null
+            build()
+        }
     }
 }

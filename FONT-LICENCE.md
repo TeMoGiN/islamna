@@ -1,15 +1,28 @@
-# Bundled font
+# Bundled fonts
 
-`app/src/main/res/font/amiri_quran.ttf` is Amiri Quran, by the Amiri Quran
-Project Authors (https://github.com/aliftype/amiri).
+Four faces ship in `app/src/main/res/font/`, all of them offered in «خط المصحف».
 
-- Licence: SIL Open Font License, Version 1.1. The full text is in
-  `licences/Amiri-OFL.txt`.
-- Downloaded from the Google Fonts repository
-  (github.com/google/fonts, ofl/amiriquran) on 2026-12-11.
-- Used for the mushaf page view. The OFL permits bundling in an application,
-  including a commercial one, provided the licence travels with the font and the
-  font is not sold on its own. The app ships the licence text in `licences/`.
+| file | face | version | terms |
+|---|---|---|---|
+| `amiri_quran.ttf` | Amiri Quran (aliftype/amiri) | 1.003 | SIL Open Font License 1.1 — `licences/Amiri-OFL.txt` |
+| `scheherazade_new.ttf` | Scheherazade New (SIL International) | 3.300 | SIL Open Font License 1.1 — `licences/OFL-ScheherazadeNew.txt` |
+| `noto_naskh_arabic.ttf` | Noto Naskh Arabic (Noto Project Authors) | 2.021 | SIL Open Font License 1.1 — `licences/OFL-NotoNaskhArabic.txt` |
+| `quran_face_new.ttf` | KFGQPC HAFS Uthmanic Script (King Fahd Glorious Quran Printing Complex) | 0.18 | KFGQPC Electronic End-User License Agreement, not the OFL — see below |
+
+The first three are OFL, which permits bundling in an application, including a
+commercial one, provided the licence travels with the font and the font is not
+sold on its own; the app ships each licence text in `licences/`.
+
+## Written permission, held by the author and being filed
+
+The author of the app states that he has obtained permission for every font the
+app uses, including the KFGQPC face above, which is not OFL and whose own
+end-user agreement is more restrictive than a free licence.
+
+That written permission is **held and is being filed**. When it arrives it goes
+in this directory next to this file, and this section will name what it covers
+and the date it was granted. Until then this paragraph is the record that the
+permission exists, and the face stays in the app on that basis.
 
 No artwork from tanzil.net or any other mushaf is copied: the page frame, the
 ayah markers and the surah cartouche are drawn by the app itself.

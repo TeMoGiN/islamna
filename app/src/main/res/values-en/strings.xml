@@ -200,6 +200,8 @@
     <string name="preview_stop">Stop</string>
         <string name="update_banner_title">A new version is available</string>
     <string name="update_banner_body">Version %1$s is ready. Tap to update.</string>
+    <string name="adhan_preview_failed">This recording cannot be played on this device.</string>
+    <string name="set_battery_manual">If the screen did not open, do it by hand: Settings → Apps → Islamna → Battery → Allow background activity. On OPPO also: Settings → Battery → App battery management.</string>
     <string name="set_battery_title">Keep the adhan on time</string>
     <string name="set_battery_hint">One permission so a sleeping phone cannot delay it</string>
     <string name="set_battery_body">Android holds back background apps, and that can push the adhan two minutes late or more. Exempting the app stops the system delaying its alarm. On phones like OPPO and Xiaomi there is a second switch in the app\'s own settings — allow background activity, or auto-start.</string>

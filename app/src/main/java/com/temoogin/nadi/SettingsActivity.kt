@@ -79,7 +79,15 @@ class SettingsActivity : AppCompatActivity() {
                 android.app.AlertDialog.Builder(this)
                     .setTitle(R.string.set_battery_title)
                     .setMessage(R.string.set_battery_body)
-                    .setPositiveButton(R.string.set_battery_open) { _, _ -> PowerHelp.ask(this) }
+                    .setPositiveButton(R.string.set_battery_open) { _, _ ->
+                        if (!PowerHelp.ask(this)) {
+                            android.app.AlertDialog.Builder(this)
+                                .setTitle(R.string.set_battery_title)
+                                .setMessage(R.string.set_battery_manual)
+                                .setPositiveButton(R.string.fonts_close, null)
+                                .show()
+                        }
+                    }
                     .setNeutralButton(R.string.fonts_close) { _, _ -> }
                     .setNegativeButton(R.string.cancel, null)
                     .show()
