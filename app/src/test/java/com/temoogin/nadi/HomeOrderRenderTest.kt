@@ -52,10 +52,12 @@ class HomeOrderRenderTest {
             cal.get(java.util.Calendar.DAY_OF_MONTH),
             city.latitude, city.longitude, tzHours
         )
-        view.findViewById<TextView>(R.id.tvTodayTimes).text = TodayLine.build(
-            ctx, times, Prefs(app).hour24(), ctx.getString(R.string.isha),
-            ctx.getColor(R.color.nadi_accent)
+        TodayLine.fill(
+            view.findViewById(R.id.rowTodayTimes), ctx, times, Prefs(app).hour24(), "isha",
+            ctx.getColor(R.color.nadi_accent), ctx.getColor(R.color.nadi_text_secondary),
+            { true }, null
         )
+        view.findViewById<TextView>(R.id.tvHijri).text = Hijri.today(app, arabicDigits = true)
         val d = ctx.resources.displayMetrics.density
         val w = (411 * d).toInt()
         val h = (891 * d).toInt()

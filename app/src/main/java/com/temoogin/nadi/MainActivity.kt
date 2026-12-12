@@ -316,10 +316,17 @@ class MainActivity : AppCompatActivity() {
         val nextIsTomorrow = nextKey == null
         if (nextIsTomorrow) nextKey = tomorrowFirst?.key
 
-        // اليوم's five prayers, small, inside the card under the countdown.
-        val nextNameForLine = if (nextIsTomorrow) null else slots.firstOrNull { it.key == nextKey }?.name
-        findViewById<TextView>(R.id.tvTodayTimes).text = TodayLine.build(
-            this, t, prefs.hour24(), nextNameForLine, getColor(R.color.nadi_accent)
+        // اليوم's five prayers, inside the card under the countdown, each with its
+        // adhan mark so one prayer can still be silenced from this screen.
+        TodayLine.fill(
+            findViewById(R.id.rowTodayTimes), this, t, prefs.hour24(),
+            if (nextIsTomorrow) null else nextKey,
+            getColor(R.color.nadi_accent), getColor(R.color.nadi_text_secondary),
+            { key -> prefs.alarmOn(key) },
+            { key ->
+                prefs.setAlarmOn(key, !prefs.alarmOn(key))
+                render()
+            }
         )
 
         for (s in slots) {

@@ -1,47 +1,78 @@
 package com.temoogin.nadi
 
 import android.content.Context
-import android.text.SpannableStringBuilder
-import android.text.Spanned
-import android.text.style.ForegroundColorSpan
-import android.text.style.StyleSpan
-import android.graphics.Typeface
+import android.view.Gravity
+import android.widget.LinearLayout
+import android.widget.TextView
 
 /**
- * اليوم's five prayers on one line inside the top card: «الفجر ٥:١٢ · الظهر ١١:٤٥ …»
- * with the next prayer in the accent colour and bold. Sunrise is not a prayer and
- * is not on this line; the list that carried it is gone from the main screen.
+ * اليوم's five prayers inside the top card: name, time, and the adhan mark, one
+ * column each. The next prayer is in the accent colour and bold, and each mark
+ * still switches that prayer's adhan on and off, which is where it lived before
+ * the list at the foot of the screen was removed.
  */
 object TodayLine {
 
-    /** The five prayers in order, as (string resource, hours). */
-    fun prayers(context: Context, t: DayTimes): List<Pair<String, Double>> = listOf(
-        context.getString(R.string.fajr) to t.fajr,
-        context.getString(R.string.dhuhr) to t.dhuhr,
-        context.getString(R.string.asr) to t.asr,
-        context.getString(R.string.maghrib) to t.maghrib,
-        context.getString(R.string.isha) to t.isha
+    private data class Prayer(val key: String, val nameRes: Int, val hours: Double)
+
+    private fun prayers(t: DayTimes): List<Prayer> = listOf(
+        Prayer("fajr", R.string.fajr, t.fajr),
+        Prayer("dhuhr", R.string.dhuhr, t.dhuhr),
+        Prayer("asr", R.string.asr, t.asr),
+        Prayer("maghrib", R.string.maghrib, t.maghrib),
+        Prayer("isha", R.string.isha, t.isha)
     )
 
-    fun build(
+    fun fill(
+        row: LinearLayout,
         context: Context,
         t: DayTimes,
         hour24: Boolean,
-        nextName: String?,
-        accent: Int
-    ): CharSequence {
-        val out = SpannableStringBuilder()
-        val prayers = prayers(context, t)
-        for ((i, pair) in prayers.withIndex()) {
-            val (name, hours) = pair
-            if (i > 0) out.append(" · ")
-            val start = out.length
-            out.append(name).append(' ').append(TimeFormat.clock(hours, hour24))
-            if (nextName != null && name == nextName) {
-                out.setSpan(ForegroundColorSpan(accent), start, out.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
-                out.setSpan(StyleSpan(Typeface.BOLD), start, out.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
-            }
+        nextKey: String?,
+        accent: Int,
+        quiet: Int,
+        alarmOn: (String) -> Boolean,
+        onToggle: ((String) -> Unit)? = null
+    ) {
+        row.removeAllViews()
+        val dp = { v: Int -> (v * context.resources.displayMetrics.density).toInt() }
+        for (p in prayers(t)) {
+            val isNext = p.key == nextKey
+            val col = LinearLayout(context)
+            col.orientation = LinearLayout.VERTICAL
+            col.gravity = Gravity.CENTER_HORIZONTAL
+            row.addView(col, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f))
+
+            val name = TextView(context)
+            name.text = context.getString(p.nameRes)
+            name.textSize = 11f
+            name.gravity = Gravity.CENTER
+            name.setTextColor(if (isNext) accent else quiet)
+            col.addView(name, LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT))
+
+            val time = TextView(context)
+            time.text = TimeFormat.clock(p.hours, hour24)
+            time.textSize = 12f
+            time.gravity = Gravity.CENTER
+            time.setTextColor(if (isNext) accent else android.graphics.Color.parseColor("#2E3B33"))
+            if (isNext) time.setTypeface(time.typeface, android.graphics.Typeface.BOLD)
+            col.addView(time, LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT))
+
+            val holder = LinearLayout(context)
+            holder.gravity = Gravity.CENTER
+            holder.isClickable = onToggle != null
+            holder.minimumHeight = dp(32)
+            val on = alarmOn(p.key)
+            val mark = AdhanMark(context)
+            mark.on = on
+            mark.accentColor = accent
+            mark.quietColor = quiet
+            holder.addView(mark, LinearLayout.LayoutParams(dp(17), dp(17)))
+            if (onToggle != null) holder.setOnClickListener { onToggle(p.key) }
+            col.addView(holder, LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT))
         }
-        return out
     }
 }
