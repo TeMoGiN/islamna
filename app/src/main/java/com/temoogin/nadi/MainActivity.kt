@@ -122,6 +122,8 @@ class MainActivity : AppCompatActivity() {
 
         render()
         PrayerAlarm.scheduleAll(this)
+        // the same for the adhkar: opening the app is enough to book them again
+        AdhkarAlarm.scheduleAll(this)
         askNotificationPermission()
         ensurePlace()
     }

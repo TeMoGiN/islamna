@@ -463,10 +463,17 @@ open class PrayerReceiver : BroadcastReceiver() {
     }
 }
 
-/** After a reboot the alarm queue is empty, so put it back. */
+/**
+ * After a reboot the alarm queue is empty, and so it is after an update: installing
+ * a new version stops the app and the system drops the alarms it had booked. Both
+ * cases need the same answer, book them again, and neither should wait for him to
+ * open the app.
+ */
 class BootReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
-        if (intent.action == Intent.ACTION_BOOT_COMPLETED) {
+        if (intent.action == Intent.ACTION_BOOT_COMPLETED ||
+            intent.action == Intent.ACTION_MY_PACKAGE_REPLACED
+        ) {
             PrayerAlarm.scheduleAll(context)
             AdhkarAlarm.scheduleAll(context)
         }

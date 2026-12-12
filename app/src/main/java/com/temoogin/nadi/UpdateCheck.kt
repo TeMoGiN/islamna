@@ -1,11 +1,14 @@
 package com.temoogin.nadi
 
 import android.app.AlertDialog
+import android.app.PendingIntent
 import android.content.Intent
+import android.content.pm.PackageInstaller
 import android.os.Build
 import android.os.Handler
 import android.os.Looper
 import android.provider.Settings
+import android.util.Log
 import android.view.ViewGroup
 import android.widget.LinearLayout
 import android.widget.ProgressBar
@@ -308,6 +311,8 @@ object UpdateCheck {
     }
 
     private fun install(activity: AppCompatActivity, file: File) {
+        if (installThroughSession(activity, file)) return
+        // The session path failed for some reason; the plain installer screen still works.
         try {
             val uri = FileProvider.getUriForFile(
                 activity, activity.packageName + ".updates", file
@@ -320,6 +325,55 @@ object UpdateCheck {
         } catch (t: Throwable) {
             message(activity, activity.getString(R.string.update_bad_file))
         }
+    }
+
+    /**
+     * The state the installer should leave the full-screen grant in: what he chose,
+     * kept. Granted stays granted, and anything else stays the device default, so the
+     * app never grants a permission he did not choose himself.
+     */
+    internal fun permissionStateFor(granted: Boolean): Int =
+        if (granted) PackageInstaller.SessionParams.PERMISSION_STATE_GRANTED
+        else PackageInstaller.SessionParams.PERMISSION_STATE_DEFAULT
+
+    /**
+     * Installs the downloaded file through our own PackageInstaller session instead of
+     * handing it to the file viewer. From Android 14 the full-screen grant is special
+     * app access, and the installer is what sets its state at install time; through the
+     * file viewer the state resets to the device default on every update, which is why
+     * he had to allow it again each time. This is the one place it can be carried over.
+     */
+    private fun installThroughSession(activity: AppCompatActivity, file: File): Boolean = try {
+        val installer = activity.packageManager.packageInstaller
+        val params = PackageInstaller.SessionParams(
+            PackageInstaller.SessionParams.MODE_FULL_INSTALL
+        )
+        params.setAppPackageName(activity.packageName)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+            params.setPermissionState(
+                android.Manifest.permission.USE_FULL_SCREEN_INTENT,
+                permissionStateFor(ScreenPolicy.canFullScreen(activity))
+            )
+        }
+        val id = installer.createSession(params)
+        installer.openSession(id).use { session ->
+            file.inputStream().use { input ->
+                session.openWrite("islamna-update", 0, file.length()).use { out ->
+                    input.copyTo(out)
+                    session.fsync(out)
+                }
+            }
+            val result = Intent(activity, InstallResultReceiver::class.java)
+            val flags = PendingIntent.FLAG_UPDATE_CURRENT or
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) PendingIntent.FLAG_MUTABLE else 0
+            val pending = PendingIntent.getBroadcast(activity, id, result, flags)
+            session.commit(pending.intentSender)
+        }
+        Log.i("IslamnaUpdate", "install session $id committed")
+        true
+    } catch (t: Throwable) {
+        Log.w("IslamnaUpdate", "install session failed, falling back: ${t.message}")
+        false
     }
 
     // ---- small helpers ----

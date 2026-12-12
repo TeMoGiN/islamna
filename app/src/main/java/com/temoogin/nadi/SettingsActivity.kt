@@ -11,15 +11,32 @@ class SettingsActivity : AppCompatActivity() {
     private lateinit var prefs: Prefs
     private lateinit var rows: LinearLayout
 
+    /** The system's answer when the rows were last built, to notice it changing. */
+    private var canFullScreenShown: Boolean? = null
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_settings)
         prefs = Prefs(this)
         rows = findViewById(R.id.colSettings)
+        canFullScreenShown = ScreenPolicy.canFullScreen(this)
         build()
         styleBand()
         // the times may have changed since the last open; book them again
         AdhkarAlarm.scheduleAll(this)
+    }
+
+    /**
+     * He leaves for the system page to allow the full-screen alerts and comes back:
+     * the answer can only have changed while he was away, so the rows are rebuilt the
+     * moment it does. Without this the "required" row stayed on screen after granting.
+     */
+    override fun onResume() {
+        super.onResume()
+        val now = ScreenPolicy.canFullScreen(this)
+        val shown = canFullScreenShown
+        canFullScreenShown = now
+        if (shown != null && shown != now) build()
     }
 
     private fun build() {
@@ -112,9 +129,10 @@ class SettingsActivity : AppCompatActivity() {
                 recreate()
             }
         }
-        // Only when the system is actually refusing it: from Android 14 the app has
-        // to send him to the page that grants it, and that page is the only way back.
-        if (!ScreenPolicy.canFullScreen(this)) {
+        // Only when he wants the adhan screen and the system is actually refusing it:
+        // from Android 14 the app has to send him to the page that grants it, and that
+        // page is the only way back. With his own switch off there is nothing to ask for.
+        if (prefs.fullScreenAdhan() && !ScreenPolicy.canFullScreen(this)) {
             row(
                 getString(R.string.set_fullscreen_missing),
                 getString(R.string.required),
