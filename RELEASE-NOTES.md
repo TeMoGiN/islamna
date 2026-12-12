@@ -1,5 +1,30 @@
 # Release notes
 
+## v1.0.0 - the same app under a new package name
+
+`com.temoogin.islamna`, versionCode 1, signed with the release key.
+
+Play Protect blocked every build of `com.temoogin.nadi` after 0.25.40, whatever
+the code, the permissions, the certificate or the build shape, so the package
+itself was the problem. A new package is a new identity to Google. This is that
+app: the same source, the same screens, the same Quran, adhkar, adhan and fonts.
+
+Two things are new besides the name:
+
+- **Signing.** This is signed with the release key (`CN=Adel Saeed, O=Islamna,
+  C=EG`, SHA-256 `2c95a0ca6518499fbe1037ed5ba837badb1396968f323b0ad2c32a4471d77048`),
+  not the debug key the 0.25.x builds used. Future builds must use the same key,
+  or Android will refuse to install them over this one.
+- **The update check reads this app's own releases.** The repository holds both
+  generations: the old tags are v0.25.x, this app's tags start at v1. Reading
+  the repository's newest release would compare 1.0.0 with 0.25.40 and could
+  never find a newer build, so the check lists the releases, ignores anything
+  below v1, and takes the highest of what is left. When a v1.0.1 exists it is
+  found; when 2.0.0 exists it wins the comparison.
+
+His old app keeps its data until he uninstalls it; the new package starts empty
+because Android gives it its own storage.
+
 ## The Play Protect block: what happened, in order
 
 Recorded because it is the evidence, and because it should not be rediscovered

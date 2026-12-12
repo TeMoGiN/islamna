@@ -20,11 +20,11 @@ android {
     compileSdk = 34
 
     defaultConfig {
-        applicationId = "com.temoogin.nadi"
+        applicationId = "com.temoogin.islamna"
         minSdk = 24
         targetSdk = 34
-        versionCode = 72
-        versionName = "0.25.44"
+        versionCode = 1
+        versionName = "1.0.0"
     }
 
     signingConfigs {

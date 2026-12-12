@@ -221,7 +221,7 @@
     <string name="update_close">تمام</string>
     <!-- The release feed. Empty until the code is published: with it empty the row
          says it cannot check rather than pointing at an address that is not there. -->
-    <string name="update_check_url" translatable="false">https://api.github.com/repos/TeMoGiN/islamna/releases/latest</string>
+    <string name="update_check_url" translatable="false">https://api.github.com/repos/TeMoGiN/islamna/releases?per_page=100</string>
     <string name="bookmark_mark">علامة</string>
     <string name="bookmark_set">تم وضع العلامة على آية %1$s. لو حطيت علامة تانية، دي هي اللي هتتغيّر.</string>
     <string name="resume_title">متابعة القراءة</string>

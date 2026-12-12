@@ -12,6 +12,7 @@ import android.widget.ProgressBar
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.FileProvider
+import org.json.JSONArray
 import org.json.JSONObject
 import java.io.File
 import java.net.HttpURLConnection
@@ -42,18 +43,18 @@ object UpdateCheck {
         val wait = busy(activity, activity.getString(R.string.update_checking))
         Thread {
             try {
-                val json = fetch(feed)
-                val tag = json.optString("tag_name").trim().removePrefix("v").removePrefix("V")
-                val apk = firstApk(json)
+                val list = fetch(feed)
+                val found = newestOfThisApp(list, current)
                 main.post {
                     wait.dismiss()
                     when {
-                        tag.isEmpty() -> message(activity, activity.getString(R.string.update_failed))
-                        compare(tag, current) <= 0 ->
+                        found == null ->
                             message(activity, activity.getString(R.string.update_latest, current))
-                        apk == null ->
-                            message(activity, activity.getString(R.string.update_no_apk, tag))
-                        else -> proceed(activity, tag, apk)
+                        compare(found.first, current) <= 0 ->
+                            message(activity, activity.getString(R.string.update_latest, current))
+                        found.second == null ->
+                            message(activity, activity.getString(R.string.update_no_apk, found.first))
+                        else -> proceed(activity, found.first, found.second!!)
                     }
                 }
             } catch (t: Throwable) {
@@ -67,7 +68,7 @@ object UpdateCheck {
 
     // ---- the feed ----
 
-    private fun fetch(feed: String): JSONObject {
+    private fun fetch(feed: String): JSONArray {
         val url = URL(feed)
         val conn = url.openConnection() as HttpURLConnection
         conn.connectTimeout = TIMEOUT
@@ -76,10 +77,39 @@ object UpdateCheck {
         conn.setRequestProperty("User-Agent", "islamna-update-check")
         try {
             if (conn.responseCode !in 200..299) error("HTTP " + conn.responseCode)
-            return JSONObject(conn.inputStream.bufferedReader().use { it.readText() })
+            return JSONArray(conn.inputStream.bufferedReader().use { it.readText() })
         } finally {
             conn.disconnect()
         }
+    }
+
+    /**
+     * The newest release that belongs to THIS app, as (version, apk url), or null.
+     *
+     * The repository holds two generations of releases. Everything up to 0.25.46
+     * was the previous package, com.temoogin.nadi; this app is
+     * com.temoogin.islamna and its tags start at v1. Reading the newest release
+     * of the whole repository would compare 1.0.0 against 0.25.40 and could
+     * never find a newer build, so the generation is what the tag's major
+     * number decides: only v1 and above are ours. When 2.0.0 eventually exists,
+     * it is higher than 1.x and still wins the comparison.
+     */
+    private fun newestOfThisApp(list: JSONArray, current: String): Pair<String, String?>? {
+        var best: String? = null
+        var bestApk: String? = null
+        for (i in 0 until list.length()) {
+            val rel = list.optJSONObject(i) ?: continue
+            if (rel.optBoolean("draft") || rel.optBoolean("prerelease")) continue
+            val tag = rel.optString("tag_name").trim().removePrefix("v").removePrefix("V")
+            if (tag.isEmpty()) continue
+            val major = tag.substringBefore('.').takeWhile { it.isDigit() }.toIntOrNull() ?: continue
+            if (major < 1) continue
+            if (best == null || compare(tag, best) > 0) {
+                best = tag
+                bestApk = firstApk(rel)
+            }
+        }
+        return best?.let { it to bestApk }
     }
 
     private fun firstApk(json: JSONObject): String? {
