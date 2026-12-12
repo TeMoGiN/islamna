@@ -305,6 +305,14 @@
     <string name="wird_note">الورد بيتحسب من صفحات المصحف اللي بتفتحها على الجهاز، والصفحة بتتحسب مرة واحدة في اليوم. الرقم بيرجع صفر كل يوم، والسلسلة بتكبر لما تخلّص هدفك.</string>
     <string name="wird_read">افتح المصحف</string>
     <string name="more_wird">وردي اليومي</string>
+    <string name="qibla_title">القبلة</string>
+    <string name="qibla_city">اتجاه الكعبة من %1$s</string>
+    <string name="qibla_degrees">%1$s° من الشمال</string>
+    <string name="qibla_on">إنت على القبلة ✓</string>
+    <string name="qibla_calibrate">البوصلة محتاجة تظبيط — حرّك الموبايل في الهوا بشكل رقم ٨ كام مرة بعيد عن أي حاجة معدنية.</string>
+    <string name="qibla_no_sensor">الموبايل ده مفيهوش حساس بوصلة، فالرقم فوق هو الاتجاه من الشمال وبرضه تقدر تعرف بيه القبلة.</string>
+    <string name="qibla_note">الاتجاه محسوب من إحداثيات المدينة اللي مختارها لأوقات الصلاة. الموبايل لازم يكون مفرود أفقي، ولو حواليه حديد أو مغناطيس البوصلة بتغلط — حرّكه بشكل ٨ لما الرقم يبان مش ثابت.</string>
+    <string name="more_qibla">القبلة</string>
     <string name="mark_add">علامة</string>
     <string name="mark_added">مُعلَّمة</string>
     <string name="mark_remove">حذف</string>

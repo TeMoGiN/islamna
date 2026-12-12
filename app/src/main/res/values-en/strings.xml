@@ -327,4 +327,12 @@
     <string name="wird_note">The wird counts the mushaf pages you open on this device, once per page per day. It starts again every day, and the streak grows when you finish your target.</string>
     <string name="wird_read">Open the mushaf</string>
     <string name="more_wird">My daily wird</string>
+    <string name="qibla_title">Qibla</string>
+    <string name="qibla_city">Direction of the Kaaba from %1$s</string>
+    <string name="qibla_degrees">%1$s° from north</string>
+    <string name="qibla_on">You are facing the qibla ✓</string>
+    <string name="qibla_calibrate">The compass needs calibrating — move the phone in a figure eight a few times, away from metal.</string>
+    <string name="qibla_no_sensor">This phone has no compass sensor, so the number above is the bearing from north, which still finds the qibla.</string>
+    <string name="qibla_note">The direction is worked out from the city you chose for the prayer times. Hold the phone flat; near metal or a magnet the compass drifts, so move it in a figure eight until the number settles.</string>
+    <string name="more_qibla">Qibla</string>
 </resources>
