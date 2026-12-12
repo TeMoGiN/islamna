@@ -222,6 +222,16 @@ class Prefs(context: Context) {
         sp.edit().putInt(KEY_STEP, step.coerceIn(-4, 10)).commit()
     }
 
+    /**
+     * When the silent update check last completed, in epoch milliseconds. Zero
+     * means never, so the first launch after installing checks once.
+     */
+    fun lastUpdateCheck(): Long = sp.getLong(KEY_UPDATE_CHECK, 0L)
+
+    fun setLastUpdateCheck(at: Long) {
+        sp.edit().putLong(KEY_UPDATE_CHECK, at).apply()
+    }
+
     /** Which Quran face the reading text is drawn in. Amiri until he picks another. */
     fun quranFont(): String = QuranFonts.of(sp.getString(KEY_QURAN_FONT, null))
 
@@ -239,6 +249,7 @@ class Prefs(context: Context) {
         private const val KEY_QURAN_FONT = "quran_font"
         private const val KEY_QURAN_STEP = "quran_step"
         private const val KEY_STEP = "reading_step"
+        private const val KEY_UPDATE_CHECK = "update_checked_at"
         private const val KEY_CITY = "city"
         private const val KEY_CITY_SET = "city_set"
         private const val KEY_METHOD = "method"

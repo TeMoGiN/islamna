@@ -51,6 +51,19 @@ class MainActivity : AppCompatActivity() {
         listTimes = findViewById(R.id.listTimes)
 
 
+        // The update notice: filled in only if the silent check finds a newer
+        // version, and gone the rest of the time, so the home screen is the same
+        // screen it always was.
+        val banner = findViewById<TextView>(R.id.updateBanner)
+        banner.setOnClickListener {
+            banner.visibility = View.GONE
+            UpdateCheck.resumeFound(this)
+        }
+        UpdateCheck.quiet(this) { version ->
+            banner.text = getString(R.string.update_banner_body, version)
+            banner.visibility = View.VISIBLE
+        }
+
         findViewById<MaterialButton>(R.id.btnMorning).setOnClickListener {
             startActivity(Intent(this, AdhkarActivity::class.java).putExtra(AdhkarActivity.EXTRA_KIND, Adhkar.KIND_MORNING))
         }

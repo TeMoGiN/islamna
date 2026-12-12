@@ -66,6 +66,55 @@ object UpdateCheck {
         }.start()
     }
 
+    // ---- the silent check on launch ----
+
+    /** Six hours between silent checks, so a launch never means a request. */
+    private const val QUIET_INTERVAL_MS = 6L * 60L * 60L * 1000L
+
+    private var foundTag: String? = null
+    private var foundApk: String? = null
+
+    /**
+     * The check that runs by itself when the app opens.
+     *
+     * Nothing about it is allowed to interrupt: it is a background thread, it
+     * shows no dialog, it says nothing when it fails — no connection, no release,
+     * a broken answer, all of it ends quietly — and it does nothing at all if the
+     * last successful check was less than six hours ago. When it does find a
+     * newer version it calls [found] on the main thread with that version, and
+     * the screen decides how to say so. The version and its download link are
+     * kept, so the tap that follows does not fetch the feed a second time.
+     */
+    fun quiet(activity: AppCompatActivity, found: (String) -> Unit) {
+        val prefs = Prefs(activity)
+        val now = System.currentTimeMillis()
+        val last = prefs.lastUpdateCheck()
+        if (last != 0L && now - last < QUIET_INTERVAL_MS) return
+        val feed = activity.getString(R.string.update_check_url).trim()
+        if (feed.isEmpty()) return
+        val current = versionName(activity)
+        Thread {
+            try {
+                val newest = newestOfThisApp(fetch(feed), current) ?: return@Thread
+                val apk = newest.second ?: return@Thread
+                prefs.setLastUpdateCheck(now)
+                if (compare(newest.first, current) <= 0) return@Thread
+                foundTag = newest.first
+                foundApk = apk
+                main.post { found(newest.first) }
+            } catch (t: Throwable) {
+                // Silent by design: a launch must never wait on the network.
+            }
+        }.start()
+    }
+
+    /** What the banner's tap does: the update the silent check already found. */
+    fun resumeFound(activity: AppCompatActivity) {
+        val tag = foundTag ?: return
+        val apk = foundApk ?: return
+        proceed(activity, tag, apk)
+    }
+
     // ---- the feed ----
 
     private fun fetch(feed: String): JSONArray {
