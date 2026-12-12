@@ -12,7 +12,9 @@ import android.media.AudioManager
 import android.media.MediaPlayer
 import android.os.Build
 import android.os.IBinder
+import android.util.Log
 import androidx.core.app.NotificationCompat
+import androidx.core.app.ServiceCompat
 
 /**
  * Plays the adhan recording, which is the adhan followed by the dua.
@@ -31,17 +33,65 @@ class AdhanService : Service() {
 
     override fun onBind(intent: Intent?): IBinder? = null
 
+    /**
+     * The channel exists before anything is posted, and the service goes into the
+     * foreground here, in onCreate, with the smallest notification it will ever
+     * show. Android kills the app when a service started with
+     * startForegroundService has not called startForeground inside its window, and
+     * on a cold start on ColorOS the window can pass before onStartCommand gets
+     * the main thread. Claiming the foreground first makes the window a
+     * non-issue; onStartCommand only updates the notification text.
+     */
+    override fun onCreate() {
+        super.onCreate()
+        createChannel()
+        goForeground()
+    }
+
+    /**
+     * True once the platform accepted the foreground claim. When it refuses — a
+     * background start the OEM does not allow, a missing permission, a channel the
+     * user blocked — the adhan still plays and the card still says so; what is
+     * lost is only the guarantee that the process is kept alive.
+     */
+    private var foreground = false
+
+    private fun goForeground() {
+        if (foreground) return
+        foreground = try {
+            ServiceCompat.startForeground(
+                this, NOTIF_ID, notification(),
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                    android.content.pm.ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK
+                } else {
+                    0
+                }
+            )
+            true
+        } catch (t: Throwable) {
+            // ForegroundServiceStartNotAllowedException, a bad notification, a
+            // missing channel: none of them may take the app down at prayer time.
+            Log.w(TAG, "adhan could not go to the foreground: " + t.javaClass.simpleName)
+            try {
+                (getSystemService(Context.NOTIFICATION_SERVICE) as? NotificationManager)
+                    ?.notify(NOTIF_ID, notification())
+            } catch (inner: Throwable) {
+                Log.w(TAG, "adhan card could not be posted: " + inner.javaClass.simpleName)
+            }
+            false
+        }
+    }
+
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         if (intent?.action == ACTION_STOP) {
             stopEverything()
             return START_NOT_STICKY
         }
-        // The system gives a service started with startForegroundService five
-        // seconds to call startForeground, and kills the app if it does not. Do it
-        // before the player is built, so a slow or failing prepare cannot turn into
-        // a crash with no adhan and no card.
+        // The foreground claim was made in onCreate; repeat it here in case the
+        // first attempt was refused and the platform will take it now that a
+        // start command has arrived.
         createChannel()
-        startForeground(NOTIF_ID, notification())
+        goForeground()
         if (player == null) start(intent?.getStringExtra(EXTRA_SOUND) ?: Prefs(this).adhanSound())
         return START_NOT_STICKY
     }
@@ -191,6 +241,7 @@ class AdhanService : Service() {
 
     companion object {
         const val ACTION_STOP = "com.temoogin.nadi.STOP_ADHAN"
+        private const val TAG = "AdhanService"
         const val CH_PLAY = "prayer_adhan_play"
         private const val NOTIF_ID = 7711
 

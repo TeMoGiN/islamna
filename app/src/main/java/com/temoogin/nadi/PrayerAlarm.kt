@@ -322,8 +322,6 @@ open class PrayerReceiver : BroadcastReceiver() {
         val nightRule = intent.getBooleanExtra("nightRule", false)
         val time = intent.getStringExtra("time") ?: ""
         PrayerAlarm.ensureChannels(context)
-        // Re-book first: whatever happens below, tomorrow's chain is already in place.
-        PrayerAlarm.scheduleAll(context)
 
         val lead = intent.getIntExtra("remind", 0)
         if (lead > 0) {
@@ -404,6 +402,16 @@ open class PrayerReceiver : BroadcastReceiver() {
             manager?.notify(name.hashCode(), notification)
         } catch (t: Throwable) {
             // notification permission not granted; nothing else to do here
+        }
+
+        // Tomorrow's chain is re-booked after the audio has been asked for: the
+        // service's foreground window is counted from this call, and the whole
+        // prayer-time calculation in front of it was enough to miss that window on
+        // a cold start on ColorOS.
+        try {
+            PrayerAlarm.scheduleAll(context)
+        } catch (t: Throwable) {
+            // the next alarm in the chain is lost at worst, never the adhan
         }
 
         if (wantsAdhan) {
