@@ -326,6 +326,20 @@
 
 
 
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnHomeQibla"
+            style="@style/Widget.MaterialComponents.Button"
+            android:layout_width="match_parent"
+            android:layout_height="58dp"
+            android:layout_marginTop="14dp"
+            android:layout_marginBottom="0dp"
+            android:text="@string/more_qibla"
+            android:textColor="@color/row_ink"
+            android:textSize="14sp"
+            app:backgroundTint="@color/row_fill"
+            app:cornerRadius="12dp"
+            app:elevation="0dp" />
+
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -351,19 +365,6 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
             android:orientation="vertical" />
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnHomeQibla"
-            style="@style/Widget.MaterialComponents.Button"
-            android:layout_width="match_parent"
-            android:layout_height="58dp"
-            android:layout_marginTop="14dp"
-            android:layout_marginBottom="8dp"
-            android:text="@string/more_qibla"
-            android:textColor="@color/row_ink"
-            android:textSize="14sp"
-            app:backgroundTint="@color/row_fill"
-            app:cornerRadius="12dp"
-            app:elevation="0dp" />
 
 
 
