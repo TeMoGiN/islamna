@@ -18,17 +18,21 @@ object QuranFonts {
     const val SCHEHERAZADE = "scheherazade"
     const val NOTO = "noto"
     const val NEW = "new"
+    const val AMIRI_REGULAR = "amiri-regular"
+    const val LATEEF = "lateef"
 
     /** The face the IndoPak text is drawn in. Not offered in the face picker: it
      *  belongs to that script, and the Uthmani faces do not carry its marks. */
     const val INDOPAK_FACE = "indopak-face"
 
-    val all = listOf(AMIRI, SCHEHERAZADE, NOTO, NEW)
+    val all = listOf(AMIRI, SCHEHERAZADE, NOTO, AMIRI_REGULAR, LATEEF, NEW)
 
     fun label(id: String): String = when (id) {
         SCHEHERAZADE -> "Scheherazade New"
         NOTO -> "Noto Naskh Arabic"
         NEW -> "new"
+        AMIRI_REGULAR -> "Amiri"
+        LATEEF -> "Lateef"
         else -> "Amiri Quran"
     }
 
@@ -37,6 +41,8 @@ object QuranFonts {
         SCHEHERAZADE -> R.font.scheherazade_new
         NOTO -> R.font.noto_naskh_arabic
         NEW -> R.font.quran_face_new
+        AMIRI_REGULAR -> R.font.amiri_regular
+        LATEEF -> R.font.lateef
         else -> R.font.amiri_quran
     }
 

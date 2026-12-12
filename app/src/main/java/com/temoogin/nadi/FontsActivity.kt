@@ -15,6 +15,8 @@ class FontsActivity : AppCompatActivity() {
         Triple(QuranFonts.AMIRI, R.id.fontAmiri, R.id.previewAmiri),
         Triple(QuranFonts.SCHEHERAZADE, R.id.fontScheherazade, R.id.previewScheherazade),
         Triple(QuranFonts.NOTO, R.id.fontNoto, R.id.previewNoto),
+        Triple(QuranFonts.AMIRI_REGULAR, R.id.fontAmiriRegular, R.id.previewAmiriRegular),
+        Triple(QuranFonts.LATEEF, R.id.fontLateef, R.id.previewLateef),
         Triple(QuranFonts.NEW, R.id.fontNew, R.id.previewNew)
     )
 
@@ -22,6 +24,8 @@ class FontsActivity : AppCompatActivity() {
         R.id.nameAmiri to QuranFonts.AMIRI,
         R.id.nameScheherazade to QuranFonts.SCHEHERAZADE,
         R.id.nameNoto to QuranFonts.NOTO,
+        R.id.nameAmiriRegular to QuranFonts.AMIRI_REGULAR,
+        R.id.nameLateef to QuranFonts.LATEEF,
         R.id.nameNew to QuranFonts.NEW
     )
 
@@ -29,6 +33,8 @@ class FontsActivity : AppCompatActivity() {
         R.id.pickedAmiri to QuranFonts.AMIRI,
         R.id.pickedScheherazade to QuranFonts.SCHEHERAZADE,
         R.id.pickedNoto to QuranFonts.NOTO,
+        R.id.pickedAmiriRegular to QuranFonts.AMIRI_REGULAR,
+        R.id.pickedLateef to QuranFonts.LATEEF,
         R.id.pickedNew to QuranFonts.NEW
     )
 
