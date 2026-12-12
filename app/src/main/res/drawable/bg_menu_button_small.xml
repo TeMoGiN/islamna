@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The same control, a smaller circle inside the same touch target: the verse
-     keeps its full width and the circle stops reaching into it. -->
+<!-- The same control, a much smaller circle inside the same 48dp touch target:
+     the verse keeps its full width and the circle stops reaching into it.
+     13dp inset on every side leaves a 22dp circle. -->
 <inset xmlns:android="http://schemas.android.com/apk/res/android"
-    android:inset="11dp"
+    android:inset="13dp"
     android:drawable="@drawable/bg_menu_button" />

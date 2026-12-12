@@ -415,7 +415,7 @@
         android:layout_gravity="top|start"
         android:layout_marginTop="10dp"
         android:layout_marginStart="12dp"
-        android:background="@drawable/bg_menu_button"
+        android:background="@drawable/bg_menu_button_small"
         android:contentDescription="@string/more_title"
         android:src="@drawable/ic_menu" />
 </com.temoogin.nadi.TezhipFrame>

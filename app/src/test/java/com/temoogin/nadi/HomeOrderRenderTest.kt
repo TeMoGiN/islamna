@@ -221,7 +221,7 @@ class HomeOrderRenderTest {
         // The circle is the button inset by 7dp; no line of the verse may reach it.
         val menu = view.findViewById<View>(R.id.btnMenu)
         val ayah = view.findViewById<TextView>(R.id.tvAyah)
-        val inset = (11 * d).toInt()   // bg_menu_button_small insets the circle by 11dp
+        val inset = (13 * d).toInt()   // bg_menu_button_small insets the circle by 13dp
         val cLeft = menu.left + inset
         val cRight = menu.right - inset
         val cTop = menu.top + inset

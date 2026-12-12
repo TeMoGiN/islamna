@@ -7,7 +7,7 @@ import android.text.style.RelativeSizeSpan
 import android.widget.TextView
 
 /**
- * «متبقي على الصلاة القادمة» and the countdown on one line: the label on the
+ * «المتبقي على الصلاة القادمة» and the countdown on one line: the label on the
  * right, the numbers on their left, in a single TextView.
  *
  * It is one TextView on purpose. As two views in a row the label was given zero

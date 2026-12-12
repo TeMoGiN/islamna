@@ -353,7 +353,7 @@
     <string name="update_ok">OK</string>
     <string name="verse_card_ref">Surah %1$s · verse %2$s</string>
     <string name="verse_card_action">آية كصورة</string>
-    <string name="countdown_label">left until the next prayer</string>
+    <string name="countdown_label">Remaining until the next prayer</string>
     <string name="times_hint">Tap the crescent to silence that prayer’s adhan</string>
     <string name="update_bad_file_title">The update did not download correctly</string>
     <string name="update_bad_file_body">The downloaded file is not a valid build of this app, so it will not be installed. I will open the release page so you can download and install it yourself.</string>
