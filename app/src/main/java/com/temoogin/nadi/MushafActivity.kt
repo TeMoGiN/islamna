@@ -1,7 +1,6 @@
 package com.temoogin.nadi
 
 import android.os.Bundle
-import android.view.GestureDetector
 import android.view.MotionEvent
 import android.widget.LinearLayout
 import android.widget.TextView
@@ -21,6 +20,7 @@ class MushafActivity : AppCompatActivity() {
     private lateinit var btnPageMark: TextView
     private lateinit var btnMarksList: TextView
     private lateinit var btnResume: TextView
+    private lateinit var boxPage: android.view.View
     /** The page he stopped on before this screen opened, for «أكمل من …». */
     private var resumePage = 1
     /** True while the page was asked for by number, from the surah index. */
@@ -162,31 +162,7 @@ class MushafActivity : AppCompatActivity() {
         findViewById<android.view.View>(R.id.btnPrevPage).setOnClickListener { turn(-1) }
         findViewById<android.view.View>(R.id.btnNextPage).setOnClickListener { turn(1) }
 
-        val detector = GestureDetector(this, object : GestureDetector.SimpleOnGestureListener() {
-            override fun onFling(e1: MotionEvent?, e2: MotionEvent, velocityX: Float, velocityY: Float): Boolean {
-                if (e1 == null) return false
-                val dx = e2.x - e1.x
-                val dy = e2.y - e1.y
-                // A vertical scroll must never be read as a page turn, so the
-                // horizontal movement has to dominate.
-                if (kotlin.math.abs(dx) > 90 && kotlin.math.abs(velocityX) > 200 &&
-                    kotlin.math.abs(dx) > kotlin.math.abs(dy) * 1.5f
-                ) {
-                    // right-to-left swipe goes forward, as a mushaf is read
-                    turn(if (dx < 0) 1 else -1)
-                    return true
-                }
-                return false
-            }
-        })
-        // The gesture detector sits on the scroll view, not the text, so a
-        // vertical scroll keeps working while a sideways swipe turns the page.
-        findViewById<android.widget.ScrollView>(R.id.scrollPage).setOnTouchListener { _, event ->
-            // Feed the detector but return false, so the scroll view still
-            // handles vertical scrolling itself.
-            detector.onTouchEvent(event)
-            false
-        }
+        boxPage = findViewById(R.id.boxPage)
 
         render()
     }
@@ -289,6 +265,98 @@ class MushafActivity : AppCompatActivity() {
             .setAdapter(adapter) { _, which -> jumpTo(rows[which].first) }
             .setNegativeButton(R.string.mark_close, null)
             .show()
+    }
+
+    // ---- page turning by finger -------------------------------------------------
+    //
+    // The page follows the finger while he drags and settles when he lets go. The
+    // direction is the Arabic book's: the leaf turns from left to right, so moving
+    // the page right shows the NEXT page (which comes in from the left), and moving
+    // it left shows the previous one. A vertical scroll never turns a page, and a
+    // second finger cancels the gesture instead of guessing.
+
+    private var downX = 0f
+    private var downY = 0f
+    private var lastX = 0f
+    private var dragging = false
+    private var multiTouch = false
+
+    private val touchSlop by lazy {
+        android.view.ViewConfiguration.get(this).scaledTouchSlop
+    }
+
+    override fun dispatchTouchEvent(ev: android.view.MotionEvent): Boolean {
+        when (ev.actionMasked) {
+            android.view.MotionEvent.ACTION_DOWN -> {
+                downX = ev.x; downY = ev.y; lastX = ev.x
+                dragging = false
+                multiTouch = false
+            }
+            android.view.MotionEvent.ACTION_POINTER_DOWN -> {
+                // pinching or a second finger: this gesture is not a page turn
+                multiTouch = true
+                if (dragging) {
+                    dragging = false
+                    settlePage(0f)
+                }
+            }
+            android.view.MotionEvent.ACTION_MOVE -> {
+                if (multiTouch) return super.dispatchTouchEvent(ev)
+                val dx = ev.x - downX
+                val dy = ev.y - downY
+                if (!dragging) {
+                    if (kotlin.math.abs(dx) > touchSlop && kotlin.math.abs(dx) > kotlin.math.abs(dy) * 1.5f) {
+                        dragging = true
+                        boxPage.translationX = 0f
+                    } else {
+                        return super.dispatchTouchEvent(ev)
+                    }
+                }
+                lastX = ev.x
+                boxPage.translationX = resist(dx)
+                return true
+            }
+            android.view.MotionEvent.ACTION_UP, android.view.MotionEvent.ACTION_CANCEL -> {
+                if (dragging) {
+                    dragging = false
+                    settlePage(ev.x - lastX)
+                    return true
+                }
+            }
+        }
+        return super.dispatchTouchEvent(ev)
+    }
+
+    /**
+     * Past the ends the page still moves, but only a third as far, and it always
+     * comes back: there is no page 0 and no page after the last one, so a drag
+     * there can never leave a blank screen.
+     */
+    private fun resist(dx: Float): Float {
+        val wantsNext = dx > 0
+        val atEdge = if (wantsNext) pageIndex >= all.lastIndex else pageIndex <= 0
+        return if (atEdge) dx / 3f else dx
+    }
+
+    private fun settlePage(velocityX: Float) {
+        val width = boxPage.width.toFloat().coerceAtLeast(1f)
+        val dx = boxPage.translationX
+        val wantsNext = dx > 0
+        val atEdge = if (wantsNext) pageIndex >= all.lastIndex else pageIndex <= 0
+        val far = kotlin.math.abs(dx) > width * 0.3f
+        val quick = kotlin.math.abs(velocityX) > width * 0.8f
+        if (!atEdge && (far || quick)) {
+            // out in the direction of the drag, then the new page in from the other side
+            val out = if (wantsNext) width else -width
+            boxPage.animate().translationX(out).setDuration(150).withEndAction {
+                pageIndex = (pageIndex + if (wantsNext) 1 else -1).coerceIn(0, all.lastIndex)
+                render()
+                boxPage.translationX = -out
+                boxPage.animate().translationX(0f).setDuration(170).start()
+            }.start()
+        } else {
+            boxPage.animate().translationX(0f).setDuration(140).start()
+        }
     }
 
     private fun turn(delta: Int) {
