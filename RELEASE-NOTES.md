@@ -1,5 +1,25 @@
 # Release notes
 
+## v0.25.40 is the last good build
+
+Three builds after it were tests, and Play Protect on his phone blocked every one
+of them:
+
+- **0.25.41 / 0.25.42** — INTERNET plus the version check and a background
+  download of the APK. Blocked.
+- **0.25.43** — INTERNET plus one HTTPS request for the version check, nothing
+  downloaded, no background service. Blocked.
+
+The certificate was ruled out first: 0.25.39 carried the same debug certificate
+as the builds that install, and was blocked anyway. So the finding is a fact
+about this package on this phone, not a theory: **declaring the INTERNET
+permission at all gets the package blocked by Play Protect**, whatever the app
+does with it.
+
+Everything from 0.25.40 onward therefore ships with no INTERNET permission, no
+version check and no download: updates are installed by hand from the releases
+page. Do not add the permission back.
+
 ## v0.25.42 - the update check, with a way in
 
 Same as 0.25.41 with one fix: the menu row that starts the check was missing, so

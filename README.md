@@ -102,3 +102,13 @@ above.
 ## Licence
 
 The code is licensed under the GNU General Public License v3.0. See `LICENSE`.
+
+## No network permission, by design
+
+This app declares no `INTERNET` permission and makes no network request. That is
+not an oversight: builds that declared it were blocked by Google Play Protect on
+the maintainer's device as a harmful app, even when the only thing the app did
+with the permission was fetch a version number. The app is offline on purpose.
+
+Updates are installed by hand from the releases page. `v0.25.40` is the last
+build known to install cleanly.
