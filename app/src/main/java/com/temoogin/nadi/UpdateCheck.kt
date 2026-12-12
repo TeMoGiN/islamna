@@ -225,7 +225,7 @@ object UpdateCheck {
                 runCatching { activity.startActivity(intent) }
             }
             .setNegativeButton(activity.getString(R.string.update_close), null)
-            .show()
+            .runCatching { show() }
     }
 
     /** Set while Android's install permission is being granted, so the download
@@ -280,7 +280,7 @@ object UpdateCheck {
                 else askPermission(activity, tag, "")
             }
             .setNegativeButton(activity.getString(R.string.update_cancel), null)
-            .show()
+            .runCatching { show() }
     }
 
     /**
@@ -304,7 +304,7 @@ object UpdateCheck {
                 }
             }
             .setNegativeButton(activity.getString(R.string.update_cancel), null)
-            .show()
+            .runCatching { show() }
     }
 
     private fun install(activity: AppCompatActivity, file: File) {
@@ -379,7 +379,7 @@ object UpdateCheck {
         AlertDialog.Builder(activity)
             .setMessage(text)
             .setPositiveButton(activity.getString(R.string.update_close), null)
-            .show()
+            .runCatching { show() }
     }
 
     private fun busy(activity: AppCompatActivity, text: String): AlertDialog {
@@ -395,7 +395,8 @@ object UpdateCheck {
                 setPadding(dp(activity, 14), 0, 0, 0)
             })
         }
-        return AlertDialog.Builder(activity).setView(box).setCancelable(false).create().also { it.show() }
+        return AlertDialog.Builder(activity).setView(box).setCancelable(false).create()
+            .also { runCatching { it.show() } }
     }
 
     private fun dp(activity: AppCompatActivity, v: Int): Int =

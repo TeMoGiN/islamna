@@ -113,7 +113,7 @@
     <string name="sources_hadith_title">مراجع الأحاديث</string>
     <string name="sources_hadith_body">فضل الأذكار ومراجعها لم تُضف بعد، في انتظار رد موقع sunnah.com على طلب الإذن.</string>
     <string name="sources_app_title">التطبيق</string>
-    <string name="sources_app_body">إسلامنا تطبيق حر مفتوح المصدر برخصة GPL-3.0. كل ما فيه — المصحف والأذكار والأدعية وأوقات الصلاة والقبلة والورد — يعمل بدون إنترنت. الإنترنت مستخدم في أمر واحد فقط: التحقق من وجود تحديث وتنزيله من صفحة الإصدارات على GitHub، وباقي التطبيق لا يتصل بأي خادم آخر ولا يوجد فيه أي تتبّع ولا إعلانات.</string>
+    <string name="sources_app_body">إسلامنا تطبيق حر مفتوح المصدر برخصة GPL-3.0. كل ما فيه — المصحف والأذكار والأدعية وأوقات الصلاة والقبلة والورد — يعمل بدون إنترنت. الإنترنت مستخدم في أمر واحد فقط: التحقق من وجود تحديث وتنزيله من صفحة الإصدارات على GitHub، وباقي التطبيق لا يتصل بأي خادم آخر ولا يوجد فيه أي تتبّع ولا إعلانات. الشيفرة المصدرية كاملة على github.com/TeMoGiN/islamna.</string>
     <string name="sources_link_tanzil">tanzil.net</string>
     <string name="sources_link_adhkar">github.com/YousefAsalya/Islamic-Pro-azkar-API</string>
     <string name="sources_link_font">github.com/silnrsi/font-scheherazade</string>

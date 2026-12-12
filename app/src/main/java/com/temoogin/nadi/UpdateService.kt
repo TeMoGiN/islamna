@@ -115,7 +115,7 @@ class UpdateService : Service() {
                 cancelled = { cancelled },
                 onProgress = { done, total -> notifyProgress(done, total) }
             )
-            val verdict = UpdateVerify.check(this, target)
+            val verdict = UpdateVerify.check(this, target, tag)
             if (!verdict.ok) {
                 target.delete()
                 notifyDone(false)

@@ -25,7 +25,7 @@ object UpdateVerify {
 
     data class Result(val ok: Boolean, val detail: String)
 
-    fun check(context: Context, file: File): Result {
+    fun check(context: Context, file: File, expectedVersion: String? = null): Result {
         val pm = context.packageManager
         if (!file.exists()) return fail("the file is not there: ${file.absolutePath}")
         val length = file.length()
@@ -52,6 +52,12 @@ object UpdateVerify {
         val newCode = codeOf(archive)
         val oldCode = codeOf(installed)
         if (newCode <= oldCode) return fail("versionCode $newCode is not newer than the installed $oldCode")
+        if (!expectedVersion.isNullOrEmpty()) {
+            val name = archive.versionName ?: "?"
+            if (name != expectedVersion) {
+                return fail("the file is version $name, the feed offered $expectedVersion")
+            }
+        }
 
         val mine = signatures(installed)
         val theirs = signatures(archive)
