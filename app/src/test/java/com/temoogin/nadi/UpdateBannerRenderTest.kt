@@ -19,7 +19,7 @@ import java.io.File
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 class UpdateBannerRenderTest {
 
-    private fun draw(name: String, withBanner: Boolean) {
+    private fun draw(name: String, withBanner: Boolean, progress: Int? = null) {
         val app = RuntimeEnvironment.getApplication()
         val ctx = android.view.ContextThemeWrapper(app, R.style.Theme_Nadi)
         val view = LayoutInflater.from(ctx).inflate(R.layout.activity_main, null)
@@ -33,7 +33,8 @@ class UpdateBannerRenderTest {
             // the release feed answered with. Here it is the installed version, read
             // from the package, so no number on this render is made up.
             val shown = app.packageManager.getPackageInfo(app.packageName, 0).versionName
-            banner.text = ctx.getString(R.string.update_banner_body, shown)
+            banner.text = if (progress == null) ctx.getString(R.string.update_banner_body, shown)
+            else ctx.getString(R.string.update_dl_inline, com.temoogin.nadi.TimeFormat.arabic(progress))
             banner.visibility = View.VISIBLE
         }
         val d = ctx.resources.displayMetrics.density
@@ -56,4 +57,8 @@ class UpdateBannerRenderTest {
 
     @Test
     fun withoutNotice() = draw("update-notice-home-off", false)
+
+    /** The banner while the update file is downloading: same line, with the percentage. */
+    @Test
+    fun whileDownloading() = draw("update-download-home", true, 42)
 }
