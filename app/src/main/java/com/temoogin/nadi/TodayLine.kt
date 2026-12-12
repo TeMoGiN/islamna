@@ -23,6 +23,25 @@ object TodayLine {
         Prayer("isha", R.string.isha, t.isha)
     )
 
+    /**
+     * The card's own colours change with the sky behind it, and so must these: on a
+     * night card the day colours disappear into the background. The next prayer
+     * keeps the accent, everything else takes the card's ink.
+     */
+    fun recolor(row: LinearLayout, ink: Int, dim: Int, accent: Int, nextKey: String?) {
+        for (i in 0 until row.childCount) {
+            val col = row.getChildAt(i) as? LinearLayout ?: continue
+            val name = col.getChildAt(0) as? TextView ?: continue
+            val time = col.getChildAt(1) as? TextView ?: continue
+            val isNext = nextKey != null && name.text == nextNameOf(col)
+            name.setTextColor(if (isNext) accent else ink)
+            time.setTextColor(if (isNext) accent else dim)
+        }
+    }
+
+    /** The key a column was built for, kept on the column itself. */
+    private fun nextNameOf(col: LinearLayout): String? = col.tag as? String
+
     fun fill(
         row: LinearLayout,
         context: Context,
@@ -41,6 +60,7 @@ object TodayLine {
         for (p in prayers(t)) {
             val isNext = p.key == nextKey
             val col = LinearLayout(context)
+            col.tag = p.key
             col.orientation = LinearLayout.VERTICAL
             col.gravity = Gravity.CENTER_HORIZONTAL
             row.addView(col, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f))

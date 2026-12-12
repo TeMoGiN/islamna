@@ -23,6 +23,9 @@ class MainActivity : AppCompatActivity() {
     private lateinit var prefs: Prefs
     private lateinit var tvNextName: TextView
     private lateinit var tvCountdown: TextView
+
+    /** The prayer the card is counting to, so the row can mark it again when the sky changes. */
+    private var nextKeyShown: String? = null
     private lateinit var tvNextTime: TextView
     private lateinit var listTimes: LinearLayout
 
@@ -319,9 +322,10 @@ class MainActivity : AppCompatActivity() {
 
         // اليوم's five prayers, inside the card under the countdown, each with its
         // adhan mark so one prayer can still be silenced from this screen.
+        nextKeyShown = if (nextIsTomorrow) null else nextKey
         TodayLine.fill(
             findViewById(R.id.rowTodayTimes), this, t, prefs.hour24(),
-            if (nextIsTomorrow) null else nextKey,
+            nextKeyShown,
             getColor(R.color.nadi_accent), getColor(R.color.nadi_text_secondary),
             { key -> prefs.alarmOn(key) },
             { key ->
@@ -530,6 +534,8 @@ class MainActivity : AppCompatActivity() {
         val dim = if (look.dark) 0xFFC9D3E2.toInt() else 0xFF5E6F65.toInt()
         val accent = if (look.dark) 0xFF8FD3BA.toInt() else 0xFF1B7F4B.toInt()
         findViewById<TextView>(R.id.tvNextLabel).setTextColor(dim)
+        TodayLine.recolor(findViewById(R.id.rowTodayTimes), ink, dim, accent, nextKeyShown)
+        findViewById<TextView>(R.id.tvTimesHint)?.setTextColor(dim)
         tvNextName.setTextColor(ink)
         tvNextTime.setTextColor(dim)
         tvCountdown.setTextColor(accent)

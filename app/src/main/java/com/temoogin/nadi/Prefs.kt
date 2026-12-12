@@ -209,6 +209,15 @@ class Prefs(context: Context) {
 
     // ---- the update download the system is running for us ----
 
+    /** The APK the service finished downloading, and the tag it belongs to. */
+    fun updateFilePath(): String? = sp.getString("update_file_path", null)
+
+    fun updateFileTag(): String? = sp.getString("update_file_tag", null)
+
+    fun setUpdateFile(path: String?, tag: String?) {
+        sp.edit().putString("update_file_path", path).putString("update_file_tag", tag).apply()
+    }
+
     fun updateDownloadId(): Long = sp.getLong("update_dl_id", 0L)
 
     fun updateDownloadTag(): String? = sp.getString("update_dl_tag", null)

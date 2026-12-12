@@ -55,9 +55,17 @@ object UpdateDownload {
         cursor.use {
             if (!it.moveToFirst()) return null
             val status = it.getInt(it.getColumnIndexOrThrow(DownloadManager.COLUMN_STATUS))
+            val bytes = it.getInt(it.getColumnIndexOrThrow(DownloadManager.COLUMN_BYTES_DOWNLOADED_SO_FAR))
+            val mime = it.getString(it.getColumnIndexOrThrow(DownloadManager.COLUMN_MEDIA_TYPE))
+            val local = it.getString(it.getColumnIndexOrThrow(DownloadManager.COLUMN_LOCAL_URI))
+            android.util.Log.i(
+                "IslamnaUpdate",
+                "download $id: status=$status bytes=$bytes type=$mime local=$local name=$name"
+            )
             if (status != DownloadManager.STATUS_SUCCESSFUL) return null
         }
         val apk = file(context, name)
+        android.util.Log.i("IslamnaUpdate", "download file: ${apk.absolutePath} exists=${apk.exists()} length=${apk.length()}")
         return if (apk.exists() && apk.length() > 0) apk else null
     }
 

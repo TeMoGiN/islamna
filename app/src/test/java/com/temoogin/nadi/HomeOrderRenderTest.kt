@@ -7,6 +7,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.ScrollView
 import android.widget.TextView
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -35,6 +36,8 @@ class HomeOrderRenderTest {
         Prefs(app).setDark(false)
         val ctx = android.view.ContextThemeWrapper(app, R.style.Theme_Nadi)
         val view = LayoutInflater.from(ctx).inflate(R.layout.activity_main, null)
+        // His phone reads Arabic, so the render has to as well: start is the right.
+        view.layoutDirection = View.LAYOUT_DIRECTION_RTL
         view.findViewById<TextView>(R.id.tvNextLabel).text = ctx.getString(R.string.next_prayer)
         view.findViewById<TextView>(R.id.tvNextName).text = "العشاء"
         view.findViewById<TextView>(R.id.tvNextTime).text = "٦:٢٢ م"
@@ -149,4 +152,81 @@ class HomeOrderRenderTest {
         if (v is ViewGroup) for (i in 0 until v.childCount) findScroll(v.getChildAt(i))?.let { return it }
         return null
     }
+
+    /**
+     * The screen as he sees it: the whole view at his own metrics, menu button
+     * included, day and night. The header must not run under that button.
+     */
+    private fun renderScreen(name: String, night: Boolean) {
+        val app = RuntimeEnvironment.getApplication()
+        Prefs(app).setDark(night)
+        val ctx = android.view.ContextThemeWrapper(
+            app, if (night) R.style.Theme_Nadi else R.style.Theme_Nadi
+        )
+        val view = LayoutInflater.from(ctx).inflate(R.layout.activity_main, null)
+        view.findViewById<TextView>(R.id.tvNextLabel).text = ctx.getString(R.string.next_prayer)
+        view.findViewById<TextView>(R.id.tvNextName).text = "العشاء"
+        view.findViewById<TextView>(R.id.tvNextTime).text = "٦:٢٢ م"
+
+        val city = Prefs(app).city()
+        val cal = java.util.Calendar.getInstance(java.util.TimeZone.getTimeZone(city.timeZone))
+        val tzHours = java.util.TimeZone.getTimeZone(city.timeZone)
+            .getOffset(cal.timeInMillis) / 3_600_000.0
+        val times = PrayerMath.forDate(
+            cal.get(java.util.Calendar.YEAR), cal.get(java.util.Calendar.MONTH) + 1,
+            cal.get(java.util.Calendar.DAY_OF_MONTH),
+            city.latitude, city.longitude, tzHours
+        )
+        TodayLine.fill(
+            view.findViewById(R.id.rowTodayTimes), ctx, times, Prefs(app).hour24(), "isha",
+            ctx.getColor(R.color.nadi_accent), ctx.getColor(R.color.nadi_text_secondary),
+            { true }, null
+        )
+        view.findViewById<TextView>(R.id.tvHijri).text = Hijri.today(app, arabicDigits = true)
+
+        val hour = cal.get(java.util.Calendar.HOUR_OF_DAY) + cal.get(java.util.Calendar.MINUTE) / 60.0
+        // Two fixed hours so the two renders are a day card and a night card,
+        // whatever time the test happens to run at.
+        val look = if (night) Sky.forHours(23.0, times) else Sky.forHours(13.0, times)
+        view.findViewById<SkyCard>(R.id.cardSky).setLook(look)
+        val ink = if (look.dark) 0xFFF7F3E9.toInt() else 0xFF15201A.toInt()
+        val dim = if (look.dark) 0xFFC9D3E2.toInt() else 0xFF5E6F65.toInt()
+        val accent = if (look.dark) 0xFF8FD3BA.toInt() else 0xFF1B7F4B.toInt()
+        view.findViewById<TextView>(R.id.tvNextLabel).setTextColor(dim)
+        view.findViewById<TextView>(R.id.tvNextName).setTextColor(ink)
+        view.findViewById<TextView>(R.id.tvNextTime).setTextColor(dim)
+        TodayLine.recolor(view.findViewById(R.id.rowTodayTimes), ink, dim, accent, "isha")
+        view.findViewById<TextView>(R.id.tvTimesHint).setTextColor(dim)
+        val countdown = view.findViewById<TextView>(R.id.tvCountdown)
+        CountdownLine.prepare(countdown)
+        countdown.setTextColor(accent)
+        countdown.text = CountdownLine.build(ctx, "١ ساعة ١٠ دقيقة")
+
+        val d = ctx.resources.displayMetrics.density
+        val w = ctx.resources.displayMetrics.widthPixels
+        val h = ctx.resources.displayMetrics.heightPixels
+        view.measure(
+            View.MeasureSpec.makeMeasureSpec(w, View.MeasureSpec.EXACTLY),
+            View.MeasureSpec.makeMeasureSpec(h, View.MeasureSpec.EXACTLY)
+        )
+        view.layout(0, 0, w, h)
+
+        val menu = view.findViewById<View>(R.id.btnMenu)
+        val ayah = view.findViewById<TextView>(R.id.tvAyah)
+        val textLeft = ayah.left + ayah.paddingLeft
+        val textRight = ayah.right - ayah.paddingRight
+        val clear = textRight <= menu.left || textLeft >= menu.right
+        println("HEADER text=[$textLeft,$textRight] button=[${menu.left},${menu.right}] clear=$clear")
+        assertTrue(
+            "the header runs under the menu button: text [$textLeft,$textRight], button [${menu.left},${menu.right}]",
+            clear
+        )
+        save("screen-$name", view, w, h)
+    }
+
+    @Test
+    fun screenDay() = renderScreen("day", false)
+
+    @Test
+    fun screenNight() = renderScreen("night", true)
 }

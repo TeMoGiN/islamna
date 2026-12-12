@@ -244,8 +244,9 @@ object UpdateCheck {
      * closed or the phone is locked. The screen only says so and gets out of the way.
      */
     private fun download(activity: AppCompatActivity, tag: String, apkUrl: String) {
-        val started = UpdateDownload.start(activity, tag, apkUrl)
-        if (!started) {
+        // Ours, not the system downloader: it follows GitHub's redirects itself and
+        // verifies the bytes before anything is offered for install.
+        runCatching { UpdateService.start(activity, tag, apkUrl) }.onFailure {
             message(activity, activity.getString(R.string.update_download_failed))
             return
         }
@@ -261,28 +262,49 @@ object UpdateCheck {
      * it is checked and offered. Nothing happens while it is still running.
      */
     fun offerInstall(activity: AppCompatActivity) {
-        val apk = UpdateDownload.finished(activity) ?: return
-        if (!isOurApk(activity, apk)) {
-            UpdateDownload.clear(activity)
+        val path = Prefs(activity).updateFilePath() ?: return
+        val file = File(path)
+        val verdict = UpdateVerify.check(activity, file)
+        if (!verdict.ok) {
+            file.delete()
+            Prefs(activity).setUpdateFile(null, null)
+            badDownload(activity, verdict.detail)
             return
         }
-        val tag = UpdateDownload.tag(activity) ?: ""
+        val tag = Prefs(activity).updateFileTag() ?: ""
         AlertDialog.Builder(activity)
             .setTitle(activity.getString(R.string.update_ready_title))
             .setMessage(activity.getString(R.string.update_ready_body, tag))
             .setPositiveButton(activity.getString(R.string.update_install)) { _, _ ->
-                if (canInstall(activity)) install(activity, apk)
+                if (canInstall(activity)) install(activity, file)
                 else askPermission(activity, tag, "")
             }
             .setNegativeButton(activity.getString(R.string.update_cancel), null)
             .show()
     }
 
-    private fun isOurApk(activity: AppCompatActivity, file: File): Boolean {
-        if (!file.exists() || file.length() == 0L) return false
-        val info = activity.packageManager.getPackageArchiveInfo(file.absolutePath, 0)
-            ?: return false
-        return info.packageName == activity.packageName
+    /**
+     * The file downloaded was not the next version of this app. Nothing is handed
+     * to the installer; the release page is opened instead so he can install it
+     * himself, which is the only path that works when the download went wrong.
+     */
+    private fun badDownload(activity: AppCompatActivity, detail: String) {
+        AlertDialog.Builder(activity)
+            .setTitle(activity.getString(R.string.update_bad_file_title))
+            // The technical line is there so a screenshot of this dialog says which
+            // check failed; it is also written to the log.
+            .setMessage(activity.getString(R.string.update_bad_file_body) + "\n\n" + detail)
+            .setPositiveButton(activity.getString(R.string.update_open_page)) { _, _ ->
+                runCatching {
+                    activity.startActivity(
+                        Intent(Intent.ACTION_VIEW, android.net.Uri.parse(
+                            activity.getString(R.string.update_releases_page)
+                        ))
+                    )
+                }
+            }
+            .setNegativeButton(activity.getString(R.string.update_cancel), null)
+            .show()
     }
 
     private fun install(activity: AppCompatActivity, file: File) {

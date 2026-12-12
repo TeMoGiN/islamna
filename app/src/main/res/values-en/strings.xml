@@ -355,4 +355,8 @@
     <string name="verse_card_action">آية كصورة</string>
     <string name="countdown_label">left until the next prayer</string>
     <string name="times_hint">Tap the crescent to silence that prayer’s adhan</string>
+    <string name="update_bad_file_title">The update did not download correctly</string>
+    <string name="update_bad_file_body">The downloaded file is not a valid build of this app, so it will not be installed. I will open the release page so you can download and install it yourself.</string>
+    <string name="update_ready_body_short">Downloaded. Open the app to install it.</string>
+    <string name="update_bad_file_short">The download is not valid.</string>
 </resources>
