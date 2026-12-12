@@ -14,35 +14,41 @@
         android:paddingEnd="21dp"
         android:paddingBottom="26dp">
 
-        <FrameLayout
+                <!-- The title in the app's new language: the mushaf face over the thin
+             ornamented gold rule, instead of a filled band. -->
+        <LinearLayout
             android:id="@+id/boxBand"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="6dp">
-
-            <ImageView
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:scaleType="fitXY"
-                android:src="@drawable/tezhip_surah_band" />
+            android:layout_marginBottom="6dp"
+            android:orientation="vertical">
 
             <TextView
                 android:id="@+id/tvTitle"
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/scheherazade_new"
                 android:gravity="center"
                 android:text="@string/about_title"
-                android:textColor="@color/tezhip_ink_on_panel"
-                android:textSize="15sp" />
-        </FrameLayout>
+                android:textColor="@color/tezhip_ink"
+                android:textSize="24sp" />
+
+            <ImageView
+                android:layout_width="match_parent"
+                android:layout_height="12dp"
+                android:contentDescription="@null"
+                android:scaleType="fitXY"
+                android:src="@drawable/tezhip_foot_rule" />
+        </LinearLayout>
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="0dp"
             android:layout_weight="1"
-            android:gravity="center"
+            android:gravity="center_horizontal"
             android:orientation="vertical"
             android:paddingStart="10dp"
+            android:paddingTop="18dp"
             android:paddingEnd="10dp">
 
             <TextView
@@ -55,11 +61,23 @@
                 android:textColor="@color/tezhip_ink"
                 android:textSize="19sp" />
 
+            <!-- إسلامنا / By: AdelSaiedOrabi / Mio under his name / النسخة. -->
+            <TextView
+                android:id="@+id/tvAppName"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="18dp"
+                android:fontFamily="@font/scheherazade_new"
+                android:gravity="center"
+                android:text="@string/app_name"
+                android:textColor="@color/tezhip_ink"
+                android:textSize="30sp" />
+
             <TextView
                 android:id="@+id/tvCredit"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="14dp"
+                android:layout_marginTop="12dp"
                 android:gravity="center"
                 android:text="@string/about_credit"
                 android:textColor="@color/nadi_text_secondary"
@@ -69,7 +87,7 @@
                 android:id="@+id/tvSignature"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
+                android:layout_marginTop="2dp"
                 android:gravity="center"
                 android:text="@string/about_signature"
                 android:textColor="@color/tezhip_ink"

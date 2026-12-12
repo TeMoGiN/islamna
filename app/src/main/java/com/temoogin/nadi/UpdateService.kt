@@ -109,52 +109,12 @@ class UpdateService : Service() {
 
     private fun download(tag: String, url: String) {
         val target = apkOf(this, tag)
-        var done = 0L
-        var total = 0L
         try {
-            // Continue a file that stopped half way rather than starting again.
-            val already = if (target.exists()) target.length() else 0L
-            val conn = openFollowing(url, already)
-            val code = conn.responseCode
-            Log.i(TAG, "GET $url -> $code, content-type=${conn.contentType}, length=${conn.contentLength}, already=$already")
-
-            if (code == HttpURLConnection.HTTP_PARTIAL) {
-                done = already
-                total = already + conn.contentLengthLong.coerceAtLeast(0)
-            } else if (code == HttpURLConnection.HTTP_OK) {
-                // The server ignored the Range: start the file over.
-                target.delete()
-                done = 0
-                total = conn.contentLengthLong.coerceAtLeast(0)
-            } else {
-                throw IllegalStateException("HTTP $code from $url")
-            }
-            val type = conn.contentType ?: ""
-            if (type.contains("text/html", true)) {
-                throw IllegalStateException("the answer was a page, not an APK ($type)")
-            }
-
-            conn.inputStream.use { input ->
-                target.outputStream().use { out ->
-                    val buffer = ByteArray(64 * 1024)
-                    var lastPost = 0L
-                    while (true) {
-                        if (cancelled) throw IllegalStateException("cancelled")
-                        val read = input.read(buffer)
-                        if (read < 0) break
-                        out.write(buffer, 0, read)
-                        done += read
-                        val now = System.currentTimeMillis()
-                        if (now - lastPost > 400) {
-                            lastPost = now
-                            notifyProgress(done, total)
-                        }
-                    }
-                    out.flush()
-                }
-            }
-            Log.i(TAG, "downloaded $done bytes of $total into ${target.absolutePath}")
-
+            UpdateFetch.download(
+                url, target,
+                cancelled = { cancelled },
+                onProgress = { done, total -> notifyProgress(done, total) }
+            )
             val verdict = UpdateVerify.check(this, target)
             if (!verdict.ok) {
                 target.delete()

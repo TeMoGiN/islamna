@@ -471,6 +471,33 @@ class MushafActivity : AppCompatActivity() {
                 surah += 1
                 ayah = 1
                 if (surah > page.lastSurah) break
+                // A surah that begins inside the page carries its name and its
+                // basmala, the way a printed page does. التوبة is the one surah
+                // with no basmala.
+                spanned.append("\n")
+                val nameStart = spanned.length
+                val name = Quran.index(this).firstOrNull { it.number == surah }?.name ?: ""
+                spanned.append(name)
+                spanned.setSpan(
+                    android.text.style.RelativeSizeSpan(1.18f), nameStart, spanned.length,
+                    android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
+                )
+                spanned.setSpan(
+                    android.text.style.ForegroundColorSpan(inkColor), nameStart, spanned.length,
+                    android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
+                )
+                // Centred on its own line, the way a printed page sets it.
+                spanned.setSpan(
+                    android.text.style.AlignmentSpan.Standard(
+                        android.text.Layout.Alignment.ALIGN_CENTER
+                    ),
+                    nameStart, spanned.length, android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
+                )
+                spanned.append("\n")
+                if (surah != 9) {
+                    spanned.append(Basmalah.TEXT)
+                    spanned.append("\n")
+                }
             }
         }
         val mark = prefs.bookmark()

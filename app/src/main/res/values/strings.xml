@@ -191,7 +191,7 @@
     <string name="adhan_preview_failed">تعذّر تشغيل هذا التسجيل على هذا الجهاز.</string>
     <string name="set_battery_manual">إن لم تُفتح الشاشة، افتحها يدويًا: الإعدادات → التطبيقات → إسلامنا → البطارية → السماح بالنشاط في الخلفية. وفي OPPO أيضًا: الإعدادات → البطارية → تشغيل التطبيقات في الخلفية.</string>
     <string name="set_battery_title">حافظ على الأذان في وقته</string>
-    <string name="set_battery_hint">إذن واحد حتى لا يتأخر الأذان والهاتف نائم</string>
+    <string name="set_battery_hint">إذن واحد حتى لا يتأخر الأذان</string>
     <string name="set_battery_body">يوقف أندرويد كثيرًا من التطبيقات وهي نائمة، وقد يؤخر الأذان دقيقتين أو أكثر. إذا وافقت على هذا الاستثناء، فلن يؤخر النظام المنبّه. وفي هواتف مثل OPPO وXiaomi يوجد مفتاح آخر باسم «السماح بالنشاط في الخلفية» أو «التشغيل التلقائي» في إعدادات التطبيق نفسه.</string>
     <string name="set_battery_open">افتح الإعدادات</string>
     <string name="set_battery_ok">التطبيق مستثنى من توفير الطاقة.</string>

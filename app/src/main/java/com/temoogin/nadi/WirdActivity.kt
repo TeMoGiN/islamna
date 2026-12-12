@@ -4,9 +4,9 @@ import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import android.widget.ProgressBar
+import com.google.android.material.button.MaterialButton
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
-import com.google.android.material.button.MaterialButton
 
 /** الورد اليومي: what he set, what he read today, and how many days in a row. */
 class WirdActivity : AppCompatActivity() {
@@ -14,7 +14,6 @@ class WirdActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_wird)
-        styleBand()
 
         val targets = listOf(
             R.id.btnWird1 to 1,
@@ -55,28 +54,6 @@ class WirdActivity : AppCompatActivity() {
             finish()
         }
         refresh()
-    }
-
-    /** The drawn band keeps its proportions and its title fits inside it. */
-    private fun styleBand() {
-        val box = findViewById<View>(R.id.boxWirdBand)
-        val title = findViewById<TextView>(R.id.tvWirdTitle)
-        box.post {
-            val width = (box.parent as? View)?.width ?: box.width
-            if (width <= 0) return@post
-            val params = box.layoutParams
-            params.height = (width * 0.15f).toInt()
-            box.layoutParams = params
-            val probe = android.text.TextPaint(title.paint)
-            var size = width * 0.052f
-            val maxWidth = width * 0.72f
-            while (size > 8f) {
-                probe.textSize = size
-                if (probe.measureText(title.text.toString()) <= maxWidth) break
-                size -= 0.5f
-            }
-            title.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, size)
-        }
     }
 
     override fun onResume() {

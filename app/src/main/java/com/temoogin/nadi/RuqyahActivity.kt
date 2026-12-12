@@ -17,7 +17,6 @@ class RuqyahActivity : AppCompatActivity() {
         setContentView(R.layout.activity_ruqyah)
 
         val column = findViewById<LinearLayout>(R.id.columnRuqyah)
-        styleBand()
         prefs = Prefs(this)
         val quranFont = QuranFonts.faceFor(this, prefs.quranScript(), prefs.quranFont())
         val step = prefs.fontStep()
@@ -155,28 +154,6 @@ class RuqyahActivity : AppCompatActivity() {
         guide.gravity = Gravity.START
         guide.setTextColor(getColor(R.color.nadi_text))
         column.addView(guide)
-    }
-
-    /** The band keeps the proportions it was drawn at, and its title fits it. */
-    private fun styleBand() {
-        val box = findViewById<android.view.View>(R.id.boxBand)
-        val title = findViewById<TextView>(R.id.tvTitle)
-        box.post {
-            val width = (box.parent as? android.view.View)?.width ?: box.width
-            if (width <= 0) return@post
-            val params = box.layoutParams
-            params.height = (width * 0.15f).toInt()
-            box.layoutParams = params
-            val probe = android.text.TextPaint(title.paint)
-            var size = width * 0.052f
-            val maxWidth = width * 0.72f
-            while (size > 8f) {
-                probe.textSize = size
-                if (probe.measureText(title.text.toString()) <= maxWidth) break
-                size -= 0.5f
-            }
-            title.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, size)
-        }
     }
 
     /** Arabic-Indic digits, as on the adhkar counters. */

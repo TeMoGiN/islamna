@@ -14,27 +14,32 @@
         android:paddingEnd="21dp"
         android:paddingBottom="26dp">
 
-        <FrameLayout
+        <!-- The title in the app's new language: the mushaf face over the thin
+             ornamented gold rule, instead of a filled band. -->
+        <LinearLayout
             android:id="@+id/boxWirdBand"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="14dp">
-
-            <ImageView
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:scaleType="fitXY"
-                android:src="@drawable/tezhip_surah_band" />
+            android:layout_marginBottom="12dp"
+            android:orientation="vertical">
 
             <TextView
                 android:id="@+id/tvWirdTitle"
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/scheherazade_new"
                 android:gravity="center"
                 android:text="@string/wird_title"
-                android:textColor="@color/tezhip_ink_on_panel"
-                android:textSize="15sp" />
-        </FrameLayout>
+                android:textColor="@color/tezhip_ink"
+                android:textSize="24sp" />
+
+            <ImageView
+                android:layout_width="match_parent"
+                android:layout_height="12dp"
+                android:contentDescription="@null"
+                android:scaleType="fitXY"
+                android:src="@drawable/tezhip_foot_rule" />
+        </LinearLayout>
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -84,9 +89,8 @@
             android:layout_height="wrap_content"
             android:orientation="horizontal">
 
-            <com.google.android.material.button.MaterialButton
+                                    <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnWird1"
-                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
                 android:layout_width="0dp"
                 android:layout_height="40dp"
                 android:layout_weight="1"
@@ -95,9 +99,8 @@
                 android:text="@string/wird_one"
                 android:textSize="12sp" />
 
-            <com.google.android.material.button.MaterialButton
+                                    <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnWird2"
-                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
                 android:layout_width="0dp"
                 android:layout_height="40dp"
                 android:layout_weight="1"
@@ -106,9 +109,8 @@
                 android:text="@string/wird_two"
                 android:textSize="12sp" />
 
-            <com.google.android.material.button.MaterialButton
+                                    <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnWird5"
-                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
                 android:layout_width="0dp"
                 android:layout_height="40dp"
                 android:layout_weight="1"
@@ -117,9 +119,8 @@
                 android:text="@string/wird_five"
                 android:textSize="12sp" />
 
-            <com.google.android.material.button.MaterialButton
+                                    <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnWird10"
-                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
                 android:layout_width="0dp"
                 android:layout_height="40dp"
                 android:layout_weight="1"
@@ -128,9 +129,8 @@
                 android:text="@string/wird_ten"
                 android:textSize="12sp" />
 
-            <com.google.android.material.button.MaterialButton
+                                    <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnWirdJuz"
-                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
                 android:layout_width="0dp"
                 android:layout_height="40dp"
                 android:layout_weight="1"

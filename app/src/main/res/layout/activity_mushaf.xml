@@ -103,6 +103,13 @@
             android:orientation="vertical"
             android:visibility="gone">
 
+            <ImageView
+                android:layout_width="match_parent"
+                android:layout_height="12dp"
+                android:contentDescription="@null"
+                android:scaleType="fitXY"
+                android:src="@drawable/tezhip_foot_rule" />
+
             <TextView
                 android:id="@+id/tvSurahBand"
                 android:layout_width="match_parent"

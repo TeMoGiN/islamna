@@ -32,7 +32,6 @@ class QiblaActivity : AppCompatActivity(), SensorEventListener {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_qibla)
-        styleBand()
 
         rose = findViewById(R.id.qiblaRose)
         tvDegrees = findViewById(R.id.tvQiblaDegrees)
@@ -90,28 +89,6 @@ class QiblaActivity : AppCompatActivity(), SensorEventListener {
         if (newAccuracy <= SensorManager.SENSOR_STATUS_UNRELIABLE) {
             tvState.visibility = View.VISIBLE
             tvState.text = getString(R.string.qibla_calibrate)
-        }
-    }
-
-    /** The drawn band keeps its proportions and its title fits inside it. */
-    private fun styleBand() {
-        val box = findViewById<View>(R.id.boxQiblaBand)
-        val title = findViewById<TextView>(R.id.tvQiblaTitle)
-        box.post {
-            val width = (box.parent as? View)?.width ?: box.width
-            if (width <= 0) return@post
-            val params = box.layoutParams
-            params.height = (width * 0.15f).toInt()
-            box.layoutParams = params
-            val probe = android.text.TextPaint(title.paint)
-            var size = width * 0.052f
-            val maxWidth = width * 0.72f
-            while (size > 8f) {
-                probe.textSize = size
-                if (probe.measureText(title.text.toString()) <= maxWidth) break
-                size -= 0.5f
-            }
-            title.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, size)
         }
     }
 }

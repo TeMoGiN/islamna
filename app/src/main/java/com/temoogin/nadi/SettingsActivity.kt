@@ -21,7 +21,6 @@ class SettingsActivity : AppCompatActivity() {
         rows = findViewById(R.id.colSettings)
         canFullScreenShown = ScreenPolicy.canFullScreen(this)
         build()
-        styleBand()
         // the times may have changed since the last open; book them again
         AdhkarAlarm.scheduleAll(this)
     }
@@ -458,27 +457,6 @@ class SettingsActivity : AppCompatActivity() {
     }
 
     private fun dp(v: Int): Int = (v * resources.displayMetrics.density).toInt()
-
-    /** The band keeps its drawn proportions and its title fits inside it. */
-    private fun styleBand() {
-        val box = findViewById<android.view.View>(R.id.boxBand)
-        val title = findViewById<TextView>(R.id.tvTitle)
-        box.post {
-            val width = (box.parent as? android.view.View)?.width ?: box.width
-            if (width <= 0) return@post
-            val params = box.layoutParams
-            params.height = (width * 0.15f).toInt()
-            box.layoutParams = params
-            val probe = android.text.TextPaint(title.paint)
-            var size = width * 0.052f
-            while (size > 8f) {
-                probe.textSize = size
-                if (probe.measureText(title.text.toString()) <= width * 0.72f) break
-                size -= 0.5f
-            }
-            title.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, size)
-        }
-    }
     /** What the sound row says under its title. */
     private fun adhanSoundLabel(): String {
         val id = prefs.adhanSound()

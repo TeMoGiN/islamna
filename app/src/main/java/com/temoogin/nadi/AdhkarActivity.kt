@@ -44,7 +44,6 @@ class AdhkarActivity : AppCompatActivity() {
             else -> getString(R.string.morning_adhkar)
         }
 
-        styleBand()
         findViewById<TextView>(R.id.btnFontUp).setOnClickListener {
             prefs.setFontStep(prefs.fontStep() + 1)
             build()
@@ -78,31 +77,6 @@ class AdhkarActivity : AppCompatActivity() {
             shownFont = prefs.quranFont()
             shownScript = prefs.quranScript()
             build()
-        }
-    }
-
-    /**
-     * The band keeps the proportions it was drawn at, and its title shrinks to
-     * sit inside the gold field rather than running over the rule.
-     */
-    private fun styleBand() {
-        val box = findViewById<android.view.View>(R.id.boxBand)
-        val title = findViewById<TextView>(R.id.tvTitle)
-        box.post {
-            val width = (box.parent as? android.view.View)?.width ?: box.width
-            if (width <= 0) return@post
-            val params = box.layoutParams
-            params.height = (width * 0.15f).toInt()
-            box.layoutParams = params
-            val probe = android.text.TextPaint(title.paint)
-            var size = width * 0.052f
-            val maxWidth = width * 0.72f
-            while (size > 8f) {
-                probe.textSize = size
-                if (probe.measureText(title.text.toString()) <= maxWidth) break
-                size -= 0.5f
-            }
-            title.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, size)
         }
     }
 
