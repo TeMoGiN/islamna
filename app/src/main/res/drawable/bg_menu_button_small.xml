@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The same control, a smaller circle inside the same touch target: the verse
+     keeps its full width and the circle stops reaching into it. -->
+<inset xmlns:android="http://schemas.android.com/apk/res/android"
+    android:inset="11dp"
+    android:drawable="@drawable/bg_menu_button" />

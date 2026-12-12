@@ -350,4 +350,6 @@
     <string name="update_bad_file_body">الملف اللي نزل مش نسخة صالحة من التطبيق، فمش هعرض تثبيتها. هفتحلك صفحة التحديث تنزّل النسخة من هناك وتثبّتها بنفسك.</string>
     <string name="update_ready_body_short">نزل. افتح التطبيق عشان تثبّتها.</string>
     <string name="update_bad_file_short">الملف اللي نزل مش سليم.</string>
+    <string name="update_dl_short">بنزّل التحديث</string>
+    <string name="update_dl_inline">بنزّل التحديث… %1$s٪</string>
 </resources>

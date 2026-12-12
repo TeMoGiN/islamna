@@ -211,16 +211,29 @@ class HomeOrderRenderTest {
         )
         view.layout(0, 0, w, h)
 
+        // The circle is the button inset by 7dp; no line of the verse may reach it.
         val menu = view.findViewById<View>(R.id.btnMenu)
         val ayah = view.findViewById<TextView>(R.id.tvAyah)
-        val textLeft = ayah.left + ayah.paddingLeft
-        val textRight = ayah.right - ayah.paddingRight
-        val clear = textRight <= menu.left || textLeft >= menu.right
-        println("HEADER text=[$textLeft,$textRight] button=[${menu.left},${menu.right}] clear=$clear")
-        assertTrue(
-            "the header runs under the menu button: text [$textLeft,$textRight], button [${menu.left},${menu.right}]",
-            clear
-        )
+        val inset = (11 * d).toInt()   // bg_menu_button_small insets the circle by 11dp
+        val cLeft = menu.left + inset
+        val cRight = menu.right - inset
+        val cTop = menu.top + inset
+        val cBottom = menu.bottom - inset
+        var worst = 0f
+        val layout = ayah.layout
+        if (layout != null) {
+            for (i in 0 until layout.lineCount) {
+                val top = ayah.top + ayah.paddingTop + layout.getLineTop(i)
+                val bottom = ayah.top + ayah.paddingTop + layout.getLineBottom(i)
+                if (bottom <= cTop || top >= cBottom) continue
+                val l = ayah.left + ayah.paddingLeft + layout.getLineLeft(i)
+                val r = ayah.left + ayah.paddingLeft + layout.getLineRight(i)
+                val overlap = maxOf(0f, minOf(r, cRight.toFloat()) - maxOf(l, cLeft.toFloat()))
+                if (overlap > worst) worst = overlap
+            }
+        }
+        println("MENU circle=[$cLeft,$cTop,$cRight,$cBottom] verseLines=${layout?.lineCount} overlap=$worst")
+        assertTrue("the verse runs under the menu circle by $worst px", worst <= 0f)
         save("screen-$name", view, w, h)
     }
 

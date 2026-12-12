@@ -40,6 +40,11 @@ class UpdateService : Service() {
         var running = false
             private set
 
+        /** -1 when nothing is downloading, otherwise 0..100. The screen shows this. */
+        @Volatile
+        var progressPercent: Int = -1
+            private set
+
         fun start(context: Context, tag: String, url: String) {
             val intent = Intent(context, UpdateService::class.java)
                 .putExtra("tag", tag)
@@ -91,6 +96,7 @@ class UpdateService : Service() {
         val url = intent.getStringExtra("url") ?: return stopNow()
         if (running) return START_NOT_STICKY
         running = true
+        progressPercent = 0
         Thread { download(tag, url) }.start()
         return START_NOT_STICKY
     }
@@ -163,6 +169,7 @@ class UpdateService : Service() {
             notifyDone(false)
         } finally {
             running = false
+            progressPercent = -1
             ServiceCompat.stopForeground(this, ServiceCompat.STOP_FOREGROUND_REMOVE)
             stopSelf()
         }
@@ -197,6 +204,7 @@ class UpdateService : Service() {
 
     private fun notifyProgress(done: Long, total: Long) {
         val percent = if (total > 0) ((done * 100) / total).toInt() else 0
+        progressPercent = percent
         val text = if (total > 0) "$percent٪" else "${done / (1024 * 1024)}MB"
         runCatching {
             (getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager)
@@ -210,13 +218,20 @@ class UpdateService : Service() {
             Intent(this, UpdateService::class.java).setAction(ACTION_CANCEL),
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )
+        // One short line, silent, no vibration, never expanded: the progress and the
+        // percentage are also on the app's own screen, so the notification only has
+        // to exist because Android requires one for a download that outlives the app.
         return NotificationCompat.Builder(this, CHANNEL)
             .setSmallIcon(android.R.drawable.stat_sys_download)
-            .setContentTitle(getString(R.string.update_dl_title, Prefs(this).updateDownloadTag() ?: ""))
+            .setContentTitle(getString(R.string.update_dl_short))
             .setContentText(text)
             .setProgress(100, percent, percent == 0)
             .setOngoing(true)
+            .setSilent(true)
             .setOnlyAlertOnce(true)
+            .setPriority(NotificationCompat.PRIORITY_LOW)
+            .setCategory(NotificationCompat.CATEGORY_PROGRESS)
+            .setVisibility(NotificationCompat.VISIBILITY_SECRET)
             .addAction(0, getString(R.string.update_cancel), cancel)
             .build()
     }
@@ -244,7 +259,13 @@ class UpdateService : Service() {
         val manager = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
         if (manager.getNotificationChannel(CHANNEL) != null) return
         manager.createNotificationChannel(
-            NotificationChannel(CHANNEL, getString(R.string.update_channel_title), NotificationManager.IMPORTANCE_LOW)
+            NotificationChannel(CHANNEL, getString(R.string.update_channel_title), NotificationManager.IMPORTANCE_LOW).apply {
+                setSound(null, null)
+                enableVibration(false)
+                enableLights(false)
+                setShowBadge(false)
+                lockscreenVisibility = Notification.VISIBILITY_SECRET
+            }
         )
     }
 }
