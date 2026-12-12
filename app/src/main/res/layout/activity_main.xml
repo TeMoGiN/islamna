@@ -119,6 +119,14 @@
                 android:gravity="center"
                 android:textColor="@color/nadi_accent"
                 android:textSize="22sp" />
+            <TextView
+                android:id="@+id/tvTodayTimes"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:gravity="center"
+                android:textColor="@color/nadi_text_secondary"
+                android:textSize="12.5sp" />
         </LinearLayout>        </FrameLayout>
 
 
@@ -344,6 +352,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="20dp"
+            android:visibility="gone"
             android:gravity="center"
             android:text="@string/today"
             android:textColor="@color/tezhip_ink"
@@ -361,6 +370,7 @@
 
         <LinearLayout
             android:id="@+id/listTimes"
+            android:visibility="gone"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"

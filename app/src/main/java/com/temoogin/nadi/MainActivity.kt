@@ -316,6 +316,12 @@ class MainActivity : AppCompatActivity() {
         val nextIsTomorrow = nextKey == null
         if (nextIsTomorrow) nextKey = tomorrowFirst?.key
 
+        // اليوم's five prayers, small, inside the card under the countdown.
+        val nextNameForLine = if (nextIsTomorrow) null else slots.firstOrNull { it.key == nextKey }?.name
+        findViewById<TextView>(R.id.tvTodayTimes).text = TodayLine.build(
+            this, t, prefs.hour24(), nextNameForLine, getColor(R.color.nadi_accent)
+        )
+
         for (s in slots) {
             val row = LinearLayout(this)
             row.orientation = LinearLayout.HORIZONTAL

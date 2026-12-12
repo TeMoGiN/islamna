@@ -41,6 +41,21 @@ class HomeOrderRenderTest {
         view.findViewById<TextView>(R.id.tvCountdown).text = "١ ساعة ١٠ دقيقة"
         // Name only on the entry; the progress stays inside the wird screen.
         view.findViewById<TextView>(R.id.btnHomeWird).text = ctx.getString(R.string.wird_title)
+        // اليوم's five prayers inside the card, computed for his city today, drawn by
+        // the same code the app uses, with العشاء marked as the next one.
+        val city = Prefs(app).city()
+        val cal = java.util.Calendar.getInstance(java.util.TimeZone.getTimeZone(city.timeZone))
+        val tzHours = java.util.TimeZone.getTimeZone(city.timeZone)
+            .getOffset(cal.timeInMillis) / 3_600_000.0
+        val times = PrayerMath.forDate(
+            cal.get(java.util.Calendar.YEAR), cal.get(java.util.Calendar.MONTH) + 1,
+            cal.get(java.util.Calendar.DAY_OF_MONTH),
+            city.latitude, city.longitude, tzHours
+        )
+        view.findViewById<TextView>(R.id.tvTodayTimes).text = TodayLine.build(
+            ctx, times, Prefs(app).hour24(), ctx.getString(R.string.isha),
+            ctx.getColor(R.color.nadi_accent)
+        )
         val d = ctx.resources.displayMetrics.density
         val w = (411 * d).toInt()
         val h = (891 * d).toInt()
