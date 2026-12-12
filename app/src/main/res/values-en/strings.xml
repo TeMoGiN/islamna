@@ -112,7 +112,7 @@
     <string name="sources_hadith_title">Hadith references</string>
     <string name="sources_hadith_body">The virtues and references for each dhikr are not in yet, pending a reply from sunnah.com to a permission request.</string>
     <string name="sources_app_title">The app</string>
-    <string name="sources_app_body">Islamna is free and open source under GPL-3.0. Everything in it works without internet: the app does not even request the internet permission, and it never contacts a server.</string>
+    <string name="sources_app_body">Islamna is free software under GPL-3.0. Everything in it — the mushaf, the adhkar, the duas, the prayer times, the qibla and the daily wird — works with no internet. The internet is used for one thing only: checking for an update and downloading it from the GitHub releases page. Nothing else in the app talks to a server, and there is no tracking and no advertising.</string>
     <string name="sources_link_tanzil">tanzil.net</string>
     <string name="sources_link_adhkar">github.com/YousefAsalya/Islamic-Pro-azkar-API</string>
     <string name="sources_link_font">github.com/silnrsi/font-scheherazade</string>
@@ -344,4 +344,10 @@
     <string name="reminder_field_hint">Or type a number of minutes</string>
     <string name="reminder_field_bad">Type a number of minutes from 1 to 120</string>
     <string name="reminder_field_label">Or type the number of minutes you want</string>
+    <string name="update_dl_title">Islamna update %1$s</string>
+    <string name="update_dl_desc">Downloading in the background — you can close the app or the screen</string>
+    <string name="update_downloading_background">The download is running in the background now. You can close the app or lock the screen and it keeps going; when it finishes, open the app and it will offer to install it.</string>
+    <string name="update_ready_body">Version %1$s downloaded and checked to be this app. Install it now?</string>
+    <string name="update_install">Install</string>
+    <string name="update_ok">OK</string>
 </resources>

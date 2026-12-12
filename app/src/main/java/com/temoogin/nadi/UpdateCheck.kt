@@ -239,90 +239,43 @@ object UpdateCheck {
         download(activity, tag, url)
     }
 
+    /**
+     * Hands the APK to Android's downloader, which keeps going when the screen is
+     * closed or the phone is locked. The screen only says so and gets out of the way.
+     */
     private fun download(activity: AppCompatActivity, tag: String, apkUrl: String) {
-        val dir = File(activity.cacheDir, "updates").apply { mkdirs() }
-        val target = File(dir, "islamna-$tag.apk")
-        val bar = ProgressBar(activity, null, android.R.attr.progressBarStyleHorizontal).apply {
-            max = 100
-            progress = 0
+        val started = UpdateDownload.start(activity, tag, apkUrl)
+        if (!started) {
+            message(activity, activity.getString(R.string.update_download_failed))
+            return
         }
-        val label = TextView(activity).apply {
-            text = activity.getString(R.string.update_downloading, "0")
-            setPadding(0, 0, 0, dp(activity, 8))
-        }
-        val box = LinearLayout(activity).apply {
-            orientation = LinearLayout.VERTICAL
-            setPadding(dp(activity, 20), dp(activity, 12), dp(activity, 20), 0)
-            addView(label)
-            addView(bar, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT))
-        }
-        val dialog = AlertDialog.Builder(activity)
+        AlertDialog.Builder(activity)
             .setTitle(activity.getString(R.string.update_download_title, tag))
-            .setView(box)
-            .setCancelable(false)
-            .setNegativeButton(activity.getString(R.string.update_cancel), null)
-            .create()
-        dialog.show()
+            .setMessage(activity.getString(R.string.update_downloading_background))
+            .setPositiveButton(activity.getString(R.string.update_ok), null)
+            .show()
+    }
 
-        val cancelled = java.util.concurrent.atomic.AtomicBoolean(false)
-        dialog.getButton(AlertDialog.BUTTON_NEGATIVE)?.setOnClickListener {
-            cancelled.set(true)
-            dialog.dismiss()
+    /**
+     * Called when the app comes back: if the download finished while he was away,
+     * it is checked and offered. Nothing happens while it is still running.
+     */
+    fun offerInstall(activity: AppCompatActivity) {
+        val apk = UpdateDownload.finished(activity) ?: return
+        if (!isOurApk(activity, apk)) {
+            UpdateDownload.clear(activity)
+            return
         }
-
-        Thread {
-            var failure: Int? = null
-            try {
-                val conn = (URL(apkUrl).openConnection() as HttpURLConnection).apply {
-                    connectTimeout = TIMEOUT
-                    readTimeout = TIMEOUT
-                    setRequestProperty("User-Agent", "islamna-update-check")
-                }
-                try {
-                    if (conn.responseCode !in 200..299) error("HTTP " + conn.responseCode)
-                    val total = conn.contentLengthLong
-                    var read = 0L
-                    conn.inputStream.use { input ->
-                        target.outputStream().use { out ->
-                            val buf = ByteArray(64 * 1024)
-                            while (true) {
-                                if (cancelled.get()) error("cancelled")
-                                val n = input.read(buf)
-                                if (n < 0) break
-                                out.write(buf, 0, n)
-                                read += n
-                                if (total > 0) {
-                                    val pct = (read * 100 / total).toInt()
-                                    main.post {
-                                        bar.progress = pct
-                                        label.text = activity.getString(R.string.update_downloading, pct.toString())
-                                    }
-                                }
-                            }
-                        }
-                    }
-                    // A truncated file is worse than no file: check the length and
-                    // then check that it really is this app's APK before offering it.
-                    if (total > 0 && read != total) error("short")
-                    if (!isOurApk(activity, target)) error("not ours")
-                } finally {
-                    conn.disconnect()
-                }
-            } catch (t: Throwable) {
-                failure = if (t.message == "not ours") R.string.update_bad_file
-                else R.string.update_download_failed
+        val tag = UpdateDownload.tag(activity) ?: ""
+        AlertDialog.Builder(activity)
+            .setTitle(activity.getString(R.string.update_ready_title))
+            .setMessage(activity.getString(R.string.update_ready_body, tag))
+            .setPositiveButton(activity.getString(R.string.update_install)) { _, _ ->
+                if (canInstall(activity)) install(activity, apk)
+                else askPermission(activity, tag, "")
             }
-            main.post {
-                dialog.dismiss()
-                if (cancelled.get()) return@post
-                if (failure != null) {
-                    target.delete()
-                    message(activity, activity.getString(failure))
-                } else {
-                    install(activity, target)
-                }
-            }
-        }.start()
+            .setNegativeButton(activity.getString(R.string.update_cancel), null)
+            .show()
     }
 
     private fun isOurApk(activity: AppCompatActivity, file: File): Boolean {

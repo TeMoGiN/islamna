@@ -208,6 +208,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     override fun onResume() {
+        UpdateCheck.offerInstall(this)
         super.onResume()
         handler.removeCallbacks(ticker)
         handler.post(ticker)

@@ -207,6 +207,22 @@ class Prefs(context: Context) {
         return marked
     }
 
+    // ---- the update download the system is running for us ----
+
+    fun updateDownloadId(): Long = sp.getLong("update_dl_id", 0L)
+
+    fun updateDownloadTag(): String? = sp.getString("update_dl_tag", null)
+
+    fun updateDownloadName(): String? = sp.getString("update_dl_name", null)
+
+    fun setUpdateDownload(id: Long, tag: String?, name: String?) {
+        sp.edit()
+            .putLong("update_dl_id", id)
+            .putString("update_dl_tag", tag)
+            .putString("update_dl_name", name)
+            .commit()
+    }
+
     fun lastPage(): Int = sp.getInt("quran_page", 1)
 
     fun setLastPage(page: Int) {

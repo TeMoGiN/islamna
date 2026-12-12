@@ -15,14 +15,6 @@ class MoreActivity : AppCompatActivity() {
         findViewById<View>(R.id.scrim).setOnClickListener { close() }
         findViewById<View>(R.id.btnCloseMore).setOnClickListener { close() }
         findViewById<View>(R.id.rowAbout).setOnClickListener { openAbout() }
-        findViewById<View>(R.id.rowQibla).setOnClickListener {
-            startActivity(android.content.Intent(this, QiblaActivity::class.java))
-            close()
-        }
-        findViewById<View>(R.id.rowWird).setOnClickListener {
-            startActivity(android.content.Intent(this, WirdActivity::class.java))
-            close()
-        }
         findViewById<View>(R.id.rowFonts).setOnClickListener {
             startActivity(android.content.Intent(this, FontsActivity::class.java))
         }

@@ -111,7 +111,7 @@
     <string name="sources_hadith_title">مراجع الأحاديث</string>
     <string name="sources_hadith_body">فضل الأذكار ومراجعها لم تُضف بعد، في انتظار رد موقع sunnah.com على طلب الإذن.</string>
     <string name="sources_app_title">التطبيق</string>
-    <string name="sources_app_body">إسلامنا تطبيق حر مفتوح المصدر برخصة GPL-3.0. كل حاجة فيه شغالة بدون إنترنت، والتطبيق مش بيطلب صلاحية إنترنت من الأساس ومش بيتصل بأي سيرفر.</string>
+    <string name="sources_app_body">إسلامنا تطبيق حر مفتوح المصدر برخصة GPL-3.0. كل حاجة فيه — المصحف والأذكار والأدعية وأوقات الصلاة والقبلة والورد — شغالة بدون إنترنت. الإنترنت مستخدم في حاجة واحدة بس: التحقق من وجود تحديث وتنزيله من صفحة الإصدارات على GitHub، وباقي التطبيق مش بيتصل بأي سيرفر تاني ومفيش فيه أي تتبّع ولا إعلانات.</string>
     <string name="sources_link_tanzil">tanzil.net</string>
     <string name="sources_link_adhkar">github.com/YousefAsalya/Islamic-Pro-azkar-API</string>
     <string name="sources_link_font">github.com/silnrsi/font-scheherazade</string>
@@ -289,7 +289,7 @@
     <string name="about_signature">Mio</string>
     <string name="tools_font">الخط: %1$s</string>
     <string name="tools_script">الرسم: %1$s</string>
-    <string name="wird_title">وردي اليومي</string>
+    <string name="wird_title">الورد اليومي</string>
     <string name="wird_count">%1$s من %2$s صفحات</string>
     <string name="wird_off">اختار هدفك تحت</string>
     <string name="wird_done">خلّصت ورد النهاردة ✓</string>
@@ -304,7 +304,7 @@
     <string name="wird_juz">جزء</string>
     <string name="wird_note">الورد بيتحسب من صفحات المصحف اللي بتفتحها على الجهاز، والصفحة بتتحسب مرة واحدة في اليوم. الرقم بيرجع صفر كل يوم، والسلسلة بتكبر لما تخلّص هدفك.</string>
     <string name="wird_read">افتح المصحف</string>
-    <string name="more_wird">وردي اليومي</string>
+    <string name="more_wird">الورد اليومي</string>
     <string name="qibla_title">القبلة</string>
     <string name="qibla_city">اتجاه الكعبة من %1$s</string>
     <string name="qibla_degrees">%1$s° من الشمال</string>
@@ -318,10 +318,16 @@
     <string name="wird_field_hint">أو اكتب عدد الصفحات</string>
     <string name="wird_field_save">حفظ</string>
     <string name="wird_field_bad">اكتب رقم من ١ إلى ٦٠٤</string>
-    <string name="wird_home">وردي · %1$s من %2$s</string>
+    <string name="wird_home">الورد اليومي · %1$s من %2$s</string>
     <string name="reminder_field_hint">أو اكتب عدد الدقايق</string>
     <string name="reminder_field_bad">اكتب عدد دقايق من ١ إلى ١٢٠</string>
     <string name="reminder_field_label">أو اكتب عدد الدقايق اللي تحبها</string>
+    <string name="update_dl_title">تحديث إسلامنا %1$s</string>
+    <string name="update_dl_desc">بيتنزّل في الخلفية — تقدر تقفل التطبيق أو الشاشة</string>
+    <string name="update_downloading_background">التنزيل شغال في الخلفية دلوقتي. تقدر تقفل التطبيق أو تقفل الشاشة وهو هيكمّل لوحده، ولما يخلص هتلاقي إشعار «التحديث جاهز» — افتح التطبيق وهنسألك تركّبه.</string>
+    <string name="update_ready_body">نسخة %1$s نزلت واتأكدنا إنها من نفس التطبيق. تحب تركّبها دلوقتي؟</string>
+    <string name="update_install">تركيب</string>
+    <string name="update_ok">تمام</string>
     <string name="mark_add">علامة</string>
     <string name="mark_added">مُعلَّمة</string>
     <string name="mark_remove">حذف</string>

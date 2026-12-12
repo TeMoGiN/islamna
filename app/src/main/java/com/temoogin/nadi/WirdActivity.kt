@@ -8,7 +8,7 @@ import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import com.google.android.material.button.MaterialButton
 
-/** وردي اليومي: what he set, what he read today, and how many days in a row. */
+/** الورد اليومي: what he set, what he read today, and how many days in a row. */
 class WirdActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {

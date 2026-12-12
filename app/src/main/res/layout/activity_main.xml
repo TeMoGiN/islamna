@@ -142,45 +142,6 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
-            android:orientation="horizontal">
-
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnHomeWird"
-                style="@style/Widget.MaterialComponents.Button"
-                android:layout_width="0dp"
-                android:layout_height="52dp"
-                android:layout_marginEnd="5dp"
-                android:layout_weight="1"
-                android:maxLines="2"
-                android:text="@string/wird_title"
-                android:textColor="@color/row_ink"
-                android:textSize="13sp"
-                app:autoSizeMaxTextSize="13sp"
-                app:autoSizeMinTextSize="10sp"
-                app:autoSizeTextType="uniform"
-                app:backgroundTint="@color/row_fill"
-                app:cornerRadius="12dp"
-                app:elevation="0dp" />
-
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnHomeQibla"
-                style="@style/Widget.MaterialComponents.Button"
-                android:layout_width="0dp"
-                android:layout_height="52dp"
-                android:layout_marginStart="5dp"
-                android:layout_weight="1"
-                android:text="@string/more_qibla"
-                android:textColor="@color/row_ink"
-                android:textSize="13sp"
-                app:backgroundTint="@color/row_fill"
-                app:cornerRadius="12dp"
-                app:elevation="0dp" />
-        </LinearLayout>
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
             android:layout_marginTop="14dp"
             android:orientation="horizontal">
 
@@ -260,6 +221,23 @@
                 app:cornerRadius="12dp" />
         </LinearLayout>
 
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnHomeWird"
+            style="@style/Widget.MaterialComponents.Button"
+            android:layout_width="match_parent"
+            android:layout_height="58dp"
+            android:layout_marginTop="10dp"
+            android:text="@string/wird_title"
+            android:textColor="@color/row_ink"
+            android:textSize="14sp"
+            android:maxLines="2"
+            app:autoSizeTextType="uniform"
+            app:autoSizeMinTextSize="10sp"
+            app:autoSizeMaxTextSize="14sp"
+            app:backgroundTint="@color/row_fill"
+            app:cornerRadius="12dp"
+            app:elevation="0dp" />
+
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -269,41 +247,38 @@
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnJawami"
                 style="@style/Widget.MaterialComponents.Button"
-                android:textColor="@color/row_ink"
-                app:backgroundTint="@color/row_fill"
-                app:elevation="0dp"
-                android:layout_width="match_parent"
+                android:layout_width="0dp"
                 android:layout_height="58dp"
-                android:text="@string/open_jawami"
-                android:textSize="13sp"
+                android:layout_marginEnd="5dp"
+                android:layout_weight="1"
                 android:maxLines="2"
-                app:autoSizeTextType="uniform"
-                app:autoSizeMinTextSize="10sp"
+                android:text="@string/open_jawami"
+                android:textColor="@color/row_ink"
+                android:textSize="13sp"
                 app:autoSizeMaxTextSize="13sp"
-                app:cornerRadius="12dp" />
-        </LinearLayout>
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
-            android:orientation="horizontal">
+                app:autoSizeMinTextSize="10sp"
+                app:autoSizeTextType="uniform"
+                app:backgroundTint="@color/row_fill"
+                app:cornerRadius="12dp"
+                app:elevation="0dp" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnProphetic"
                 style="@style/Widget.MaterialComponents.Button"
-                android:textColor="@color/row_ink"
-                app:backgroundTint="@color/row_fill"
-                app:elevation="0dp"
-                android:layout_width="match_parent"
+                android:layout_width="0dp"
                 android:layout_height="58dp"
-                android:text="@string/open_prophetic"
-                android:textSize="13sp"
+                android:layout_marginStart="5dp"
+                android:layout_weight="1"
                 android:maxLines="2"
-                app:autoSizeTextType="uniform"
-                app:autoSizeMinTextSize="10sp"
+                android:text="@string/open_prophetic"
+                android:textColor="@color/row_ink"
+                android:textSize="13sp"
                 app:autoSizeMaxTextSize="13sp"
-                app:cornerRadius="12dp" />
+                app:autoSizeMinTextSize="10sp"
+                app:autoSizeTextType="uniform"
+                app:backgroundTint="@color/row_fill"
+                app:cornerRadius="12dp"
+                app:elevation="0dp" />
         </LinearLayout>
 
         <LinearLayout
@@ -370,6 +345,8 @@
                 app:cornerRadius="12dp" />
         </LinearLayout>
 
+
+
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -395,6 +372,20 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
             android:orientation="vertical" />
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnHomeQibla"
+            style="@style/Widget.MaterialComponents.Button"
+            android:layout_width="match_parent"
+            android:layout_height="58dp"
+            android:layout_marginTop="14dp"
+            android:layout_marginBottom="8dp"
+            android:text="@string/more_qibla"
+            android:textColor="@color/row_ink"
+            android:textSize="14sp"
+            app:backgroundTint="@color/row_fill"
+            app:cornerRadius="12dp"
+            app:elevation="0dp" />
+
 
 
 
