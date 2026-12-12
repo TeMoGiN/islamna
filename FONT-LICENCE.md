@@ -1,6 +1,6 @@
 # Bundled fonts
 
-Seven faces ship in `app/src/main/res/font/`, all of them offered in «خط المصحف».
+Six faces ship in `app/src/main/res/font/`, all of them offered in «خط المصحف».
 
 | file | face | version | terms |
 |---|---|---|---|
@@ -8,7 +8,6 @@ Seven faces ship in `app/src/main/res/font/`, all of them offered in «خط ال
 | `scheherazade_new.ttf` | Scheherazade New (SIL International) | 3.300 | SIL Open Font License 1.1 — `licences/OFL-ScheherazadeNew.txt` |
 | `noto_naskh_arabic.ttf` | Noto Naskh Arabic (Noto Project Authors) | 2.021 | SIL Open Font License 1.1 — `licences/OFL-NotoNaskhArabic.txt` |
 | `digitalkhatt_indopak.otf` | DigitalKhatt IndoPak (Amine Anane, Tarteel Inc.) | 0.1 | SIL Open Font License 1.1 — `licences/OFL-DigitalKhattIndoPak.txt` |
-| `amiri_regular.ttf` | Amiri (aliftype/amiri, via google/fonts ofl/amiri) | 1.002 | SIL Open Font License 1.1 — `licences/Amiri-OFL.txt` |
 | `lateef.ttf` | Lateef (SIL Global, silnrsi/font-lateef, via google/fonts ofl/lateef) | 4.400 | SIL Open Font License 1.1 — `licences/OFL-Lateef.txt` |
 | `quran_face_new.ttf` | KFGQPC HAFS Uthmanic Script (King Fahd Glorious Quran Printing Complex) | 0.18 | KFGQPC Electronic End-User License Agreement, not the OFL — see below |
 

@@ -23,8 +23,8 @@ android {
         applicationId = "com.temoogin.islamna"
         minSdk = 24
         targetSdk = 34
-        versionCode = 13
-        versionName = "1.0.12"
+        versionCode = 14
+        versionName = "1.0.13"
     }
 
     signingConfigs {
