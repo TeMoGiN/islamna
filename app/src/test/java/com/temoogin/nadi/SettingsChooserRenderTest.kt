@@ -68,5 +68,8 @@ class SettingsChooserRenderTest {
     fun clock() = shoot("clock") { SettingsDialogs.clock(it, false) { _ -> } }
 
     @Test
+    fun script() = shoot("script") { SettingsDialogs.script(it, Prefs(it)) { } }
+
+    @Test
     fun fullscreen() = shoot("fullscreen") { SettingsDialogs.fullScreen(it, true) { _ -> } }
 }
