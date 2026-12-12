@@ -1,5 +1,21 @@
 # Release notes
 
+## v0.25.38 - the app no longer installs anything
+
+The self-updater is gone. The app still checks for a new version — by itself when
+it opens, and from the menu — but when there is one it says so and opens the
+release page in the browser. He downloads the APK there and installs it himself.
+
+Removed with it: the download service, the install session, the installer intent,
+the file provider that existed to hand over the APK, and the
+`REQUEST_INSTALL_PACKAGES` permission. The app now declares no permission that
+lets it install or replace another app, and holds no code that could.
+
+Why: Play Protect blocked the release-keyed build as a harmful app. An app that
+can install apps, sideloaded from outside Play, is exactly what that protection
+blocks, and no permission juggling changes that. Trading the in-app install for a
+browser tap is the honest way out.
+
 ## v0.25.37 - the short dhikr sits in the middle
 
 A dhikr or ayah that fits in one or two lines at the reader's own size is now

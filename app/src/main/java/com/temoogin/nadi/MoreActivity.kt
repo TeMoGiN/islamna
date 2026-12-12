@@ -49,12 +49,6 @@ class MoreActivity : AppCompatActivity() {
         }
     }
 
-    override fun onResume() {
-        super.onResume()
-        // Coming back from Android's install-permission screen: carry on by itself.
-        UpdateCheck.resume(this)
-    }
-
     private fun openAbout() {
         startActivity(Intent(this, AboutActivity::class.java))
         close()
