@@ -1,5 +1,19 @@
 # Release notes
 
+## v1.0.1 - the same app, signed with the debug key
+
+The only change from 1.0.0 is the signing key. Play Protect blocked 1.0.0, which
+was signed with the release key, and installed 1.0.1, which is signed with the
+debug key every build that ever installed has carried. So the certificate was the
+flagged thing: not the package, the permissions, the code or the build shape.
+
+**The debug keystore is now this app's permanent signing identity.** Its
+certificate is `2e39a493…d300`; it lives at `~/.android/debug.keystore` and a
+copy, with the release key, in the private `TeMoGiN/islamna-keys` repository. If
+it is lost, no future build can be installed over an existing one. `1.0.1` cannot
+be installed over `1.0.0` and vice versa: same package, different key, so the old
+one has to be uninstalled first, which wipes its data.
+
 ## v1.0.0 - the same app under a new package name
 
 `com.temoogin.islamna`, versionCode 1, signed with the release key.
