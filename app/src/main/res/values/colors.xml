@@ -38,4 +38,10 @@
     <color name="tezhip_panel">#E9D49B</color>
     <color name="tezhip_ink_on_panel">#2B2216</color>
     <color name="tezhip_crimson">#9E3B32</color>
+    <!-- The softer surah band's own three colours, so the day build has a value
+         for every one the night palette defines. Without these, lint is right:
+         asking for them in day mode would find nothing. -->
+    <color name="band_soft_ground">#13584C</color>
+    <color name="band_soft_deep">#0B3A32</color>
+    <color name="band_soft_panel">#E9D49B</color>
 </resources>

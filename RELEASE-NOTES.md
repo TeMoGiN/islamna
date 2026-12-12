@@ -1,5 +1,22 @@
 # Release notes
 
+## v0.25.34 - the build is signed properly
+
+Every build up to now was signed with the Android debug key. It was the same key
+every time, so updates installed over each other, but a debug certificate is not
+a secret and Play Protect treats such an app the way it treats any unknown
+sideload.
+
+This release is signed with a release key made for this app: CN=Adel Saeed,
+O=Islamna, 4096-bit RSA, valid until 2056, and the debug flag is off. That key
+must never be lost: without it the app can never be updated again except by
+uninstalling first. Its password and a copy of the keystore are kept in the
+vault.
+
+Because the signing key changes, this one cannot install over the old build.
+Uninstalling first is the only way, and that clears the bookmarks and the dhikr
+counts; the adhkar, the Quran and the settings themselves come back as they were.
+
 ## v0.25.33 - one size everywhere, and a download that finishes
 
 **مقاس الخط بقى واحد في كل التطبيق.** الدرجة اللي تختارها في المصحف هي نفسها في
