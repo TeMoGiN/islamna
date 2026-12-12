@@ -1,5 +1,17 @@
 # Release notes
 
+## v0.25.44 - the 0.25.30 updater, on the current code
+
+The update path is the one 0.25.30 shipped: `INTERNET` and
+`REQUEST_INSTALL_PACKAGES`, the APK downloaded inside the update dialog with its
+own progress bar, and the file handed to Android's installer through a
+FileProvider. That is the mechanism that worked on his phone.
+
+Everything from the last days of work is on top of it: one reading size across
+the mushaf, the adhkar, the ruqyah screen and the home list; short adhkar centred
+and bold; a sentence per line; the four Quran faces; the adhkar without the
+ornate brackets.
+
 ## v0.25.40 is the last good build
 
 Three builds after it were tests, and Play Protect on his phone blocked every one
