@@ -319,6 +319,9 @@
     <string name="wird_field_save">حفظ</string>
     <string name="wird_field_bad">اكتب رقم من ١ إلى ٦٠٤</string>
     <string name="wird_home">وردي · %1$s من %2$s</string>
+    <string name="reminder_field_hint">أو اكتب عدد الدقايق</string>
+    <string name="reminder_field_bad">اكتب عدد دقايق من ١ إلى ١٢٠</string>
+    <string name="reminder_field_label">أو اكتب عدد الدقايق اللي تحبها</string>
     <string name="mark_add">علامة</string>
     <string name="mark_added">مُعلَّمة</string>
     <string name="mark_remove">حذف</string>

@@ -16,4 +16,13 @@
         <item name="android:windowLightNavigationBar" tools:targetApi="o_mr1">true</item>
     </style>
 
+    <style name="ReminderRow">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">6dp</item>
+        <item name="android:background">@drawable/bg_tezhip_card</item>
+        <item name="android:padding">12dp</item>
+        <item name="android:textColor">@color/tezhip_ink</item>
+        <item name="android:textSize">15sp</item>
+    </style>
 </resources>

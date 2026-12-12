@@ -205,23 +205,52 @@ object SettingsDialogs {
 
     fun reminder(activity: AppCompatActivity, prefs: Prefs, onChanged: () -> Unit) {
         val minutes = intArrayOf(0, 5, 10, 15, 20)
-        val options = arrayOf(
-            activity.getString(R.string.reminder_off),
-            activity.getString(R.string.reminder_5),
-            activity.getString(R.string.reminder_10),
-            activity.getString(R.string.reminder_15),
-            activity.getString(R.string.reminder_20)
-        )
-        val current = minutes.indexOf(prefs.reminderMinutes()).let { if (it < 0) 2 else it }
-        AlertDialog.Builder(activity)
-            .setTitle(R.string.choose_reminder)
-            .setSingleChoiceItems(options, current) { dialog, which ->
-                prefs.setReminderMinutes(minutes[which])
-                dialog.dismiss()
-                onChanged()
+        val rows = intArrayOf(R.id.rowRem0, R.id.rowRem1, R.id.rowRem2, R.id.rowRem3, R.id.rowRem4)
+        val dialog = android.app.Dialog(activity)
+        dialog.requestWindowFeature(android.view.Window.FEATURE_NO_TITLE)
+        dialog.setContentView(R.layout.dialog_reminder)
+        dialog.window?.setBackgroundDrawableResource(android.R.color.transparent)
+
+        fun paint() {
+            val now = prefs.reminderMinutes()
+            for ((i, id) in rows.withIndex()) {
+                val row = dialog.findViewById<android.widget.TextView>(id)
+                val chosen = minutes[i] == now
+                row.alpha = if (chosen) 1f else 0.62f
+                row.setTextColor(
+                    if (chosen) activity.getColor(R.color.nadi_accent_dark)
+                    else activity.getColor(R.color.tezhip_ink)
+                )
             }
-            .setNegativeButton(R.string.cancel, null)
-            .show()
+        }
+        for ((i, id) in rows.withIndex()) {
+            dialog.findViewById<android.view.View>(id).setOnClickListener {
+                prefs.setReminderMinutes(minutes[i])
+                paint()
+                onChanged()
+                dialog.dismiss()
+            }
+        }
+        // Any number of minutes, the same way the wird takes any number of pages.
+        val field = dialog.findViewById<android.widget.EditText>(R.id.etReminderMinutes)
+        val applyField = {
+            val typed = field.text.toString().trim().toIntOrNull()
+            if (typed == null || typed < 1 || typed > 120) {
+                android.widget.Toast.makeText(
+                    activity, activity.getString(R.string.reminder_field_bad),
+                    android.widget.Toast.LENGTH_SHORT
+                ).show()
+            } else {
+                prefs.setReminderMinutes(typed)
+                paint()
+                onChanged()
+                dialog.dismiss()
+            }
+        }
+        dialog.findViewById<android.view.View>(R.id.btnReminderSave).setOnClickListener { applyField() }
+        field.setOnEditorActionListener { _, _, _ -> applyField(); true }
+        paint()
+        dialog.show()
     }
 
     /**
