@@ -342,4 +342,6 @@
     <string name="resume_page">صفحة %1$s</string>
     <string name="resume_done">رجعت لصفحة %1$s</string>
     <string name="mark_close">تمام</string>
+    <string name="verse_card_ref">سورة %1$s · آية %2$s</string>
+    <string name="verse_card_action">آية كصورة</string>
 </resources>

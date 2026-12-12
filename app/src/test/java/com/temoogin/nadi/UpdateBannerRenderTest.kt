@@ -29,7 +29,11 @@ class UpdateBannerRenderTest {
         view.findViewById<TextView>(R.id.tvCountdown).text = "١ ساعة ١٠ دقيقة"
         val banner = view.findViewById<TextView>(R.id.updateBanner)
         if (withBanner) {
-            banner.text = ctx.getString(R.string.update_banner_body, "1.0.4")
+            // The version on the banner is never a constant in the app: it is the tag
+            // the release feed answered with. Here it is the installed version, read
+            // from the package, so no number on this render is made up.
+            val shown = app.packageManager.getPackageInfo(app.packageName, 0).versionName
+            banner.text = ctx.getString(R.string.update_banner_body, shown)
             banner.visibility = View.VISIBLE
         }
         val d = ctx.resources.displayMetrics.density

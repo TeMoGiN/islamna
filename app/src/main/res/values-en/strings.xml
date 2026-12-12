@@ -351,4 +351,6 @@
     <string name="update_ready_body">Version %1$s downloaded and checked to be this app. Install it now?</string>
     <string name="update_install">Install</string>
     <string name="update_ok">OK</string>
+    <string name="verse_card_ref">Surah %1$s · verse %2$s</string>
+    <string name="verse_card_action">آية كصورة</string>
 </resources>
