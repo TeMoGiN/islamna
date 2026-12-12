@@ -1,5 +1,16 @@
 # Release notes
 
+## v0.25.42 - the update check, with a way in
+
+Same as 0.25.41 with one fix: the menu row that starts the check was missing, so
+the check had no entry point. It is back in «المزيد».
+
+The app asks GitHub whether a newer version exists, and if there is one it
+downloads the APK in the background into the phone's Downloads folder, with a
+progress notification that keeps running when he leaves the screen. Nothing is
+installed: no REQUEST_INSTALL_PACKAGES, no PackageInstaller session, no
+FileProvider. He opens the file from Downloads and installs it himself.
+
 ## v0.25.40 - no internet permission at all
 
 One variable, to find out what Play Protect is objecting to: the INTERNET
