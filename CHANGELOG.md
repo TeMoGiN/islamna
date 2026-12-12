@@ -56,7 +56,7 @@
 - The source line under the surahs and the Ruqyah credit are gone. Every source
   is listed on the home screen under المصادر with its licence and link, as
   Tanzil's terms require.
-- Adhan recording provenance recorded: Wikimedia Commons, File:Beautiful adhan.ogg, CC0.
+- Adhan recording provenance: the app author's own recording, used with his permission. (An earlier line here credited Wikimedia Commons, File:Beautiful adhan.ogg, CC0; that was wrong — the bundled file is 191 s mono, the Commons file is 154 s stereo, so they are not the same recording.)
 ## 0.18.0
 
 - Font size controls inside the mushaf page view, in its own header. The header
@@ -124,8 +124,9 @@
 
 ## 0.8.0
 
-- Adhan sound picker: bundled adhan recording (CC0), the phone's alarm sound, or
-  silent. Each choice is its own notification channel.
+- Adhan sound picker: the bundled adhan recording (the author's own, used with
+  his permission), the phone's alarm sound, or silent. Each choice is its own
+  notification channel.
 - Adhkar sets for sleep and after-prayer, alongside morning and evening.
 - Tasbih counter with 33, 99 and 100 targets.
 - Qibla bearing from the chosen city, computed from coordinates.

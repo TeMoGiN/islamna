@@ -74,6 +74,20 @@ class SettingsActivity : AppCompatActivity() {
         ) {
             SettingsDialogs.sound(this, prefs) { recreate() }
         }
+        if (!PowerHelp.isExempt(this)) {
+            row(getString(R.string.set_battery_title), getString(R.string.set_battery_hint)) {
+                android.app.AlertDialog.Builder(this)
+                    .setTitle(R.string.set_battery_title)
+                    .setMessage(R.string.set_battery_body)
+                    .setPositiveButton(R.string.set_battery_open) { _, _ -> PowerHelp.ask(this) }
+                    .setNeutralButton(R.string.fonts_close) { _, _ -> }
+                    .setNegativeButton(R.string.cancel, null)
+                    .show()
+            }
+        }
+        row(getString(R.string.adhan_sounds_title), adhanSoundLabel()) {
+            startActivity(android.content.Intent(this, AdhanSoundActivity::class.java))
+        }
         row(getString(R.string.set_reminder), reminderLabel()) {
             SettingsDialogs.reminder(this, prefs) { PrayerAlarm.scheduleAll(this) }
         }
@@ -421,5 +435,13 @@ class SettingsActivity : AppCompatActivity() {
             }
             title.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, size)
         }
+    }
+    /** What the sound row says under its title. */
+    private fun adhanSoundLabel(): String {
+        val id = prefs.adhanSound()
+        if (id == AdhanSounds.BUNDLED) return getString(R.string.adhan_bundled_name)
+        val sound = AdhanSounds.byId(this, id)
+        return if (sound == null) getString(R.string.adhan_bundled_name)
+        else getString(R.string.adhan_at_mosque, sound.muezzin, sound.mosque)
     }
 }

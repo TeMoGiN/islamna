@@ -17,9 +17,9 @@ class RuqyahActivity : AppCompatActivity() {
         setContentView(R.layout.activity_ruqyah)
 
         val column = findViewById<LinearLayout>(R.id.columnRuqyah)
-        val quranFont = androidx.core.content.res.ResourcesCompat.getFont(this, R.font.amiri_quran)
         styleBand()
         prefs = Prefs(this)
+        val quranFont = QuranFonts.typeface(this, prefs.quranFont())
         val step = prefs.fontStep()
         val bodySize = (18f + step * 2f).coerceIn(14f, 34f)
         val captionSize = (12f + step).coerceIn(10f, 20f)
@@ -67,7 +67,7 @@ class RuqyahActivity : AppCompatActivity() {
             tv.text = body
             quranFont?.let { tv.typeface = it }
             tv.textSize = bodySize
-            tv.setLineSpacing(0f, 1.9f)
+            TextSpacing.apply(tv)
             tv.setTextColor(getColor(R.color.tezhip_ink))
             tv.setPadding(0, dp(6), 0, 0)
             box.addView(tv)
@@ -151,7 +151,7 @@ class RuqyahActivity : AppCompatActivity() {
         val guide = TextView(this)
         guide.text = getString(R.string.ruqyah_guidance_body)
         guide.textSize = bodySize - 1f
-        guide.setLineSpacing(0f, 1.7f)
+        TextSpacing.apply(guide)
         guide.gravity = Gravity.START
         guide.setTextColor(getColor(R.color.nadi_text))
         column.addView(guide)

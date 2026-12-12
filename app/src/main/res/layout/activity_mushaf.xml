@@ -121,7 +121,6 @@
                 android:clipToPadding="true"
                 android:hyphenationFrequency="none"
                 android:justificationMode="inter_word"
-                android:lineSpacingMultiplier="2.0"
                 android:paddingStart="13dp"
                 android:paddingEnd="13dp"
                 android:textColor="@color/tezhip_ink"

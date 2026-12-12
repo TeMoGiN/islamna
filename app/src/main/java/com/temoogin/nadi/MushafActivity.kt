@@ -218,6 +218,8 @@ class MushafActivity : AppCompatActivity() {
         // the rest of the app: eleven steps up from the default, floored at a size
         // that is still readable and topped where the page fills the screen.
         tvBody.textSize = (baseSp + prefs.quranStep() * 2.5f).coerceIn(12f, 44f)
+        // The page is set from the face's own marks at whatever size this is.
+        TextSpacing.apply(tvBody)
         // The basmalah is drawn by its own ornament box above the page text, so
         // nothing is added to the body here.
 

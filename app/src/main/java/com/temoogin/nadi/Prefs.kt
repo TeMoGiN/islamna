@@ -222,6 +222,21 @@ class Prefs(context: Context) {
         sp.edit().putInt(KEY_STEP, step.coerceIn(-4, 10)).commit()
     }
 
+    /** Which adhan recording plays. The bundled one until he picks another. */
+    fun adhanSound(): String = sp.getString(KEY_ADHAN_SOUND, AdhanSounds.BUNDLED)
+        ?: AdhanSounds.BUNDLED
+
+    fun setAdhanSound(id: String) {
+        sp.edit().putString(KEY_ADHAN_SOUND, id).commit()
+    }
+
+    /** The last time a prayer's alert was shown, so a second one cannot repeat it. */
+    fun lastAlert(key: String): Long = sp.getLong("alert_at_" + key, 0L)
+
+    fun setLastAlert(key: String, at: Long) {
+        sp.edit().putLong("alert_at_" + key, at).apply()
+    }
+
     /**
      * When the silent update check last completed, in epoch milliseconds. Zero
      * means never, so the first launch after installing checks once.
@@ -250,6 +265,7 @@ class Prefs(context: Context) {
         private const val KEY_QURAN_STEP = "quran_step"
         private const val KEY_STEP = "reading_step"
         private const val KEY_UPDATE_CHECK = "update_checked_at"
+        private const val KEY_ADHAN_SOUND = "adhan_sound"
         private const val KEY_CITY = "city"
         private const val KEY_CITY_SET = "city_set"
         private const val KEY_METHOD = "method"

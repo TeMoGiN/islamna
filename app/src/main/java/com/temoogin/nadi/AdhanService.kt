@@ -42,7 +42,7 @@ class AdhanService : Service() {
         // a crash with no adhan and no card.
         createChannel()
         startForeground(NOTIF_ID, notification())
-        if (player == null) start()
+        if (player == null) start(intent?.getStringExtra(EXTRA_SOUND) ?: Prefs(this).adhanSound())
         return START_NOT_STICKY
     }
 
@@ -51,18 +51,26 @@ class AdhanService : Service() {
         .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC)
         .build()
 
-    private fun start() {
+    private fun start(soundId: String) {
         // Not MediaPlayer.create(): that prepares the player, and audio attributes
         // cannot be set on a prepared player. Build it, set the attributes, then
         // hand it the raw resource.
         val p = MediaPlayer()
         p.setAudioAttributes(attrs())
+        // A downloaded recording plays from the app's own storage. If it is gone —
+        // deleted, or the download never finished — the bundled recording plays
+        // instead, so prayer time is never silent.
+        val downloaded = AdhanSounds.playable(this, soundId)
         try {
-            resources.openRawResourceFd(R.raw.adhan)?.use { afd ->
-                p.setDataSource(afd.fileDescriptor, afd.startOffset, afd.length)
-            } ?: run {
-                stopEverything()
-                return
+            if (downloaded != null) {
+                p.setDataSource(downloaded.absolutePath)
+            } else {
+                resources.openRawResourceFd(R.raw.adhan)?.use { afd ->
+                    p.setDataSource(afd.fileDescriptor, afd.startOffset, afd.length)
+                } ?: run {
+                    stopEverything()
+                    return
+                }
             }
             p.prepare()
         } catch (t: Throwable) {
@@ -186,8 +194,11 @@ class AdhanService : Service() {
         const val CH_PLAY = "prayer_adhan_play"
         private const val NOTIF_ID = 7711
 
-        fun start(context: Context) {
+        const val EXTRA_SOUND = "sound_id"
+
+        fun start(context: Context, soundId: String? = null) {
             val intent = Intent(context, AdhanService::class.java)
+            if (soundId != null) intent.putExtra(EXTRA_SOUND, soundId)
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
                 context.startForegroundService(intent)
             } else {

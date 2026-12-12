@@ -216,6 +216,27 @@ object PrayerAlarm {
         pending: PendingIntent,
         alarmClockFallback: Boolean
     ) {
+        // setAlarmClock first, and not as a fallback.
+        //
+        // setExactAndAllowWhileIdle is exact in Android's own terms, but an OEM
+        // that manages its own doze can still defer it, and a deferred adhan is a
+        // late adhan: two minutes on a locked ColorOS phone. setAlarmClock is the
+        // one alarm the system treats as a user's own alarm — it is never
+        // deferred, it wakes the device, and it puts the alarm icon in the status
+        // bar so he can see the app is armed.
+        //
+        // The exact call stays as the fallback for the case where setAlarmClock
+        // refuses, and the plain inexact alarm is the last resort.
+        try {
+            val show = PendingIntent.getActivity(
+                context, 1, Intent(context, MainActivity::class.java),
+                PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+            )
+            manager.setAlarmClock(AlarmManager.AlarmClockInfo(at, show), pending)
+            return
+        } catch (t: Throwable) {
+            // some OEM builds reject an alarm clock for a non-alarm app
+        }
         val canExact = Build.VERSION.SDK_INT < Build.VERSION_CODES.S || manager.canScheduleExactAlarms()
         if (canExact) {
             try {
@@ -223,18 +244,6 @@ object PrayerAlarm {
                 return
             } catch (t: Throwable) {
                 // the permission was revoked between the check and the call
-            }
-        }
-        if (alarmClockFallback) {
-            try {
-                val show = PendingIntent.getActivity(
-                    context, 1, Intent(context, MainActivity::class.java),
-                    PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
-                )
-                manager.setAlarmClock(AlarmManager.AlarmClockInfo(at, show), pending)
-                return
-            } catch (t: Throwable) {
-                // fall through to the inexact alarm
             }
         }
         manager.set(AlarmManager.RTC_WAKEUP, at, pending)
@@ -323,6 +332,15 @@ open class PrayerReceiver : BroadcastReceiver() {
         }
         val prefs = Prefs(context)
         val key = intent.getStringExtra("key") ?: ""
+        // One alert per prayer: if this prayer already alerted in the last ten
+        // minutes, this is a second delivery of the same thing — a leftover
+        // booking, a re-armed alarm, anything — and he must not hear it twice.
+        if (key.isNotEmpty()) {
+            val nowMs = System.currentTimeMillis()
+            val last = prefs.lastAlert(key)
+            if (last > 0L && nowMs - last < 10 * 60_000L) return
+            prefs.setLastAlert(key, nowMs)
+        }
         val wantsAdhan = prefs.sound() == Prefs.SOUND_ADHAN &&
             (key.isEmpty() || prefs.alarmOn(key))
         val channel = PrayerAlarm.channelFor(prefs.sound())
@@ -360,8 +378,8 @@ open class PrayerReceiver : BroadcastReceiver() {
                 }
             }
             .setContentText(
-                if (nightRule) context.getString(R.string.alert_body_night_rule, place, time)
-                else context.getString(R.string.alert_body, place, time)
+                (if (nightRule) context.getString(R.string.alert_body_night_rule, place, time)
+                else context.getString(R.string.alert_body, place, time)) + fallbackNote(context, prefs)
             )
             .setPriority(NotificationCompat.PRIORITY_HIGH)
             .setCategory(NotificationCompat.CATEGORY_ALARM)
@@ -398,6 +416,14 @@ open class PrayerReceiver : BroadcastReceiver() {
                 audibleFallback(context, name, place, time, nightRule, contentIntent)
             }
         }
+    }
+
+    /** Says so, in the card, when the chosen recording is not on the device. */
+    private fun fallbackNote(context: Context, prefs: Prefs): String {
+        val chosen = prefs.adhanSound()
+        if (chosen == AdhanSounds.BUNDLED) return ""
+        if (AdhanSounds.isDownloaded(context, chosen)) return ""
+        return " — " + context.getString(R.string.adhan_fallback_note)
     }
 
     /** The prayer card again, this time on the channel that carries the alarm tone. */

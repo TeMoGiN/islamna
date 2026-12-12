@@ -23,7 +23,9 @@ class AdhkarActivity : AppCompatActivity() {
         kind = intent.getStringExtra(EXTRA_KIND) ?: Adhkar.KIND_MORNING
         setContentView(R.layout.activity_adhkar)
 
-        quranFont = androidx.core.content.res.ResourcesCompat.getFont(this, R.font.amiri_quran)
+        // The face he chose in «خط المصحف», so the adhkar read in the same face as
+        // the page. Amiri until he picks another; QuranFonts owns that default.
+        quranFont = QuranFonts.typeface(this, Prefs(this).quranFont())
         list = findViewById(R.id.listAdhkar)
         tvProgress = findViewById(R.id.tvProgress)
         tvDone = findViewById(R.id.tvDone)
@@ -104,7 +106,7 @@ class AdhkarActivity : AppCompatActivity() {
             quranFont?.let { text.typeface = it }
             val bodySp = (17f + prefs.fontStep() * 2f).coerceIn(13f, 34f)
             text.textSize = bodySp
-            text.setLineSpacing(0f, 1.55f)
+            TextSpacing.apply(text)
             text.setTextColor(getColor(R.color.tezhip_ink))
             card.addView(text)
 
@@ -220,7 +222,7 @@ class AdhkarActivity : AppCompatActivity() {
         }
         val layout = android.text.StaticLayout.Builder
             .obtain(body, 0, body.length, paint, widthPx)
-            .setLineSpacing(0f, 1.55f)
+            .setLineSpacing(0f, 1f)
             .setBreakStrategy(android.text.Layout.BREAK_STRATEGY_HIGH_QUALITY)
             .build()
         return layout.lineCount in 1..2
