@@ -16,6 +16,8 @@ import androidx.core.content.res.ResourcesCompat
 class MushafActivity : AppCompatActivity() {
 
     private lateinit var prefs: Prefs
+    private var shownFont = ""
+    private var shownScript = ""
     private lateinit var tvHeaderJuz: TextView
     private lateinit var tvHeaderSurah: TextView
     private lateinit var tvHeaderPage: TextView
@@ -72,6 +74,29 @@ class MushafActivity : AppCompatActivity() {
         }
     }
 
+    /** The face this page must be drawn in, for the script it is showing. */
+    private fun applyFace() {
+        shownFont = prefs.quranFont()
+        shownScript = prefs.quranScript()
+        try {
+            QuranFonts.faceFor(this, shownScript, shownFont)?.let { tvBody.typeface = it }
+        } catch (t: Throwable) {
+            // fall back to the system font rather than failing the screen
+        }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        // Back from the face picker: take the new face without leaving the page.
+        val face = prefs.quranFont()
+        val script = prefs.quranScript()
+        ReadingTools.refresh(this, prefs)
+        if (face != shownFont || script != shownScript) {
+            applyFace()
+            render()
+        }
+    }
+
     private fun open() {
         all = Mushaf.pages(this)
         if (all.isEmpty()) {
@@ -88,10 +113,12 @@ class MushafActivity : AppCompatActivity() {
             (prefs.lastPage() - 1).coerceIn(0, all.lastIndex)
         }
 
-        try {
-            QuranFonts.faceFor(this, prefs.quranScript(), prefs.quranFont())?.let { tvBody.typeface = it }
-        } catch (t: Throwable) {
-            // fall back to the system font rather than failing the screen
+        applyFace()
+
+        // The same two choices as الإعدادات, right above the page.
+        ReadingTools.bind(this, prefs) {
+            applyFace()
+            render()
         }
 
         findViewById<TextView>(R.id.btnFontUp).setOnClickListener {

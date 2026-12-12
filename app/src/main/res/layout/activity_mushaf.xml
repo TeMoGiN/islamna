@@ -21,6 +21,12 @@
         android:paddingBottom="22dp"
         android:clipChildren="true">
 
+        <include
+            layout="@layout/view_reading_tools"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="4dp" />
+
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

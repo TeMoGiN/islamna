@@ -15,6 +15,8 @@ class AdhkarActivity : AppCompatActivity() {
     private lateinit var tvProgress: TextView
     private lateinit var tvDone: TextView
     private var quranFont: android.graphics.Typeface? = null
+    private var shownFont = ""
+    private var shownScript = ""
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -25,7 +27,9 @@ class AdhkarActivity : AppCompatActivity() {
 
         // The face he chose in «خط المصحف», so the adhkar read in the same face as
         // the page. Amiri until he picks another; QuranFonts owns that default.
-        quranFont = QuranFonts.faceFor(this, Prefs(this).quranScript(), Prefs(this).quranFont())
+        quranFont = QuranFonts.faceFor(this, prefs.quranScript(), prefs.quranFont())
+        shownFont = prefs.quranFont()
+        shownScript = prefs.quranScript()
         list = findViewById(R.id.listAdhkar)
         tvProgress = findViewById(R.id.tvProgress)
         tvDone = findViewById(R.id.tvDone)
@@ -54,7 +58,27 @@ class AdhkarActivity : AppCompatActivity() {
             build()
         }
 
+        ReadingTools.bind(this, prefs) {
+            quranFont = QuranFonts.faceFor(this, prefs.quranScript(), prefs.quranFont())
+            shownFont = prefs.quranFont()
+            shownScript = prefs.quranScript()
+            build()
+        }
+
         build()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        // Back from the face picker: the adhkar take the new face at once.
+        if (!this::prefs.isInitialized) return
+        ReadingTools.refresh(this, prefs)
+        if (prefs.quranFont() != shownFont || prefs.quranScript() != shownScript) {
+            quranFont = QuranFonts.faceFor(this, prefs.quranScript(), prefs.quranFont())
+            shownFont = prefs.quranFont()
+            shownScript = prefs.quranScript()
+            build()
+        }
     }
 
     /**

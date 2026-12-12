@@ -297,4 +297,7 @@
     <string name="welcome_perm_ask">Allow</string>
     <string name="welcome_perm_done">Done</string>
     <string name="welcome_start">Start</string>
+    <string name="about_signature">Mio</string>
+    <string name="tools_font">Face: %1$s</string>
+    <string name="tools_script">Style: %1$s</string>
 </resources>

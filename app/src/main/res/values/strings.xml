@@ -288,4 +288,7 @@
     <string name="welcome_perm_ask">السماح</string>
     <string name="welcome_perm_done">تمام</string>
     <string name="welcome_start">ابدأ</string>
+    <string name="about_signature">Mio</string>
+    <string name="tools_font">الخط: %1$s</string>
+    <string name="tools_script">الرسم: %1$s</string>
 </resources>

@@ -65,6 +65,17 @@
                 android:textColor="@color/nadi_text_secondary"
                 android:textSize="13sp" />
 
+            <TextView
+                android:id="@+id/tvSignature"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:gravity="center"
+                android:text="@string/about_signature"
+                android:textColor="@color/tezhip_ink"
+                android:textDirection="ltr"
+                android:textSize="15sp" />
+
             <!-- The installed version, read from the package at run time, so it
                  can never disagree with the build he is holding. -->
             <TextView
