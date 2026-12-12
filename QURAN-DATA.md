@@ -24,3 +24,22 @@ bundled verbatim.
 
 The Quran text is not covered by the GPL-3.0 grant that applies to this app's
 code. It is bundled under the Tanzil terms above, with the source indicated.
+
+## Second writing style: IndoPak
+
+`app/src/main/assets/quran-indopak/NNN.json` is the same book in the IndoPak
+script, one file per surah, ayah by ayah.
+
+- Source: the Quran.com API v4, `quran/verses/indopak` endpoint
+  (https://api.quran.com/api/v4/quran/verses/indopak?chapter_number=NNN),
+  downloaded on 2026-12-12. The same corpus is published by the Quranic
+  Universal Library (qul.tarteel.ai), whose download page requires an account;
+  the API is the route used here.
+- **Licence: not confirmed at the source.** The QUL resource pages for the
+  IndoPak scripts show the licence field as "Not yet confirmed". This script is
+  bundled **at the author's instruction**, on his repository and his
+  responsibility. This paragraph exists so nobody later thinks the licence was
+  checked and cleared.
+- Verified after download: **114 surahs, 6,236 ayahs**, and the per-surah ayah
+  counts match the Uthmani text exactly, so the ayah index — and with it the
+  bookmark, the page position and the reading size — is the same in both.
