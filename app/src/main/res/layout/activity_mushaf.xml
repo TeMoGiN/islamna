@@ -5,6 +5,7 @@
      band, the basmalah line, the text with its ayah rosettes, and the foot
      markers. -->
 <com.temoogin.nadi.TezhipFrame xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
@@ -204,6 +205,7 @@
         </LinearLayout>
 
         <LinearLayout
+            android:id="@+id/rowControls"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
@@ -258,29 +260,43 @@
                 android:textSize="12sp"
                 android:visibility="gone" />
 
-            <View
-                android:layout_width="0dp"
-                android:layout_height="1dp"
-                android:layout_weight="1" />
-
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnPrevPage"
                 style="@style/Widget.MaterialComponents.Button.OutlinedButton"
-                android:layout_width="wrap_content"
+                android:layout_width="0dp"
                 android:layout_height="40dp"
+                android:layout_marginStart="8dp"
+                android:layout_weight="1"
+                android:insetLeft="0dp"
+                android:insetRight="0dp"
+                android:maxLines="1"
                 android:minWidth="0dp"
+                android:paddingStart="6dp"
+                android:paddingEnd="6dp"
                 android:text="@string/page_prev_short"
-                android:textSize="12sp" />
+                android:textSize="12sp"
+                app:autoSizeMaxTextSize="12sp"
+                app:autoSizeMinTextSize="9sp"
+                app:autoSizeTextType="uniform" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnNextPage"
                 style="@style/Widget.MaterialComponents.Button.OutlinedButton"
-                android:layout_width="wrap_content"
+                android:layout_width="0dp"
                 android:layout_height="40dp"
                 android:layout_marginStart="6dp"
+                android:layout_weight="1"
+                android:insetLeft="0dp"
+                android:insetRight="0dp"
+                android:maxLines="1"
                 android:minWidth="0dp"
+                android:paddingStart="6dp"
+                android:paddingEnd="6dp"
                 android:text="@string/page_next_short"
-                android:textSize="12sp" />
+                android:textSize="12sp"
+                app:autoSizeMaxTextSize="12sp"
+                app:autoSizeMinTextSize="9sp"
+                app:autoSizeTextType="uniform" />
         </LinearLayout>
     </LinearLayout>
 </com.temoogin.nadi.TezhipFrame>
