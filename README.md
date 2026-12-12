@@ -103,17 +103,18 @@ above.
 
 The code is licensed under the GNU General Public License v3.0. See `LICENSE`.
 
-## Updates
+## Updates, and Play Protect
 
 The app checks GitHub for a newer release and, if there is one, downloads the
 APK and hands it to Android's installer, with the user's permission. That needs
-`INTERNET` and `REQUEST_INSTALL_PACKAGES`, and a `FileProvider` for the file.
-It is the same mechanism 0.25.30 used, and 0.25.30 installs and updates on the
-maintainer's phone without a Play Protect warning.
+`INTERNET`, `REQUEST_INSTALL_PACKAGES` and a `FileProvider` for the file.
 
-Builds in between (0.25.41 to 0.25.43) were blocked by Play Protect on that
-phone. Why is not established; the signing certificate was ruled out. 0.25.44
-restores 0.25.30's updater code exactly and keeps all later interface work.
+Since 12 December 2026, Google Play Protect blocks every new build of this
+package on the maintainer's phone, including builds that differ from a working
+one only in text layout, and including a debug build of the same code. Builds
+that install: 0.25.30 and 0.25.40. Everything after 0.25.40 is blocked at the
+package level; see `RELEASE-NOTES.md` for the timeline and what was ruled out. A
+Play Protect appeal has been filed.
 
 Nothing else in the app touches the network: the Quran, the adhkar, the adhan
 times and the ruqyah are all local.

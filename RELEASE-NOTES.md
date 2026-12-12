@@ -1,5 +1,40 @@
 # Release notes
 
+## The Play Protect block: what happened, in order
+
+Recorded because it is the evidence, and because it should not be rediscovered
+by hand later.
+
+- **About 10:15 on 12 December 2026** — 0.25.40 installed on the maintainer's
+  phone and ran.
+- **From about 10:22 the same day** — every build attempted was blocked by Play
+  Protect on that phone: 0.25.41, 0.25.42, 0.25.43, 0.25.44, then 0.25.45 (the
+  0.25.30 commit rebuilt with only the reading work on top) and 0.25.46 (the
+  same current code built as a debug build, the shape 0.25.30 has).
+
+Ruled out, one at a time, by building and testing rather than by argument:
+
+- **The signing certificate** — 0.25.30 and every later build share the same
+  debug certificate, and 0.25.30 installs.
+- **The permissions** — 0.25.30 declares `INTERNET` and
+  `REQUEST_INSTALL_PACKAGES`, downloads its own update and installs it, and is
+  not blocked.
+- **The source** — 0.25.45 differs from 0.25.30 in the reading layout and a fonts
+  screen, nothing else: no permission, no component, no network call, no
+  dependency.
+- **The shape of the APK** — 0.25.46 is a debug build: debuggable, three dex
+  files, no R8, no resource renaming, byte-for-byte the same kind of artefact as
+  0.25.30. Blocked as well.
+
+What is left is a block at the package level that began on Google's side around
+10:20 that morning. Nothing in the source, the permissions, the certificate or
+the build shape lifts it. **0.25.40 is the last build that installs**, and a Play
+Protect appeal has been filed.
+
+If a new build is ever needed for a real reason, build it normally and expect the
+block: on that phone it will need "Install anyway" and that should be said up
+front, not discovered.
+
 ## v0.25.44 - the 0.25.30 updater, on the current code
 
 The update path is the one 0.25.30 shipped: `INTERNET` and
