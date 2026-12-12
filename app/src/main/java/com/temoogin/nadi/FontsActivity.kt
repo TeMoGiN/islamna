@@ -55,12 +55,10 @@ class FontsActivity : AppCompatActivity() {
             }
         }
 
-        // The cards are named by number only: the face itself is the thing to
-        // look at, and a name in the preview only gets in the way of that.
-        for ((index, pair) in names.withIndex()) {
-            val view = findViewById<TextView>(pair.first)
-            view.text = if (pair.second == QuranFonts.NEW) getString(R.string.fonts_label_new)
-            else getString(R.string.fonts_label, TimeFormat.arabic(index + 1))
+        // Each card carries the face's real name, so the choice is a name he can
+        // ask for later as well as a look he can compare.
+        for ((viewId, fontId) in names) {
+            findViewById<TextView>(viewId).text = getString(QuranFonts.nameRes(fontId))
         }
 
         showPicked(prefs.quranFont())

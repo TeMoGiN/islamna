@@ -274,4 +274,10 @@
     <string name="required">Required</string>
     <string name="choose_language">Language</string>
     <string name="choose_clock">Time format</string>
+    <string name="fonts_name_amiri_quran">Amiri Quran</string>
+    <string name="fonts_name_scheherazade">Scheherazade New</string>
+    <string name="fonts_name_noto">Noto Naskh Arabic</string>
+    <string name="fonts_name_amiri_regular">Amiri</string>
+    <string name="fonts_name_lateef">Lateef</string>
+    <string name="fonts_name_kfgqpc">KFGQPC Hafs</string>
 </resources>

@@ -36,6 +36,19 @@ object QuranFonts {
         else -> "Amiri Quran"
     }
 
+    /**
+     * The face's own name, as its maker named it: the picker shows that and
+     * nothing else. «new» and «خط ١» told him nothing about what he was choosing.
+     */
+    fun nameRes(id: String): Int = when (id) {
+        SCHEHERAZADE -> R.string.fonts_name_scheherazade
+        NOTO -> R.string.fonts_name_noto
+        AMIRI_REGULAR -> R.string.fonts_name_amiri_regular
+        LATEEF -> R.string.fonts_name_lateef
+        NEW -> R.string.fonts_name_kfgqpc
+        else -> R.string.fonts_name_amiri_quran
+    }
+
     fun res(id: String): Int = when (id) {
         INDOPAK_FACE -> R.font.digitalkhatt_indopak
         SCHEHERAZADE -> R.font.scheherazade_new

@@ -265,4 +265,10 @@
     <string name="required">مطلوب</string>
     <string name="choose_language">اللغة</string>
     <string name="choose_clock">شكل الوقت</string>
+    <string name="fonts_name_amiri_quran">أميري قرآن</string>
+    <string name="fonts_name_scheherazade">شهرزاد</string>
+    <string name="fonts_name_noto">نوتو نسخ</string>
+    <string name="fonts_name_amiri_regular">أميري عادي</string>
+    <string name="fonts_name_lateef">لاتيف</string>
+    <string name="fonts_name_kfgqpc">مجمع الملك فهد</string>
 </resources>
