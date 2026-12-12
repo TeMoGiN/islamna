@@ -102,27 +102,32 @@
                 android:textSize="11sp" />
         </LinearLayout>
 
-        <FrameLayout
+        <!-- The surah heading in the app's new language: the name in the mushaf face
+             over the thin ornamented gold rule, instead of a filled band. -->
+        <LinearLayout
             android:id="@+id/boxSurahBand"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
+            android:orientation="vertical"
             android:visibility="gone">
-
-            <ImageView
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:scaleType="fitXY"
-                android:src="@drawable/tezhip_surah_band" />
 
             <TextView
                 android:id="@+id/tvSurahBand"
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/scheherazade_new"
                 android:gravity="center"
-                android:textColor="@color/tezhip_ink_on_panel"
-                android:textSize="14sp" />
-        </FrameLayout>
+                android:textColor="@color/tezhip_ink"
+                android:textSize="22sp" />
+
+            <ImageView
+                android:layout_width="match_parent"
+                android:layout_height="12dp"
+                android:contentDescription="@null"
+                android:scaleType="fitXY"
+                android:src="@drawable/tezhip_foot_rule" />
+        </LinearLayout>
 
         <FrameLayout
             android:id="@+id/boxBasmalah"
