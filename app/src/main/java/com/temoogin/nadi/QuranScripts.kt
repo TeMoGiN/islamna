@@ -16,18 +16,21 @@ package com.temoogin.nadi
 object QuranScripts {
 
     const val UTHMANI = "uthmani"
+    const val IMLAEI = "imlaei"
     const val INDOPAK = "indopak"
 
-    val all = listOf(UTHMANI, INDOPAK)
+    val all = listOf(UTHMANI, IMLAEI, INDOPAK)
 
     /** The asset folder holding one JSON file per surah for this script. */
     fun dir(id: String): String = when (id) {
         INDOPAK -> "quran-indopak"
+        IMLAEI -> "quran-imlaei"
         else -> "quran"
     }
 
     fun label(context: android.content.Context, id: String): String = when (id) {
         INDOPAK -> context.getString(R.string.script_indopak)
+        IMLAEI -> context.getString(R.string.script_imlaei)
         else -> context.getString(R.string.script_uthmani)
     }
 

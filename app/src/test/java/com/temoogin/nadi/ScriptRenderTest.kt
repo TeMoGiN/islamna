@@ -54,6 +54,8 @@ class ScriptRenderTest {
 
     @Test fun uthmaniKahf() = shot("script-uthmani-kahf", QuranScripts.UTHMANI, 294)
     @Test fun indopakKahf() = shot("script-indopak-kahf", QuranScripts.INDOPAK, 294)
+    @Test fun imlaeiKahf() = shot("script-imlaei-kahf", QuranScripts.IMLAEI, 294)
+    @Test fun imlaeiFatiha() = shot("script-imlaei-fatiha", QuranScripts.IMLAEI, 1)
     @Test fun uthmaniFatiha() = shot("script-uthmani-fatiha", QuranScripts.UTHMANI, 1)
     @Test fun indopakFatiha() = shot("script-indopak-fatiha", QuranScripts.INDOPAK, 1)
 }

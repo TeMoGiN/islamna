@@ -66,3 +66,26 @@ same in both scripts and a bookmark on 1:1 stays on 1:1:
 | 1:7 | its verses 6 and 7, joined |
 
 The other 113 surahs are identical in numbering.
+
+## Third writing style: Imlaei (الإملائي)
+
+`app/src/main/assets/quran-imlaei/NNN.json` is the same book in the modern
+Imlaei spelling with basic diacritics, one file per surah, ayah by ayah, in the
+same shape as the other two.
+
+- Source: the Tanzil Project, Quran text type "Simple", version 1.1,
+  https://tanzil.net/download/ (downloaded 2026-12-12, the plain-text export
+  with one ayah per line).
+- Licence: **Creative Commons Attribution 3.0**, per the copyright block that
+  ships inside the downloaded file. Its terms: verbatim copies may be copied and
+  distributed, **the text may not be changed**, the source (Tanzil Project) must
+  be named with a link to tanzil.net, and the copyright notice must travel with
+  the text. The notice is kept verbatim at
+  `licences/Tanzil-Simple-Copyright.txt`.
+- Verified after download: **114 surahs, 6,236 ayahs**, matching the Uthmani
+  text's per-surah counts exactly.
+- The basmalah is split off ayah 1 exactly as in the Uthmani text (112 surahs;
+  الفاتحة keeps it as ayah 1 and التوبة has none). Nothing else is altered: the
+  letters and the marks are the source's own.
+- No special face is needed: every face in the app covers this text, so it is
+  drawn in whichever face is chosen.

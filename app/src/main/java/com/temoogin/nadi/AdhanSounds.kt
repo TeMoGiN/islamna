@@ -55,7 +55,7 @@ object AdhanSounds {
 
     fun byId(context: Context, id: String): Sound? = all(context).firstOrNull { it.id == id }
 
-    fun file(context: Context, id: String): File = File(File(context.filesDir, DIR), "$id.ogg")
+    fun file(context: Context, id: String): File = File(File(context.filesDir, DIR), "$id.m4a")
 
     /** The file to play for [id], or null when the bundled recording is what plays. */
     fun playable(context: Context, id: String): File? {
