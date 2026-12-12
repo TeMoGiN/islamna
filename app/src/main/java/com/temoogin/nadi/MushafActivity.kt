@@ -486,10 +486,19 @@ class MushafActivity : AppCompatActivity() {
                     android.text.style.ForegroundColorSpan(inkColor), nameStart, spanned.length,
                     android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
                 )
-                // Centred on its own line, the way a printed page sets it.
+                // Centred on its own line, the way a printed page sets it, and carrying
+                // the same two gold rules as the name at the top of a page.
                 spanned.setSpan(
                     android.text.style.AlignmentSpan.Standard(
                         android.text.Layout.Alignment.ALIGN_CENTER
+                    ),
+                    nameStart, spanned.length, android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
+                )
+                spanned.setSpan(
+                    NameRulesSpan(
+                        androidx.core.content.ContextCompat.getColor(this, R.color.tezhip_gold),
+                        1.4f * resources.displayMetrics.density,
+                        2f * resources.displayMetrics.density
                     ),
                     nameStart, spanned.length, android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
                 )
