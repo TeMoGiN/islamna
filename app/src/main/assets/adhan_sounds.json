@@ -20,7 +20,7 @@
   {
    "id": "02-makkah-maghrib",
    "muezzin": "غير مذكور",
-   "mosque": "المسجد الحرام، مكة (أذان المغرب)",
+   "mosque": "المسجد الحرام، مكة (أذان المغرب، ٢٥ فبراير ٢٠١٢)",
    "url": "https://github.com/TeMoGiN/islamna/releases/download/adhan-v1/02-makkah-maghrib.m4a",
    "bytes": 3692140,
    "sha256": "da53f40e111246a1b0688f1608f4443d7d0fc92a68ac40f28a62dd9d48aef6a7",
@@ -34,7 +34,7 @@
   {
    "id": "03-makkah-2013",
    "muezzin": "غير مذكور",
-   "mosque": "المسجد الحرام، مكة (تسجيل ٢٠١٣)",
+   "mosque": "المسجد الحرام، مكة (٢١ يناير ٢٠١٣)",
    "url": "https://github.com/TeMoGiN/islamna/releases/download/adhan-v1/03-makkah-2013.m4a",
    "bytes": 2431115,
    "sha256": "84f023c3d2dbbcaadc1e916fd7e395b3d0e240859bb2733cec0f62961989a37e",
@@ -47,8 +47,8 @@
   },
   {
    "id": "04-malmo-fajr",
-   "muezzin": "غير مذكور",
-   "mosque": "مسجد مالمو، السويد",
+   "muezzin": "بسيم عازمي",
+   "mosque": "مسجد مالمو، السويد (فجر العيد، ١٩ أغسطس ٢٠١٢)",
    "url": "https://github.com/TeMoGiN/islamna/releases/download/adhan-v1/04-malmo-fajr.m4a",
    "bytes": 3040605,
    "sha256": "fc570e1594ec81ee80ea9b42adb70406a8e901f7bf1dfbf9b060431879ba20af",
@@ -62,7 +62,7 @@
   {
    "id": "05-casablanca",
    "muezzin": "غير مذكور",
-   "mosque": "مسجد الحسن الثاني، الدار البيضاء",
+   "mosque": "مسجد الحسن الثاني، الدار البيضاء (تسجيل محيطي)",
    "url": "https://github.com/TeMoGiN/islamna/releases/download/adhan-v1/05-casablanca.m4a",
    "bytes": 2151508,
    "sha256": "37bb65833fbeb33845ee13b28fb2a3fbe99fef7b1a32a398a3b8b9891345edd7",
@@ -76,7 +76,7 @@
   {
    "id": "06-shalqar",
    "muezzin": "غير مذكور",
-   "mosque": "شالكر، كازاخستان",
+   "mosque": "مسجد ماتي قوقانولي، شالكر، كازاخستان",
    "url": "https://github.com/TeMoGiN/islamna/releases/download/adhan-v1/06-shalqar.m4a",
    "bytes": 1860064,
    "sha256": "bad6df959dbda487f1ad886be7d920cd46334bb273802cae5e6a1f0e0bb85c9f",
@@ -90,7 +90,7 @@
   {
    "id": "07-beautiful-adhan",
    "muezzin": "غير مذكور",
-   "mosque": "غير مذكور",
+   "mosque": "تسجيل ٢٩ أبريل ٢٠٢٢",
    "url": "https://github.com/TeMoGiN/islamna/releases/download/adhan-v1/07-beautiful-adhan.m4a",
    "bytes": 1887302,
    "sha256": "d75d6138396d29ad474e708a2056e6860a5153db174d7a3a7cee85e1fd8d01a2",
@@ -104,7 +104,7 @@
   {
    "id": "08-azan",
    "muezzin": "غير مذكور",
-   "mosque": "غير مذكور",
+   "mosque": "تسجيل ٣ سبتمبر ٢٠٢٢",
    "url": "https://github.com/TeMoGiN/islamna/releases/download/adhan-v1/08-azan.m4a",
    "bytes": 2244669,
    "sha256": "77f51ff1f65f72f36eeda77bfb6a817aa76296d34c559547e07e6b678ab4a888",
