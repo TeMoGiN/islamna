@@ -44,6 +44,9 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         prefs = Prefs(this)
         setContentView(R.layout.activity_main)
+        // A new install gets the welcome screen once, over the app that is
+        // already built underneath it: dismissing it leaves the app running.
+        WelcomeActivity.showIfFirstRun(this, Prefs(this))
 
         tvNextName = findViewById(R.id.tvNextName)
         tvCountdown = findViewById(R.id.tvCountdown)

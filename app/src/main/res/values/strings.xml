@@ -272,4 +272,21 @@
     <string name="fonts_name_lateef">لاتيف</string>
     <string name="fonts_name_kfgqpc">مجمع الملك فهد</string>
     <string name="script_imlaei">إملائي</string>
+    <string name="welcome_title">أهلًا بك في إسلامنا</string>
+    <string name="welcome_note">اختار شكل المصحف اللي يريحك، وبعدين الأذونات اللي محتاجينها. كل حاجة هنا تقدر تغيّرها بعدين من الإعدادات.</string>
+    <string name="welcome_fonts_title">خط المصحف</string>
+    <string name="welcome_fonts_note">نفس الآية بالخطوط الستة. دوس على اللي يعجبك.</string>
+    <string name="welcome_script_title">رسم المصحف</string>
+    <string name="welcome_picked">مختار</string>
+    <string name="welcome_perm_title">الأذونات</string>
+    <string name="welcome_perm_note">كلها اختيارية. لو خطّيت واحدة، التطبيق شغال، بس ممكن الصلاة تتأخر شوية.</string>
+    <string name="welcome_perm_notif_title">الإشعارات</string>
+    <string name="welcome_perm_notif_why">عشان ينبهك للصلاة في وقتها بدل ما تفتح التطبيق.</string>
+    <string name="welcome_perm_alarm_title">المنبّه الدقيق</string>
+    <string name="welcome_perm_alarm_why">عشان التنبيه يجي في الدقيقة بالظبط مش بعدها.</string>
+    <string name="welcome_perm_battery_title">استثناء البطارية</string>
+    <string name="welcome_perm_battery_why">في OPPO لازم كمان تشيل التطبيق من توفير البطارية من إعدادات الجهاز.</string>
+    <string name="welcome_perm_ask">السماح</string>
+    <string name="welcome_perm_done">تمام</string>
+    <string name="welcome_start">ابدأ</string>
 </resources>

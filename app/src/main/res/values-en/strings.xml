@@ -281,4 +281,21 @@
     <string name="fonts_name_lateef">Lateef</string>
     <string name="fonts_name_kfgqpc">KFGQPC Hafs</string>
     <string name="script_imlaei">Imlaei</string>
+    <string name="welcome_title">Welcome to Islamna</string>
+    <string name="welcome_note">Pick the mushaf face that reads best for you, then the permissions we need. You can change all of it later in Settings.</string>
+    <string name="welcome_fonts_title">Mushaf face</string>
+    <string name="welcome_fonts_note">The same verse in all six faces. Tap the one you like.</string>
+    <string name="welcome_script_title">Writing style</string>
+    <string name="welcome_picked">Chosen</string>
+    <string name="welcome_perm_title">Permissions</string>
+    <string name="welcome_perm_note">All optional. Skip one and the app still works, but a prayer may arrive late.</string>
+    <string name="welcome_perm_notif_title">Notifications</string>
+    <string name="welcome_perm_notif_why">So the prayer reaches you on time instead of waiting for you to open the app.</string>
+    <string name="welcome_perm_alarm_title">Exact alarms</string>
+    <string name="welcome_perm_alarm_why">So the alert lands on the minute, not after it.</string>
+    <string name="welcome_perm_battery_title">Battery exemption</string>
+    <string name="welcome_perm_battery_why">On OPPO you also need to take the app out of battery saving in the phone settings.</string>
+    <string name="welcome_perm_ask">Allow</string>
+    <string name="welcome_perm_done">Done</string>
+    <string name="welcome_start">Start</string>
 </resources>
