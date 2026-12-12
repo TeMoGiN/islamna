@@ -53,6 +53,10 @@ object Basmalah {
      */
     fun centreLeading(body: CharSequence): CharSequence = layout(body)
 
+    /** The ornate brackets Amiri draws as rosettes around a quoted passage. */
+    private fun stripMarks(line: String): String =
+        line.replace("\uFD3E", "").replace("\uFD3F", "").trim()
+
     /** Where the basmalah that ends [line] starts, or -1 when it does not end with one. */
     private fun trailingBasmalaStart(line: String): Int {
         val target = skeleton(TEXT).length
@@ -73,17 +77,26 @@ object Basmalah {
     }
 
     /**
-     * The body laid out for reading: every basmalah that opens a Quranic passage
-     * sits on its own line, centred, with the passage under it keeping the
-     * column's alignment.
+     * The body laid out for reading.
      *
-     * A source text sometimes glues that basmalah to the end of the line before
-     * it, so that it reads as part of the previous verse and wraps wherever the
-     * width leaves it. When a line ends with the basmalah and the next line
-     * opens a passage, the basmalah is lifted onto its own line first.
+     * Two rules, both of them the same idea: a passage ends where it ends, and
+     * what comes next starts on its own line.
+     *
+     * 1. A basmalah glued to the end of the line before a passage is lifted onto
+     *    its own line, so it opens the surah instead of closing the verse.
+     * 2. When a line carries the closing bracket of a passage and then more
+     *    text, that text goes onto the next line: an explanation never trails
+     *    off the end of the last verse.
+     *
+     * Every basmalah that then stands alone on its line is centred, and the
+     * passage under it keeps the column's own alignment.
+     *
+     * With [plain] the ornate brackets around a quoted passage are removed, for
+     * the screens that show the surah as plain text.
      */
-    fun layout(body: CharSequence): CharSequence {
+    fun layout(body: CharSequence, plain: Boolean = false): CharSequence {
         val lines = body.toString().split('\n').toMutableList()
+
         var i = 0
         while (i < lines.size - 1) {
             val next = lines[i + 1].trimStart()
@@ -104,9 +117,40 @@ object Basmalah {
             i++
         }
 
-        val sp = SpannableString(lines.joinToString("\n"))
+        // A full stop ends a sentence, and a new sentence starts on its own line:
+        // one dhikr can hold two sentences, and they must not read as one run-on.
+        val stopped = lines.flatMap { line ->
+            val parts = line.split(". ")
+            if (parts.size == 1) listOf(line)
+            else parts.mapIndexed { i, part -> if (i < parts.size - 1) "$part." else part }
+        }
+
+        val split = ArrayList<String>()
+        for (line in stopped) {
+            var rest = line
+            while (true) {
+                val close = rest.indexOf('\uFD3E')
+                if (close < 0) break
+                val tail = rest.substring(close + 1)
+                if (tail.isBlank()) break
+                split.add(rest.substring(0, close + 1).trimEnd())
+                rest = tail.trimStart()
+            }
+            split.add(rest)
+        }
+
+        val out = if (plain) {
+            // The adhkar show a quoted surah as plain text: the ornate brackets
+            // that Amiri draws as rosettes come off, and so does any line left
+            // empty by their removal.
+            split.map { stripMarks(it) }.filter { it.isNotEmpty() }
+        } else {
+            split
+        }
+
+        val sp = SpannableString(out.joinToString("\n"))
         var offset = 0
-        for (line in lines) {
+        for (line in out) {
             if (skeleton(line) == skeleton(TEXT)) centre(sp, offset, offset + line.length)
             offset += line.length + 1
         }

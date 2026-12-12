@@ -1,5 +1,29 @@
 # Release notes
 
+## v0.25.45 - 0.25.30 with the reading work only
+
+Built from the 0.25.30 commit itself, not from a later tree. The update code is
+untouched: `UpdateCheck.kt`, `update_paths.xml` and the manifest are exactly what
+0.25.30 shipped, so the app updates the way it updates today.
+
+Ported on top, and nothing else:
+
+- one reading size, shared by the Quran page, the adhkar, the ruqyah screen and
+  the prayer list, with a wider range and a floor and ceiling on each screen so
+  a row of the prayer list cannot push its own time off the edge
+- a sentence per line: a full stop starts a new line
+- the ornate brackets around a quoted surah are drawn as plain text in the adhkar
+- text that follows the closing bracket of a passage starts on its own line
+- a short dhikr, two lines or fewer at the size he is reading at, is centred and
+  bold; a longer one keeps the right-aligned flow
+- the four Quran faces and the fonts screen (Amiri Quran, Scheherazade New, Noto
+  Naskh Arabic, and the new face), each under SIL OFL 1.1 with its licence text
+  in `licences/`
+
+Not ported, because they came after 0.25.30 and are not reading work: the update
+banner on the home screen, the background download service and its notification
+channel, and the later rewrite of the update check.
+
 ## v0.25.30 - the basmalah on its own line
 
 In «أذكار النوم» the hadith that quotes the three surahs carries the basmalah

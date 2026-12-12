@@ -15,7 +15,9 @@ class MoreActivity : AppCompatActivity() {
         findViewById<View>(R.id.scrim).setOnClickListener { close() }
         findViewById<View>(R.id.btnCloseMore).setOnClickListener { close() }
         findViewById<View>(R.id.rowAbout).setOnClickListener { openAbout() }
-        findViewById<View>(R.id.rowUpdate).setOnClickListener { UpdateCheck.run(this) }
+        findViewById<View>(R.id.rowFonts).setOnClickListener {
+            startActivity(android.content.Intent(this, FontsActivity::class.java))
+        }
 
         val resume = findViewById<android.widget.TextView>(R.id.rowResume)
         val mark = Prefs(this).bookmark()
@@ -40,6 +42,7 @@ class MoreActivity : AppCompatActivity() {
             startActivity(Intent(this, SettingsActivity::class.java))
             close()
         }
+        findViewById<View>(R.id.rowUpdate).setOnClickListener { UpdateCheck.run(this) }
         findViewById<View>(R.id.rowSources).setOnClickListener {
             startActivity(Intent(this, SourcesActivity::class.java))
             close()
