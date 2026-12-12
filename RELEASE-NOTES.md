@@ -1,5 +1,20 @@
 # Release notes
 
+## v0.25.46 - a test build, not a release
+
+This one exists to answer one question: does the shape of the APK decide the
+Play Protect verdict?
+
+Every build that Play Protect blocked is a **release** build that declares
+INTERNET. The one release build without INTERNET (0.25.40) installed. Every
+build that ever installed, including 0.25.30, is a **debug** build. So this is
+the current code, all of it, built with `assembleDebug`: debuggable, three dex
+files, no R8, no resource renaming, the same debug certificate, and the same
+update check and in-app download as 0.25.44.
+
+If it installs, the shape was the cause. If it is blocked, the shape is not the
+cause and no further variants are worth building.
+
 ## v0.25.44 - the 0.25.30 updater, on the current code
 
 The update path is the one 0.25.30 shipped: `INTERNET` and
