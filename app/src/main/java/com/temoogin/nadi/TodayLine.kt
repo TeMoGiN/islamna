@@ -50,6 +50,7 @@ object TodayLine {
             name.textSize = 14f
             name.gravity = Gravity.CENTER
             name.setTextColor(if (isNext) accent else quiet)
+            name.setTypeface(name.typeface, android.graphics.Typeface.BOLD)
             androidx.core.widget.TextViewCompat.setAutoSizeTextTypeUniformWithConfiguration(
                 name, 9, 15, 1, android.util.TypedValue.COMPLEX_UNIT_SP)
             name.maxLines = 1
