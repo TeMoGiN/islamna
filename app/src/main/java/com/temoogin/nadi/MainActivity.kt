@@ -527,14 +527,12 @@ class MainActivity : AppCompatActivity() {
 
         tvNextName.text = target.name
         tvNextTime.text = TimeFormat.clock(target.hours, prefs.hour24())
-        val left = (targetAt - now).coerceAtLeast(0L) / 1000L
-        val h = left / 3600
-        val m = (left % 3600) / 60
-        val s = left % 60
-        val countdownText = if (left <= 0) {
+        val leftMs = (targetAt - now).coerceAtLeast(0L)
+        // The same words the widget uses, so the card and the widget cannot disagree.
+        val countdownText = if (leftMs <= 0L) {
             getString(R.string.now)
         } else {
-            String.format(Locale.US, getString(R.string.countdown_format), h, m, s)
+            CountdownWords.text(this, leftMs)
         }
         tvCountdown.text = CountdownLine.build(this, countdownText, target.name)
         paintSky(now, tz)

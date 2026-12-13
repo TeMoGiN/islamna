@@ -322,6 +322,15 @@
     <string name="widget_count_hours">%1$s hours to go</string>
     <string name="widget_count_minutes">%1$s min to go</string>
     <string name="widget_count_minute">a minute to go</string>
+    <string name="widget_count_join">%1$s %2$s to go</string>
+    <string name="widget_hour_one">1 hour</string>
+    <string name="widget_hour_two">2 hours</string>
+    <string name="widget_hours">%1$s hours</string>
+    <string name="widget_hour_many">%1$s hours</string>
+    <string name="widget_minute_one">1 minute</string>
+    <string name="widget_minute_two">2 minutes</string>
+    <string name="widget_minutes">%1$s minutes</string>
+    <string name="widget_minute_many">%1$s minutes</string>
     <string name="surah_mark_here">last read</string>
     <string name="surah_list_count">%1$s surahs · %2$s ayahs</string>
     <string name="verse_card_ref">Surah %1$s · ayah %2$s</string>

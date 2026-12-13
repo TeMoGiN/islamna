@@ -70,40 +70,11 @@ object WidgetData {
     }
 
     /**
-     * The countdown said in hours and minutes, to the minute: he was shown three
-     * hours when three hours and twenty-five minutes were left, and a number that
-     * drops a quarter of an hour reads as a wrong number, not as a rounding. Minutes
-     * alone once the next prayer is under an hour away.
+     * The countdown, said in the same words as the home card: whole minutes rounded
+     * up, hours and minutes together, minutes alone under the hour.
      */
-    fun countdownText(context: Context, leftMs: Long): String {
-        if (leftMs <= 0L) return context.getString(R.string.widget_count_now)
-        val minutes = (leftMs / MIN_MS).toInt()
-        val hours = hoursPhrase(context, minutes / 60)
-        val rest = minutesPhrase(context, minutes % 60)
-        return when {
-            hours != null && rest != null ->
-                context.getString(R.string.widget_count_join, hours, rest)
-            hours != null -> hours
-            rest != null -> rest
-            else -> context.getString(R.string.widget_minute_one)
-        }
-    }
-
-    private fun hoursPhrase(context: Context, hours: Int): String? = when {
-        hours <= 0 -> null
-        hours == 1 -> context.getString(R.string.widget_hour_one)
-        hours == 2 -> context.getString(R.string.widget_hour_two)
-        hours <= 10 -> context.getString(R.string.widget_hours, TimeFormat.arabic(hours))
-        else -> context.getString(R.string.widget_hour_many, TimeFormat.arabic(hours))
-    }
-
-    private fun minutesPhrase(context: Context, minutes: Int): String? = when {
-        minutes <= 0 -> null
-        minutes == 1 -> context.getString(R.string.widget_minute_one)
-        minutes == 2 -> context.getString(R.string.widget_minute_two)
-        minutes <= 10 -> context.getString(R.string.widget_minutes, TimeFormat.arabic(minutes))
-        else -> context.getString(R.string.widget_minute_many, TimeFormat.arabic(minutes))
-    }
+    fun countdownText(context: Context, leftMs: Long): String =
+        CountdownWords.text(context, leftMs)
 
     /**
      * How long until the next refresh is worth its wake-up: five minutes while the
