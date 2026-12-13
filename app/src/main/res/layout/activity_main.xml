@@ -364,6 +364,23 @@
 
 
         <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnKhatma"
+            style="@style/Widget.MaterialComponents.Button"
+            android:layout_width="match_parent"
+            android:layout_height="58dp"
+            android:layout_marginTop="10dp"
+            android:text="@string/open_khatma"
+            android:textColor="@color/row_ink"
+            android:textSize="14sp"
+            app:autoSizeMaxTextSize="14sp"
+            app:autoSizeMinTextSize="10sp"
+            app:autoSizeTextType="uniform"
+            app:backgroundTint="@color/row_fill"
+            app:cornerRadius="12dp"
+            app:elevation="0dp"
+            android:textStyle="bold" />
+
+        <com.google.android.material.button.MaterialButton
             android:id="@+id/btnHomeQibla"
             style="@style/Widget.MaterialComponents.Button"
             android:layout_width="match_parent"

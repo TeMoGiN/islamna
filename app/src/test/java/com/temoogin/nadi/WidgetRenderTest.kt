@@ -190,6 +190,35 @@ class WidgetRenderTest {
         println("SHOT widget-night band=${bandW}x${bandH}")
     }
 
+    /**
+     * The times stay on the card at every height, including the smallest the launcher
+     * will allow. He saw the names with the times cut off below them; the header is
+     * what gives way now, never the row that carries the five times.
+     */
+    @Test
+    fun theTimesSurviveEveryHeight() {
+        val app = RuntimeEnvironment.getApplication()
+        Prefs(app).setCity(Cities.default(app))
+        val state = WidgetData.read(app)
+        for (height in intArrayOf(260, 520, 640)) {
+            val card = widget(state.copy(dark = false), height)
+            for (id in intArrayOf(
+                R.id.wFajrTime, R.id.wDhuhrTime, R.id.wAsrTime, R.id.wMaghribTime, R.id.wIshaTime
+            )) {
+                val tv = card.findViewById<TextView>(id)
+                assertTrue("no time text at height $height", !tv.text.isNullOrBlank())
+                assertTrue(
+                    "time $id is cut off at height $height: bottom=${tv.bottom} height=$height",
+                    tv.bottom <= height && tv.top >= 0 && tv.height > 0
+                )
+            }
+
+            File("/tmp/render-test").apply { mkdirs() }.resolve("widget-h$height.png").outputStream()
+                .use { draw(card).compress(Bitmap.CompressFormat.PNG, 100, it) }
+            println("SHOT widget-h$height band=${bandW}x$height")
+        }
+    }
+
     /** The card at the height his widget has today, so the growth can be seen beside it. */
     @Test
     fun theWidgetAtItsOldHeight() {

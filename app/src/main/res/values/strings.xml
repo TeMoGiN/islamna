@@ -329,4 +329,27 @@
     <string name="surah_list_count">%1$s سورة · %2$s آية</string>
     <string name="verse_card_ref">سورة %1$s · آية %2$s</string>
     <string name="verse_card_action">آية كصورة</string>
+    <string name="khatma_title">الختمات</string>
+    <string name="open_khatma">الختمات</string>
+    <string name="khatma_target_label">الهدف في الشهر</string>
+    <string name="khatma_target_chip">%1$s ختمة</string>
+    <string name="khatma_today_need">حصة اليوم: %1$s صفحة</string>
+    <string name="khatma_read_so_far">قرأت هذا الشهر: %1$s من %2$s صفحة</string>
+    <string name="khatma_month_done">أتممت %1$s جزءًا و%2$s ختمة</string>
+    <string name="khatma_remaining">الباقي %1$s صفحة على %2$s يومًا</string>
+    <string name="khatma_ahead">أنت متقدم على القدر بـ %1$s صفحة</string>
+    <string name="khatma_behind">أنت متأخر عن القدر بـ %1$s صفحة، والحصة زادت</string>
+    <string name="khatma_onpace">أنت على القدر تمامًا</string>
+    <string name="khatma_juz_title">أجزاء الختمة</string>
+    <string name="khatma_log_title">الختمات المكتملة</string>
+    <string name="khatma_log_empty">لم تُكمل ختمة بعد</string>
+    <string name="khatma_log_item">ختمة — %1$s</string>
+    <string-array name="khatma_months">
+        <item>يناير</item><item>فبراير</item><item>مارس</item><item>أبريل</item>
+        <item>مايو</item><item>يونيو</item><item>يوليو</item><item>أغسطس</item>
+        <item>سبتمبر</item><item>أكتوبر</item><item>نوفمبر</item><item>ديسمبر</item>
+    </string-array>
+    <string name="khatma_channel">الختمات</string>
+    <string name="khatma_reminder_title">ختمتك متأخرة قليلًا</string>
+    <string name="khatma_reminder_body">حصة اليوم %1$s صفحة، وباقي %2$s يومًا في الشهر</string>
 </resources>

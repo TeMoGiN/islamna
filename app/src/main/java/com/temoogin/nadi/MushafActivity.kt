@@ -378,6 +378,8 @@ class MushafActivity : AppCompatActivity() {
         // The daily wird counts the page the first time he opens it today, and
         // says so the moment the target is met — once, on that day.
         val wird = Wird.record(this, page.number)
+        // The khatma counts what he actually reads, page by page, in this reader.
+        Khatma.recordPage(this, page.number)
         if (wird.doneToday && Wird.announceOnce(this)) showWirdDone()
         updateMarkChips(page)
 

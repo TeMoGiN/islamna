@@ -336,4 +336,27 @@
     <string name="surah_list_count">%1$s surahs · %2$s ayahs</string>
     <string name="verse_card_ref">Surah %1$s · ayah %2$s</string>
     <string name="verse_card_action">Ayah as an image</string>
+    <string name="khatma_title">Khatmas</string>
+    <string name="open_khatma">Khatmas</string>
+    <string name="khatma_target_label">Target per month</string>
+    <string name="khatma_target_chip">%1$s</string>
+    <string name="khatma_today_need">Share for today: %1$s pages</string>
+    <string name="khatma_read_so_far">Read this month: %1$s of %2$s pages</string>
+    <string name="khatma_month_done">%1$s juz and %2$s khatmas done</string>
+    <string name="khatma_remaining">%1$s pages left over %2$s days</string>
+    <string name="khatma_ahead">You are %1$s pages ahead of the pace</string>
+    <string name="khatma_behind">You are %1$s pages behind, and the share has gone up</string>
+    <string name="khatma_onpace">You are exactly on pace</string>
+    <string name="khatma_juz_title">Juz of the current khatma</string>
+    <string name="khatma_log_title">Finished khatmas</string>
+    <string name="khatma_log_empty">No khatma finished yet</string>
+    <string name="khatma_log_item">Khatma - %1$s</string>
+    <string-array name="khatma_months">
+        <item>January</item><item>February</item><item>March</item><item>April</item>
+        <item>May</item><item>June</item><item>July</item><item>August</item>
+        <item>September</item><item>October</item><item>November</item><item>December</item>
+    </string-array>
+    <string name="khatma_channel">Khatmas</string>
+    <string name="khatma_reminder_title">Your khatma is a little behind</string>
+    <string name="khatma_reminder_body">The share for today is %1$s pages, with %2$s days left this month</string>
 </resources>

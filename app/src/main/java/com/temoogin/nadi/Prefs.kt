@@ -304,6 +304,12 @@ class Prefs(context: Context) {
      * When the silent update check last completed, in epoch milliseconds. Zero
      * means never, so the first launch after installing checks once.
      */
+    fun lastKhatmaReminder(): String? = sp.getString("khatma_reminder_day", null)
+
+    fun setLastKhatmaReminder(day: String) {
+        sp.edit().putString("khatma_reminder_day", day).apply()
+    }
+
     fun lastUpdateCheck(): Long = sp.getLong(KEY_UPDATE_CHECK, 0L)
 
     fun setLastUpdateCheck(at: Long) {

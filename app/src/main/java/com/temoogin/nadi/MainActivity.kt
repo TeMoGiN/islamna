@@ -86,6 +86,9 @@ class MainActivity : AppCompatActivity() {
         findViewById<MaterialButton>(R.id.btnWaking).setOnClickListener {
             startActivity(Intent(this, AdhkarActivity::class.java).putExtra(AdhkarActivity.EXTRA_KIND, Adhkar.KIND_WAKING))
         }
+        findViewById<MaterialButton>(R.id.btnKhatma).setOnClickListener {
+            startActivity(Intent(this, KhatmaActivity::class.java))
+        }
         findViewById<MaterialButton>(R.id.btnRuqyah).setOnClickListener {
             startActivity(Intent(this, RuqyahActivity::class.java))
         }
@@ -223,6 +226,7 @@ class MainActivity : AppCompatActivity() {
         handler.removeCallbacks(downloadTicker)
         handler.post(downloadTicker)
         PrayerAlarm.scheduleAll(this)
+        KhatmaReminder.maybeNotify(this)
     }
 
     override fun onPause() {

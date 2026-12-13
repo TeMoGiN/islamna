@@ -154,6 +154,12 @@
             android:screenOrientation="portrait"
             android:theme="@style/Theme.Nadi" />
         <activity
+            android:name=".KhatmaActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.Nadi" />
+
+        <activity
             android:name=".WirdActivity"
             android:exported="false"
             android:screenOrientation="portrait"
