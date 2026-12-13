@@ -20,18 +20,29 @@ val signingPropsFile = File(System.getProperty("user.home"), ".nadi-signing.prop
 val signingProps = Properties().apply {
     if (signingPropsFile.exists()) signingPropsFile.inputStream().use { load(it) }
 }
-val signer = (signingProps.getProperty("signer") ?: "debug").trim().lowercase()
+// A build may override the file with -Psigner=..., so one tree can be signed by
+// either key without touching this file.
+val signer = ((findProperty("signer") as String?) ?: signingProps.getProperty("signer") ?: "debug")
+    .trim().lowercase()
+
+// The install identity, version and name are build parameters with the app's own
+// values as defaults, so the same tree builds every identity:
+//   gradle assembleRelease
+//   gradle assembleRelease -PappId=app.temoogin.islamna -PversionCode=1 -PversionName=1.0.0
+val appId = (findProperty("appId") as String?) ?: "com.temoogin.islamna"
+val buildVersionCode = (findProperty("versionCode") as String?)?.toInt() ?: 42
+val buildVersionName = (findProperty("versionName") as String?) ?: "1.0.41"
 
 android {
     namespace = "com.temoogin.nadi"
     compileSdk = 34
 
     defaultConfig {
-        applicationId = "com.temoogin.islamna"
+        applicationId = appId
         minSdk = 24
         targetSdk = 34
-        versionCode = 42
-        versionName = "1.0.41"
+        versionCode = buildVersionCode
+        versionName = buildVersionName
     }
 
     signingConfigs {
