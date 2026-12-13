@@ -11,9 +11,9 @@
     android:textDirection="rtl"
     android:background="@drawable/bg_widget_card"
     android:paddingStart="12dp"
-    android:paddingTop="6dp"
+    android:paddingTop="5dp"
     android:paddingEnd="12dp"
-    android:paddingBottom="6dp">
+    android:paddingBottom="5dp">
 
     <LinearLayout
         android:id="@+id/wBody"
@@ -102,7 +102,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:textColor="@color/tezhip_gold_deep"
-                android:textSize="16sp"     android:textStyle="bold"
+                android:textSize="20sp"     android:textStyle="bold"
                 android:shadowColor="@color/tezhip_gold_deep"
                 android:shadowRadius="0.8"
                 android:shadowDx="0.3"
@@ -130,7 +130,7 @@
             android:id="@+id/wRule"
             android:layout_width="match_parent"
             android:layout_height="1dp"
-            android:layout_marginTop="5dp"
+            android:layout_marginTop="3dp"
             android:background="@color/tezhip_gold_light"
             android:contentDescription="@null" />
 
@@ -138,7 +138,7 @@
             android:id="@+id/wTimes"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
+            android:layout_marginTop="3dp"
             android:gravity="center_vertical"
             android:orientation="horizontal">
 

@@ -137,7 +137,7 @@ class PrayerWidgetProvider : AppWidgetProvider() {
             size(R.id.wLabel, 16f * head)
             size(R.id.wNextName, 28f * head)
             size(R.id.wNextTime, 28f * head)
-            size(R.id.wCountdownLabel, 16f * head)
+            size(R.id.wCountdownLabel, 20f * head)
             size(R.id.wCountdown, 22.5f * head)
             for (id in NAME_IDS) size(id, 16f * foot)
             for (id in TIME_IDS) size(id, 19f * foot)
