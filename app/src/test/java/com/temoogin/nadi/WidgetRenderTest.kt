@@ -237,6 +237,49 @@ class WidgetRenderTest {
         println("SHOT widget-dark-launcher-daycard")
     }
 
+    /**
+     * The two corner treatments for him to choose between, on the day card at his size:
+     * A is a concentric arc inside the double frame, B a small diamond with two short
+     * lines. The corner views the provider paints are hidden, so only the frame's own
+     * corners are in the picture.
+     */
+    /**
+     * The two corner treatments for him to choose between, on the day card at his size:
+     * A a quarter arc centred on the corner, B a diamond with two short lines. Only the
+     * corner views change; the frame, the rows and the type are the shipped card.
+     */
+    @Test
+    fun theCornerVariants() {
+        val app = RuntimeEnvironment.getApplication()
+        Prefs(app).setCity(Cities.default(app))
+        Prefs(app).setDark(false)
+        val state = WidgetData.read(app)
+        val ids = intArrayOf(
+            R.id.wCornerTopStart, R.id.wCornerTopEnd,
+            R.id.wCornerBottomStart, R.id.wCornerBottomEnd
+        )
+        val variants = listOf(
+            "widget-corner-a" to intArrayOf(
+                R.drawable.ic_frame_arc_tl, R.drawable.ic_frame_arc_tr,
+                R.drawable.ic_frame_arc_bl, R.drawable.ic_frame_arc_br
+            ),
+            "widget-corner-b" to intArrayOf(
+                R.drawable.ic_frame_diamond_tl, R.drawable.ic_frame_diamond_tr,
+                R.drawable.ic_frame_diamond_bl, R.drawable.ic_frame_diamond_br
+            )
+        )
+        for ((name, art) in variants) {
+            val view = widget(state, 274)
+            for (i in ids.indices) {
+                view.findViewById<android.widget.ImageView>(ids[i]).setImageResource(art[i])
+            }
+            val bmp = draw(view)
+            File("/tmp/render-test").apply { mkdirs() }.resolve("$name.png").outputStream()
+                .use { bmp.compress(Bitmap.CompressFormat.PNG, 100, it) }
+        }
+        println("SHOT widget-corner-a widget-corner-b")
+    }
+
     @Test
     fun theWidgetAtNight() {
         val app = RuntimeEnvironment.getApplication()
