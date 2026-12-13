@@ -60,6 +60,9 @@ class PrayerWidgetProvider : AppWidgetProvider() {
         private val COL_IDS = intArrayOf(
             R.id.wColFajr, R.id.wColDhuhr, R.id.wColAsr, R.id.wColMaghrib, R.id.wColIsha
         )
+        private val ICON_IDS = intArrayOf(
+            R.id.wFajrIcon, R.id.wDhuhrIcon, R.id.wAsrIcon, R.id.wMaghribIcon, R.id.wIshaIcon
+        )
 
         /**
          * Day or night for the whole card, decided by the same sky the app's own card
@@ -72,6 +75,7 @@ class PrayerWidgetProvider : AppWidgetProvider() {
             val ink = if (dark) 0xFFE9E1CE.toInt() else 0xFF2A2118.toInt()
             val goldDeep = if (dark) 0xFFA9873C.toInt() else 0xFF8A6A28.toInt()
             val accent = if (dark) 0xFF6EE7A0.toInt() else 0xFF1B7F4B.toInt()
+            val dim = if (dark) 0xFF9FB3A8.toInt() else 0xFF5E6F65.toInt()
             val rule = if (dark) 0xFFF2DFA8.toInt() else 0xFFE9D49B.toInt()
             views.setInt(
                 R.id.widgetRoot, "setBackgroundResource",
@@ -84,9 +88,9 @@ class PrayerWidgetProvider : AppWidgetProvider() {
             )
             views.setTextColor(R.id.wLabel, goldDeep)
             views.setTextColor(R.id.wNextName, ink)
-            views.setTextColor(R.id.wNextTime, ink)
-            views.setTextColor(R.id.wCountdownLabel, goldDeep)
             views.setTextColor(R.id.wCountdown, accent)
+            views.setTextColor(R.id.wNextTime, dim)
+            views.setTextColor(R.id.wOpen, accent)
             for (id in NAME_IDS) views.setTextColor(id, goldDeep)
             for (id in TIME_IDS) views.setTextColor(id, ink)
             views.setTextColor(R.id.wEmptyText, ink)
@@ -113,33 +117,27 @@ class PrayerWidgetProvider : AppWidgetProvider() {
         fun build(context: Context, state: WidgetState, heightDp: Int = 400): RemoteViews {
             val views = RemoteViews(context.packageName, R.layout.widget_prayer)
             paint(views, state.dark)
-            // The caption and the countdown stay at every height, at the size they have
-            // always had: they are the thing he reads. What gives way on a short card is
-            // the prayer name above them, which can be smaller without losing anything.
             views.setViewVisibility(R.id.wLabel, View.VISIBLE)
             views.setViewVisibility(R.id.wCountdownRow, View.VISIBLE)
-            // The type fills the card it is given. The five times share one row, so
-            // their width is what limits them; the name above them and the countdown
-            // take the rest of the height. A 130dp card gets a smaller step because
-            // the room genuinely is not there, and a taller card spends its extra
-            // room on bigger type instead of leaving empty paper.
+            // The type fills the card it is given. The column of five is the limit on
+            // itself: it has to hold five lines in the height the card has, so its
+            // times move least. The next-prayer side takes the rest.
             val head = when {
                 heightDp <= 0 -> 1f
-                heightDp < 150 -> 0.92f
+                heightDp < 150 -> 0.9f
                 heightDp < 200 -> 1f
-                heightDp < 260 -> 1.2f
-                else -> 1.3f
+                heightDp < 260 -> 1.1f
+                else -> 1.22f
             }
-            // the five times share one row, so their width is the limit they cannot pass
-            val foot = if (heightDp in 1..149) 0.92f else 1f
+            val foot = if (heightDp in 1..149) 0.9f else 1f
             fun size(id: Int, sp: Float) =
                 views.setTextViewTextSize(id, android.util.TypedValue.COMPLEX_UNIT_SP, sp)
-            size(R.id.wLabel, 16f * head)
-            size(R.id.wNextName, 28f * head)
-            size(R.id.wNextTime, 28f * head)
-            size(R.id.wCountdownLabel, 20f * head)
-            size(R.id.wCountdown, 22.5f * head)
-            for (id in NAME_IDS) size(id, 16f * foot)
+            size(R.id.wLabel, 12f * head)
+            size(R.id.wNextName, 34f * head)
+            size(R.id.wCountdown, 14f * head)
+            size(R.id.wNextTime, 14f * head)
+            size(R.id.wOpen, 11.5f * head)
+            for (id in NAME_IDS) size(id, 13.5f * foot)
             for (id in TIME_IDS) size(id, 19f * foot)
             if (!state.hasCity) {
                 views.setViewVisibility(R.id.wBody, View.GONE)
@@ -150,23 +148,47 @@ class PrayerWidgetProvider : AppWidgetProvider() {
                 views.setViewVisibility(R.id.wEmpty, View.GONE)
                 views.setTextViewText(R.id.wLabel, context.getString(R.string.next_prayer))
                 views.setTextViewText(R.id.wNextName, state.nextName)
-                views.setTextViewText(R.id.wNextTime, state.nextTime)
-                views.setTextViewText(
-                    R.id.wCountdownLabel,
-                    context.getString(R.string.countdown_label_named, state.nextName)
-                )
                 views.setTextViewText(R.id.wCountdown, state.countdown)
+                views.setTextViewText(R.id.wNextTime, state.nextTime)
+                views.setTextViewText(R.id.wOpen, context.getString(R.string.widget_view_time))
                 for (i in 0 until minOf(NAME_IDS.size, state.times.size)) {
                     views.setTextViewText(NAME_IDS[i], state.times[i].first)
                     views.setTextViewText(TIME_IDS[i], state.times[i].second)
+                    // the two night prayers carry the crescent, the rest the sun
+                    views.setImageViewResource(
+                        ICON_IDS[i],
+                        when {
+                            i < 3 -> R.drawable.ic_widget_sky
+                            state.dark -> R.drawable.ic_widget_moon
+                            else -> R.drawable.ic_widget_moon_gold
+                        }
+                    )
                 }
-                // The coming prayer is marked in the row; every other column is plain.
+                // The coming prayer is marked in the column; every other row is plain.
                 val nextIndex = state.times.indexOfFirst { it.first == state.nextName }
+                views.setImageViewResource(
+                    R.id.wSkyIcon,
+                    when {
+                        nextIndex < 3 -> R.drawable.ic_widget_sky
+                        state.dark -> R.drawable.ic_widget_moon
+                        else -> R.drawable.ic_widget_moon_gold
+                    }
+                )
+                val accent = if (state.dark) 0xFF6EE7A0.toInt() else 0xFF1B7F4B.toInt()
                 for (i in COL_IDS.indices) {
-                    val bg = if (i != nextIndex) 0
-                    else if (state.dark) R.drawable.bg_widget_marked_night
-                    else R.drawable.bg_widget_marked_day
-                    views.setInt(COL_IDS[i], "setBackgroundResource", bg)
+                    val marked = i == nextIndex
+                    views.setInt(
+                        COL_IDS[i], "setBackgroundResource",
+                        when {
+                            !marked -> 0
+                            state.dark -> R.drawable.bg_widget_marked_night
+                            else -> R.drawable.bg_widget_marked_day
+                        }
+                    )
+                    if (marked) {
+                        views.setTextColor(NAME_IDS[i], accent)
+                        views.setTextColor(TIME_IDS[i], accent)
+                    }
                 }
             }
             // Tapping anywhere on the card opens the app; it changes nothing by itself.

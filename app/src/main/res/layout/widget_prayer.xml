@@ -1,346 +1,307 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The prayer widget: the coming prayer named large, the time left to it, then the
-     five times across the card with the coming one marked. It displays and nothing
-     else: no buttons, no toggles, no hint line. RemoteViews only inflates the plain
-     views, so no bare View and no custom class. -->
+<!-- The prayer card: the next prayer large on one side with its countdown, today's
+     five in a column on the other with the coming one marked. It displays and
+     nothing else: no buttons of its own, and the whole card opens the app. -->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/widgetRoot"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:layoutDirection="rtl"
     android:textDirection="rtl"
-    android:background="@drawable/bg_widget_card"
-    android:paddingStart="12dp"
-    android:paddingTop="5dp"
-    android:paddingEnd="12dp"
-    android:paddingBottom="5dp">
+    android:background="@drawable/bg_widget_card_day"
+    android:paddingStart="5dp"
+    android:paddingTop="4dp"
+    android:paddingEnd="5dp"
+    android:paddingBottom="4dp">
 
     <LinearLayout
         android:id="@+id/wBody"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:orientation="vertical">
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
 
         <LinearLayout
-            android:id="@+id/wHeader"
-            android:layout_width="match_parent"
-            android:layout_height="0dp"
+            android:id="@+id/wNextBlock"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
             android:layout_weight="1"
-            android:gravity="center_vertical"
-            android:orientation="vertical">
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="1dp"
             android:gravity="center"
-            android:orientation="horizontal">
-
-            <!-- «الصلاة القادمة العصر ٢:٤٠ م» on one line, the sky mark at its head. -->
-            <ImageView
-                android:id="@+id/wSkyIcon"
-                android:layout_width="20dp"
-                android:layout_height="20dp"
-                android:layout_marginEnd="5dp"
-                android:contentDescription="@null"
-                android:src="@drawable/ic_widget_sky" />
+            android:orientation="vertical"
+            android:paddingEnd="6dp">
 
             <TextView
                 android:id="@+id/wLabel"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:includeFontPadding="false"
                 android:text="@string/next_prayer"
                 android:textColor="@color/tezhip_gold_deep"
-                android:textSize="16sp"
-                android:textDirection="rtl"     android:textStyle="bold"
-                android:shadowColor="@color/tezhip_gold_deep"
-                android:shadowRadius="0.8"
-                android:shadowDx="0.3"
-                android:shadowDy="0.3"
-                />
+                android:textSize="12sp"
+                android:textStyle="bold" />
 
-            <TextView
-                android:id="@+id/wNextName"
-                android:textDirection="rtl"
+            <LinearLayout
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
-                android:textColor="@color/tezhip_ink"
-                android:textSize="28sp"     android:textStyle="bold"
-                android:shadowColor="@color/tezhip_ink"
-                android:shadowRadius="0.8"
-                android:shadowDx="0.3"
-                android:shadowDy="0.3"
-                />
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
 
-            <TextView
-                android:id="@+id/wNextTime"
-                android:textDirection="rtl"
+                <TextView
+                    android:id="@+id/wNextName"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:includeFontPadding="false"
+                    android:textColor="@color/tezhip_ink"
+                    android:textSize="34sp"
+                    android:textStyle="bold" />
+
+                <ImageView
+                    android:id="@+id/wSkyIcon"
+                    android:layout_width="19dp"
+                    android:layout_height="19dp"
+                    android:layout_marginStart="6dp"
+                    android:contentDescription="@null"
+                    android:src="@drawable/ic_widget_sky" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/wCountdownRow"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="7dp"
-                android:textColor="@color/tezhip_ink"
-                android:textSize="28sp"     android:textStyle="bold"
-                android:shadowColor="@color/tezhip_ink"
-                android:shadowRadius="0.8"
-                android:shadowDx="0.3"
-                android:shadowDy="0.3"
-                />
-        </LinearLayout>
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
 
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:id="@+id/wCountdownRow"
-            android:layout_marginTop="2dp"
-            android:gravity="center"
-            android:orientation="horizontal">
+                <TextView
+                    android:id="@+id/wCountdown"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:includeFontPadding="false"
+                    android:textColor="@color/nadi_accent"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
 
-            <TextView
-                android:id="@+id/wCountdownLabel"
-                android:textDirection="rtl"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:textColor="@color/tezhip_gold_deep"
-                android:textSize="20sp"     android:textStyle="bold"
-                android:shadowColor="@color/tezhip_gold_deep"
-                android:shadowRadius="0.8"
-                android:shadowDx="0.3"
-                android:shadowDy="0.3"
-                />
+                <TextView
+                    android:id="@+id/wNextTime"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="6dp"
+                    android:includeFontPadding="false"
+                    android:textColor="@color/nadi_text_secondary"
+                    android:textSize="14sp" />
+            </LinearLayout>
 
             <TextView
-                android:id="@+id/wCountdown"
-                android:textDirection="rtl"
+                android:id="@+id/wOpen"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="4dp"
+                android:layout_marginTop="6dp"
+                android:background="@drawable/bg_tezhip_card"
+                android:includeFontPadding="false"
+                android:paddingStart="12dp"
+                android:paddingTop="3dp"
+                android:paddingEnd="12dp"
+                android:paddingBottom="3dp"
                 android:textColor="@color/nadi_accent"
-                android:textSize="22.5sp"     android:textStyle="bold"
-                android:shadowColor="@color/nadi_accent"
-                android:shadowRadius="0.8"
-                android:shadowDx="0.3"
-                android:shadowDy="0.3"
-                />
+                android:textSize="11.5sp" />
         </LinearLayout>
 
-        </LinearLayout>
-
+        <!-- RemoteViews only inflates the allowlisted classes, so the hairline is an
+             ImageView with a colour rather than a bare View. -->
         <ImageView
             android:id="@+id/wRule"
-            android:layout_width="match_parent"
-            android:layout_height="1dp"
-            android:layout_marginTop="3dp"
+            android:layout_width="1dp"
+            android:layout_height="match_parent"
+            android:layout_marginStart="2dp"
+            android:layout_marginEnd="8dp"
             android:background="@color/tezhip_gold_light"
             android:contentDescription="@null" />
 
         <LinearLayout
             android:id="@+id/wTimes"
-            android:layout_width="match_parent"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="3dp"
-            android:gravity="center_vertical"
-            android:orientation="horizontal">
+            android:orientation="vertical">
 
             <LinearLayout
                 android:id="@+id/wColFajr"
-                android:layout_width="0dp"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="1dp"
-                android:layout_marginEnd="1dp"
-                android:layout_weight="1"
-                android:gravity="center"
-                android:orientation="vertical"
-                android:paddingStart="1dp"
-                android:paddingTop="2dp"
-                android:paddingEnd="1dp"
-                android:paddingBottom="2dp">
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="6dp"
+                android:paddingEnd="6dp">
+
+                <ImageView
+                    android:id="@+id/wFajrIcon"
+                    android:layout_width="13dp"
+                    android:layout_height="13dp"
+                    android:contentDescription="@null"
+                    android:src="@drawable/ic_widget_sky" />
 
                 <TextView
                     android:id="@+id/wFajrName"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:textColor="@color/tezhip_gold_deep"
-                    android:textSize="16sp"     android:textStyle="bold"
-                android:shadowColor="@color/tezhip_gold_deep"
-                android:shadowRadius="0.8"
-                android:shadowDx="0.3"
-                android:shadowDy="0.3"
-                />
+                    android:layout_marginStart="5dp"
+                    android:includeFontPadding="false"
+                    android:textSize="13.5sp" />
 
                 <TextView
                     android:id="@+id/wFajrTime"
-                    android:layout_width="wrap_content"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="1dp"
-                    android:textColor="@color/tezhip_ink"
-                    android:textSize="19sp"     android:textStyle="bold"
-                android:shadowColor="@color/tezhip_ink"
-                android:shadowRadius="0.8"
-                android:shadowDx="0.3"
-                android:shadowDy="0.3"
-                />
+                    android:layout_marginStart="10dp"
+                    android:layout_weight="1"
+                    android:gravity="end"
+                    android:includeFontPadding="false"
+                    android:lineSpacingMultiplier="0.95"
+                    android:textSize="19sp" />
             </LinearLayout>
 
             <LinearLayout
                 android:id="@+id/wColDhuhr"
-                android:layout_width="0dp"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="1dp"
-                android:layout_marginEnd="1dp"
-                android:layout_weight="1"
-                android:gravity="center"
-                android:orientation="vertical"
-                android:paddingStart="1dp"
-                android:paddingTop="2dp"
-                android:paddingEnd="1dp"
-                android:paddingBottom="2dp">
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="6dp"
+                android:paddingEnd="6dp">
+
+                <ImageView
+                    android:id="@+id/wDhuhrIcon"
+                    android:layout_width="13dp"
+                    android:layout_height="13dp"
+                    android:contentDescription="@null"
+                    android:src="@drawable/ic_widget_sky" />
 
                 <TextView
                     android:id="@+id/wDhuhrName"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:textColor="@color/tezhip_gold_deep"
-                    android:textSize="16sp"     android:textStyle="bold"
-                android:shadowColor="@color/tezhip_gold_deep"
-                android:shadowRadius="0.8"
-                android:shadowDx="0.3"
-                android:shadowDy="0.3"
-                />
+                    android:layout_marginStart="5dp"
+                    android:includeFontPadding="false"
+                    android:textSize="13.5sp" />
 
                 <TextView
                     android:id="@+id/wDhuhrTime"
-                    android:layout_width="wrap_content"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="1dp"
-                    android:textColor="@color/tezhip_ink"
-                    android:textSize="19sp"     android:textStyle="bold"
-                android:shadowColor="@color/tezhip_ink"
-                android:shadowRadius="0.8"
-                android:shadowDx="0.3"
-                android:shadowDy="0.3"
-                />
+                    android:layout_marginStart="10dp"
+                    android:layout_weight="1"
+                    android:gravity="end"
+                    android:includeFontPadding="false"
+                    android:lineSpacingMultiplier="0.95"
+                    android:textSize="19sp" />
             </LinearLayout>
 
             <LinearLayout
                 android:id="@+id/wColAsr"
-                android:layout_width="0dp"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="1dp"
-                android:layout_marginEnd="1dp"
-                android:layout_weight="1"
-                android:gravity="center"
-                android:orientation="vertical"
-                android:paddingStart="1dp"
-                android:paddingTop="2dp"
-                android:paddingEnd="1dp"
-                android:paddingBottom="2dp">
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="6dp"
+                android:paddingEnd="6dp">
+
+                <ImageView
+                    android:id="@+id/wAsrIcon"
+                    android:layout_width="13dp"
+                    android:layout_height="13dp"
+                    android:contentDescription="@null"
+                    android:src="@drawable/ic_widget_sky" />
 
                 <TextView
                     android:id="@+id/wAsrName"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:textColor="@color/tezhip_gold_deep"
-                    android:textSize="16sp"     android:textStyle="bold"
-                android:shadowColor="@color/tezhip_gold_deep"
-                android:shadowRadius="0.8"
-                android:shadowDx="0.3"
-                android:shadowDy="0.3"
-                />
+                    android:layout_marginStart="5dp"
+                    android:includeFontPadding="false"
+                    android:textSize="13.5sp" />
 
                 <TextView
                     android:id="@+id/wAsrTime"
-                    android:layout_width="wrap_content"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="1dp"
-                    android:textColor="@color/tezhip_ink"
-                    android:textSize="19sp"     android:textStyle="bold"
-                android:shadowColor="@color/tezhip_ink"
-                android:shadowRadius="0.8"
-                android:shadowDx="0.3"
-                android:shadowDy="0.3"
-                />
+                    android:layout_marginStart="10dp"
+                    android:layout_weight="1"
+                    android:gravity="end"
+                    android:includeFontPadding="false"
+                    android:lineSpacingMultiplier="0.95"
+                    android:textSize="19sp" />
             </LinearLayout>
 
             <LinearLayout
                 android:id="@+id/wColMaghrib"
-                android:layout_width="0dp"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="1dp"
-                android:layout_marginEnd="1dp"
-                android:layout_weight="1"
-                android:gravity="center"
-                android:orientation="vertical"
-                android:paddingStart="1dp"
-                android:paddingTop="2dp"
-                android:paddingEnd="1dp"
-                android:paddingBottom="2dp">
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="6dp"
+                android:paddingEnd="6dp">
+
+                <ImageView
+                    android:id="@+id/wMaghribIcon"
+                    android:layout_width="13dp"
+                    android:layout_height="13dp"
+                    android:contentDescription="@null"
+                    android:src="@drawable/ic_widget_sky" />
 
                 <TextView
                     android:id="@+id/wMaghribName"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:textColor="@color/tezhip_gold_deep"
-                    android:textSize="16sp"     android:textStyle="bold"
-                android:shadowColor="@color/tezhip_gold_deep"
-                android:shadowRadius="0.8"
-                android:shadowDx="0.3"
-                android:shadowDy="0.3"
-                />
+                    android:layout_marginStart="5dp"
+                    android:includeFontPadding="false"
+                    android:textSize="13.5sp" />
 
                 <TextView
                     android:id="@+id/wMaghribTime"
-                    android:layout_width="wrap_content"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="1dp"
-                    android:textColor="@color/tezhip_ink"
-                    android:textSize="19sp"     android:textStyle="bold"
-                android:shadowColor="@color/tezhip_ink"
-                android:shadowRadius="0.8"
-                android:shadowDx="0.3"
-                android:shadowDy="0.3"
-                />
+                    android:layout_marginStart="10dp"
+                    android:layout_weight="1"
+                    android:gravity="end"
+                    android:includeFontPadding="false"
+                    android:lineSpacingMultiplier="0.95"
+                    android:textSize="19sp" />
             </LinearLayout>
 
             <LinearLayout
                 android:id="@+id/wColIsha"
-                android:layout_width="0dp"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="1dp"
-                android:layout_marginEnd="1dp"
-                android:layout_weight="1"
-                android:gravity="center"
-                android:orientation="vertical"
-                android:paddingStart="1dp"
-                android:paddingTop="2dp"
-                android:paddingEnd="1dp"
-                android:paddingBottom="2dp">
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="6dp"
+                android:paddingEnd="6dp">
+
+                <ImageView
+                    android:id="@+id/wIshaIcon"
+                    android:layout_width="13dp"
+                    android:layout_height="13dp"
+                    android:contentDescription="@null"
+                    android:src="@drawable/ic_widget_sky" />
 
                 <TextView
                     android:id="@+id/wIshaName"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:textColor="@color/tezhip_gold_deep"
-                    android:textSize="16sp"     android:textStyle="bold"
-                android:shadowColor="@color/tezhip_gold_deep"
-                android:shadowRadius="0.8"
-                android:shadowDx="0.3"
-                android:shadowDy="0.3"
-                />
+                    android:layout_marginStart="5dp"
+                    android:includeFontPadding="false"
+                    android:textSize="13.5sp" />
 
                 <TextView
                     android:id="@+id/wIshaTime"
-                    android:layout_width="wrap_content"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="1dp"
-                    android:textColor="@color/tezhip_ink"
-                    android:textSize="19sp"     android:textStyle="bold"
-                android:shadowColor="@color/tezhip_ink"
-                android:shadowRadius="0.8"
-                android:shadowDx="0.3"
-                android:shadowDy="0.3"
-                />
+                    android:layout_marginStart="10dp"
+                    android:layout_weight="1"
+                    android:gravity="end"
+                    android:includeFontPadding="false"
+                    android:lineSpacingMultiplier="0.95"
+                    android:textSize="19sp" />
             </LinearLayout>
+
         </LinearLayout>
     </LinearLayout>
 
@@ -364,13 +325,10 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
             android:gravity="center"
+            android:includeFontPadding="false"
             android:text="@string/widget_no_city"
             android:textColor="@color/tezhip_ink"
-            android:textSize="18sp"     android:textStyle="bold"
-                android:shadowColor="@color/tezhip_ink"
-                android:shadowRadius="0.8"
-                android:shadowDx="0.3"
-                android:shadowDy="0.3"
-                />
+            android:textSize="18sp"
+            android:textStyle="bold" />
     </LinearLayout>
 </FrameLayout>

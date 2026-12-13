@@ -149,17 +149,17 @@ class WidgetRenderTest {
         // The prayer name sits to the right of its time, and the countdown label to
         // the right of its number, even when the phone's own layout is left to right.
         val card = widget(state.copy(dark = false))
-        val name = card.findViewById<TextView>(R.id.wNextName)
-        val time = card.findViewById<TextView>(R.id.wNextTime)
-        val label = card.findViewById<TextView>(R.id.wCountdownLabel)
-        val value = card.findViewById<TextView>(R.id.wCountdown)
+        val block = card.findViewById<View>(R.id.wNextBlock)
+        val column = card.findViewById<View>(R.id.wTimes)
         assertTrue(
-            "the prayer name is not to the right of the time: name=${name.left} time=${time.left}",
-            name.left >= time.left
+            "the next prayer is not on the right of the column: block=${block.left} column=${column.left}",
+            block.left >= column.left
         )
+        val rowName = card.findViewById<TextView>(R.id.wFajrName)
+        val rowTime = card.findViewById<TextView>(R.id.wFajrTime)
         assertTrue(
-            "the countdown label is not to the right of the number: label=${label.left} value=${value.left}",
-            label.left >= value.left
+            "the prayer name is not to the right of its time: name=${rowName.left} time=${rowTime.left}",
+            rowName.left >= rowTime.left
         )
     }
 
