@@ -194,6 +194,8 @@ class SettingsActivity : AppCompatActivity() {
                 if (prefs.dark()) androidx.appcompat.app.AppCompatDelegate.MODE_NIGHT_YES
                 else androidx.appcompat.app.AppCompatDelegate.MODE_NIGHT_NO
             )
+            // the card wears the same theme, so it has to be redrawn now
+            PrayerWidgetProvider.refresh(this)
             recreate()
         }
         addFootNote()

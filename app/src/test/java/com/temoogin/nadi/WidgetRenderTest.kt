@@ -128,19 +128,33 @@ class WidgetRenderTest {
     }
 
     /**
-     * The card he was sent at 8:29 in the morning: dark, because the phone is in its
-     * dark theme, with the light appearance nowhere in sight. The appearance now comes
-     * from the sun, so the phone's theme may not decide it in either direction.
+     * He set the app to its daylight theme and the card came up dark after sunset: the
+     * card was reading the hour, not his choice. It now wears the app's own theme.
      */
     @Test
-    fun theSunDecidesTheAppearanceNotThePhoneTheme() {
+    fun theCardWearsTheThemeChosenInTheApp() {
         val app = RuntimeEnvironment.getApplication()
         Prefs(app).setCity(Cities.default(app))
-        val state = WidgetData.read(app)
-        val dayCard = draw(widget(state.copy(dark = false))).getPixel(30, 300)
-        val nightCard = draw(widget(state.copy(dark = true))).getPixel(30, 300)
+        val prefs = Prefs(app)
+        prefs.setDark(false)
+        val dayState = WidgetData.read(app)
+        assertTrue("a daylight app must give a daylight card", !dayState.dark)
+        prefs.setDark(true)
+        val nightState = WidgetData.read(app)
+        assertTrue("a night app must give a night card", nightState.dark)
+
+        val dayShot = draw(widget(dayState))
+        val nightShot = draw(widget(nightState))
+        for ((shot, name) in listOf(dayShot to "widget-theme-day", nightShot to "widget-theme-night")) {
+            File("/tmp/render-test").apply { mkdirs() }.resolve("$name.png").outputStream()
+                .use { shot.compress(Bitmap.CompressFormat.PNG, 100, it) }
+        }
+        val dayCard = dayShot.getPixel(30, 300)
+        val nightCard = nightShot.getPixel(30, 300)
         assertEquals("the daylight card is not the app's paper", 0xFFFBF4E3.toInt(), dayCard)
         assertEquals("the night card is not the night paper", 0xFF101715.toInt(), nightCard)
+        prefs.setDark(false)
+        val state = WidgetData.read(app)
         val dayIcon = widget(state.copy(dark = false)).findViewById<android.widget.ImageView>(
             R.id.wSkyIcon
         )
@@ -239,8 +253,40 @@ class WidgetRenderTest {
                 assertTrue("$id runs off the card at height $height", tv.bottom <= height && tv.top >= 0)
             }
 
+            // The column is narrow now, so the names have to be checked for clipping
+            // rather than only for being inside the card.
+            for (id in intArrayOf(
+                R.id.wFajrName, R.id.wDhuhrName, R.id.wAsrName, R.id.wMaghribName, R.id.wIshaName
+            )) {
+                val tv = card.findViewById<TextView>(id)
+                val needs = tv.paint.measureText(tv.text.toString())
+                assertTrue(
+                    "the name $id is clipped at height $height: needs $needs in ${tv.width}",
+                    needs <= tv.width + 0.5f
+                )
+            }
+
+            // One right edge for the five names and one edge for their times, so the
+            // rows line up under each other instead of each row centring on its own.
+            val nameEdges = intArrayOf(
+                R.id.wFajrName, R.id.wDhuhrName, R.id.wAsrName, R.id.wMaghribName, R.id.wIshaName
+            ).map { card.findViewById<TextView>(it).right }.distinct()
+            val timeEdges = intArrayOf(
+                R.id.wFajrTime, R.id.wDhuhrTime, R.id.wAsrTime, R.id.wMaghribTime, R.id.wIshaTime
+            ).map { card.findViewById<TextView>(it).left }.distinct()
+            assertEquals("the prayer names do not share one edge at height $height: $nameEdges", 1, nameEdges.size)
+            assertEquals("the prayer times do not share one edge at height $height: $timeEdges", 1, timeEdges.size)
+
             File("/tmp/render-test").apply { mkdirs() }.resolve("widget-h$height.png").outputStream()
                 .use { draw(card).compress(Bitmap.CompressFormat.PNG, 100, it) }
+            val fajrName = card.findViewById<TextView>(R.id.wFajrName)
+            val fajrTime = card.findViewById<TextView>(R.id.wFajrTime)
+            val ishaName = card.findViewById<TextView>(R.id.wIshaName)
+            println(
+                "GEOM h$height column=${card.findViewById<View>(R.id.wTimes).width} " +
+                    "nameBox=${fajrName.width} ishaNeeds=${ishaName.paint.measureText(ishaName.text.toString())} " +
+                    "timeBox=${fajrTime.width} nameLeft=${fajrName.left} timeLeft=${fajrTime.left}"
+            )
             println(
                 "SHOT widget-h$height band=${bandW}x$height row=${row.top}..${row.bottom} " +
                     "name=${card.findViewById<TextView>(R.id.wNextName).height} " +

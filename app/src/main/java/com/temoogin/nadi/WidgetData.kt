@@ -11,7 +11,7 @@ data class WidgetState(
     val nextTime: String = "",
     val countdown: String = "",
     val minutesLeft: Long = 0L,
-    /** True after sunset and before sunrise: the card goes dark and carries the moon. */
+    /** True when the app is set to the night theme: the card goes dark and carries the moon. */
     val dark: Boolean = false,
     /** Today's five prayers in order, each as name and clock time. */
     val times: List<Pair<String, String>> = emptyList()
@@ -56,11 +56,12 @@ object WidgetData {
         }
 
         val leftMs = (instant(base, target.hours) - now).coerceAtLeast(0L)
-        val clock = Calendar.getInstance(tz).apply { timeInMillis = now }
-        val nowHours = clock.get(Calendar.HOUR_OF_DAY) + clock.get(Calendar.MINUTE) / 60.0
         return WidgetState(
             hasCity = true,
-            dark = Sky.forHours(nowHours, dayTimes).dark,
+            // The card follows the theme chosen inside the app. It used to follow the
+            // sun, and after sunset it came up dark while the app itself was set to the
+            // daylight theme, which is not what he chose.
+            dark = prefs.dark(),
             nextName = target.name,
             nextTime = TimeFormat.clock(target.hours, prefs.hour24()),
             countdown = countdownText(context, leftMs),

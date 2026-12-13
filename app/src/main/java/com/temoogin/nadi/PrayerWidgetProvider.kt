@@ -128,7 +128,16 @@ class PrayerWidgetProvider : AppWidgetProvider() {
                 heightDp < 260 -> 1.1f
                 else -> 1.22f
             }
-            val foot = if (heightDp in 1..149) 0.8f else 1f
+            // The column is the narrow half now, so its five rows are limited by the
+            // width they are given and not by the height: at the tall sizes the times
+            // and the names together no longer fit the column at full size, so the
+            // column stops at 0.9 however tall the card gets.
+            val foot = when {
+                heightDp <= 0 -> 0.9f
+                heightDp < 150 -> 0.8f
+                heightDp < 200 -> 0.85f
+                else -> 0.9f
+            }
             fun size(id: Int, sp: Float) =
                 views.setTextViewTextSize(id, android.util.TypedValue.COMPLEX_UNIT_SP, sp)
             size(R.id.wLabel, 12f * head)

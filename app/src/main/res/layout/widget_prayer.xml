@@ -25,7 +25,7 @@
             android:id="@+id/wNextBlock"
             android:layout_width="0dp"
             android:layout_height="match_parent"
-            android:layout_weight="1"
+            android:layout_weight="1.18"
             android:gravity="center"
             android:orientation="vertical"
             android:paddingEnd="6dp">
@@ -103,13 +103,13 @@
             android:background="@color/tezhip_gold_light"
             android:contentDescription="@null" />
 
-        <!-- The column takes a share of the card rather than only what its text
-             needs, so the divider sits further toward the next-prayer side. -->
+        <!-- The column takes the narrow share and the next-prayer half the wide one:
+             the divider sits left of centre, so the coming prayer owns the space. -->
         <LinearLayout
             android:id="@+id/wTimes"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_weight="1.18"
+            android:layout_weight="1"
             android:orientation="vertical">
 
             <LinearLayout
@@ -118,8 +118,8 @@
                 android:layout_height="wrap_content"
                 android:gravity="center"
                 android:orientation="horizontal"
-                android:paddingStart="9dp"
-                android:paddingEnd="9dp">
+                android:paddingStart="7dp"
+                android:paddingEnd="7dp">
 
                 <ImageView
                     android:id="@+id/wFajrIcon"
@@ -130,17 +130,20 @@
 
                 <TextView
                     android:id="@+id/wFajrName"
-                    android:layout_width="wrap_content"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
+                    android:layout_weight="1"
                     android:layout_marginStart="6dp"
+                    android:gravity="start"
                     android:includeFontPadding="false"
+                    android:maxLines="1"
                     android:textSize="20sp" />
 
                 <TextView
                     android:id="@+id/wFajrTime"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="10dp"
+                    android:layout_marginStart="8dp"
                     android:includeFontPadding="false"
                     android:lineSpacingMultiplier="0.95"
                     android:textSize="22sp" />
@@ -152,8 +155,8 @@
                 android:layout_height="wrap_content"
                 android:gravity="center"
                 android:orientation="horizontal"
-                android:paddingStart="9dp"
-                android:paddingEnd="9dp">
+                android:paddingStart="7dp"
+                android:paddingEnd="7dp">
 
                 <ImageView
                     android:id="@+id/wDhuhrIcon"
@@ -164,17 +167,20 @@
 
                 <TextView
                     android:id="@+id/wDhuhrName"
-                    android:layout_width="wrap_content"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
+                    android:layout_weight="1"
                     android:layout_marginStart="6dp"
+                    android:gravity="start"
                     android:includeFontPadding="false"
+                    android:maxLines="1"
                     android:textSize="20sp" />
 
                 <TextView
                     android:id="@+id/wDhuhrTime"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="10dp"
+                    android:layout_marginStart="8dp"
                     android:includeFontPadding="false"
                     android:lineSpacingMultiplier="0.95"
                     android:textSize="22sp" />
@@ -186,8 +192,8 @@
                 android:layout_height="wrap_content"
                 android:gravity="center"
                 android:orientation="horizontal"
-                android:paddingStart="9dp"
-                android:paddingEnd="9dp">
+                android:paddingStart="7dp"
+                android:paddingEnd="7dp">
 
                 <ImageView
                     android:id="@+id/wAsrIcon"
@@ -198,17 +204,20 @@
 
                 <TextView
                     android:id="@+id/wAsrName"
-                    android:layout_width="wrap_content"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
+                    android:layout_weight="1"
                     android:layout_marginStart="6dp"
+                    android:gravity="start"
                     android:includeFontPadding="false"
+                    android:maxLines="1"
                     android:textSize="20sp" />
 
                 <TextView
                     android:id="@+id/wAsrTime"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="10dp"
+                    android:layout_marginStart="8dp"
                     android:includeFontPadding="false"
                     android:lineSpacingMultiplier="0.95"
                     android:textSize="22sp" />
@@ -220,8 +229,8 @@
                 android:layout_height="wrap_content"
                 android:gravity="center"
                 android:orientation="horizontal"
-                android:paddingStart="9dp"
-                android:paddingEnd="9dp">
+                android:paddingStart="7dp"
+                android:paddingEnd="7dp">
 
                 <ImageView
                     android:id="@+id/wMaghribIcon"
@@ -232,17 +241,20 @@
 
                 <TextView
                     android:id="@+id/wMaghribName"
-                    android:layout_width="wrap_content"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
+                    android:layout_weight="1"
                     android:layout_marginStart="6dp"
+                    android:gravity="start"
                     android:includeFontPadding="false"
+                    android:maxLines="1"
                     android:textSize="20sp" />
 
                 <TextView
                     android:id="@+id/wMaghribTime"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="10dp"
+                    android:layout_marginStart="8dp"
                     android:includeFontPadding="false"
                     android:lineSpacingMultiplier="0.95"
                     android:textSize="22sp" />
@@ -254,8 +266,8 @@
                 android:layout_height="wrap_content"
                 android:gravity="center"
                 android:orientation="horizontal"
-                android:paddingStart="9dp"
-                android:paddingEnd="9dp">
+                android:paddingStart="7dp"
+                android:paddingEnd="7dp">
 
                 <ImageView
                     android:id="@+id/wIshaIcon"
@@ -266,17 +278,20 @@
 
                 <TextView
                     android:id="@+id/wIshaName"
-                    android:layout_width="wrap_content"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
+                    android:layout_weight="1"
                     android:layout_marginStart="6dp"
+                    android:gravity="start"
                     android:includeFontPadding="false"
+                    android:maxLines="1"
                     android:textSize="20sp" />
 
                 <TextView
                     android:id="@+id/wIshaTime"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="10dp"
+                    android:layout_marginStart="8dp"
                     android:includeFontPadding="false"
                     android:lineSpacingMultiplier="0.95"
                     android:textSize="22sp" />
