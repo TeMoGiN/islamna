@@ -308,22 +308,22 @@ object UpdateCheck {
      * himself, which is the only path that works when the download went wrong.
      */
     private fun badDownload(activity: AppCompatActivity, detail: String) {
-        AlertDialog.Builder(activity)
-            .setTitle(activity.getString(R.string.update_bad_file_title))
+        AppDialog.show(
+            activity,
+            activity.getString(R.string.update_bad_file_title),
             // The technical line is there so a screenshot of this dialog says which
             // check failed; it is also written to the log.
-            .setMessage(activity.getString(R.string.update_bad_file_body))
-            .setPositiveButton(activity.getString(R.string.update_open_page)) { _, _ ->
-                runCatching {
-                    activity.startActivity(
-                        Intent(Intent.ACTION_VIEW, android.net.Uri.parse(
-                            activity.getString(R.string.update_releases_page)
-                        ))
-                    )
-                }
+            activity.getString(R.string.update_bad_file_body),
+            activity.getString(R.string.update_open_page)
+        ) {
+            runCatching {
+                activity.startActivity(
+                    Intent(Intent.ACTION_VIEW, android.net.Uri.parse(
+                        activity.getString(R.string.update_releases_page)
+                    ))
+                )
             }
-            .setNegativeButton(activity.getString(R.string.update_cancel), null)
-            .runCatching { show() }
+        }
     }
 
     /**
@@ -409,10 +409,12 @@ object UpdateCheck {
     // ---- small helpers ----
 
     private fun message(activity: AppCompatActivity, text: String) {
-        AlertDialog.Builder(activity)
-            .setMessage(text)
-            .setPositiveButton(activity.getString(R.string.update_close), null)
-            .runCatching { show() }
+        AppDialog.show(
+            activity,
+            null,
+            text,
+            activity.getString(R.string.update_close)
+        )
     }
 
     private fun busy(activity: AppCompatActivity, text: String): AlertDialog {

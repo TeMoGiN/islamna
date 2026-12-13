@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The card's own frame: the app's paper, a gold line, and a second finer line
+     inside it, the way the app's screens are framed. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="@color/tezhip_paper" />
+            <corners android:radius="22dp" />
+            <stroke android:width="1.5dp" android:color="@color/tezhip_gold" />
+        </shape>
+    </item>
+    <item
+        android:bottom="4dp"
+        android:left="4dp"
+        android:right="4dp"
+        android:top="4dp">
+        <shape android:shape="rectangle">
+            <solid android:color="@android:color/transparent" />
+            <corners android:radius="18dp" />
+            <stroke android:width="0.75dp" android:color="@color/tezhip_gold_light" />
+        </shape>
+    </item>
+</layer-list>

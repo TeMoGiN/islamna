@@ -149,8 +149,9 @@ class WidgetRenderTest {
             File("/tmp/render-test").apply { mkdirs() }.resolve("$name.png").outputStream()
                 .use { shot.compress(Bitmap.CompressFormat.PNG, 100, it) }
         }
-        val dayCard = dayShot.getPixel(30, 300)
-        val nightCard = nightShot.getPixel(30, 300)
+        // the paper inside the frame, left of the bars and below the corner flourish
+        val dayCard = dayShot.getPixel(12, 300)
+        val nightCard = nightShot.getPixel(12, 300)
         assertEquals("the daylight card is not the app's paper", 0xFFFBF4E3.toInt(), dayCard)
         assertEquals("the night card is not the night paper", 0xFF101715.toInt(), nightCard)
         prefs.setDark(false)

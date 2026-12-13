@@ -76,8 +76,13 @@ class MainActivity : AppCompatActivity() {
         // screen it always was.
         val banner = findViewById<TextView>(R.id.updateBanner)
         banner.setOnClickListener {
-            banner.visibility = View.GONE
+            // The download says so from the first moment, in its own line with the
+            // real percentage, instead of starting silently behind a closed strip.
+            banner.text = getString(R.string.update_dl_inline, TimeFormat.arabic(0))
+            banner.visibility = View.VISIBLE
             UpdateCheck.resumeFound(this)
+            handler.removeCallbacks(downloadTicker)
+            handler.post(downloadTicker)
         }
         UpdateCheck.quiet(this) { version ->
             banner.text = getString(R.string.update_banner_body, version)
@@ -222,6 +227,12 @@ class MainActivity : AppCompatActivity() {
         override fun run() {
             val banner = findViewById<TextView>(R.id.updateBanner) ?: return
             val percent = UpdateService.progressPercent
+            if (UpdateService.handedOff) {
+                // the file is verified and Android's installer is up
+                banner.text = getString(R.string.update_handoff)
+                banner.visibility = View.VISIBLE
+                return
+            }
             if (UpdateService.running || percent >= 0) {
                 banner.text = getString(R.string.update_dl_inline, TimeFormat.arabic(percent.coerceAtLeast(0)))
                 banner.visibility = View.VISIBLE

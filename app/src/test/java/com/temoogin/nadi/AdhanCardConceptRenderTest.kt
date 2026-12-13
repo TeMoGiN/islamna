@@ -85,6 +85,42 @@ class AdhanCardConceptRenderTest {
         host.addView(view, lp)
     }
 
+    /** The update dialogs as the app now draws them, over the home screen. */
+    @Test
+    fun theAppDialogs() {
+        shotDialog("dialog-latest", "أنت على آخر نسخة (0.28.2).")
+        shotDialog("dialog-badfile", "الملف الذي نزل ليس نسخة صالحة من التطبيق، فلن يُعرَض تثبيته. ستُفتح صفحة التحديث لتنزيل النسخة من هناك وتثبيتها بنفسك.")
+    }
+
+    private fun shotDialog(name: String, body: String) {
+        val app = RuntimeEnvironment.getApplication()
+        val ctx = android.view.ContextThemeWrapper(app, R.style.Theme_Nadi)
+        val screen = homeScreen()
+        val bmp = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
+        val canvas = Canvas(bmp)
+        screen.draw(canvas)
+        canvas.drawColor(0x66000000)
+        val card = LayoutInflater.from(ctx).inflate(R.layout.view_app_dialog, null, false)
+        card.findViewById<android.widget.TextView>(R.id.dialogBody).text = body
+        card.findViewById<android.widget.TextView>(R.id.dialogAction)
+            .text = ctx.getString(R.string.update_close)
+        val width = (w * 0.84f).toInt()
+        card.measure(
+            View.MeasureSpec.makeMeasureSpec(width, View.MeasureSpec.EXACTLY),
+            View.MeasureSpec.makeMeasureSpec(h, View.MeasureSpec.AT_MOST)
+        )
+        card.layout(0, 0, width, card.measuredHeight)
+        val x = (w - width) / 2
+        val y = (h - card.measuredHeight) / 2
+        canvas.save()
+        canvas.translate(x.toFloat(), y.toFloat())
+        card.draw(canvas)
+        canvas.restore()
+        File("/tmp/render-test").apply { mkdirs() }.resolve("$name.png").outputStream()
+            .use { bmp.compress(Bitmap.CompressFormat.PNG, 100, it) }
+        println("SHOT $name")
+    }
+
     @Test
     fun theThreeCardsOverTheApp() {
         shot("adhan-card-1") { ctx, host ->

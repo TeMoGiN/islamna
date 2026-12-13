@@ -8,16 +8,24 @@
     android:layout_height="match_parent"
     android:layoutDirection="rtl"
     android:textDirection="rtl"
-    android:background="@drawable/bg_widget_card_day"
-    android:paddingStart="5dp"
-    android:paddingTop="4dp"
-    android:paddingEnd="5dp"
-    android:paddingBottom="4dp">
+    android:background="@drawable/bg_widget_card_ornate"
+    >
+
+    <ImageView
+        android:id="@+id/wWatermark"
+        android:layout_width="150dp"
+        android:layout_height="150dp"
+        android:layout_gravity="end|center_vertical"
+        android:layout_marginEnd="30dp"
+        android:alpha="0.10"
+        android:contentDescription="@null"
+        android:src="@drawable/ic_crescent_watermark" />
 
     <LinearLayout
         android:id="@+id/wBody"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
+        android:layout_margin="20dp"
         android:gravity="center_vertical"
         android:orientation="horizontal">
 
@@ -25,10 +33,11 @@
             android:id="@+id/wNextBlock"
             android:layout_width="0dp"
             android:layout_height="match_parent"
-            android:layout_weight="1.18"
+            android:layout_weight="0.88"
+            android:background="@drawable/bg_widget_next_panel"
             android:gravity="center"
             android:orientation="vertical"
-            android:paddingEnd="6dp">
+            android:padding="4dp">
 
             <TextView
                 android:id="@+id/wLabel"
@@ -93,17 +102,6 @@
 
         </LinearLayout>
 
-        <!-- RemoteViews only inflates the allowlisted classes, so the hairline is an
-             ImageView with a colour rather than a bare View. -->
-        <ImageView
-            android:id="@+id/wRule"
-            android:layout_width="1dp"
-            android:layout_height="match_parent"
-            android:layout_marginStart="2dp"
-            android:layout_marginEnd="8dp"
-            android:background="@color/tezhip_gold_light"
-            android:contentDescription="@null" />
-
         <!-- The column takes the narrow share and the next-prayer half the wide one:
              the divider sits left of centre, so the coming prayer owns the space. -->
         <LinearLayout
@@ -118,10 +116,13 @@
                 android:layout_width="match_parent"
                 android:layout_height="0dp"
                 android:layout_weight="1"
+                android:layout_marginTop="1dp"
+                android:layout_marginBottom="1dp"
                 android:gravity="center"
+                android:background="@drawable/bg_widget_row_bar"
                 android:orientation="horizontal"
-                android:paddingStart="7dp"
-                android:paddingEnd="7dp">
+                android:paddingStart="4dp"
+                android:paddingEnd="13dp">
 
                 <ImageView
                     android:id="@+id/wFajrIcon"
@@ -158,10 +159,13 @@
                 android:layout_width="match_parent"
                 android:layout_height="0dp"
                 android:layout_weight="1"
+                android:layout_marginTop="1dp"
+                android:layout_marginBottom="1dp"
                 android:gravity="center"
+                android:background="@drawable/bg_widget_row_bar"
                 android:orientation="horizontal"
-                android:paddingStart="7dp"
-                android:paddingEnd="7dp">
+                android:paddingStart="4dp"
+                android:paddingEnd="13dp">
 
                 <ImageView
                     android:id="@+id/wDhuhrIcon"
@@ -198,10 +202,13 @@
                 android:layout_width="match_parent"
                 android:layout_height="0dp"
                 android:layout_weight="1"
+                android:layout_marginTop="1dp"
+                android:layout_marginBottom="1dp"
                 android:gravity="center"
+                android:background="@drawable/bg_widget_row_bar"
                 android:orientation="horizontal"
-                android:paddingStart="7dp"
-                android:paddingEnd="7dp">
+                android:paddingStart="4dp"
+                android:paddingEnd="13dp">
 
                 <ImageView
                     android:id="@+id/wAsrIcon"
@@ -238,10 +245,13 @@
                 android:layout_width="match_parent"
                 android:layout_height="0dp"
                 android:layout_weight="1"
+                android:layout_marginTop="1dp"
+                android:layout_marginBottom="1dp"
                 android:gravity="center"
+                android:background="@drawable/bg_widget_row_bar"
                 android:orientation="horizontal"
-                android:paddingStart="7dp"
-                android:paddingEnd="7dp">
+                android:paddingStart="4dp"
+                android:paddingEnd="13dp">
 
                 <ImageView
                     android:id="@+id/wMaghribIcon"
@@ -278,10 +288,13 @@
                 android:layout_width="match_parent"
                 android:layout_height="0dp"
                 android:layout_weight="1"
+                android:layout_marginTop="1dp"
+                android:layout_marginBottom="1dp"
                 android:gravity="center"
+                android:background="@drawable/bg_widget_row_bar"
                 android:orientation="horizontal"
-                android:paddingStart="7dp"
-                android:paddingEnd="7dp">
+                android:paddingStart="4dp"
+                android:paddingEnd="13dp">
 
                 <ImageView
                     android:id="@+id/wIshaIcon"
@@ -342,4 +355,45 @@
             android:textSize="18sp"
             android:textStyle="bold" />
     </LinearLayout>
+
+    <ImageView
+        android:layout_width="18dp"
+        android:layout_height="18dp"
+        android:layout_gravity="top|start"
+        android:layout_marginStart="4dp"
+        android:layout_marginEnd="0dp"
+        android:layout_marginTop="1dp"
+        android:layout_marginBottom="0dp"
+        android:contentDescription="@null"
+        android:src="@drawable/ic_corner_ornament" />
+    <ImageView
+        android:layout_width="18dp"
+        android:layout_height="18dp"
+        android:layout_gravity="top|end"
+        android:layout_marginStart="0dp"
+        android:layout_marginEnd="4dp"
+        android:layout_marginTop="1dp"
+        android:layout_marginBottom="0dp"
+        android:contentDescription="@null"
+        android:src="@drawable/ic_corner_ornament" />
+    <ImageView
+        android:layout_width="18dp"
+        android:layout_height="18dp"
+        android:layout_gravity="bottom|start"
+        android:layout_marginStart="4dp"
+        android:layout_marginEnd="0dp"
+        android:layout_marginTop="0dp"
+        android:layout_marginBottom="1dp"
+        android:contentDescription="@null"
+        android:src="@drawable/ic_corner_ornament" />
+    <ImageView
+        android:layout_width="18dp"
+        android:layout_height="18dp"
+        android:layout_gravity="bottom|end"
+        android:layout_marginStart="0dp"
+        android:layout_marginEnd="4dp"
+        android:layout_marginTop="0dp"
+        android:layout_marginBottom="1dp"
+        android:contentDescription="@null"
+        android:src="@drawable/ic_corner_ornament" />
 </FrameLayout>

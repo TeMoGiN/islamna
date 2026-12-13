@@ -45,6 +45,15 @@ class UpdateService : Service() {
         var progressPercent: Int = -1
             private set
 
+        /**
+         * True from the moment the verified file is handed to Android's installer,
+         * so the screen can say so instead of leaving the last percentage sitting
+         * there as if the download were still going.
+         */
+        @Volatile
+        var handedOff: Boolean = false
+            private set
+
         fun start(context: Context, tag: String, url: String) {
             val intent = Intent(context, UpdateService::class.java)
                 .putExtra("tag", tag)
@@ -96,6 +105,7 @@ class UpdateService : Service() {
         val url = intent.getStringExtra("url") ?: return stopNow()
         if (running) return START_NOT_STICKY
         running = true
+        handedOff = false
         progressPercent = 0
         Thread { download(tag, url) }.start()
         return START_NOT_STICKY
@@ -127,6 +137,7 @@ class UpdateService : Service() {
             // Android's installer now, with no screen of ours in between; if it is
             // not, the notification brings him back and the install starts on arrival.
             if (MainActivity.visible && UpdateCheck.installNow(this, target)) {
+                handedOff = true
                 Log.i(TAG, "install session committed from the download")
             } else {
                 notifyDone(true)

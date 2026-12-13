@@ -79,17 +79,23 @@ class PrayerWidgetProvider : AppWidgetProvider() {
             val rule = if (dark) 0xFFF2DFA8.toInt() else 0xFFE9D49B.toInt()
             views.setInt(
                 R.id.widgetRoot, "setBackgroundResource",
-                if (dark) R.drawable.bg_widget_card_night else R.drawable.bg_widget_card_day
+                if (dark) R.drawable.bg_widget_card_night else R.drawable.bg_widget_card_ornate
             )
-            views.setInt(R.id.wRule, "setBackgroundColor", rule)
+            views.setImageViewResource(
+                R.id.wWatermark,
+                R.drawable.ic_crescent_watermark
+            )
             views.setImageViewResource(
                 R.id.wSkyIcon,
                 if (dark) R.drawable.ic_widget_moon else R.drawable.ic_widget_sky
             )
-            views.setTextColor(R.id.wLabel, goldDeep)
-            views.setTextColor(R.id.wNextName, ink)
-            views.setTextColor(R.id.wCountdownLabel, goldDeep)
-            views.setTextColor(R.id.wCountdown, accent)
+            // the next-prayer half is a green panel: its words are paper, and the
+            // countdown is the pale green the panel carries
+            val panelInk = if (dark) 0xFFE9E1CE.toInt() else 0xFFFBF4E3.toInt()
+            views.setTextColor(R.id.wLabel, 0xFFE9D49B.toInt())
+            views.setTextColor(R.id.wNextName, panelInk)
+            views.setTextColor(R.id.wCountdownLabel, 0xFFE9D49B.toInt())
+            views.setTextColor(R.id.wCountdown, if (dark) 0xFF6EE7A0.toInt() else 0xFF6EE7A0.toInt())
             for (id in NAME_IDS) views.setTextColor(id, goldDeep)
             for (id in TIME_IDS) views.setTextColor(id, ink)
             views.setTextColor(R.id.wEmptyText, ink)
@@ -134,15 +140,15 @@ class PrayerWidgetProvider : AppWidgetProvider() {
             val foot = 0.8f
             fun size(id: Int, sp: Float) =
                 views.setTextViewTextSize(id, android.util.TypedValue.COMPLEX_UNIT_SP, sp)
-            size(R.id.wLabel, 15f * head)
+            size(R.id.wLabel, 13f * head)
             size(R.id.wNextName, 34f * head)
             // The countdown words are the longest line on the card. They grow with the
             // card until the next line would wrap, then they stop: a taller card is no
             // wider, so beyond that point the only thing more size buys is a second line.
-            size(R.id.wCountdownLabel, minOf(17f * head, 15.5f))
-            size(R.id.wCountdown, 22f * head)
-            for (id in NAME_IDS) size(id, 20f * foot)
-            for (id in TIME_IDS) size(id, 22f * foot)
+            size(R.id.wCountdownLabel, minOf(15f * head, 12.5f))
+            size(R.id.wCountdown, 17f * head)
+            for (id in NAME_IDS) size(id, 18f * foot)
+            for (id in TIME_IDS) size(id, 18f * foot)
             if (!state.hasCity) {
                 views.setViewVisibility(R.id.wBody, View.GONE)
                 views.setViewVisibility(R.id.wEmpty, View.VISIBLE)
@@ -186,14 +192,13 @@ class PrayerWidgetProvider : AppWidgetProvider() {
                     views.setInt(
                         COL_IDS[i], "setBackgroundResource",
                         when {
-                            !marked -> 0
-                            state.dark -> R.drawable.bg_widget_marked_night
-                            else -> R.drawable.bg_widget_marked_day
+                            !marked -> R.drawable.bg_widget_row_bar
+                            else -> R.drawable.bg_widget_row_bar_next
                         }
                     )
                     if (marked) {
-                        views.setTextColor(NAME_IDS[i], accent)
-                        views.setTextColor(TIME_IDS[i], accent)
+                        views.setTextColor(NAME_IDS[i], 0xFFFBF4E3.toInt())
+                        views.setTextColor(TIME_IDS[i], 0xFFFBF4E3.toInt())
                     }
                 }
             }

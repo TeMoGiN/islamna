@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The little flourish that sits in each corner of the frame. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="26dp"
+    android:height="26dp"
+    android:viewportWidth="26"
+    android:viewportHeight="26">
+    <path
+        android:pathData="M2,12 C2,6 6,2 12,2"
+        android:strokeColor="@color/tezhip_gold_deep"
+        android:strokeLineCap="round"
+        android:strokeWidth="1.2" />
+    <path
+        android:pathData="M5.5,12 C5.5,8.5 8.5,5.5 12,5.5"
+        android:strokeColor="@color/tezhip_gold"
+        android:strokeLineCap="round"
+        android:strokeWidth="0.8" />
+    <path
+        android:pathData="M9,9 m-1.4,0 a1.4,1.4 0 1,0 2.8,0 a1.4,1.4 0 1,0 -2.8,0"
+        android:fillColor="@color/tezhip_gold_deep" />
+</vector>
