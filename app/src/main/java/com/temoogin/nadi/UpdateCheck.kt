@@ -225,26 +225,23 @@ object UpdateCheck {
         Build.VERSION.SDK_INT < Build.VERSION_CODES.O ||
             context.packageManager.canRequestPackageInstalls()
 
-    /** First time only: Android will not hand an APK to the installer without this. */
+    /**
+     * First time only: Android will not hand an APK to the installer without this.
+     * The system's own switch is opened directly, with no dialog of ours in front of
+     * it: he asked for Android's screens and nothing else when an update installs.
+     */
     private fun askPermission(activity: AppCompatActivity, tag: String, apkUrl: String) {
         pendingTag = tag
         pendingUrl = apkUrl
-        AlertDialog.Builder(activity)
-            .setTitle(activity.getString(R.string.update_permission_title))
-            .setMessage(activity.getString(R.string.update_permission_body))
-            .setPositiveButton(activity.getString(R.string.update_open_settings)) { _, _ ->
-                val intent = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                    Intent(
-                        Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
-                        android.net.Uri.parse("package:" + activity.packageName)
-                    )
-                } else {
-                    Intent(Settings.ACTION_SECURITY_SETTINGS)
-                }
-                runCatching { activity.startActivity(intent) }
-            }
-            .setNegativeButton(activity.getString(R.string.update_close), null)
-            .runCatching { show() }
+        val intent = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            Intent(
+                Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
+                android.net.Uri.parse("package:" + activity.packageName)
+            )
+        } else {
+            Intent(Settings.ACTION_SECURITY_SETTINGS)
+        }
+        runCatching { activity.startActivity(intent) }
     }
 
     /** Set while Android's install permission is being granted, so the download

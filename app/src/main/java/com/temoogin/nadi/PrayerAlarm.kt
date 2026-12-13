@@ -480,6 +480,10 @@ class BootReceiver : BroadcastReceiver() {
         ) {
             PrayerAlarm.scheduleAll(context)
             AdhkarAlarm.scheduleAll(context)
+            // A new build is a new card. Without this the widget kept the layout of
+            // the version before until some later alarm happened to repaint it, which
+            // is why the card on the phone did not match the render that shipped.
+            PrayerWidgetProvider.refresh(context)
         }
     }
 }

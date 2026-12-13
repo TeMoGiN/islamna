@@ -289,6 +289,13 @@ class WidgetRenderTest {
             val timeEdges = intArrayOf(
                 R.id.wFajrTime, R.id.wDhuhrTime, R.id.wAsrTime, R.id.wMaghribTime, R.id.wIshaTime
             ).map { card.findViewById<TextView>(it).left }.distinct()
+            // The digits have to sit one above the other, so the boxes they are drawn
+            // in have to be the same width: a box only as wide as its own text lets the
+            // trailing ص/م line up and leaves the numbers themselves ragged.
+            val timeWidths = intArrayOf(
+                R.id.wFajrTime, R.id.wDhuhrTime, R.id.wAsrTime, R.id.wMaghribTime, R.id.wIshaTime
+            ).map { card.findViewById<TextView>(it).width }.distinct()
+            assertEquals("the time boxes differ in width at height $height: $timeWidths", 1, timeWidths.size)
             assertEquals("the prayer names do not share one edge at height $height: $nameEdges", 1, nameEdges.size)
             assertEquals("the prayer times do not share one edge at height $height: $timeEdges", 1, timeEdges.size)
 

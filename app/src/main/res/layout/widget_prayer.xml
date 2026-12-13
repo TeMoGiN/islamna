@@ -109,14 +109,15 @@
         <LinearLayout
             android:id="@+id/wTimes"
             android:layout_width="0dp"
-            android:layout_height="wrap_content"
+            android:layout_height="match_parent"
             android:layout_weight="1"
             android:orientation="vertical">
 
             <LinearLayout
                 android:id="@+id/wColFajr"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                android:layout_height="0dp"
+                android:layout_weight="1"
                 android:gravity="center"
                 android:orientation="horizontal"
                 android:paddingStart="7dp"
@@ -124,8 +125,8 @@
 
                 <ImageView
                     android:id="@+id/wFajrIcon"
-                    android:layout_width="13dp"
-                    android:layout_height="13dp"
+                    android:layout_width="14dp"
+                    android:layout_height="14dp"
                     android:contentDescription="@null"
                     android:src="@drawable/ic_widget_sky" />
 
@@ -145,6 +146,8 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="8dp"
+                    android:gravity="start"
+                    android:minEms="3"
                     android:includeFontPadding="false"
                     android:lineSpacingMultiplier="0.95"
                     android:textSize="22sp" />
@@ -153,7 +156,8 @@
             <LinearLayout
                 android:id="@+id/wColDhuhr"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                android:layout_height="0dp"
+                android:layout_weight="1"
                 android:gravity="center"
                 android:orientation="horizontal"
                 android:paddingStart="7dp"
@@ -161,8 +165,8 @@
 
                 <ImageView
                     android:id="@+id/wDhuhrIcon"
-                    android:layout_width="13dp"
-                    android:layout_height="13dp"
+                    android:layout_width="14dp"
+                    android:layout_height="14dp"
                     android:contentDescription="@null"
                     android:src="@drawable/ic_widget_sky" />
 
@@ -182,6 +186,8 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="8dp"
+                    android:gravity="start"
+                    android:minEms="3"
                     android:includeFontPadding="false"
                     android:lineSpacingMultiplier="0.95"
                     android:textSize="22sp" />
@@ -190,7 +196,8 @@
             <LinearLayout
                 android:id="@+id/wColAsr"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                android:layout_height="0dp"
+                android:layout_weight="1"
                 android:gravity="center"
                 android:orientation="horizontal"
                 android:paddingStart="7dp"
@@ -198,8 +205,8 @@
 
                 <ImageView
                     android:id="@+id/wAsrIcon"
-                    android:layout_width="13dp"
-                    android:layout_height="13dp"
+                    android:layout_width="14dp"
+                    android:layout_height="14dp"
                     android:contentDescription="@null"
                     android:src="@drawable/ic_widget_sky" />
 
@@ -219,6 +226,8 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="8dp"
+                    android:gravity="start"
+                    android:minEms="3"
                     android:includeFontPadding="false"
                     android:lineSpacingMultiplier="0.95"
                     android:textSize="22sp" />
@@ -227,7 +236,8 @@
             <LinearLayout
                 android:id="@+id/wColMaghrib"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                android:layout_height="0dp"
+                android:layout_weight="1"
                 android:gravity="center"
                 android:orientation="horizontal"
                 android:paddingStart="7dp"
@@ -235,8 +245,8 @@
 
                 <ImageView
                     android:id="@+id/wMaghribIcon"
-                    android:layout_width="13dp"
-                    android:layout_height="13dp"
+                    android:layout_width="14dp"
+                    android:layout_height="14dp"
                     android:contentDescription="@null"
                     android:src="@drawable/ic_widget_sky" />
 
@@ -256,6 +266,8 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="8dp"
+                    android:gravity="start"
+                    android:minEms="3"
                     android:includeFontPadding="false"
                     android:lineSpacingMultiplier="0.95"
                     android:textSize="22sp" />
@@ -264,7 +276,8 @@
             <LinearLayout
                 android:id="@+id/wColIsha"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                android:layout_height="0dp"
+                android:layout_weight="1"
                 android:gravity="center"
                 android:orientation="horizontal"
                 android:paddingStart="7dp"
@@ -272,8 +285,8 @@
 
                 <ImageView
                     android:id="@+id/wIshaIcon"
-                    android:layout_width="13dp"
-                    android:layout_height="13dp"
+                    android:layout_width="14dp"
+                    android:layout_height="14dp"
                     android:contentDescription="@null"
                     android:src="@drawable/ic_widget_sky" />
 
@@ -293,6 +306,8 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="8dp"
+                    android:gravity="start"
+                    android:minEms="3"
                     android:includeFontPadding="false"
                     android:lineSpacingMultiplier="0.95"
                     android:textSize="22sp" />
