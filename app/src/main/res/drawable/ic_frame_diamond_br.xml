@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A small gold diamond at this corner with two short lines running out of it along the two frame edges. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="20dp"
+    android:height="20dp"
+    android:viewportWidth="26"
+    android:viewportHeight="26">
+    <path
+        android:pathData="M20.5,22.6 L18.4,20.5 L20.5,18.4 L22.6,20.5 Z"
+        android:fillColor="#B08A3A" />
+    <path
+        android:pathData="M16.8,20.5 L7,20.5"
+        android:strokeColor="#B08A3A"
+        android:strokeLineCap="round"
+        android:strokeWidth="1.0" />
+    <path
+        android:pathData="M20.5,16.8 L20.5,7"
+        android:strokeColor="#B08A3A"
+        android:strokeLineCap="round"
+        android:strokeWidth="1.0" />
+</vector>

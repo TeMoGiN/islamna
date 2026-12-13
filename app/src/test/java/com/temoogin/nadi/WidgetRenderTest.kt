@@ -40,7 +40,10 @@ class WidgetRenderTest {
 
     private fun widget(state: WidgetState, height: Int = bandH): View {
         val app = RuntimeEnvironment.getApplication()
-        val ctx = android.view.ContextThemeWrapper(app, R.style.Theme_Nadi)
+        // The launcher inflates the card, not the app: the render is inflated the same
+        // way, with the plain application context, or it borrows the app theme's bold
+        // and shadow and shows a card bolder than the one on his phone.
+        val ctx = app
         val host = FrameLayout(ctx)
         val view = PrayerWidgetProvider.build(ctx, state, height / 2, bandW / 2).apply(ctx, host)
         // his phone runs in English: the host is LTR, and the card must still read

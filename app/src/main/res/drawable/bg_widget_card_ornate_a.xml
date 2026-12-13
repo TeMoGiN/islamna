@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Variant A: the day card, with a concentric arc in each corner inside the double frame. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="#FBF4E3" />
+            <corners android:radius="22dp" />
+            <stroke android:width="1.5dp" android:color="#C9A24B" />
+        </shape>
+    </item>
+    <item
+        android:bottom="4dp"
+        android:left="4dp"
+        android:right="4dp"
+        android:top="4dp">
+        <shape android:shape="rectangle">
+            <solid android:color="@android:color/transparent" />
+            <corners android:radius="18dp" />
+            <stroke android:width="0.75dp" android:color="#E9D49B" />
+        </shape>
+    </item>
+    <item
+        android:width="26dp"
+        android:height="26dp"
+        android:gravity="top|start"
+        android:drawable="@drawable/ic_frame_arc_tl" />
+    <item
+        android:width="26dp"
+        android:height="26dp"
+        android:gravity="top|end"
+        android:drawable="@drawable/ic_frame_arc_tr" />
+    <item
+        android:width="26dp"
+        android:height="26dp"
+        android:gravity="bottom|start"
+        android:drawable="@drawable/ic_frame_arc_bl" />
+    <item
+        android:width="26dp"
+        android:height="26dp"
+        android:gravity="bottom|end"
+        android:drawable="@drawable/ic_frame_arc_br" />
+</layer-list>

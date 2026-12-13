@@ -110,7 +110,9 @@ class PrayerWidgetProvider : AppWidgetProvider() {
             var sp = max
             while (sp > 9f) {
                 paint.textSize = sp * dm.scaledDensity
-                if (paint.measureText(text) <= panelPx) return sp
+                // a tenth on top: the card's type carries a shadow, and the face it
+                // lands in runs a little wider than the one measured here
+                if (paint.measureText(text) * 1.15f <= panelPx) return sp
                 sp -= 0.25f
             }
             return sp
