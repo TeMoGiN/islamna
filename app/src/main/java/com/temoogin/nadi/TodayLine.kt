@@ -67,7 +67,7 @@ object TodayLine {
 
             val name = TextView(context)
             name.text = context.getString(p.nameRes)
-            name.textSize = 13f
+            name.textSize = 15f
             name.gravity = Gravity.CENTER
             name.setTextColor(if (isNext) accent else quiet)
             name.setTypeface(name.typeface, android.graphics.Typeface.BOLD)
@@ -77,7 +77,7 @@ object TodayLine {
 
             val time = TextView(context)
             time.text = TimeFormat.clock(p.hours, hour24)
-            time.textSize = 13f
+            time.textSize = 15f
             time.setTypeface(time.typeface, android.graphics.Typeface.BOLD)
             time.gravity = Gravity.CENTER
             time.setTextColor(if (isNext) accent else android.graphics.Color.parseColor("#2E3B33"))

@@ -38,20 +38,24 @@ class MushafActivity : AppCompatActivity() {
     private lateinit var tvBasmalah: TextView
     private lateinit var boxSurahBand: android.view.View
     private lateinit var boxBasmalah: android.view.View
-    private lateinit var tvFooterJuz: TextView
     private lateinit var tvBody: TextView
 
     /** The page's own top padding, before the marks are given their room. */
     private var basePadTop = 0
     private var basePadBottom = 0
-    private lateinit var tvFooter: TextView
     private var pageIndex = 0
+    private lateinit var tvFooterJuz: TextView
+    private lateinit var tvFooter: TextView
+    private lateinit var scrollPage: android.widget.ScrollView
     private var all: List<Mushaf.Page> = emptyList()
     private var cache = HashMap<Int, List<String>>()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_mushaf)
+        scrollPage = findViewById(R.id.scrollPage)
+        tvFooterJuz = findViewById(R.id.tvFooterJuz)
+        tvFooter = findViewById(R.id.tvFooterPage)
         prefs = Prefs(this)
         // Reading a page is a sit-down job: the screen stays lit while this
         // screen is open and goes back to its own timeout when he leaves. No
@@ -65,7 +69,6 @@ class MushafActivity : AppCompatActivity() {
         tvBasmalah = findViewById(R.id.tvBasmalah)
         boxSurahBand = findViewById(R.id.boxSurahBand)
         boxBasmalah = findViewById(R.id.boxBasmalah)
-        tvFooterJuz = findViewById(R.id.tvFooterJuz)
         tvBody = findViewById(R.id.tvMushafBody)
         basePadTop = tvBody.paddingTop
         basePadBottom = tvBody.paddingBottom
@@ -80,7 +83,6 @@ class MushafActivity : AppCompatActivity() {
             val verse = verseAt(x, y) ?: return@setOnClickListener
             markDialog(verse[3], verse[4], x, y)
         }
-        tvFooter = findViewById(R.id.tvFooterPage)
 
         findViewById<android.view.View>(R.id.btnReadingMode).setOnClickListener {
             startActivity(android.content.Intent(this, QuranActivity::class.java))
@@ -408,10 +410,10 @@ class MushafActivity : AppCompatActivity() {
         if (wird.doneToday && Wird.announceOnce(this)) showWirdDone()
         updateMarkChips(page)
 
-        tvHeaderJuz.text = getString(R.string.mushaf_juz, TimeFormat.arabic(page.juz))
-        tvHeaderPage.text = getString(R.string.mushaf_page, TimeFormat.arabic(page.number))
         tvFooterJuz.text = getString(R.string.mushaf_juz, TimeFormat.arabic(page.juz))
         tvFooter.text = getString(R.string.mushaf_page, TimeFormat.arabic(page.number))
+        tvHeaderJuz.text = getString(R.string.mushaf_juz, TimeFormat.arabic(page.juz))
+        tvHeaderPage.text = getString(R.string.mushaf_page, TimeFormat.arabic(page.number))
 
         val startsSurah = page.firstAyah == 1
         // One rule everywhere: the band carries the surah name when a surah
@@ -584,6 +586,16 @@ class MushafActivity : AppCompatActivity() {
         )
 
         tvBody.text = spanned
+
+        // A new page starts at its top. The scroll of the page he left must not carry
+        // over, or the page he turns to arrives from its bottom instead of its head.
+        // It is set now and once more after the layout pass, while this page is still
+        // the one shown, because the text only has its new height after it is laid out.
+        val shown = page.number
+        scrollPage.scrollTo(0, 0)
+        scrollPage.post {
+            if (all[pageIndex].number == shown) scrollPage.scrollTo(0, 0)
+        }
     }
 
     /** «تم تحقيق الورد اليومي»: said once, on the page that completes the wird. */

@@ -31,7 +31,7 @@
                 android:gravity="center"
                 android:text="@string/about_title"
                 android:textColor="@color/tezhip_ink"
-                android:textSize="24sp" />
+                android:textSize="27.5sp" />
 
             <ImageView
                 android:layout_width="match_parent"
@@ -59,7 +59,7 @@
                 android:lineSpacingExtra="6dp"
                 android:text="@string/about_dedication"
                 android:textColor="@color/tezhip_ink"
-                android:textSize="19sp" />
+                android:textSize="22sp" />
 
             <!-- إسلامنا / By: AdelSaiedOrabi / Mio under his name / النسخة. -->
             <TextView
@@ -71,7 +71,7 @@
                 android:gravity="center"
                 android:text="@string/app_name"
                 android:textColor="@color/tezhip_ink"
-                android:textSize="30sp" />
+                android:textSize="34.5sp" />
 
             <TextView
                 android:id="@+id/tvCredit"
@@ -81,7 +81,7 @@
                 android:gravity="center"
                 android:text="@string/about_credit"
                 android:textColor="@color/nadi_text_secondary"
-                android:textSize="13sp" />
+                android:textSize="15sp" />
 
             <TextView
                 android:id="@+id/tvSignature"
@@ -92,7 +92,7 @@
                 android:text="@string/about_signature"
                 android:textColor="@color/tezhip_ink"
                 android:textDirection="ltr"
-                android:textSize="15sp" />
+                android:textSize="17sp" />
 
             <!-- The installed version, read from the package at run time, so it
                  can never disagree with the build he is holding. -->
@@ -103,7 +103,7 @@
                 android:layout_marginTop="6dp"
                 android:gravity="center"
                 android:textColor="@color/nadi_text_secondary"
-                android:textSize="12sp" />
+                android:textSize="14sp" />
         </LinearLayout>
     </LinearLayout>
 </com.temoogin.nadi.TezhipFrame>

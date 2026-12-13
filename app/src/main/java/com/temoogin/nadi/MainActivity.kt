@@ -440,7 +440,7 @@ class MainActivity : AppCompatActivity() {
             // time share the width, so the list stops at 22sp. Above that the time
             // is pushed off the edge, and a cut-off prayer time is worse than a
             // smaller one.
-            val rowSp = (17f + prefs.fontStep() * 2f).coerceIn(13f, 22f)
+            val rowSp = (19.5f + prefs.fontStep() * 2f).coerceIn(13f, 24f)
 
             val nameView = TextView(this)
             val fallback = t.usedNightRule && (s.key == "fajr" || s.key == "isha")
@@ -491,7 +491,7 @@ class MainActivity : AppCompatActivity() {
 
                 val word = TextView(this)
                 word.text = getString(if (on) R.string.alarm_on else R.string.alarm_off)
-                word.textSize = (11f + prefs.fontStep()).coerceIn(9f, 16f)
+                word.textSize = (12.5f + prefs.fontStep()).coerceIn(9f, 18f)
                 word.setTextColor(
                     getColor(if (on) R.color.nadi_accent else R.color.nadi_text_secondary)
                 )
@@ -546,7 +546,7 @@ class MainActivity : AppCompatActivity() {
 
             val nameView = TextView(this)
             nameView.text = getString(R.string.tomorrow) + "  ·  " + tomorrowSlot.name
-            nameView.textSize = (17f + prefs.fontStep() * 2f).coerceIn(13f, 22f)
+            nameView.textSize = (19.5f + prefs.fontStep() * 2f).coerceIn(13f, 24f)
             nameView.setTypeface(nameView.typeface, android.graphics.Typeface.BOLD)
             nameView.setTextColor(getColor(R.color.nadi_accent))
             // The name keeps only the width its text needs, so the switch can sit right
@@ -565,7 +565,7 @@ class MainActivity : AppCompatActivity() {
 
             val timeView = TextView(this)
             timeView.text = TimeFormat.clock(tomorrowSlot.hours, prefs.hour24())
-            timeView.textSize = (17f + prefs.fontStep() * 2f).coerceIn(13f, 22f)
+            timeView.textSize = (19.5f + prefs.fontStep() * 2f).coerceIn(13f, 24f)
             timeView.setTextColor(getColor(R.color.nadi_accent))
             timeView.setTypeface(timeView.typeface, android.graphics.Typeface.BOLD)
             row.addView(timeView)

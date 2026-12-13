@@ -18,5 +18,5 @@
         android:minWidth="120dp"
         android:gravity="center"
         android:textColor="@color/nadi_accent_dark"
-        android:textSize="15sp" />
+        android:textSize="17sp" />
 </LinearLayout>

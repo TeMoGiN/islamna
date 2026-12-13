@@ -20,8 +20,8 @@ class RuqyahActivity : AppCompatActivity() {
         prefs = Prefs(this)
         val quranFont = QuranFonts.faceFor(this, prefs.quranScript(), prefs.quranFont())
         val step = prefs.fontStep()
-        val bodySize = (18f + step * 2f).coerceIn(14f, 34f)
-        val captionSize = (12f + step).coerceIn(10f, 20f)
+        val bodySize = (20.5f + step * 2f).coerceIn(14f, 34f)
+        val captionSize = (13.5f + step).coerceIn(10f, 22f)
 
         fun caption(text: String) {
             val tv = TextView(this)

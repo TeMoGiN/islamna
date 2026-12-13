@@ -39,7 +39,7 @@
             android:paddingBottom="11dp"
             android:text="@string/kahf_banner"
             android:textColor="@color/tezhip_ink"
-            android:textSize="14sp"
+            android:textSize="16sp"
             android:textStyle="bold"
             android:visibility="gone" />
 
@@ -55,7 +55,7 @@
             android:paddingEnd="14dp"
             android:paddingBottom="9dp"
             android:textColor="@color/tezhip_ink"
-            android:textSize="13sp"
+            android:textSize="15sp"
             android:visibility="gone"
                 android:textStyle="bold"/>
 
@@ -72,7 +72,7 @@
             android:paddingBottom="0dp"
             android:text="@string/home_ayah"
             android:textColor="@color/tezhip_ink"
-            android:textSize="20sp"
+            android:textSize="23sp"
                 android:textStyle="bold"/>
 
         <com.temoogin.nadi.SkyCard
@@ -99,7 +99,7 @@
                 android:gravity="center"
                 android:text="@string/next_prayer"
                 android:textColor="@color/nadi_text_secondary"
-                android:textSize="15sp"
+                android:textSize="17sp"
                 android:textStyle="bold"/>
 
             <LinearLayout
@@ -116,7 +116,7 @@
                     android:layout_height="wrap_content"
                     android:gravity="center"
                     android:textColor="@color/nadi_text"
-                    android:textSize="31sp"
+                    android:textSize="35.5sp"
                     android:textStyle="bold" />
 
                 <TextView
@@ -126,7 +126,7 @@
                     android:layout_marginStart="8dp"
                     android:gravity="center"
                     android:textColor="@color/nadi_text_secondary"
-                    android:textSize="31sp"
+                    android:textSize="35.5sp"
                 android:textStyle="bold"/>
             </LinearLayout>
 
@@ -138,7 +138,7 @@
                 android:gravity="center"
                 android:maxLines="1"
                 android:textColor="@color/nadi_accent"
-                android:textSize="20sp"
+                android:textSize="23sp"
                 android:textStyle="bold" />
 
             <LinearLayout
@@ -156,7 +156,7 @@
                 android:gravity="center"
                 android:text="@string/times_hint"
                 android:textColor="@color/nadi_text_secondary"
-                android:textSize="10.5sp"
+                android:textSize="12sp"
                 android:textStyle="bold"/>
         </LinearLayout>        </com.temoogin.nadi.SkyCard>
 
@@ -167,7 +167,7 @@
             android:layout_marginTop="8dp"
             android:gravity="center"
             android:textColor="@color/nadi_text_secondary"
-            android:textSize="14sp"
+            android:textSize="16sp"
                 android:textStyle="bold"/>
 
 
@@ -181,7 +181,7 @@
             android:layout_height="58dp"
             android:layout_marginTop="14dp"
             android:text="@string/open_quran"
-            android:textSize="15sp"
+            android:textSize="17sp"
             android:maxLines="2"
             app:autoSizeTextType="uniform"
             app:autoSizeMinTextSize="11sp"
@@ -199,7 +199,7 @@
             android:layout_height="58dp"
             android:layout_marginTop="10dp"
             android:text="@string/open_after_prayer"
-            android:textSize="15sp"
+            android:textSize="17sp"
             android:maxLines="2"
             app:autoSizeTextType="uniform"
             app:autoSizeMinTextSize="11sp"
@@ -223,7 +223,7 @@
                 android:layout_height="58dp"
                 android:layout_weight="1"
                 android:text="@string/open_morning"
-                android:textSize="14sp"
+                android:textSize="16sp"
                 android:maxLines="2"
                 app:autoSizeTextType="uniform"
                 app:autoSizeMinTextSize="10sp"
@@ -241,7 +241,7 @@
                 android:layout_marginStart="10dp"
                 android:layout_weight="1"
                 android:text="@string/open_evening"
-                android:textSize="14sp"
+                android:textSize="16sp"
                 android:maxLines="2"
                 app:autoSizeTextType="uniform"
                 app:autoSizeMinTextSize="10sp"
@@ -266,7 +266,7 @@
                 android:layout_height="58dp"
                 android:layout_weight="1"
                 android:text="@string/open_waking"
-                android:textSize="13sp"
+                android:textSize="15sp"
                 android:maxLines="2"
                 app:autoSizeTextType="uniform"
                 app:autoSizeMinTextSize="10sp"
@@ -284,7 +284,7 @@
                 android:layout_marginStart="10dp"
                 android:layout_weight="1"
                 android:text="@string/open_sleep"
-                android:textSize="13sp"
+                android:textSize="15sp"
                 android:maxLines="2"
                 app:autoSizeTextType="uniform"
                 app:autoSizeMinTextSize="10sp"
@@ -308,7 +308,7 @@
                 android:layout_weight="1"
                 android:text="@string/wird_title"
                 android:textColor="@color/row_ink"
-                android:textSize="14sp"
+                android:textSize="16sp"
                 android:maxLines="2"
                 app:autoSizeTextType="uniform"
                 app:autoSizeMinTextSize="10sp"
@@ -327,7 +327,7 @@
                 android:layout_weight="1"
                 android:text="@string/open_khatma"
                 android:textColor="@color/row_ink"
-                android:textSize="14sp"
+                android:textSize="16sp"
                 android:maxLines="2"
                 app:autoSizeTextType="uniform"
                 app:autoSizeMinTextSize="10sp"
@@ -354,7 +354,7 @@
                 android:maxLines="2"
                 android:text="@string/open_jawami"
                 android:textColor="@color/row_ink"
-                android:textSize="13sp"
+                android:textSize="15sp"
                 app:autoSizeMaxTextSize="13sp"
                 app:autoSizeMinTextSize="10sp"
                 app:autoSizeTextType="uniform"
@@ -373,7 +373,7 @@
                 android:maxLines="2"
                 android:text="@string/open_prophetic"
                 android:textColor="@color/row_ink"
-                android:textSize="13sp"
+                android:textSize="15sp"
                 app:autoSizeMaxTextSize="13sp"
                 app:autoSizeMinTextSize="10sp"
                 app:autoSizeTextType="uniform"
@@ -400,7 +400,7 @@
                 android:layout_marginStart="10dp"
                 android:layout_weight="1"
                 android:text="@string/open_ruqyah"
-                android:textSize="13sp"
+                android:textSize="15sp"
                 android:maxLines="2"
                 app:autoSizeTextType="uniform"
                 app:autoSizeMinTextSize="10sp"
@@ -421,7 +421,7 @@
             android:layout_marginBottom="0dp"
             android:text="@string/more_qibla"
             android:textColor="@color/row_ink"
-            android:textSize="14sp"
+            android:textSize="16sp"
             app:backgroundTint="@color/row_fill"
             app:cornerRadius="12dp"
             app:elevation="0dp"
@@ -435,7 +435,7 @@
             android:gravity="center"
             android:text="@string/today"
             android:textColor="@color/tezhip_ink"
-            android:textSize="16sp"
+            android:textSize="18.5sp"
             android:textStyle="bold" />
 
 

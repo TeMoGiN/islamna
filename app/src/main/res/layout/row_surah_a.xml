@@ -26,14 +26,14 @@
                 android:layout_height="wrap_content"
                 android:fontFamily="@font/scheherazade_new"
                 android:textColor="@color/tezhip_ink"
-                android:textSize="21sp" />
+                android:textSize="24sp" />
 
             <TextView
                 android:id="@+id/surahCountA"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:textColor="@color/tezhip_gold_deep"
-                android:textSize="11sp" />
+                android:textSize="12.5sp" />
         </LinearLayout>
 
         <FrameLayout
@@ -53,7 +53,7 @@
                 android:layout_height="match_parent"
                 android:gravity="center"
                 android:textColor="@color/tezhip_ink_on_panel"
-                android:textSize="12sp"
+                android:textSize="14sp"
                 android:textStyle="bold" />
         </FrameLayout>
     </LinearLayout>

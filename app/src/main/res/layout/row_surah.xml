@@ -8,4 +8,4 @@
     android:paddingEnd="18dp"
     android:paddingBottom="15dp"
     android:textColor="@color/tezhip_ink"
-    android:textSize="18sp" />
+    android:textSize="20.5sp" />

@@ -116,20 +116,31 @@ class PrayerWidgetProvider : AppWidgetProvider() {
             // The caption and the countdown stay at every height, at the size they have
             // always had: they are the thing he reads. What gives way on a short card is
             // the prayer name above them, which can be smaller without losing anything.
-            val short = heightDp in 1..200
             views.setViewVisibility(R.id.wLabel, View.VISIBLE)
             views.setViewVisibility(R.id.wCountdownRow, View.VISIBLE)
-            views.setTextViewTextSize(
-                R.id.wCountdown, android.util.TypedValue.COMPLEX_UNIT_SP, 15f
-            )
-            views.setTextViewTextSize(
-                R.id.wNextName, android.util.TypedValue.COMPLEX_UNIT_SP,
-                if (short) 22f else 26f
-            )
-            views.setTextViewTextSize(
-                R.id.wNextTime, android.util.TypedValue.COMPLEX_UNIT_SP,
-                if (short) 22f else 26f
-            )
+            // The type fills the card it is given. The five times share one row, so
+            // their width is what limits them; the name above them and the countdown
+            // take the rest of the height. A 130dp card gets a smaller step because
+            // the room genuinely is not there, and a taller card spends its extra
+            // room on bigger type instead of leaving empty paper.
+            val head = when {
+                heightDp <= 0 -> 1f
+                heightDp < 150 -> 0.92f
+                heightDp < 200 -> 1f
+                heightDp < 260 -> 1.2f
+                else -> 1.3f
+            }
+            // the five times share one row, so their width is the limit they cannot pass
+            val foot = if (heightDp in 1..149) 0.92f else 1f
+            fun size(id: Int, sp: Float) =
+                views.setTextViewTextSize(id, android.util.TypedValue.COMPLEX_UNIT_SP, sp)
+            size(R.id.wLabel, 15f * head)
+            size(R.id.wNextName, 30f * head)
+            size(R.id.wNextTime, 30f * head)
+            size(R.id.wCountdownLabel, 13f * head)
+            size(R.id.wCountdown, 18f * head)
+            for (id in NAME_IDS) size(id, 16f * foot)
+            for (id in TIME_IDS) size(id, 19f * foot)
             if (!state.hasCity) {
                 views.setViewVisibility(R.id.wBody, View.GONE)
                 views.setViewVisibility(R.id.wEmpty, View.VISIBLE)

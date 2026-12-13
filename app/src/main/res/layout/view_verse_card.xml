@@ -34,7 +34,7 @@
                 android:layout_height="match_parent"
                 android:gravity="center"
                 android:textColor="@color/tezhip_ink_on_panel"
-                android:textSize="15sp" />
+                android:textSize="17sp" />
         </FrameLayout>
 
         <TextView
@@ -43,7 +43,7 @@
             android:layout_height="wrap_content"
             android:gravity="center"
             android:textColor="@color/tezhip_ink"
-            android:textSize="22sp" />
+            android:textSize="25.5sp" />
 
         <TextView
             android:layout_width="match_parent"
@@ -52,6 +52,6 @@
             android:gravity="center"
             android:text="@string/app_name"
             android:textColor="@color/nadi_text_secondary"
-            android:textSize="12sp" />
+            android:textSize="14sp" />
     </LinearLayout>
 </com.temoogin.nadi.TezhipFrame>

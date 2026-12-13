@@ -103,6 +103,54 @@ class PageTurnTest {
         last.finish()
     }
 
+    /** Laying the page out again after its text changed, the way the screen does. */
+    private fun relayout(activity: MushafActivity) {
+        val root = activity.findViewById<View>(android.R.id.content)
+        val d = activity.resources.displayMetrics.density
+        val w = (411 * d).toInt()
+        val h = (891 * d).toInt()
+        root.measure(
+            View.MeasureSpec.makeMeasureSpec(w, View.MeasureSpec.EXACTLY),
+            View.MeasureSpec.makeMeasureSpec(h, View.MeasureSpec.EXACTLY)
+        )
+        root.layout(0, 0, w, h)
+        shadowOf(android.os.Looper.getMainLooper()).idle()
+    }
+
+    /**
+     * A page he turns to starts at its head, never at its foot. He reported the new
+     * page arriving from below: the scroll of the page he left was carried over.
+     */
+    @Test
+    fun aNewPageStartsAtItsTop() {
+        val app = RuntimeEnvironment.getApplication()
+        Prefs(app).setQuranStep(10)          // big enough that the page really scrolls
+        val activity = open(300)
+        relayout(activity)
+        val scroll = activity.findViewById<android.widget.ScrollView>(R.id.scrollPage)
+        scroll.scrollTo(0, 400)
+        assertTrue("the page does not scroll, so the check would prove nothing", scroll.scrollY > 0)
+
+        drag(activity, fromX = 120f, toX = 620f)   // to the next page
+        relayout(activity)
+        assertEquals("the next page did not start at its top", 0, scroll.scrollY)
+
+        scroll.scrollTo(0, 400)
+        assertTrue("the page does not scroll", scroll.scrollY > 0)
+        drag(activity, fromX = 620f, toX = 120f)   // back to the previous page
+        relayout(activity)
+        assertEquals("the previous page did not start at its top", 0, scroll.scrollY)
+        activity.finish()
+
+        // and it still holds after the reader has been left and opened again
+        Prefs(app).setLastPage(300)
+        val again = open(0)
+        relayout(again)
+        val scrollAgain = again.findViewById<android.widget.ScrollView>(R.id.scrollPage)
+        assertEquals("a reopened page did not start at its top", 0, scrollAgain.scrollY)
+        again.finish()
+    }
+
     @Test
     fun thePageFollowsTheFinger() {
         val activity = open(300)

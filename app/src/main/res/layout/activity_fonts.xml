@@ -26,7 +26,7 @@
                 android:gravity="center"
                 android:text="@string/fonts_title"
                 android:textColor="@color/tezhip_ink"
-                android:textSize="20sp"
+                android:textSize="23sp"
                 android:textStyle="bold" />
 
             <TextView
@@ -36,7 +36,7 @@
                 android:gravity="center"
                 android:text="@string/fonts_note"
                 android:textColor="@color/nadi_text_secondary"
-                android:textSize="12.5sp" />
+                android:textSize="14.5sp" />
 
         <LinearLayout
             android:id="@+id/fontScheherazade"
@@ -61,7 +61,7 @@
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:textColor="@color/tezhip_gold_deep"
-                    android:textSize="14sp" />
+                    android:textSize="16sp" />
 
                 <TextView
                     android:id="@+id/pickedScheherazade"
@@ -70,7 +70,7 @@
                     android:layout_marginStart="10dp"
                     android:text="@string/fonts_selected"
                     android:textColor="@color/nadi_accent"
-                    android:textSize="12sp"
+                    android:textSize="14sp"
                     android:visibility="gone" />
             </LinearLayout>
 
@@ -82,7 +82,7 @@
                 android:gravity="center"
                 android:lineSpacingExtra="7dp"
                 android:textColor="@color/tezhip_ink"
-                android:textSize="21sp" />
+                android:textSize="24sp" />
         </LinearLayout>
 
         <LinearLayout
@@ -108,7 +108,7 @@
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:textColor="@color/tezhip_gold_deep"
-                    android:textSize="14sp" />
+                    android:textSize="16sp" />
 
                 <TextView
                     android:id="@+id/pickedNoto"
@@ -117,7 +117,7 @@
                     android:layout_marginStart="10dp"
                     android:text="@string/fonts_selected"
                     android:textColor="@color/nadi_accent"
-                    android:textSize="12sp"
+                    android:textSize="14sp"
                     android:visibility="gone" />
             </LinearLayout>
 
@@ -129,7 +129,7 @@
                 android:gravity="center"
                 android:lineSpacingExtra="7dp"
                 android:textColor="@color/tezhip_ink"
-                android:textSize="21sp" />
+                android:textSize="24sp" />
         </LinearLayout>
 
         <LinearLayout
@@ -155,7 +155,7 @@
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:textColor="@color/tezhip_gold_deep"
-                    android:textSize="14sp" />
+                    android:textSize="16sp" />
 
                 <TextView
                     android:id="@+id/pickedLateef"
@@ -164,7 +164,7 @@
                     android:layout_marginStart="10dp"
                     android:text="@string/fonts_selected"
                     android:textColor="@color/nadi_accent"
-                    android:textSize="12sp"
+                    android:textSize="14sp"
                     android:visibility="gone" />
             </LinearLayout>
 
@@ -176,7 +176,7 @@
                 android:gravity="center"
                 android:lineSpacingExtra="7dp"
                 android:textColor="@color/tezhip_ink"
-                android:textSize="21sp" />
+                android:textSize="24sp" />
         </LinearLayout>
         <LinearLayout
             android:id="@+id/fontNew"
@@ -201,7 +201,7 @@
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:textColor="@color/tezhip_gold_deep"
-                    android:textSize="14sp" />
+                    android:textSize="16sp" />
 
                 <TextView
                     android:id="@+id/pickedNew"
@@ -210,7 +210,7 @@
                     android:layout_marginStart="10dp"
                     android:text="@string/fonts_selected"
                     android:textColor="@color/nadi_accent"
-                    android:textSize="12sp"
+                    android:textSize="14sp"
                     android:visibility="gone" />
             </LinearLayout>
 
@@ -222,7 +222,7 @@
                 android:gravity="center"
                 android:lineSpacingExtra="7dp"
                 android:textColor="@color/tezhip_ink"
-                android:textSize="21sp" />
+                android:textSize="24sp" />
         </LinearLayout>
 
             <TextView
@@ -234,7 +234,7 @@
                 android:gravity="center"
                 android:text="@string/fonts_close"
                 android:textColor="@color/tezhip_ink"
-                android:textSize="15sp" />
+                android:textSize="17sp" />
         </LinearLayout>
     </ScrollView>
 </com.temoogin.nadi.TezhipFrame>

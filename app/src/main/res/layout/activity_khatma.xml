@@ -28,7 +28,7 @@
                 android:gravity="center"
                 android:text="@string/khatma_title"
                 android:textColor="@color/tezhip_ink"
-                android:textSize="24sp" />
+                android:textSize="27.5sp" />
 
             <ImageView
                 android:layout_width="match_parent"
@@ -63,7 +63,7 @@
                         android:layout_height="wrap_content"
                         android:text="@string/khatma_target_label"
                         android:textColor="@color/tezhip_ink"
-                        android:textSize="14sp" />
+                        android:textSize="16sp" />
 
                     <LinearLayout
                         android:id="@+id/rowKhatmaTargets"
@@ -91,7 +91,7 @@
                             android:paddingEnd="14dp"
                             android:textColor="@color/tezhip_ink"
                             android:textColorHint="@color/tezhip_gold_deep"
-                            android:textSize="16sp" />
+                            android:textSize="18.5sp" />
                     </LinearLayout>
 
                     <LinearLayout
@@ -108,7 +108,7 @@
                             android:layout_weight="1"
                             android:text="@string/khatma_target_save"
                             android:textColor="@color/row_ink"
-                            android:textSize="15sp"
+                            android:textSize="17sp"
                             app:backgroundTint="@color/row_fill"
                             app:cornerRadius="12dp"
                             app:elevation="0dp" />
@@ -124,7 +124,7 @@
                             android:insetBottom="0dp"
                             android:text="@string/khatma_target_clear"
                             android:textColor="@color/tezhip_gold_deep"
-                            android:textSize="14sp"
+                            android:textSize="16sp"
                             app:cornerRadius="12dp"
                             app:strokeColor="@color/tezhip_gold_deep"
                             app:strokeWidth="1dp" />
@@ -138,7 +138,7 @@
                         android:gravity="center"
                         android:text="@string/khatma_target_unset"
                         android:textColor="@color/tezhip_gold_deep"
-                        android:textSize="14sp"
+                        android:textSize="16sp"
                         android:visibility="gone" />
                 </LinearLayout>
 
@@ -157,7 +157,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:textColor="@color/tezhip_ink"
-                        android:textSize="15sp" />
+                        android:textSize="17sp" />
 
                     <TextView
                         android:id="@+id/tvKhatmaTodayDone"
@@ -165,7 +165,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="6dp"
                         android:textColor="@color/tezhip_ink"
-                        android:textSize="15sp" />
+                        android:textSize="17sp" />
 
                     <TextView
                         android:id="@+id/tvKhatmaMonthDone"
@@ -173,7 +173,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="6dp"
                         android:textColor="@color/tezhip_ink"
-                        android:textSize="15sp" />
+                        android:textSize="17sp" />
 
                     <TextView
                         android:id="@+id/tvKhatmaRemaining"
@@ -181,7 +181,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="6dp"
                         android:textColor="@color/tezhip_ink"
-                        android:textSize="15sp" />
+                        android:textSize="17sp" />
 
                     <TextView
                         android:id="@+id/tvKhatmaPace"
@@ -189,7 +189,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="10dp"
                         android:textColor="@color/nadi_accent"
-                        android:textSize="15sp"
+                        android:textSize="17sp"
                         android:textStyle="bold" />
                 </LinearLayout>
 
@@ -208,7 +208,7 @@
                         android:layout_height="wrap_content"
                         android:text="@string/khatma_juz_title"
                         android:textColor="@color/tezhip_ink"
-                        android:textSize="14sp" />
+                        android:textSize="16sp" />
 
                     <LinearLayout
                         android:id="@+id/gridKhatmaJuz"
@@ -233,7 +233,7 @@
                         android:layout_height="wrap_content"
                         android:text="@string/khatma_log_title"
                         android:textColor="@color/tezhip_ink"
-                        android:textSize="14sp" />
+                        android:textSize="16sp" />
 
                     <LinearLayout
                         android:id="@+id/listKhatmaLog"

@@ -25,7 +25,7 @@
             android:gravity="center"
             android:text="@string/quran_title"
             android:textColor="@color/tezhip_ink"
-            android:textSize="28sp" />
+            android:textSize="32sp" />
 
         <ImageView
             android:layout_width="match_parent"
@@ -42,7 +42,7 @@
             android:layout_marginTop="2dp"
             android:gravity="center"
             android:textColor="@color/tezhip_gold_deep"
-            android:textSize="11sp" />
+            android:textSize="12.5sp" />
 
         <TextView
             android:id="@+id/rowResume"
@@ -55,7 +55,7 @@
             android:paddingEnd="12dp"
             android:paddingBottom="9dp"
             android:textColor="@color/nadi_accent_dark"
-            android:textSize="13sp"
+            android:textSize="15sp"
             android:visibility="gone" />
 
         <TextView
@@ -64,7 +64,7 @@
             android:layout_height="wrap_content"
             android:padding="18dp"
             android:textColor="@color/tezhip_ink"
-            android:textSize="14sp"
+            android:textSize="16sp"
             android:visibility="gone" />
 
         <ListView

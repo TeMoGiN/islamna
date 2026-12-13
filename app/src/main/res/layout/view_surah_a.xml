@@ -34,7 +34,7 @@
                 android:gravity="center"
                 android:text="@string/quran_title"
                 android:textColor="@color/tezhip_ink_on_panel"
-                android:textSize="16sp" />
+                android:textSize="18.5sp" />
         </FrameLayout>
 
         <TextView
@@ -44,7 +44,7 @@
             android:layout_marginTop="8dp"
             android:gravity="center"
             android:textColor="@color/tezhip_gold_deep"
-            android:textSize="11sp" />
+            android:textSize="12.5sp" />
 
         <LinearLayout
             android:id="@+id/rowsA"

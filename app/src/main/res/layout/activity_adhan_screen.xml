@@ -12,7 +12,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="@string/adhan_screen_lead"
-        android:textSize="15sp"
+        android:textSize="17sp"
         android:textColor="@color/nadi_text_secondary" />
 
     <TextView
@@ -20,7 +20,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="10dp"
-        android:textSize="44sp"
+        android:textSize="50.5sp"
         android:textStyle="bold"
         android:textColor="@color/nadi_accent" />
 
@@ -29,7 +29,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="14dp"
-        android:textSize="16sp"
+        android:textSize="18.5sp"
         android:textColor="@color/nadi_text" />
 
     <TextView
@@ -37,7 +37,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="6dp"
-        android:textSize="16sp"
+        android:textSize="18.5sp"
         android:textColor="@color/nadi_text_secondary" />
 
     <com.google.android.material.button.MaterialButton
@@ -46,7 +46,7 @@
         android:layout_height="52dp"
         android:layout_marginTop="36dp"
         android:text="@string/adhan_stop"
-        android:textSize="16sp" />
+        android:textSize="18.5sp" />
 
     <com.google.android.material.button.MaterialButton
         android:id="@+id/btnOpenApp"
@@ -55,6 +55,6 @@
         android:layout_height="52dp"
         android:layout_marginTop="12dp"
         android:text="@string/adhan_open_app"
-        android:textSize="15sp" />
+        android:textSize="17sp" />
 
 </LinearLayout>

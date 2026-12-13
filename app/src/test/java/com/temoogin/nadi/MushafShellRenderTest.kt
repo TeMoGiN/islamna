@@ -46,8 +46,6 @@ class MushafShellRenderTest {
         body.text = pageText()
         view.findViewById<TextView>(R.id.tvHeaderJuz).text = "الجزء ١"
         view.findViewById<TextView>(R.id.tvHeaderPage).text = "صفحة ٢"
-        view.findViewById<TextView>(R.id.tvFooterJuz).text = "الجزء ١"
-        view.findViewById<TextView>(R.id.tvFooterPage).text = "صفحة ٢"
 
         val d = ctx.resources.displayMetrics.density
         val w = (411 * d).toInt()

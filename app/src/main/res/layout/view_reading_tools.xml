@@ -19,7 +19,7 @@
         android:paddingStart="6dp"
         android:paddingEnd="6dp"
         android:textColor="@color/tezhip_gold_deep"
-        android:textSize="11.5sp"
+        android:textSize="13sp"
                 android:ellipsize="end"
                 android:maxLines="1" />
 
@@ -34,7 +34,7 @@
         android:paddingStart="6dp"
         android:paddingEnd="6dp"
         android:textColor="@color/tezhip_gold_deep"
-        android:textSize="11.5sp"
+        android:textSize="13sp"
                 android:ellipsize="end"
                 android:maxLines="1" />
 </LinearLayout>

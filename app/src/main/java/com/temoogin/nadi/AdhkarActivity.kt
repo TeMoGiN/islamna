@@ -112,7 +112,7 @@ class AdhkarActivity : AppCompatActivity() {
             // the smeared harakat a synthetic bold gives. One face, one weight, whether
             // the dhikr is one line or ten.
             text.typeface = adhkarFace ?: quranFont
-            val bodySp = (17f + prefs.fontStep() * 2f).coerceIn(13f, 34f)
+            val bodySp = (19.5f + prefs.fontStep() * 2f).coerceIn(13f, 34f)
             text.textSize = bodySp
             TextSpacing.apply(text)
             text.setTextColor(getColor(R.color.tezhip_ink))

@@ -26,7 +26,7 @@
         android:paddingTop="7dp"
         android:paddingBottom="7dp"
         android:textColor="@color/row_ink"
-        android:textSize="23sp" />
+        android:textSize="26.5sp" />
 
     <ImageView
         android:layout_width="match_parent"

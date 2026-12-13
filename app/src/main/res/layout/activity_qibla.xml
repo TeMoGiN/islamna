@@ -31,7 +31,7 @@
                 android:gravity="center"
                 android:text="@string/qibla_title"
                 android:textColor="@color/tezhip_ink"
-                android:textSize="24sp" />
+                android:textSize="27.5sp" />
 
             <ImageView
                 android:layout_width="match_parent"
@@ -47,7 +47,7 @@
             android:layout_height="wrap_content"
             android:gravity="center"
             android:textColor="@color/tezhip_gold_deep"
-            android:textSize="14sp" />
+            android:textSize="16sp" />
 
         <com.temoogin.nadi.QiblaView
             android:id="@+id/qiblaRose"
@@ -62,7 +62,7 @@
             android:layout_height="wrap_content"
             android:gravity="center"
             android:textColor="@color/tezhip_ink"
-            android:textSize="18sp" />
+            android:textSize="20.5sp" />
 
         <TextView
             android:id="@+id/tvQiblaState"
@@ -72,7 +72,7 @@
             android:gravity="center"
             android:lineSpacingExtra="4dp"
             android:textColor="@color/nadi_accent_dark"
-            android:textSize="13.5sp"
+            android:textSize="15.5sp"
             android:visibility="gone" />
 
         <TextView
@@ -82,6 +82,6 @@
             android:lineSpacingExtra="4dp"
             android:text="@string/qibla_note"
             android:textColor="@color/nadi_text_secondary"
-            android:textSize="12.5sp" />
+            android:textSize="14.5sp" />
     </LinearLayout>
 </com.temoogin.nadi.TezhipFrame>

@@ -32,7 +32,7 @@
                 android:gravity="center"
                 android:text="@string/wird_title"
                 android:textColor="@color/tezhip_ink_on_panel"
-                android:textSize="15sp" />
+                android:textSize="17sp" />
         </FrameLayout>
 
         <TextView
@@ -43,7 +43,7 @@
             android:gravity="center"
             android:text="@string/wird_done_message"
             android:textColor="@color/tezhip_ink"
-            android:textSize="20sp" />
+            android:textSize="23sp" />
 
         <TextView
             android:id="@+id/tvDoneStreak"
@@ -52,7 +52,7 @@
             android:layout_marginTop="6dp"
             android:gravity="center"
             android:textColor="@color/nadi_accent_dark"
-            android:textSize="13.5sp" />
+            android:textSize="15.5sp" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnDoneOk"
@@ -62,7 +62,7 @@
             android:layout_marginTop="16dp"
             android:text="@string/wird_done_ok"
             android:textColor="@color/tezhip_gold_deep"
-            android:textSize="14sp"
+            android:textSize="16sp"
             app:cornerRadius="12dp"
             app:strokeColor="@color/tezhip_gold_deep"
             xmlns:app="http://schemas.android.com/apk/res-auto" />

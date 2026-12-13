@@ -31,7 +31,7 @@
                 android:gravity="center"
                 android:text="@string/ruqyah_title"
                 android:textColor="@color/tezhip_ink"
-                android:textSize="24sp" />
+                android:textSize="27.5sp" />
 
             <ImageView
                 android:layout_width="match_parent"
