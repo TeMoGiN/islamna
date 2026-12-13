@@ -256,8 +256,10 @@ class WidgetRenderTest {
     fun theCountdownMatchesTheRefreshItGets() {
         val ctx = RuntimeEnvironment.getApplication()
         val hour = 60L * 60_000L
-        assertEquals("٣ ساعات و١٢ دقيقة", WidgetData.countdownText(ctx, 3 * hour + 11 * 60_000L + 8_000L))
-        assertEquals("٣ ساعات و٩ دقائق", WidgetData.countdownText(ctx, 3 * hour + 8 * 60_000L + 8_000L))
+        // the real remainder, never rounded up into an hour that is not there yet
+        assertEquals("٣ ساعات و١١ دقيقة", WidgetData.countdownText(ctx, 3 * hour + 11 * 60_000L + 8_000L))
+        assertEquals("٣ ساعات و٨ دقائق", WidgetData.countdownText(ctx, 3 * hour + 8 * 60_000L + 8_000L))
+        assertEquals("٥٩ دقيقة", WidgetData.countdownText(ctx, 59 * 60_000L + 20_000L))
         assertEquals("٣ ساعات و٢٥ دقيقة", WidgetData.countdownText(ctx, 3 * hour + 25 * 60_000L))
         assertEquals("٢ ساعة", WidgetData.countdownText(ctx, 2 * hour))
         assertEquals("١ ساعة و٥ دقائق", WidgetData.countdownText(ctx, hour + 5 * 60_000L))

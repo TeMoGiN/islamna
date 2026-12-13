@@ -17,7 +17,13 @@ object CountdownWords {
     private const val MIN_MS = 60_000L
 
     /** Minutes left, rounded up: nine minutes and twenty seconds counts as ten. */
-    fun minutesLeft(leftMs: Long): Int = ((leftMs + MIN_MS - 1) / MIN_MS).toInt()
+    /**
+     * Whole minutes of the real remainder: 59 minutes and 20 seconds is 59, not an
+     * hour. It never drops to zero while there is still time, so the card does not
+     * claim the prayer is now before it is.
+     */
+    fun minutesLeft(leftMs: Long): Int =
+        if (leftMs <= 0L) 0 else ((leftMs / MIN_MS).toInt()).coerceAtLeast(1)
 
     /** «٣ ساعات و٩ دقائق», «ساعة و٥ دقائق», «٤٠ دقيقة». */
     fun text(context: Context, leftMs: Long): String {
