@@ -114,7 +114,7 @@ object UpdateCheck {
         conn.connectTimeout = TIMEOUT
         conn.readTimeout = TIMEOUT
         conn.setRequestProperty("Accept", "application/vnd.github+json")
-        conn.setRequestProperty("User-Agent", "islamna-update-check")
+        conn.setRequestProperty("User-Agent", "nadi-update-check")
         try {
             if (conn.responseCode !in 200..299) error("HTTP " + conn.responseCode)
             return JSONArray(conn.inputStream.bufferedReader().use { it.readText() })
@@ -126,23 +126,25 @@ object UpdateCheck {
     /**
      * The newest release that belongs to THIS app, as its version, or null.
      *
-     * The repository holds two generations of releases. Everything up to 0.25.46
-     * was the previous package, com.temoogin.nadi; this app is
-     * com.temoogin.islamna and its tags start at v1. Reading the newest release of
-     * the whole repository would compare 1.0.0 against 0.25.40 and could never find
-     * a newer build, so the generation is what the tag's major number decides: only
-     * v1 and above are ours. When 2.0.0 eventually exists it is higher than 1.x and
-     * still wins the comparison.
+     * The repository holds more than one line. The app is com.temoogin.nadi and its
+     * versions are 0.x; the tags v1.0.x belong to the abandoned com.temoogin.islamna
+     * package, and a couple of tags were used for one-off tests. Only 0.x tags are
+     * this app, so only those are compared: anything that does not parse as a plain
+     * 0-dot-something version is skipped, which also drops the islamna line and the
+     * test tags without naming them.
      */
-    private fun newestOfThisApp(list: JSONArray, current: String): String? {
+    internal fun newestOfThisApp(list: JSONArray, current: String): String? {
         var best: String? = null
         for (i in 0 until list.length()) {
             val rel = list.optJSONObject(i) ?: continue
             if (rel.optBoolean("draft") || rel.optBoolean("prerelease")) continue
             val tag = rel.optString("tag_name").trim().removePrefix("v").removePrefix("V")
             if (tag.isEmpty()) continue
-            val major = tag.substringBefore('.').takeWhile { it.isDigit() }.toIntOrNull() ?: continue
-            if (major < 1) continue
+            // every part must be a number: 0.26.1 yes, 1.0.41 no, app-v1.0.0 no
+            val parts = tag.split('.')
+            if (parts.size < 2 || parts.any { it.isEmpty() || it.any { c -> !c.isDigit() } }) continue
+            val major = parts.first().toIntOrNull() ?: continue
+            if (major != 0) continue
             if (best == null || compare(tag, best) > 0) best = tag
         }
         return best

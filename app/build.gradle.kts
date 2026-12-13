@@ -27,11 +27,11 @@ val signer = ((findProperty("signer") as String?) ?: signingProps.getProperty("s
 
 // The install identity, version and name are build parameters with the app's own
 // values as defaults, so the same tree builds every identity:
-//   gradle assembleRelease
-//   gradle assembleRelease -PappId=app.temoogin.islamna -PversionCode=1 -PversionName=1.0.0
-val appId = (findProperty("appId") as String?) ?: "com.temoogin.islamna"
-val buildVersionCode = (findProperty("versionCode") as String?)?.toInt() ?: 42
-val buildVersionName = (findProperty("versionName") as String?) ?: "1.0.41"
+//   gradle assembleRelease                      -> com.temoogin.nadi, the app
+//   gradle assembleRelease -PappId=com.temoogin.islamna -PversionName=1.0.42   (old line, history)
+val appId = (findProperty("appId") as String?) ?: "com.temoogin.nadi"
+val buildVersionCode = (findProperty("versionCode") as String?)?.toInt() ?: 75
+val buildVersionName = (findProperty("versionName") as String?) ?: "0.26.1"
 
 android {
     namespace = "com.temoogin.nadi"
