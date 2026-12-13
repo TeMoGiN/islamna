@@ -36,7 +36,7 @@ class WidgetRenderTest {
     private val bandLeft = 16
     private val bandTop = 200
     private val bandW = 688
-    private val bandH = 520
+    private val bandH = 640
 
     private fun widget(state: WidgetState, height: Int = bandH): View {
         val app = RuntimeEnvironment.getApplication()
@@ -196,10 +196,10 @@ class WidgetRenderTest {
         val app = RuntimeEnvironment.getApplication()
         Prefs(app).setCity(Cities.default(app))
         val state = WidgetData.read(app)
-        val old = draw(widget(state.copy(dark = false), 440))
+        val old = draw(widget(state.copy(dark = false), 520))
         File("/tmp/render-test").apply { mkdirs() }.resolve("widget-old-height.png").outputStream()
             .use { old.compress(Bitmap.CompressFormat.PNG, 100, it) }
-        println("SHOT widget-old-height band=${bandW}x440")
+        println("SHOT widget-old-height band=${bandW}x520")
     }
 
     /** The countdown never claims more precision than the refresh can keep. */

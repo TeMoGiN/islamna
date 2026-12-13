@@ -1,17 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Four columns wide and four rows tall on his 4x6 launcher: the band between the
-     clock and the first row of icons. A little taller than it was, so the sun or the
-     moon has room above the prayer name. Resizable in both directions. -->
+<!-- Four columns wide and five rows tall on his 4x6 launcher: the band between the
+     clock and the first row of icons. Taller again at his request, with the body
+     centred so the extra height reads as air around the card rather than a gap under
+     the times. Resizable in both directions. -->
 <appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
     android:description="@string/widget_description"
     android:initialLayout="@layout/widget_prayer"
-    android:minHeight="285dp"
-    android:minResizeHeight="170dp"
+    android:minHeight="320dp"
+    android:minResizeHeight="110dp"
     android:minResizeWidth="180dp"
     android:minWidth="250dp"
     android:previewLayout="@layout/widget_prayer"
     android:resizeMode="horizontal|vertical"
-    android:targetCellHeight="4"
+    android:targetCellHeight="5"
     android:targetCellWidth="4"
     android:updatePeriodMillis="0"
     android:widgetCategory="home_screen" />
