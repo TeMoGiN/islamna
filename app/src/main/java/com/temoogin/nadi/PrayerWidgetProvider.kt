@@ -134,11 +134,11 @@ class PrayerWidgetProvider : AppWidgetProvider() {
             val foot = if (heightDp in 1..149) 0.92f else 1f
             fun size(id: Int, sp: Float) =
                 views.setTextViewTextSize(id, android.util.TypedValue.COMPLEX_UNIT_SP, sp)
-            size(R.id.wLabel, 15f * head)
-            size(R.id.wNextName, 30f * head)
-            size(R.id.wNextTime, 30f * head)
-            size(R.id.wCountdownLabel, 13f * head)
-            size(R.id.wCountdown, 18f * head)
+            size(R.id.wLabel, 16f * head)
+            size(R.id.wNextName, 28f * head)
+            size(R.id.wNextTime, 28f * head)
+            size(R.id.wCountdownLabel, 16f * head)
+            size(R.id.wCountdown, 22.5f * head)
             for (id in NAME_IDS) size(id, 16f * foot)
             for (id in TIME_IDS) size(id, 19f * foot)
             if (!state.hasCity) {
