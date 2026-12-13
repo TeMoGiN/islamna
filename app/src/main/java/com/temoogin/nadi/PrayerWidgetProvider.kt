@@ -97,6 +97,8 @@ class PrayerWidgetProvider : AppWidgetProvider() {
         /** The card splits by these weights: the column of five times, then the panel. */
         private const val TIMES_WEIGHT = 1f
         private const val PANEL_WEIGHT = 1.42f
+        /** The panel's own horizontal inset: no line may touch its edge. */
+        private const val PANEL_INSET_DP = 11f
 
         private fun oneLineSize(
             context: Context,
@@ -106,7 +108,7 @@ class PrayerWidgetProvider : AppWidgetProvider() {
         ): Float {
             if (widthDp <= 0 || text.isEmpty()) return max
             val dm = context.resources.displayMetrics
-            val panelPx = ((widthDp - 40f) * (PANEL_WEIGHT / (PANEL_WEIGHT + TIMES_WEIGHT)) - 8f) * dm.density
+            val panelPx = ((widthDp - 40f) * (PANEL_WEIGHT / (PANEL_WEIGHT + TIMES_WEIGHT)) - 2f * PANEL_INSET_DP - 4f) * dm.density
             val paint = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG).apply {
                 typeface = android.graphics.Typeface.DEFAULT_BOLD
             }
@@ -213,7 +215,7 @@ class PrayerWidgetProvider : AppWidgetProvider() {
             // The countdown is one line, always. The panel's width follows from the
             // card's own width, so the size is measured against it and stepped down
             // only as far as the longest countdown needs.
-            size(R.id.wCountdown, oneLineSize(context, state.countdown, 24f * head, widthDp))
+            size(R.id.wCountdown, oneLineSize(context, state.countdown, 22f * head, widthDp))
             for (id in NAME_IDS) size(id, 19f * foot)
             for (id in TIME_IDS) size(id, 19f * foot)
             if (!state.hasCity) {

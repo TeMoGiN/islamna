@@ -246,6 +246,9 @@ class WidgetRenderTest {
                 fit("row$i", t, t.width)
             }
         }
+        for ((tag, t) in listOf("words" to words, "digits" to cd, "name" to nm, "caption" to lbl)) {
+            println("GAP $tag left=${t.left - panel.left} right=${panel.right - t.right} panel=${panel.left}..${panel.right} view=${t.left}..${t.right}")
+        }
         fit("panelLabel", lbl, panel.width)
         fit("panelName", nm, nm.width)
         fit("panelWords", words, words.width)
