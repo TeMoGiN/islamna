@@ -97,9 +97,7 @@ class AdhanService : Service() {
     }
 
     private fun attrs() = AudioAttributes.Builder()
-        // Media, not alarm: he asked to be able to quiet the adhan with the volume
-        // keys, and the rocker only reaches the stream that is playing.
-        .setUsage(AudioAttributes.USAGE_MEDIA)
+        .setUsage(AudioAttributes.USAGE_ALARM)
         .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC)
         .build()
 
@@ -150,12 +148,59 @@ class AdhanService : Service() {
                 am.requestAudioFocus(request)
             } else {
                 @Suppress("DEPRECATION")
-                am.requestAudioFocus(listener, AudioManager.STREAM_MUSIC, AudioManager.AUDIOFOCUS_GAIN_TRANSIENT)
+                am.requestAudioFocus(listener, AudioManager.STREAM_ALARM, AudioManager.AUDIOFOCUS_GAIN_TRANSIENT)
                 legacyFocus = listener
             }
         }
 
-        p.start()    }
+        p.start()
+        watchMediaVolume()
+    }
+
+    private var mediaWatch: android.database.ContentObserver? = null
+    private var mediaBefore = -1
+
+    /**
+     * The adhan plays on the alarm stream, which the volume keys do not touch. He
+     * wanted the keys to silence it anyway, so the media level is watched while it
+     * plays: the moment it moves at all, up or down, the adhan stops and the media
+     * level is put back exactly where it was, so his music and videos are untouched.
+     *
+     * This reads the stored media volume through a content observer because Android
+     * has no public callback for "the media level changed". It is the same route
+     * every app doing this takes and it works on stock Android; on a heavily
+     * modified build it is the one piece I cannot promise.
+     */
+    private fun watchMediaVolume() {
+        val am = audio ?: return
+        if (mediaWatch != null) return
+        mediaBefore = runCatching { am.getStreamVolume(AudioManager.STREAM_MUSIC) }.getOrDefault(-1)
+        if (mediaBefore < 0) return
+        val watcher = object : android.database.ContentObserver(
+            android.os.Handler(android.os.Looper.getMainLooper())
+        ) {
+            override fun onChange(selfChange: Boolean) {
+                val now = runCatching { am.getStreamVolume(AudioManager.STREAM_MUSIC) }.getOrDefault(-1)
+                if (now < 0 || now == mediaBefore) return
+                val restore = mediaBefore
+                mediaBefore = -1
+                stopEverything()
+                runCatching { am.setStreamVolume(AudioManager.STREAM_MUSIC, restore, 0) }
+            }
+        }
+        val ok = runCatching {
+            contentResolver.registerContentObserver(
+                android.provider.Settings.System.CONTENT_URI, true, watcher
+            )
+        }.isSuccess
+        if (ok) mediaWatch = watcher else mediaBefore = -1
+    }
+
+    private fun stopWatchingMediaVolume() {
+        mediaWatch?.let { runCatching { contentResolver.unregisterContentObserver(it) } }
+        mediaWatch = null
+        mediaBefore = -1
+    }
 
     private fun stopIntent(): PendingIntent = PendingIntent.getService(
         this, 1,
@@ -183,6 +228,7 @@ class AdhanService : Service() {
         .build()
 
     private fun stopEverything() {
+        stopWatchingMediaVolume()
         player?.let { p ->
             try {
                 if (p.isPlaying) p.stop()
