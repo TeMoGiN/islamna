@@ -199,16 +199,16 @@ class PrayerWidgetProvider : AppWidgetProvider() {
             // a phone set to a small font and the renders would stop matching the screen.
             fun size(id: Int, dp: Float) =
                 views.setTextViewTextSize(id, android.util.TypedValue.COMPLEX_UNIT_DIP, dp)
-            size(R.id.wLabel, 12.5f * head)
-            size(R.id.wNextName, 39f * head)
+            size(R.id.wLabel, 15.5f * head)
+            size(R.id.wNextName, 46f * head)
             // The countdown words are the longest line on the card. They grow with the
             // card until the next line would wrap, then they stop: a taller card is no
             // wider, so beyond that point the only thing more size buys is a second line.
-            size(R.id.wCountdownLabel, minOf(14f * head, 11.5f))
+            size(R.id.wCountdownLabel, minOf(16f * head, 13f))
             // The countdown is one line, always. The panel's width follows from the
             // card's own width, so the size is measured against it and stepped down
             // only as far as the longest countdown needs.
-            size(R.id.wCountdown, countdownSize(context, state.countdown, 20.5f * head, widthDp))
+            size(R.id.wCountdown, countdownSize(context, state.countdown, 24f * head, widthDp))
             for (id in NAME_IDS) size(id, 19f * foot)
             for (id in TIME_IDS) size(id, 19f * foot)
             if (!state.hasCity) {
