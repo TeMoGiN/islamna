@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The widget's sky mark by night: the crescent the card carries instead of the sun. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="26dp"
+    android:height="26dp"
+    android:viewportWidth="26"
+    android:viewportHeight="26">
+    <path
+        android:pathData="M16.6,3.4 A9.2,9.2 0 1,0 16.6,22.6 A13,13 0 0,1 16.6,3.4 Z"
+        android:fillColor="#DCE4F0" />
+</vector>

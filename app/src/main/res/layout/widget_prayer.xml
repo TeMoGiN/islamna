@@ -8,10 +8,10 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@drawable/bg_widget_card"
-    android:paddingStart="12dp"
-    android:paddingTop="9dp"
-    android:paddingEnd="12dp"
-    android:paddingBottom="8dp">
+    android:paddingStart="14dp"
+    android:paddingTop="11dp"
+    android:paddingEnd="14dp"
+    android:paddingBottom="10dp">
 
     <LinearLayout
         android:id="@+id/wBody"
@@ -19,14 +19,29 @@
         android:layout_height="match_parent"
         android:orientation="vertical">
 
-        <TextView
-            android:id="@+id/wLabel"
+        <LinearLayout
+            android:id="@+id/wLabelRow"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:gravity="center"
-            android:text="@string/next_prayer"
-            android:textColor="@color/tezhip_gold_deep"
-            android:textSize="11sp" />
+            android:orientation="horizontal">
+
+            <ImageView
+                android:id="@+id/wSkyIcon"
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:layout_marginEnd="7dp"
+                android:contentDescription="@null"
+                android:src="@drawable/ic_widget_sky" />
+
+            <TextView
+                android:id="@+id/wLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/next_prayer"
+                android:textColor="@color/tezhip_gold_deep"
+                android:textSize="14sp" />
+        </LinearLayout>
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -40,7 +55,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:textColor="@color/tezhip_ink"
-                android:textSize="21sp" />
+                android:textSize="26sp" />
 
             <TextView
                 android:id="@+id/wNextTime"
@@ -48,7 +63,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginStart="7dp"
                 android:textColor="@color/tezhip_ink"
-                android:textSize="21sp" />
+                android:textSize="26sp" />
         </LinearLayout>
 
         <LinearLayout
@@ -63,7 +78,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:textColor="@color/tezhip_gold_deep"
-                android:textSize="10sp" />
+                android:textSize="11sp" />
 
             <TextView
                 android:id="@+id/wCountdown"
@@ -71,13 +86,14 @@
                 android:layout_height="wrap_content"
                 android:layout_marginStart="4dp"
                 android:textColor="@color/nadi_accent"
-                android:textSize="12sp" />
+                android:textSize="14sp" />
         </LinearLayout>
 
         <ImageView
+            android:id="@+id/wRule"
             android:layout_width="match_parent"
             android:layout_height="1dp"
-            android:layout_marginTop="6dp"
+            android:layout_marginTop="9dp"
             android:background="@color/tezhip_gold_light"
             android:contentDescription="@null" />
 
@@ -85,7 +101,7 @@
             android:id="@+id/wTimes"
             android:layout_width="match_parent"
             android:layout_height="0dp"
-            android:layout_marginTop="4dp"
+            android:layout_marginTop="6dp"
             android:layout_weight="1"
             android:gravity="center_vertical"
             android:orientation="horizontal">
@@ -109,7 +125,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:textColor="@color/tezhip_gold_deep"
-                    android:textSize="11sp" />
+                    android:textSize="13sp" />
 
                 <TextView
                     android:id="@+id/wFajrTime"
@@ -117,7 +133,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="1dp"
                     android:textColor="@color/tezhip_ink"
-                    android:textSize="13sp" />
+                    android:textSize="16sp" />
             </LinearLayout>
 
             <LinearLayout
@@ -139,7 +155,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:textColor="@color/tezhip_gold_deep"
-                    android:textSize="11sp" />
+                    android:textSize="13sp" />
 
                 <TextView
                     android:id="@+id/wDhuhrTime"
@@ -147,7 +163,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="1dp"
                     android:textColor="@color/tezhip_ink"
-                    android:textSize="13sp" />
+                    android:textSize="16sp" />
             </LinearLayout>
 
             <LinearLayout
@@ -169,7 +185,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:textColor="@color/tezhip_gold_deep"
-                    android:textSize="11sp" />
+                    android:textSize="13sp" />
 
                 <TextView
                     android:id="@+id/wAsrTime"
@@ -177,7 +193,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="1dp"
                     android:textColor="@color/tezhip_ink"
-                    android:textSize="13sp" />
+                    android:textSize="16sp" />
             </LinearLayout>
 
             <LinearLayout
@@ -199,7 +215,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:textColor="@color/tezhip_gold_deep"
-                    android:textSize="11sp" />
+                    android:textSize="13sp" />
 
                 <TextView
                     android:id="@+id/wMaghribTime"
@@ -207,7 +223,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="1dp"
                     android:textColor="@color/tezhip_ink"
-                    android:textSize="13sp" />
+                    android:textSize="16sp" />
             </LinearLayout>
 
             <LinearLayout
@@ -229,7 +245,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:textColor="@color/tezhip_gold_deep"
-                    android:textSize="11sp" />
+                    android:textSize="13sp" />
 
                 <TextView
                     android:id="@+id/wIshaTime"
@@ -237,7 +253,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="1dp"
                     android:textColor="@color/tezhip_ink"
-                    android:textSize="13sp" />
+                    android:textSize="16sp" />
             </LinearLayout>
         </LinearLayout>
     </LinearLayout>
@@ -264,6 +280,6 @@
             android:gravity="center"
             android:text="@string/widget_no_city"
             android:textColor="@color/tezhip_ink"
-            android:textSize="14sp" />
+            android:textSize="16sp" />
     </LinearLayout>
 </FrameLayout>

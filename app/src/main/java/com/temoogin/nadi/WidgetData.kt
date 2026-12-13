@@ -11,6 +11,8 @@ data class WidgetState(
     val nextTime: String = "",
     val countdown: String = "",
     val minutesLeft: Long = 0L,
+    /** True after sunset and before sunrise: the card goes dark and carries the moon. */
+    val dark: Boolean = false,
     /** Today's five prayers in order, each as name and clock time. */
     val times: List<Pair<String, String>> = emptyList()
 )
@@ -54,8 +56,11 @@ object WidgetData {
         }
 
         val leftMs = (instant(base, target.hours) - now).coerceAtLeast(0L)
+        val clock = Calendar.getInstance(tz).apply { timeInMillis = now }
+        val nowHours = clock.get(Calendar.HOUR_OF_DAY) + clock.get(Calendar.MINUTE) / 60.0
         return WidgetState(
             hasCity = true,
+            dark = Sky.forHours(nowHours, dayTimes).dark,
             nextName = target.name,
             nextTime = TimeFormat.clock(target.hours, prefs.hour24()),
             countdown = countdownText(context, leftMs),
@@ -65,38 +70,51 @@ object WidgetData {
     }
 
     /**
-     * The countdown, said at the precision the refresh can actually keep: hours when
-     * it is far off, minutes to the nearest five inside the last hour, and the exact
-     * minute inside the last ten. A widget cannot tick, so it must not print a number
-     * it will be caught out on.
+     * The countdown said in hours and minutes, to the minute: he was shown three
+     * hours when three hours and twenty-five minutes were left, and a number that
+     * drops a quarter of an hour reads as a wrong number, not as a rounding. Minutes
+     * alone once the next prayer is under an hour away.
      */
     fun countdownText(context: Context, leftMs: Long): String {
         if (leftMs <= 0L) return context.getString(R.string.widget_count_now)
-        val minutes = leftMs / MIN_MS
+        val minutes = (leftMs / MIN_MS).toInt()
+        val hours = hoursPhrase(context, minutes / 60)
+        val rest = minutesPhrase(context, minutes % 60)
         return when {
-            minutes >= 60 -> context.getString(
-                R.string.widget_count_hours, TimeFormat.arabic((minutes / 60).toInt())
-            )
-            minutes >= 10 -> context.getString(
-                R.string.widget_count_minutes, TimeFormat.arabic(((minutes / 5) * 5).toInt())
-            )
-            minutes > 1 -> context.getString(
-                R.string.widget_count_minutes, TimeFormat.arabic(minutes.toInt())
-            )
-            else -> context.getString(R.string.widget_count_minute)
+            hours != null && rest != null ->
+                context.getString(R.string.widget_count_join, hours, rest)
+            hours != null -> hours
+            rest != null -> rest
+            else -> context.getString(R.string.widget_minute_one)
         }
     }
 
+    private fun hoursPhrase(context: Context, hours: Int): String? = when {
+        hours <= 0 -> null
+        hours == 1 -> context.getString(R.string.widget_hour_one)
+        hours == 2 -> context.getString(R.string.widget_hour_two)
+        hours <= 10 -> context.getString(R.string.widget_hours, TimeFormat.arabic(hours))
+        else -> context.getString(R.string.widget_hour_many, TimeFormat.arabic(hours))
+    }
+
+    private fun minutesPhrase(context: Context, minutes: Int): String? = when {
+        minutes <= 0 -> null
+        minutes == 1 -> context.getString(R.string.widget_minute_one)
+        minutes == 2 -> context.getString(R.string.widget_minute_two)
+        minutes <= 10 -> context.getString(R.string.widget_minutes, TimeFormat.arabic(minutes))
+        else -> context.getString(R.string.widget_minute_many, TimeFormat.arabic(minutes))
+    }
+
     /**
-     * How long until the next refresh is worth its wake-up: a quarter of an hour while
-     * the prayer is far, five minutes inside the last hour, one minute inside the last
-     * ten. A day costs about 96 batched wakes plus the short run-up to each of the five
-     * prayers, and nothing at all when the widget is not on the home screen.
+     * How long until the next refresh is worth its wake-up: five minutes while the
+     * prayer is far, one minute inside the last hour so the printed minute is true.
+     * A day costs about 288 batched wakes, and nothing at all when the widget is not
+     * on the home screen.
      */
     fun refreshDelayMillis(minutesLeft: Long, hasCity: Boolean): Long = when {
         !hasCity -> 15 * MIN_MS
-        minutesLeft >= 60 -> 15 * MIN_MS
-        minutesLeft >= 10 -> 5 * MIN_MS
+        // the card now prints the minutes, so it may not sit on a stale number
+        minutesLeft >= 60 -> 5 * MIN_MS
         else -> MIN_MS
     }
 

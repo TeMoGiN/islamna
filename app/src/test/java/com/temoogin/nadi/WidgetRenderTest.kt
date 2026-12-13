@@ -36,9 +36,9 @@ class WidgetRenderTest {
     private val bandLeft = 16
     private val bandTop = 200
     private val bandW = 688
-    private val bandH = 440
+    private val bandH = 520
 
-    private fun widget(state: WidgetState): View {
+    private fun widget(state: WidgetState, height: Int = bandH): View {
         val app = RuntimeEnvironment.getApplication()
         val ctx = android.view.ContextThemeWrapper(app, R.style.Theme_Nadi)
         val host = FrameLayout(ctx)
@@ -46,14 +46,14 @@ class WidgetRenderTest {
         view.layoutDirection = View.LAYOUT_DIRECTION_RTL
         view.measure(
             View.MeasureSpec.makeMeasureSpec(bandW, View.MeasureSpec.EXACTLY),
-            View.MeasureSpec.makeMeasureSpec(bandH, View.MeasureSpec.EXACTLY)
+            View.MeasureSpec.makeMeasureSpec(height, View.MeasureSpec.EXACTLY)
         )
-        view.layout(0, 0, bandW, bandH)
+        view.layout(0, 0, bandW, height)
         return view
     }
 
     private fun draw(view: View): Bitmap {
-        val bmp = Bitmap.createBitmap(bandW, bandH, Bitmap.Config.ARGB_8888)
+        val bmp = Bitmap.createBitmap(bandW, view.height, Bitmap.Config.ARGB_8888)
         view.draw(Canvas(bmp))
         return bmp
     }
@@ -115,12 +115,34 @@ class WidgetRenderTest {
         assertEquals("the five prayers are not filled", 5, state.times.size)
         println("WIDGET next=${state.nextName} at=${state.nextTime} countdown=${state.countdown} " +
             "minutesLeft=${state.minutesLeft} times=${state.times}")
-        val view = widget(state)
+        val day = state.copy(dark = false)
+        val view = widget(day)
         val name = view.findViewById<TextView>(R.id.wNextName)?.text
         val countdown = view.findViewById<TextView>(R.id.wCountdown)?.text
-        assertEquals("the card did not take the provider's text", state.nextName, name)
-        assertEquals(state.countdown, countdown)
+        assertEquals("the card did not take the provider's text", day.nextName, name)
+        assertEquals(day.countdown, countdown)
         homeScreen(draw(view), "widget-home")
+        homeScreen(draw(widget(state.copy(dark = true))), "widget-night")
+    }
+
+    /**
+     * The card he was sent at 8:29 in the morning: dark, because the phone is in its
+     * dark theme, with the light appearance nowhere in sight. The appearance now comes
+     * from the sun, so the phone's theme may not decide it in either direction.
+     */
+    @Test
+    fun theSunDecidesTheAppearanceNotThePhoneTheme() {
+        val app = RuntimeEnvironment.getApplication()
+        Prefs(app).setCity(Cities.default(app))
+        val state = WidgetData.read(app)
+        val dayCard = draw(widget(state.copy(dark = false))).getPixel(30, 300)
+        val nightCard = draw(widget(state.copy(dark = true))).getPixel(30, 300)
+        assertEquals("the daylight card is not the app's paper", 0xFFFBF4E3.toInt(), dayCard)
+        assertEquals("the night card is not the night paper", 0xFF101715.toInt(), nightCard)
+        val dayIcon = widget(state.copy(dark = false)).findViewById<android.widget.ImageView>(
+            R.id.wSkyIcon
+        )
+        assertTrue("no sky mark on the card", dayIcon != null)
     }
 
     @Test
@@ -134,18 +156,32 @@ class WidgetRenderTest {
         homeScreen(draw(view), "widget-home-nocity")
     }
 
-    /** The same card at night, at the same size, from the same layout. */
+    /**
+     * The same card at night, from the same layout, on a phone that is in its light
+     * theme: the card must still come out dark, which is the defect he reported.
+     */
     @Test
-    @Config(sdk = [34], qualifiers = "ar-rEG-w360dp-h800dp-night-xhdpi")
     fun theWidgetAtNight() {
         val app = RuntimeEnvironment.getApplication()
         Prefs(app).setCity(Cities.default(app))
         val state = WidgetData.read(app)
-        val view = widget(state)
+        val view = widget(state.copy(dark = true))
         val bmp = draw(view)
         File("/tmp/render-test").apply { mkdirs() }.resolve("widget-night.png").outputStream()
             .use { bmp.compress(Bitmap.CompressFormat.PNG, 100, it) }
         println("SHOT widget-night band=${bandW}x${bandH}")
+    }
+
+    /** The card at the height his widget has today, so the growth can be seen beside it. */
+    @Test
+    fun theWidgetAtItsOldHeight() {
+        val app = RuntimeEnvironment.getApplication()
+        Prefs(app).setCity(Cities.default(app))
+        val state = WidgetData.read(app)
+        val old = draw(widget(state.copy(dark = false), 440))
+        File("/tmp/render-test").apply { mkdirs() }.resolve("widget-old-height.png").outputStream()
+            .use { old.compress(Bitmap.CompressFormat.PNG, 100, it) }
+        println("SHOT widget-old-height band=${bandW}x440")
     }
 
     /** The countdown never claims more precision than the refresh can keep. */
@@ -153,13 +189,17 @@ class WidgetRenderTest {
     fun theCountdownMatchesTheRefreshItGets() {
         val ctx = RuntimeEnvironment.getApplication()
         val hour = 60L * 60_000L
-        assertEquals("٣ ساعات", WidgetData.countdownText(ctx, 3 * hour + 12 * 60_000L))
-        assertEquals("٥٥ دقيقة", WidgetData.countdownText(ctx, 57 * 60_000L))
-        assertEquals("٧ دقيقة", WidgetData.countdownText(ctx, 7 * 60_000L))
+        assertEquals("٣ ساعات و١٢ دقيقة", WidgetData.countdownText(ctx, 3 * hour + 12 * 60_000L))
+        assertEquals("٣ ساعات و٢٥ دقيقة", WidgetData.countdownText(ctx, 3 * hour + 25 * 60_000L))
+        assertEquals("ساعتان", WidgetData.countdownText(ctx, 2 * hour))
+        assertEquals("ساعة و٥ دقائق", WidgetData.countdownText(ctx, hour + 5 * 60_000L))
+        assertEquals("٥٧ دقيقة", WidgetData.countdownText(ctx, 57 * 60_000L))
+        assertEquals("دقيقتان", WidgetData.countdownText(ctx, 2 * 60_000L))
+        assertEquals("٧ دقائق", WidgetData.countdownText(ctx, 7 * 60_000L))
         assertEquals("دقيقة", WidgetData.countdownText(ctx, 40_000L))
         assertEquals("حان الآن وقت الصلاة", WidgetData.countdownText(ctx, 0L))
-        assertEquals(15 * 60_000L, WidgetData.refreshDelayMillis(200, true))
-        assertEquals(5 * 60_000L, WidgetData.refreshDelayMillis(30, true))
+        assertEquals(5 * 60_000L, WidgetData.refreshDelayMillis(200, true))
+        assertEquals(60_000L, WidgetData.refreshDelayMillis(30, true))
         assertEquals(60_000L, WidgetData.refreshDelayMillis(3, true))
     }
 }

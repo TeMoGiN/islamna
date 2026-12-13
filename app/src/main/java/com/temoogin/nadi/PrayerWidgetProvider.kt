@@ -52,6 +52,37 @@ class PrayerWidgetProvider : AppWidgetProvider() {
             R.id.wColFajr, R.id.wColDhuhr, R.id.wColAsr, R.id.wColMaghrib, R.id.wColIsha
         )
 
+        /**
+         * Day or night for the whole card, decided by the same sky the app's own card
+         * is painted with: light paper and a sun while the sun is up, dark paper and a
+         * crescent after it sets. The colours are set here rather than left to the
+         * night-qualified palette, so the card cannot end up stuck in one appearance
+         * when the phone's own theme says otherwise.
+         */
+        private fun paint(views: RemoteViews, dark: Boolean) {
+            val ink = if (dark) 0xFFE9E1CE.toInt() else 0xFF2A2118.toInt()
+            val goldDeep = if (dark) 0xFFA9873C.toInt() else 0xFF8A6A28.toInt()
+            val accent = if (dark) 0xFF6EE7A0.toInt() else 0xFF1B7F4B.toInt()
+            val rule = if (dark) 0xFFF2DFA8.toInt() else 0xFFE9D49B.toInt()
+            views.setInt(
+                R.id.widgetRoot, "setBackgroundResource",
+                if (dark) R.drawable.bg_widget_card_night else R.drawable.bg_widget_card_day
+            )
+            views.setInt(R.id.wRule, "setBackgroundColor", rule)
+            views.setImageViewResource(
+                R.id.wSkyIcon,
+                if (dark) R.drawable.ic_widget_moon else R.drawable.ic_widget_sky
+            )
+            views.setTextColor(R.id.wLabel, goldDeep)
+            views.setTextColor(R.id.wNextName, ink)
+            views.setTextColor(R.id.wNextTime, ink)
+            views.setTextColor(R.id.wCountdownLabel, goldDeep)
+            views.setTextColor(R.id.wCountdown, accent)
+            for (id in NAME_IDS) views.setTextColor(id, goldDeep)
+            for (id in TIME_IDS) views.setTextColor(id, ink)
+            views.setTextColor(R.id.wEmptyText, ink)
+        }
+
         fun push(context: Context, manager: AppWidgetManager, ids: IntArray) {
             if (ids.isEmpty()) return
             val views = build(context, WidgetData.read(context))
@@ -60,6 +91,7 @@ class PrayerWidgetProvider : AppWidgetProvider() {
 
         fun build(context: Context, state: WidgetState): RemoteViews {
             val views = RemoteViews(context.packageName, R.layout.widget_prayer)
+            paint(views, state.dark)
             if (!state.hasCity) {
                 views.setViewVisibility(R.id.wBody, View.GONE)
                 views.setViewVisibility(R.id.wEmpty, View.VISIBLE)
@@ -82,7 +114,9 @@ class PrayerWidgetProvider : AppWidgetProvider() {
                 // The coming prayer is marked in the row; every other column is plain.
                 val nextIndex = state.times.indexOfFirst { it.first == state.nextName }
                 for (i in COL_IDS.indices) {
-                    val bg = if (i == nextIndex) R.drawable.bg_widget_marked else 0
+                    val bg = if (i != nextIndex) 0
+                    else if (state.dark) R.drawable.bg_widget_marked_night
+                    else R.drawable.bg_widget_marked_day
                     views.setInt(COL_IDS[i], "setBackgroundResource", bg)
                 }
             }
