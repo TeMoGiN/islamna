@@ -1,5 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Only the downloaded update file is ever exposed, from the app's own cache. -->
+<!-- The downloaded update, from the app's own files folder: that is where
+     UpdateService.folder() writes it. The cache folder is kept as well so a file
+     left there by an older build can still be handed over. -->
 <paths>
-    <cache-path name="updates" path="updates/" />
+    <files-path name="updates_files" path="updates/" />
+    <cache-path name="updates_cache" path="updates/" />
 </paths>

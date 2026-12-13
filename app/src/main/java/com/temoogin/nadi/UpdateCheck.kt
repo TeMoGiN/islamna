@@ -320,7 +320,10 @@ object UpdateCheck {
             }
             activity.startActivity(intent)
         } catch (t: Throwable) {
-            message(activity, activity.getString(R.string.update_bad_file))
+            // The file was already checked and accepted; what failed here is the
+            // hand-off to Android. Saying "not a valid copy" would be a lie.
+            android.util.Log.w("IslamnaUpdate", "the install could not start: " + t)
+            message(activity, activity.getString(R.string.update_install_failed))
         }
     }
 

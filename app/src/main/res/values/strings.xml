@@ -199,6 +199,7 @@
     <string name="update_latest">أنت على آخر نسخة (%1$s).</string>
     <string name="update_failed">تعذّر التحقق من التحديث. تحقّق من الاتصال وحاول مرة أخرى.</string>
     <string name="update_download_failed">لم يكتمل التنزيل والملف ناقص، فلن تُفتح شاشة التثبيت بملف ناقص. حاول مرة أخرى.</string>
+    <string name="update_install_failed">لم يستطع التطبيق بدء التثبيت. نزّل النسخة من صفحة التحديث وثبّتها بنفسك.</string>
     <string name="update_bad_file">الملف الذي نزل ليس نسخة صالحة من التطبيق، فلن يُثبَّت.</string>
     <string name="update_permission_title">يلزم إذن التثبيت</string>
     <string name="update_permission_body">في المرة الأولى فقط: اسمح للتطبيق بتثبيت التطبيقات، وبعدها سيفتح التحديث شاشة التثبيت مباشرة.</string>
