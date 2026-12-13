@@ -66,16 +66,28 @@ class SettingsActivity : AppCompatActivity() {
         }
 
         row(getString(R.string.set_city), city.name) {
-            SettingsDialogs.country(this, prefs) { recreate() }
+            SettingsDialogs.country(this, prefs) {
+                PrayerAlarm.scheduleAll(this)
+                PrayerWidgetProvider.refresh(this)
+                recreate()
+            }
         }
         row(getString(R.string.set_method), prefs.method().label(this)) {
-            SettingsDialogs.method(this, prefs) { recreate() }
+            SettingsDialogs.method(this, prefs) {
+                PrayerAlarm.scheduleAll(this)
+                PrayerWidgetProvider.refresh(this)
+                recreate()
+            }
         }
         row(
             getString(R.string.set_asr),
             if (prefs.hanafi()) getString(R.string.asr_hanafi) else getString(R.string.asr_standard)
         ) {
-            SettingsDialogs.asr(this, prefs) { recreate() }
+            SettingsDialogs.asr(this, prefs) {
+                PrayerAlarm.scheduleAll(this)
+                PrayerWidgetProvider.refresh(this)
+                recreate()
+            }
         }
         row(getString(R.string.set_adjust), getString(R.string.set_adjust_hint)) {
             SettingsDialogs.adjust(this, prefs) { PrayerAlarm.scheduleAll(this) }

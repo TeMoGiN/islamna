@@ -23,6 +23,7 @@ object Khatma {
     private const val SP = "khatma"
 
     data class State(
+        /** Khatmas a month. 0 means he has not chosen one yet. */
         val target: Int,
         val month: String,
         /** Pages of the mushaf opened this month, counted once each. */
@@ -30,6 +31,8 @@ object Khatma {
         /** Dates (yyyy-MM-dd) of the khatmas finished, oldest first. */
         val log: List<String>
     ) {
+        /** False until he picks a chip or types a number, and again if he clears it. */
+        val isSet: Boolean get() = target > 0
         val daysInMonth: Int get() = monthLength(month)
         val dayOfMonth: Int get() = today()
         val read: Int get() = pages.size
@@ -74,7 +77,7 @@ object Khatma {
     fun state(context: Context): State {
         val p = sp(context)
         val month = monthKey()
-        val target = p.getInt("target", 1).coerceIn(1, 99)
+        val target = p.getInt("target", 0).coerceIn(0, 99)
         val log = readLog(p)
         if (p.getString("month", null) != month) {
             // A new month starts with nothing read; the finished khatmas stay.
@@ -84,9 +87,12 @@ object Khatma {
         return State(target, month, readPages(p), log)
     }
 
-    /** Any number he types wins: it is the target the whole calculation runs on. */
+    /**
+     * Any number he types wins: it is the target the whole calculation runs on.
+     * 0 clears it, and the screen goes back to asking for a number.
+     */
     fun setTarget(context: Context, khatmas: Int) {
-        sp(context).edit().putInt("target", khatmas.coerceIn(1, 99)).apply()
+        sp(context).edit().putInt("target", khatmas.coerceIn(0, 99)).apply()
     }
 
     /**

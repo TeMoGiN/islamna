@@ -42,6 +42,15 @@ class PrayerWidgetProvider : AppWidgetProvider() {
 
         const val ACTION_REFRESH = "com.temoogin.nadi.WIDGET_REFRESH"
 
+        /** Redraw every card now, for when the place or the method changed under it. */
+        fun refresh(context: Context) {
+            val manager = AppWidgetManager.getInstance(context)
+            val ids = manager.getAppWidgetIds(
+                ComponentName(context, PrayerWidgetProvider::class.java)
+            )
+            if (ids.isNotEmpty()) push(context, manager, ids)
+        }
+
         private val NAME_IDS = intArrayOf(
             R.id.wFajrName, R.id.wDhuhrName, R.id.wAsrName, R.id.wMaghribName, R.id.wIshaName
         )
@@ -87,12 +96,15 @@ class PrayerWidgetProvider : AppWidgetProvider() {
             if (ids.isEmpty()) return
             val state = WidgetData.read(context)
             for (id in ids) {
-                // Each card is laid out for the height it actually has: on a short one
-                // the caption goes and the countdown is set smaller, so nothing is
-                // clipped in half and the times below keep their room.
+                // The height the card has now. MIN_HEIGHT is the height it has in the
+                // other orientation, so taking it alone made a normal card look tiny and
+                // collapsed it; the larger of the two is the one it is drawn at here.
                 val height = runCatching {
-                    manager.getAppWidgetOptions(id)
-                        .getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT, 0)
+                    val o = manager.getAppWidgetOptions(id)
+                    maxOf(
+                        o.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT, 0),
+                        o.getInt(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT, 0)
+                    )
                 }.getOrDefault(0)
                 manager.updateAppWidget(id, build(context, state, height))
             }
@@ -101,25 +113,22 @@ class PrayerWidgetProvider : AppWidgetProvider() {
         fun build(context: Context, state: WidgetState, heightDp: Int = 400): RemoteViews {
             val views = RemoteViews(context.packageName, R.layout.widget_prayer)
             paint(views, state.dark)
-            // Below this the card has room for the prayer, the remaining time and the
-            // five times, and nothing else. The caption is what gives way first.
-            val tight = heightDp in 1..220
-            // On the shortest card the second line goes altogether and the remaining
-            // time rides beside the prayer name, so there is no line left to clip.
-            views.setViewVisibility(R.id.wLabel, if (tight) View.GONE else View.VISIBLE)
-            views.setViewVisibility(R.id.wCountdownRow, if (tight) View.GONE else View.VISIBLE)
-            views.setViewVisibility(R.id.wCountdownInline, if (tight) View.VISIBLE else View.GONE)
+            // The caption and the countdown stay at every height, at the size they have
+            // always had: they are the thing he reads. What gives way on a short card is
+            // the prayer name above them, which can be smaller without losing anything.
+            val short = heightDp in 1..200
+            views.setViewVisibility(R.id.wLabel, View.VISIBLE)
+            views.setViewVisibility(R.id.wCountdownRow, View.VISIBLE)
             views.setTextViewTextSize(
-                R.id.wCountdown, android.util.TypedValue.COMPLEX_UNIT_SP,
-                if (tight) 13f else 15f
-            )
-            views.setTextViewTextSize(
-                R.id.wCountdownInline, android.util.TypedValue.COMPLEX_UNIT_SP,
-                if (tight) 13f else 15f
+                R.id.wCountdown, android.util.TypedValue.COMPLEX_UNIT_SP, 15f
             )
             views.setTextViewTextSize(
                 R.id.wNextName, android.util.TypedValue.COMPLEX_UNIT_SP,
-                if (tight) 22f else 26f
+                if (short) 22f else 26f
+            )
+            views.setTextViewTextSize(
+                R.id.wNextTime, android.util.TypedValue.COMPLEX_UNIT_SP,
+                if (short) 22f else 26f
             )
             if (!state.hasCity) {
                 views.setViewVisibility(R.id.wBody, View.GONE)
@@ -136,7 +145,6 @@ class PrayerWidgetProvider : AppWidgetProvider() {
                     context.getString(R.string.countdown_label_named, state.nextName)
                 )
                 views.setTextViewText(R.id.wCountdown, state.countdown)
-                views.setTextViewText(R.id.wCountdownInline, state.countdown)
                 for (i in 0 until minOf(NAME_IDS.size, state.times.size)) {
                     views.setTextViewText(NAME_IDS[i], state.times[i].first)
                     views.setTextViewText(TIME_IDS[i], state.times[i].second)

@@ -57,6 +57,12 @@ object Mushaf {
     fun error(): String? = error
 
     /** The page a given surah and ayah falls on. */
+    /** True when the printed page carries any part of this surah. */
+    fun hasSurah(context: Context, page: Int, surah: Int): Boolean {
+        val p = pages(context).firstOrNull { it.number == page } ?: return false
+        return surah in p.firstSurah..p.lastSurah
+    }
+
     fun pageOf(context: Context, surah: Int, ayah: Int): Int {
         for (p in pages(context)) {
             val afterStart = p.firstSurah < surah || (p.firstSurah == surah && p.firstAyah <= ayah)

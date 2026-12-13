@@ -364,4 +364,9 @@
     <string name="khatma_target_save">Save</string>
     <string name="khatma_target_bad">Type a number from 1 to 99</string>
     <string name="kahf_banner">Friday · read Surat al-Kahf</string>
+    <string name="khatma_target_clear">Clear</string>
+    <string name="khatma_target_unset">Choose how many khatmas a month above, or type the number.</string>
+    <string name="kahf_channel">Surat al-Kahf reminder</string>
+    <string name="kahf_notification_title">Surat al-Kahf</string>
+    <string name="kahf_notification_body">Friday: read Surat al-Kahf. Tap to open it.</string>
 </resources>

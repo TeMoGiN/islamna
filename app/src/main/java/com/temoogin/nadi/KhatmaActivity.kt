@@ -37,6 +37,18 @@ class KhatmaActivity : AppCompatActivity() {
     private fun refresh() {
         val state = Khatma.state(this)
         buildTargets(state)
+        // With no target there is nothing honest to show for the share, the pages left,
+        // the pace or the juz, so the screen asks for a number instead of inventing one.
+        val figures = if (state.isSet) android.view.View.VISIBLE else android.view.View.GONE
+        findViewById<android.view.View>(R.id.cardKhatmaFigures).visibility = figures
+        findViewById<android.view.View>(R.id.cardKhatmaJuz).visibility = figures
+        findViewById<android.widget.TextView>(R.id.tvKhatmaUnset).visibility =
+            if (state.isSet) android.view.View.GONE else android.view.View.VISIBLE
+        if (!state.isSet) {
+            buildGrid(state)
+            buildLog(state)
+            return
+        }
         findViewById<TextView>(R.id.tvKhatmaTodayNeed).text =
             getString(R.string.khatma_today_need, number(state.perDay))
         findViewById<TextView>(R.id.tvKhatmaTodayDone).text =
@@ -63,7 +75,11 @@ class KhatmaActivity : AppCompatActivity() {
 
     private fun buildTargets(state: Khatma.State) {
         val field = findViewById<android.widget.EditText>(R.id.etKhatmaTarget)
-        field.hint = getString(R.string.khatma_target_field_hint, number(state.target))
+        field.hint = if (state.isSet) {
+            getString(R.string.khatma_target_field_hint, number(state.target))
+        } else {
+            getString(R.string.khatma_target_field_hint_empty)
+        }
         findViewById<com.google.android.material.button.MaterialButton>(R.id.btnKhatmaTargetSave)
             .setOnClickListener {
                 val typed = field.text.toString().trim().toIntOrNull()
@@ -77,6 +93,16 @@ class KhatmaActivity : AppCompatActivity() {
                     field.clearFocus()
                     refresh()
                 }
+            }
+        // Clearing the target is a first-class choice, not a hidden gesture.
+        findViewById<com.google.android.material.button.MaterialButton>(R.id.btnKhatmaTargetClear)
+            .visibility = if (state.isSet) android.view.View.VISIBLE else android.view.View.GONE
+        findViewById<com.google.android.material.button.MaterialButton>(R.id.btnKhatmaTargetClear)
+            .setOnClickListener {
+                Khatma.setTarget(this, 0)
+                field.text?.clear()
+                field.clearFocus()
+                refresh()
             }
         val row = findViewById<LinearLayout>(R.id.rowKhatmaTargets)
         row.removeAllViews()

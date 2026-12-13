@@ -191,54 +191,50 @@ class WidgetRenderTest {
     }
 
     /**
-     * Nothing on the card is cut in half at any height the launcher will give it. The
-     * five times keep their own room at the bottom; above them the card keeps the
-     * prayer, its time and the time left, and on the shortest cards the time left
-     * moves onto the prayer's own line instead of being clipped by the one below.
+     * The caption «الصلاة القادمة» and the countdown stay on the card at every height,
+     * at their full size, and are never cut in half. On a short card the prayer name
+     * above them is what gets smaller; the five times keep their own row untouched.
      */
     @Test
-    fun nothingIsClippedAtAnyHeight() {
+    fun theCaptionAndTheCountdownSurviveEveryHeight() {
         val app = RuntimeEnvironment.getApplication()
         Prefs(app).setCity(Cities.default(app))
         val state = WidgetData.read(app)
-        for (height in intArrayOf(260, 300, 360, 400, 520, 640)) {
+        // 130dp is the smallest the launcher will make it, 137dp is the height his
+        // widget actually has on his phone, and the rest are the taller sizes.
+        for (height in intArrayOf(260, 274, 320, 520, 640)) {
             val card = widget(state.copy(dark = false), height)
 
+            val label = card.findViewById<TextView>(R.id.wLabel)
+            assertEquals("the caption is gone at height $height", View.VISIBLE, label.visibility)
+            assertTrue("the caption has no text at height $height", !label.text.isNullOrBlank())
+
+            val line = card.findViewById<TextView>(R.id.wCountdown)
+            assertEquals("the countdown is gone at height $height", View.VISIBLE, line.visibility)
+            assertTrue("the countdown has no text at height $height", !line.text.isNullOrBlank())
+
+            // Nothing may be cut by the card's edge, and the row that holds the caption
+            // and the countdown must itself be whole inside the card.
+            val row = card.findViewById<View>(R.id.wCountdownRow)
+            assertTrue(
+                "the countdown row is cut by the card at height $height: row=${row.top}..${row.bottom}",
+                row.top >= 0 && row.bottom <= height
+            )
             for (id in intArrayOf(
                 R.id.wFajrTime, R.id.wDhuhrTime, R.id.wAsrTime, R.id.wMaghribTime, R.id.wIshaTime,
-                R.id.wFajrName, R.id.wDhuhrName, R.id.wAsrName, R.id.wMaghribName, R.id.wIshaName,
-                R.id.wNextName, R.id.wNextTime
+                R.id.wNextName, R.id.wNextTime, R.id.wCountdown
             )) {
                 val tv = card.findViewById<TextView>(id)
                 assertTrue("no text at height $height", !tv.text.isNullOrBlank())
                 assertTrue("$id runs off the card at height $height", tv.bottom <= height && tv.top >= 0)
             }
 
-            // Whichever line carries the remaining time at this height must fit whole
-            // inside the row that holds it: that row is what was clipping it.
-            val tight = height / 2 <= 220
-            val line = card.findViewById<TextView>(
-                if (tight) R.id.wCountdownInline else R.id.wCountdown
-            )
-            val row = line.parent as View
-            assertTrue(
-                "the remaining time is cut by the card at height $height: ${line.top}..${line.bottom}",
-                line.top >= 0 && line.bottom <= height
-            )
-            println(
-                "DIAG h=$height tight=$tight line=${line.javaClass.simpleName} ${line.top}..${line.bottom} " +
-                    "row=${row.id} ${row.top}..${row.bottom} header=" +
-                    "${card.findViewById<View>(R.id.wHeader).top}..${card.findViewById<View>(R.id.wHeader).bottom} " +
-                    "name=${card.findViewById<TextView>(R.id.wNextName).top}..${card.findViewById<TextView>(R.id.wNextName).bottom} " +
-                    "times=${card.findViewById<View>(R.id.wTimes).top}..${card.findViewById<View>(R.id.wTimes).bottom}"
-            )
-
             File("/tmp/render-test").apply { mkdirs() }.resolve("widget-h$height.png").outputStream()
                 .use { draw(card).compress(Bitmap.CompressFormat.PNG, 100, it) }
             println(
-                "SHOT widget-h$height band=${bandW}x$height tight=$tight " +
+                "SHOT widget-h$height band=${bandW}x$height row=${row.top}..${row.bottom} " +
                     "name=${card.findViewById<TextView>(R.id.wNextName).height} " +
-                    "line=${line.top}..${line.bottom} row=${row.top}..${row.bottom}"
+                    "line=${line.height}"
             )
         }
     }

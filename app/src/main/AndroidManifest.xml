@@ -59,6 +59,10 @@
             android:exported="false" />
 
         <receiver
+            android:name=".KahfFridayReceiver"
+            android:exported="false" />
+
+        <receiver
             android:name=".InstallResultReceiver"
             android:exported="false" />
 

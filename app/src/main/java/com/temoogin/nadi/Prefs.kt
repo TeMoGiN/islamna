@@ -310,6 +310,12 @@ class Prefs(context: Context) {
         sp.edit().putString("khatma_reminder_day", day).apply()
     }
 
+    fun kahfReadDay(): String? = sp.getString("kahf_read_day", null)
+
+    fun setKahfReadDay(day: String) {
+        sp.edit().putString("kahf_read_day", day).apply()
+    }
+
     fun lastUpdateCheck(): Long = sp.getLong(KEY_UPDATE_CHECK, 0L)
 
     fun setLastUpdateCheck(at: Long) {

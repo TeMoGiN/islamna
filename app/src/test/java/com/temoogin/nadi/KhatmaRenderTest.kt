@@ -57,6 +57,15 @@ class KhatmaRenderTest {
         shoot("khatma-behind")
     }
 
+    /** Nothing chosen yet: the screen asks for a number and shows no figures at all. */
+    @Test
+    fun beforeATargetIsChosen() {
+        val app = RuntimeEnvironment.getApplication()
+        app.getSharedPreferences("khatma", android.content.Context.MODE_PRIVATE).edit().clear().commit()
+        Khatma.setTarget(app, 0)
+        shoot("khatma-unset")
+    }
+
     @Test
     fun withAFinishedKhatma() {
         seed(target = 2, pages = 610)

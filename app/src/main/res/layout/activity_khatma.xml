@@ -106,11 +106,38 @@
                             app:backgroundTint="@color/row_fill"
                             app:cornerRadius="12dp"
                             app:elevation="0dp" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnKhatmaTargetClear"
+                            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                            android:layout_width="wrap_content"
+                            android:layout_height="52dp"
+                            android:layout_marginStart="6dp"
+                            android:insetTop="0dp"
+                            android:insetBottom="0dp"
+                            android:text="@string/khatma_target_clear"
+                            android:textColor="@color/tezhip_gold_deep"
+                            android:textSize="14sp"
+                            app:cornerRadius="12dp"
+                            app:strokeColor="@color/tezhip_gold_deep"
+                            app:strokeWidth="1dp" />
                     </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/tvKhatmaUnset"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:gravity="center"
+                        android:text="@string/khatma_target_unset"
+                        android:textColor="@color/tezhip_gold_deep"
+                        android:textSize="14sp"
+                        android:visibility="gone" />
                 </LinearLayout>
 
                 <!-- اليوم والشهر -->
                 <LinearLayout
+                    android:id="@+id/cardKhatmaFigures"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
@@ -161,6 +188,7 @@
 
                 <!-- أجزاء الختمة الحالية -->
                 <LinearLayout
+                    android:id="@+id/cardKhatmaJuz"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"

@@ -281,6 +281,8 @@ class MushafActivity : AppCompatActivity() {
      * surah does not count, and short enough that real reading is never questioned.
      */
     private fun countIfRead(page: Int) {
+        // الكهف on screen means Friday's reminder has been answered.
+        if (Mushaf.hasSurah(this, page, 18)) FridayKahfAlarm.markRead(this)
         val now = System.currentTimeMillis()
         val previous = countingPage
         val stayed = now - landedAt

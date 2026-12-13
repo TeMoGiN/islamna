@@ -140,6 +140,7 @@ class MainActivity : AppCompatActivity() {
         PrayerAlarm.scheduleAll(this)
         // the same for the adhkar: opening the app is enough to book them again
         AdhkarAlarm.scheduleAll(this)
+        FridayKahfAlarm.scheduleAll(this)
         askNotificationPermission()
         ensurePlace()
     }
@@ -234,11 +235,19 @@ class MainActivity : AppCompatActivity() {
     override fun onResume() {
         UpdateCheck.offerInstall(this)
         super.onResume()
+        // A city or a method changed on another screen while this one was in the
+        // background: the times, the countdown and the widget all follow it.
+        if (renderedPlace != null && renderedPlace != placeKey()) {
+            render()
+            PrayerAlarm.scheduleAll(this)
+            PrayerWidgetProvider.refresh(this)
+        }
         handler.removeCallbacks(ticker)
         handler.post(ticker)
         handler.removeCallbacks(downloadTicker)
         handler.post(downloadTicker)
         PrayerAlarm.scheduleAll(this)
+        FridayKahfAlarm.scheduleAll(this)
         KhatmaReminder.maybeNotify(this)
     }
 
@@ -352,7 +361,16 @@ class MainActivity : AppCompatActivity() {
 
     // ---------- rendering ----------
 
+    /** The place and the calculation the screen is currently drawn from. */
+    private fun placeKey(): String {
+        val c = prefs.city()
+        return "${c.country}|${c.name}|${c.latitude}|${c.longitude}|${prefs.method().name}|${prefs.hanafi()}"
+    }
+
+    private var renderedPlace: String? = null
+
     private fun render() {
+        renderedPlace = placeKey()
         val city = prefs.city()
         val method = prefs.method()
         val hanafi = prefs.hanafi()
