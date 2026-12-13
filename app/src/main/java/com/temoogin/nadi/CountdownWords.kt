@@ -30,22 +30,27 @@ object CountdownWords {
                 context.getString(R.string.widget_count_join, hours, rest)
             hours != null -> hours
             rest != null -> rest
-            else -> context.getString(R.string.widget_minute_one)
+            else -> context.getString(R.string.widget_minute_one, TimeFormat.arabic(1))
         }
     }
 
+    /**
+     * Always the digit, never a spelled-out dual: «٢ ساعة و٥٥ دقيقة». The agreement
+     * he chose is kept for the rest: 3 to 10 take the plural, 1, 2 and 11 and up take
+     * the singular.
+     */
     private fun hoursPhrase(context: Context, hours: Int): String? = when {
         hours <= 0 -> null
-        hours == 1 -> context.getString(R.string.widget_hour_one)
-        hours == 2 -> context.getString(R.string.widget_hour_two)
+        hours == 1 -> context.getString(R.string.widget_hour_one, TimeFormat.arabic(1))
+        hours == 2 -> context.getString(R.string.widget_hour_two, TimeFormat.arabic(2))
         hours <= 10 -> context.getString(R.string.widget_hours, TimeFormat.arabic(hours))
         else -> context.getString(R.string.widget_hour_many, TimeFormat.arabic(hours))
     }
 
     private fun minutesPhrase(context: Context, minutes: Int): String? = when {
         minutes <= 0 -> null
-        minutes == 1 -> context.getString(R.string.widget_minute_one)
-        minutes == 2 -> context.getString(R.string.widget_minute_two)
+        minutes == 1 -> context.getString(R.string.widget_minute_one, TimeFormat.arabic(1))
+        minutes == 2 -> context.getString(R.string.widget_minute_two, TimeFormat.arabic(2))
         minutes <= 10 -> context.getString(R.string.widget_minutes, TimeFormat.arabic(minutes))
         else -> context.getString(R.string.widget_minute_many, TimeFormat.arabic(minutes))
     }

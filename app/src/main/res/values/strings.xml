@@ -316,12 +316,12 @@
     <string name="widget_count_minutes">%1$s دقيقة</string>
     <string name="widget_count_minute">دقيقة</string>
     <string name="widget_count_join">%1$s و%2$s</string>
-    <string name="widget_hour_one">ساعة</string>
-    <string name="widget_hour_two">ساعتان</string>
+    <string name="widget_hour_one">%1$s ساعة</string>
+    <string name="widget_hour_two">%1$s ساعة</string>
     <string name="widget_hours">%1$s ساعات</string>
     <string name="widget_hour_many">%1$s ساعة</string>
-    <string name="widget_minute_one">دقيقة</string>
-    <string name="widget_minute_two">دقيقتان</string>
+    <string name="widget_minute_one">%1$s دقيقة</string>
+    <string name="widget_minute_two">%1$s دقيقة</string>
     <string name="widget_minutes">%1$s دقائق</string>
     <string name="widget_minute_many">%1$s دقيقة</string>
     <string name="surah_mark_here">آخر قراءة</string>
