@@ -210,7 +210,12 @@ class WidgetRenderTest {
         Prefs(app).setCity(Cities.default(app))
         val state = WidgetData.read(app)
         // his real card: 2x2 cells, 688x274 at his density
-        homeScreen(draw(widget(state.copy(dark = false), 274)), "widget-pair-day")
+        val dayView = widget(state.copy(dark = false), 274)
+        val cd = dayView.findViewById<TextView>(R.id.wCountdown)
+        val nm = dayView.findViewById<TextView>(R.id.wNextName)
+        val panel = dayView.findViewById<View>(R.id.wNextBlock)
+        println("CD digits=${cd.textSize}px lines=${cd.lineCount} name=${nm.textSize}px panelW=${panel.width} need=${cd.paint.measureText(cd.text.toString())}")
+        homeScreen(draw(dayView), "widget-pair-day")
         homeScreen(draw(widget(state.copy(dark = true), 274)), "widget-pair-night", darkWall = true)
     }
 

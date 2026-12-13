@@ -102,20 +102,14 @@ class PrayerWidgetProvider : AppWidgetProvider() {
         ): Float {
             if (widthDp <= 0 || text.isEmpty()) return max
             val dm = context.resources.displayMetrics
-            // the panel is this share of the card, less the card's margins and its padding
-            val panelPx = ((widthDp - 40f) * (0.88f / 1.88f) - 10f) * dm.density
+            val panelPx = ((widthDp - 40f) * (1.18f / 2.18f) - 8f) * dm.density
             val paint = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG).apply {
                 typeface = android.graphics.Typeface.DEFAULT_BOLD
             }
-            var sp = max
-            while (sp > 9f) {
-                paint.textSize = sp * dm.scaledDensity
-                // a tenth on top: the card's type carries a shadow, and the face it
-                // lands in runs a little wider than the one measured here
-                if (paint.measureText(text) * 1.15f <= panelPx) return sp
-                sp -= 0.25f
-            }
-            return sp
+            paint.textSize = max * dm.scaledDensity
+            val need = paint.measureText(text)
+            if (need <= panelPx) return max
+            return max * (panelPx / need)
         }
 
         private fun paint(views: RemoteViews, dark: Boolean) {
@@ -144,10 +138,8 @@ class PrayerWidgetProvider : AppWidgetProvider() {
             views.setTextColor(R.id.wLabel, 0xFFE9D49B.toInt())
             views.setTextColor(R.id.wNextName, 0xFFFBF4E3.toInt())
             views.setTextColor(R.id.wCountdownLabel, 0xFFE9D49B.toInt())
-            views.setTextColor(
-                R.id.wCountdown,
-                if (dark) 0xFF9BF0BE.toInt() else 0xFF6EE7A0.toInt()
-            )
+            // the countdown is the same cream as the coming prayer's name on the panel
+            views.setTextColor(R.id.wCountdown, 0xFFFBF4E3.toInt())
             for (id in NAME_IDS) views.setTextColor(id, nameInk)
             for (id in TIME_IDS) views.setTextColor(id, ink)
             views.setTextColor(R.id.wEmptyText, ink)
@@ -204,16 +196,16 @@ class PrayerWidgetProvider : AppWidgetProvider() {
             val foot = 0.8f
             fun size(id: Int, sp: Float) =
                 views.setTextViewTextSize(id, android.util.TypedValue.COMPLEX_UNIT_SP, sp)
-            size(R.id.wLabel, 14.5f * head)
-            size(R.id.wNextName, 34f * head)
+            size(R.id.wLabel, 12.5f * head)
+            size(R.id.wNextName, 39f * head)
             // The countdown words are the longest line on the card. They grow with the
             // card until the next line would wrap, then they stop: a taller card is no
             // wider, so beyond that point the only thing more size buys is a second line.
-            size(R.id.wCountdownLabel, minOf(16.5f * head, 13.5f))
+            size(R.id.wCountdownLabel, minOf(14f * head, 11.5f))
             // The countdown is one line, always. The panel's width follows from the
             // card's own width, so the size is measured against it and stepped down
             // only as far as the longest countdown needs.
-            size(R.id.wCountdown, countdownSize(context, state.countdown, 18.5f * head, widthDp))
+            size(R.id.wCountdown, countdownSize(context, state.countdown, 20.5f * head, widthDp))
             for (id in NAME_IDS) size(id, 19f * foot)
             for (id in TIME_IDS) size(id, 19f * foot)
             if (!state.hasCity) {

@@ -34,11 +34,11 @@
             android:id="@+id/wNextBlock"
             android:layout_width="0dp"
             android:layout_height="match_parent"
-            android:layout_weight="0.88"
+            android:layout_weight="1.18"
             android:background="@drawable/bg_widget_next_panel"
             android:gravity="center"
             android:orientation="vertical"
-            android:padding="4dp">
+            android:padding="1dp">
 
             <TextView
                 android:id="@+id/wLabel"
