@@ -14,6 +14,27 @@
         <item name="android:textColorSecondary">@color/nadi_text_secondary</item>
         <item name="android:windowLightStatusBar" tools:targetApi="m">true</item>
         <item name="android:windowLightNavigationBar" tools:targetApi="o_mr1">true</item>
+
+        <!-- He reads the app in bold: every text and every button, at the bold weight
+             of the same face the app already uses, so nothing changes shape. -->
+        <item name="android:textViewStyle">@style/NadiText</item>
+        <item name="materialButtonStyle">@style/NadiButton</item>
+    </style>
+
+    <style name="NadiText" parent="android:Widget.TextView">
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="NadiButton" parent="Widget.MaterialComponents.Button">
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="NadiButtonOutlined" parent="Widget.MaterialComponents.Button.OutlinedButton">
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="NadiButtonText" parent="Widget.MaterialComponents.Button.TextButton">
+        <item name="android:textStyle">bold</item>
     </style>
 
     <style name="ReminderRow">

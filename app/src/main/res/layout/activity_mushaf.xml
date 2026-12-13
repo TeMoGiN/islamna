@@ -266,7 +266,7 @@
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnShareTrace"
-                style="@style/Widget.MaterialComponents.Button.TextButton"
+                style="@style/NadiButtonText"
                 android:layout_width="wrap_content"
                 android:layout_height="40dp"
                 android:text="@string/share_trace"
@@ -275,7 +275,7 @@
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnPrevPage"
-                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                style="@style/NadiButtonOutlined"
                 android:layout_width="0dp"
                 android:layout_height="40dp"
                 android:layout_marginStart="8dp"
@@ -294,7 +294,7 @@
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnNextPage"
-                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                style="@style/NadiButtonOutlined"
                 android:layout_width="0dp"
                 android:layout_height="40dp"
                 android:layout_marginStart="6dp"

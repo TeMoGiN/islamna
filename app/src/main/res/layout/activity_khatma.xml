@@ -81,9 +81,8 @@
 
                         <android.widget.EditText
                             android:id="@+id/etKhatmaTarget"
-                            android:layout_width="0dp"
+                            android:layout_width="match_parent"
                             android:layout_height="52dp"
-                            android:layout_weight="1"
                             android:background="@drawable/bg_khatma_juz"
                             android:hint="@string/khatma_target_field_hint_empty"
                             android:inputType="number"
@@ -93,13 +92,20 @@
                             android:textColor="@color/tezhip_ink"
                             android:textColorHint="@color/tezhip_gold_deep"
                             android:textSize="16sp" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:orientation="horizontal">
 
                         <com.google.android.material.button.MaterialButton
                             android:id="@+id/btnKhatmaTargetSave"
-                            style="@style/Widget.MaterialComponents.Button"
-                            android:layout_width="wrap_content"
+                            style="@style/NadiButton"
+                            android:layout_width="0dp"
                             android:layout_height="52dp"
-                            android:layout_marginStart="8dp"
+                            android:layout_weight="1"
                             android:text="@string/khatma_target_save"
                             android:textColor="@color/row_ink"
                             android:textSize="15sp"
@@ -109,10 +115,11 @@
 
                         <com.google.android.material.button.MaterialButton
                             android:id="@+id/btnKhatmaTargetClear"
-                            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
-                            android:layout_width="wrap_content"
+                            style="@style/NadiButtonOutlined"
+                            android:layout_width="0dp"
                             android:layout_height="52dp"
-                            android:layout_marginStart="6dp"
+                            android:layout_marginStart="8dp"
+                            android:layout_weight="1"
                             android:insetTop="0dp"
                             android:insetBottom="0dp"
                             android:text="@string/khatma_target_clear"

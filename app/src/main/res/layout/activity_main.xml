@@ -173,7 +173,7 @@
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnQuran"
-            style="@style/Widget.MaterialComponents.Button"
+            style="@style/NadiButton"
                 android:textColor="@color/row_ink"
                 app:backgroundTint="@color/row_fill"
                 app:elevation="0dp"
@@ -191,7 +191,7 @@
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnAfterPrayer"
-            style="@style/Widget.MaterialComponents.Button"
+            style="@style/NadiButton"
             android:textColor="@color/row_ink"
             app:backgroundTint="@color/row_fill"
             app:elevation="0dp"
@@ -215,7 +215,7 @@
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnMorning"
-                style="@style/Widget.MaterialComponents.Button"
+                style="@style/NadiButton"
                 android:textColor="@color/row_ink"
                 app:backgroundTint="@color/row_fill"
                 app:elevation="0dp"
@@ -232,7 +232,7 @@
                 android:textStyle="bold"/>
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnEvening"
-                style="@style/Widget.MaterialComponents.Button"
+                style="@style/NadiButton"
                 android:textColor="@color/row_ink"
                 app:backgroundTint="@color/row_fill"
                 app:elevation="0dp"
@@ -258,7 +258,7 @@
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnWaking"
-                style="@style/Widget.MaterialComponents.Button"
+                style="@style/NadiButton"
                 android:textColor="@color/row_ink"
                 app:backgroundTint="@color/row_fill"
                 app:elevation="0dp"
@@ -275,7 +275,7 @@
                 android:textStyle="bold"/>
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnSleep"
-                style="@style/Widget.MaterialComponents.Button"
+                style="@style/NadiButton"
                 android:textColor="@color/row_ink"
                 app:backgroundTint="@color/row_fill"
                 app:elevation="0dp"
@@ -302,7 +302,7 @@
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnHomeWird"
-                style="@style/Widget.MaterialComponents.Button"
+                style="@style/NadiButton"
                 android:layout_width="0dp"
                 android:layout_height="58dp"
                 android:layout_weight="1"
@@ -320,7 +320,7 @@
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnKhatma"
-                style="@style/Widget.MaterialComponents.Button"
+                style="@style/NadiButton"
                 android:layout_width="0dp"
                 android:layout_height="58dp"
                 android:layout_marginStart="10dp"
@@ -346,7 +346,7 @@
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnJawami"
-                style="@style/Widget.MaterialComponents.Button"
+                style="@style/NadiButton"
                 android:layout_width="0dp"
                 android:layout_height="58dp"
                 android:layout_marginEnd="5dp"
@@ -365,7 +365,7 @@
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnProphetic"
-                style="@style/Widget.MaterialComponents.Button"
+                style="@style/NadiButton"
                 android:layout_width="0dp"
                 android:layout_height="58dp"
                 android:layout_marginStart="5dp"
@@ -391,7 +391,7 @@
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnRuqyah"
-                style="@style/Widget.MaterialComponents.Button"
+                style="@style/NadiButton"
                 android:textColor="@color/row_ink"
                 app:backgroundTint="@color/row_fill"
                 app:elevation="0dp"
@@ -414,7 +414,7 @@
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnHomeQibla"
-            style="@style/Widget.MaterialComponents.Button"
+            style="@style/NadiButton"
             android:layout_width="match_parent"
             android:layout_height="58dp"
             android:layout_marginTop="14dp"
