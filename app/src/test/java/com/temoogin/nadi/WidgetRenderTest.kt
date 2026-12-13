@@ -221,6 +221,10 @@ class WidgetRenderTest {
                 if (tight) R.id.wCountdownInline else R.id.wCountdown
             )
             val row = line.parent as View
+            assertTrue(
+                "the remaining time is cut by the card at height $height: ${line.top}..${line.bottom}",
+                line.top >= 0 && line.bottom <= height
+            )
             println(
                 "DIAG h=$height tight=$tight line=${line.javaClass.simpleName} ${line.top}..${line.bottom} " +
                     "row=${row.id} ${row.top}..${row.bottom} header=" +
