@@ -88,9 +88,8 @@ class PrayerWidgetProvider : AppWidgetProvider() {
             )
             views.setTextColor(R.id.wLabel, goldDeep)
             views.setTextColor(R.id.wNextName, ink)
+            views.setTextColor(R.id.wCountdownLabel, goldDeep)
             views.setTextColor(R.id.wCountdown, accent)
-            views.setTextColor(R.id.wNextTime, dim)
-            views.setTextColor(R.id.wOpen, accent)
             for (id in NAME_IDS) views.setTextColor(id, goldDeep)
             for (id in TIME_IDS) views.setTextColor(id, ink)
             views.setTextColor(R.id.wEmptyText, ink)
@@ -124,21 +123,20 @@ class PrayerWidgetProvider : AppWidgetProvider() {
             // times move least. The next-prayer side takes the rest.
             val head = when {
                 heightDp <= 0 -> 1f
-                heightDp < 150 -> 0.9f
+                heightDp < 150 -> 0.85f
                 heightDp < 200 -> 1f
                 heightDp < 260 -> 1.1f
                 else -> 1.22f
             }
-            val foot = if (heightDp in 1..149) 0.9f else 1f
+            val foot = if (heightDp in 1..149) 0.8f else 1f
             fun size(id: Int, sp: Float) =
                 views.setTextViewTextSize(id, android.util.TypedValue.COMPLEX_UNIT_SP, sp)
             size(R.id.wLabel, 12f * head)
             size(R.id.wNextName, 34f * head)
-            size(R.id.wCountdown, 14f * head)
-            size(R.id.wNextTime, 14f * head)
-            size(R.id.wOpen, 11.5f * head)
-            for (id in NAME_IDS) size(id, 13.5f * foot)
-            for (id in TIME_IDS) size(id, 19f * foot)
+            size(R.id.wCountdownLabel, 13.5f * head)
+            size(R.id.wCountdown, 22f * head)
+            for (id in NAME_IDS) size(id, 20f * foot)
+            for (id in TIME_IDS) size(id, 22f * foot)
             if (!state.hasCity) {
                 views.setViewVisibility(R.id.wBody, View.GONE)
                 views.setViewVisibility(R.id.wEmpty, View.VISIBLE)
@@ -148,9 +146,11 @@ class PrayerWidgetProvider : AppWidgetProvider() {
                 views.setViewVisibility(R.id.wEmpty, View.GONE)
                 views.setTextViewText(R.id.wLabel, context.getString(R.string.next_prayer))
                 views.setTextViewText(R.id.wNextName, state.nextName)
+                views.setTextViewText(
+                    R.id.wCountdownLabel,
+                    context.getString(R.string.widget_countdown_words, state.nextName)
+                )
                 views.setTextViewText(R.id.wCountdown, state.countdown)
-                views.setTextViewText(R.id.wNextTime, state.nextTime)
-                views.setTextViewText(R.id.wOpen, context.getString(R.string.widget_view_time))
                 for (i in 0 until minOf(NAME_IDS.size, state.times.size)) {
                     views.setTextViewText(NAME_IDS[i], state.times[i].first)
                     views.setTextViewText(TIME_IDS[i], state.times[i].second)

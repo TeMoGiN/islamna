@@ -220,9 +220,19 @@ class WidgetRenderTest {
                 "the countdown row is cut by the card at height $height: row=${row.top}..${row.bottom}",
                 row.top >= 0 && row.bottom <= height
             )
+            // the five rows themselves must be whole inside the card, pill and all
+            for (id in intArrayOf(
+                R.id.wColFajr, R.id.wColDhuhr, R.id.wColAsr, R.id.wColMaghrib, R.id.wColIsha
+            )) {
+                val row = card.findViewById<View>(id)
+                assertTrue(
+                    "a prayer row is cut by the card at height $height: row=${row.top}..${row.bottom}",
+                    row.top >= 0 && row.bottom <= height
+                )
+            }
             for (id in intArrayOf(
                 R.id.wFajrTime, R.id.wDhuhrTime, R.id.wAsrTime, R.id.wMaghribTime, R.id.wIshaTime,
-                R.id.wNextName, R.id.wNextTime, R.id.wCountdown
+                R.id.wNextName, R.id.wCountdownLabel, R.id.wCountdown
             )) {
                 val tv = card.findViewById<TextView>(id)
                 assertTrue("no text at height $height", !tv.text.isNullOrBlank())

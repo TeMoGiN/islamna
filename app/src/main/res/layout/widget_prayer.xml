@@ -64,12 +64,21 @@
                     android:src="@drawable/ic_widget_sky" />
             </LinearLayout>
 
+            <!-- The countdown as he asked for it: the words on top, the number under. -->
             <LinearLayout
                 android:id="@+id/wCountdownRow"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:gravity="center_vertical"
-                android:orientation="horizontal">
+                android:gravity="center_horizontal"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/wCountdownLabel"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:includeFontPadding="false"
+                    android:textColor="@color/tezhip_gold_deep"
+                    android:textSize="13.5sp" />
 
                 <TextView
                     android:id="@+id/wCountdown"
@@ -77,32 +86,10 @@
                     android:layout_height="wrap_content"
                     android:includeFontPadding="false"
                     android:textColor="@color/nadi_accent"
-                    android:textSize="14sp"
+                    android:textSize="22sp"
                     android:textStyle="bold" />
-
-                <TextView
-                    android:id="@+id/wNextTime"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="6dp"
-                    android:includeFontPadding="false"
-                    android:textColor="@color/nadi_text_secondary"
-                    android:textSize="14sp" />
             </LinearLayout>
 
-            <TextView
-                android:id="@+id/wOpen"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="6dp"
-                android:background="@drawable/bg_tezhip_card"
-                android:includeFontPadding="false"
-                android:paddingStart="12dp"
-                android:paddingTop="3dp"
-                android:paddingEnd="12dp"
-                android:paddingBottom="3dp"
-                android:textColor="@color/nadi_accent"
-                android:textSize="11.5sp" />
         </LinearLayout>
 
         <!-- RemoteViews only inflates the allowlisted classes, so the hairline is an
@@ -116,20 +103,23 @@
             android:background="@color/tezhip_gold_light"
             android:contentDescription="@null" />
 
+        <!-- The column takes a share of the card rather than only what its text
+             needs, so the divider sits further toward the next-prayer side. -->
         <LinearLayout
             android:id="@+id/wTimes"
-            android:layout_width="wrap_content"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
+            android:layout_weight="1.18"
             android:orientation="vertical">
 
             <LinearLayout
                 android:id="@+id/wColFajr"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:gravity="center_vertical"
+                android:gravity="center"
                 android:orientation="horizontal"
-                android:paddingStart="6dp"
-                android:paddingEnd="6dp">
+                android:paddingStart="9dp"
+                android:paddingEnd="9dp">
 
                 <ImageView
                     android:id="@+id/wFajrIcon"
@@ -142,30 +132,28 @@
                     android:id="@+id/wFajrName"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="5dp"
+                    android:layout_marginStart="6dp"
                     android:includeFontPadding="false"
-                    android:textSize="13.5sp" />
+                    android:textSize="20sp" />
 
                 <TextView
                     android:id="@+id/wFajrTime"
-                    android:layout_width="0dp"
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="10dp"
-                    android:layout_weight="1"
-                    android:gravity="end"
                     android:includeFontPadding="false"
                     android:lineSpacingMultiplier="0.95"
-                    android:textSize="19sp" />
+                    android:textSize="22sp" />
             </LinearLayout>
 
             <LinearLayout
                 android:id="@+id/wColDhuhr"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:gravity="center_vertical"
+                android:gravity="center"
                 android:orientation="horizontal"
-                android:paddingStart="6dp"
-                android:paddingEnd="6dp">
+                android:paddingStart="9dp"
+                android:paddingEnd="9dp">
 
                 <ImageView
                     android:id="@+id/wDhuhrIcon"
@@ -178,30 +166,28 @@
                     android:id="@+id/wDhuhrName"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="5dp"
+                    android:layout_marginStart="6dp"
                     android:includeFontPadding="false"
-                    android:textSize="13.5sp" />
+                    android:textSize="20sp" />
 
                 <TextView
                     android:id="@+id/wDhuhrTime"
-                    android:layout_width="0dp"
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="10dp"
-                    android:layout_weight="1"
-                    android:gravity="end"
                     android:includeFontPadding="false"
                     android:lineSpacingMultiplier="0.95"
-                    android:textSize="19sp" />
+                    android:textSize="22sp" />
             </LinearLayout>
 
             <LinearLayout
                 android:id="@+id/wColAsr"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:gravity="center_vertical"
+                android:gravity="center"
                 android:orientation="horizontal"
-                android:paddingStart="6dp"
-                android:paddingEnd="6dp">
+                android:paddingStart="9dp"
+                android:paddingEnd="9dp">
 
                 <ImageView
                     android:id="@+id/wAsrIcon"
@@ -214,30 +200,28 @@
                     android:id="@+id/wAsrName"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="5dp"
+                    android:layout_marginStart="6dp"
                     android:includeFontPadding="false"
-                    android:textSize="13.5sp" />
+                    android:textSize="20sp" />
 
                 <TextView
                     android:id="@+id/wAsrTime"
-                    android:layout_width="0dp"
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="10dp"
-                    android:layout_weight="1"
-                    android:gravity="end"
                     android:includeFontPadding="false"
                     android:lineSpacingMultiplier="0.95"
-                    android:textSize="19sp" />
+                    android:textSize="22sp" />
             </LinearLayout>
 
             <LinearLayout
                 android:id="@+id/wColMaghrib"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:gravity="center_vertical"
+                android:gravity="center"
                 android:orientation="horizontal"
-                android:paddingStart="6dp"
-                android:paddingEnd="6dp">
+                android:paddingStart="9dp"
+                android:paddingEnd="9dp">
 
                 <ImageView
                     android:id="@+id/wMaghribIcon"
@@ -250,30 +234,28 @@
                     android:id="@+id/wMaghribName"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="5dp"
+                    android:layout_marginStart="6dp"
                     android:includeFontPadding="false"
-                    android:textSize="13.5sp" />
+                    android:textSize="20sp" />
 
                 <TextView
                     android:id="@+id/wMaghribTime"
-                    android:layout_width="0dp"
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="10dp"
-                    android:layout_weight="1"
-                    android:gravity="end"
                     android:includeFontPadding="false"
                     android:lineSpacingMultiplier="0.95"
-                    android:textSize="19sp" />
+                    android:textSize="22sp" />
             </LinearLayout>
 
             <LinearLayout
                 android:id="@+id/wColIsha"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:gravity="center_vertical"
+                android:gravity="center"
                 android:orientation="horizontal"
-                android:paddingStart="6dp"
-                android:paddingEnd="6dp">
+                android:paddingStart="9dp"
+                android:paddingEnd="9dp">
 
                 <ImageView
                     android:id="@+id/wIshaIcon"
@@ -286,20 +268,18 @@
                     android:id="@+id/wIshaName"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="5dp"
+                    android:layout_marginStart="6dp"
                     android:includeFontPadding="false"
-                    android:textSize="13.5sp" />
+                    android:textSize="20sp" />
 
                 <TextView
                     android:id="@+id/wIshaTime"
-                    android:layout_width="0dp"
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="10dp"
-                    android:layout_weight="1"
-                    android:gravity="end"
                     android:includeFontPadding="false"
                     android:lineSpacingMultiplier="0.95"
-                    android:textSize="19sp" />
+                    android:textSize="22sp" />
             </LinearLayout>
 
         </LinearLayout>

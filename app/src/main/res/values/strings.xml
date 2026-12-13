@@ -310,7 +310,7 @@
     <string name="update_bad_file_short">الملف الذي نزل غير سليم.</string>
     <string name="update_dl_short">جارٍ تنزيل التحديث</string>
     <string name="update_dl_inline">جارٍ تنزيل التحديث… %1$s٪</string>
-    <string name="widget_view_time">عرض الوقت</string>
+    <string name="widget_countdown_words">الوقت المتبقي لصلاة %1$s</string>
     <string name="widget_description">بطاقة الصلاة القادمة ومواقيت اليوم</string>
     <string name="widget_no_city">اختر مدينتك لعرض مواقيت الصلاة</string>
     <string name="widget_count_now">حان الآن وقت الصلاة</string>
