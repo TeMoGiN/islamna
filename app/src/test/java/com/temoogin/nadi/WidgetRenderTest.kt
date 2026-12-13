@@ -42,7 +42,7 @@ class WidgetRenderTest {
         val app = RuntimeEnvironment.getApplication()
         val ctx = android.view.ContextThemeWrapper(app, R.style.Theme_Nadi)
         val host = FrameLayout(ctx)
-        val view = PrayerWidgetProvider.build(ctx, state, height / 2).apply(ctx, host)
+        val view = PrayerWidgetProvider.build(ctx, state, height / 2, bandW / 2).apply(ctx, host)
         // his phone runs in English: the host is LTR, and the card must still read
         // right to left because the layout says so itself
         host.layoutDirection = View.LAYOUT_DIRECTION_LTR
@@ -61,32 +61,39 @@ class WidgetRenderTest {
     }
 
     /** A home screen at his size: clock and date at the top, the widget band, icons. */
-    private fun homeScreen(card: Bitmap, name: String) {
+    private fun homeScreen(card: Bitmap, name: String, darkWall: Boolean = false) {
         val bmp = Bitmap.createBitmap(screenW, screenH, Bitmap.Config.ARGB_8888)
         val c = Canvas(bmp)
         val bg = Paint().apply {
             shader = LinearGradient(
                 0f, 0f, 0f, screenH.toFloat(),
-                intArrayOf(0xFFDDE7DE.toInt(), 0xFFC3D3C7.toInt(), 0xFFB4C7B9.toInt()),
+                if (darkWall) intArrayOf(0xFF12201A.toInt(), 0xFF0B1410.toInt(), 0xFF17281F.toInt())
+                else intArrayOf(0xFFDDE7DE.toInt(), 0xFFC3D3C7.toInt(), 0xFFB4C7B9.toInt()),
                 null, Shader.TileMode.CLAMP
             )
         }
         c.drawRect(0f, 0f, screenW.toFloat(), screenH.toFloat(), bg)
 
         val clock = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            color = 0xFF1F2C24.toInt(); textSize = 96f; textAlign = Paint.Align.LEFT
+            color = if (darkWall) 0xFFF2EFE2.toInt() else 0xFF1F2C24.toInt()
+            textSize = 96f; textAlign = Paint.Align.LEFT
         }
         c.drawText("١٢:٣٠", 44f, 120f, clock)
         val date = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            color = 0xFF42584A.toInt(); textSize = 34f; textAlign = Paint.Align.LEFT
+            color = if (darkWall) 0xFFA9B8AE.toInt() else 0xFF42584A.toInt()
+            textSize = 34f; textAlign = Paint.Align.LEFT
         }
         c.drawText("السبت ١٢ ديسمبر", 46f, 168f, date)
 
         c.drawBitmap(card, bandLeft.toFloat(), bandTop.toFloat(), null)
 
         // app icons under the band, two rows of four, and a dock
-        val icon = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = 0xFF2F6B4F.toInt() }
-        val iconSoft = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = 0xFF8FB39C.toInt() }
+        val icon = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            color = if (darkWall) 0xFF2A5540.toInt() else 0xFF2F6B4F.toInt()
+        }
+        val iconSoft = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            color = if (darkWall) 0xFF3C6350.toInt() else 0xFF8FB39C.toInt()
+        }
         var y = 1150f
         for (row in 0..1) {
             var x = 60f
@@ -153,7 +160,7 @@ class WidgetRenderTest {
         val dayCard = dayShot.getPixel(12, 300)
         val nightCard = nightShot.getPixel(12, 300)
         assertEquals("the daylight card is not the app's paper", 0xFFFBF4E3.toInt(), dayCard)
-        assertEquals("the night card is not the night paper", 0xFF101715.toInt(), nightCard)
+        assertEquals("the night card is not the night ground", 0xFF0E1F1A.toInt(), nightCard)
         prefs.setDark(false)
         val state = WidgetData.read(app)
         val dayIcon = widget(state.copy(dark = false)).findViewById<android.widget.ImageView>(
@@ -193,6 +200,40 @@ class WidgetRenderTest {
      * The same card at night, from the same layout, on a phone that is in its light
      * theme: the card must still come out dark, which is the defect he reported.
      */
+    /** The day card and the night card, each on the wallpaper it belongs on. */
+    @Test
+    fun theDayCardAndTheNightCardSideBySide() {
+        val app = RuntimeEnvironment.getApplication()
+        Prefs(app).setCity(Cities.default(app))
+        val state = WidgetData.read(app)
+        // his real card: 2x2 cells, 688x274 at his density
+        homeScreen(draw(widget(state.copy(dark = false), 274)), "widget-pair-day")
+        homeScreen(draw(widget(state.copy(dark = true), 274)), "widget-pair-night", darkWall = true)
+    }
+
+    /**
+     * The launcher's own night mode must not reach the card: a phone whose launcher
+     * runs dark, with the app set to its day theme, still gets the day card.
+     */
+    @Test
+    @Config(qualifiers = "+night")
+    fun aDarkLauncherCannotRepaintADayCard() {
+        val app = RuntimeEnvironment.getApplication()
+        Prefs(app).setCity(Cities.default(app))
+        Prefs(app).setDark(false)
+        val state = WidgetData.read(app)
+        assertTrue("the app is set to day, so the card is a day card", !state.dark)
+        val view = widget(state, 274)
+        val bmp = draw(view)
+        File("/tmp/render-test").apply { mkdirs() }.resolve("widget-dark-launcher-daycard.png")
+            .outputStream().use { bmp.compress(Bitmap.CompressFormat.PNG, 100, it) }
+        assertEquals(
+            "the card took the launcher's night paper instead of the app's day paper",
+            0xFFFBF4E3.toInt(), bmp.getPixel(12, bmp.height / 2)
+        )
+        println("SHOT widget-dark-launcher-daycard")
+    }
+
     @Test
     fun theWidgetAtNight() {
         val app = RuntimeEnvironment.getApplication()

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The corner flourish at night: the same shape, in the lighter gold. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="26dp"
+    android:height="26dp"
+    android:viewportWidth="26"
+    android:viewportHeight="26">
+    <path
+        android:pathData="M2,12 C2,6 6,2 12,2"
+        android:strokeColor="#D9B863"
+        android:strokeLineCap="round"
+        android:strokeWidth="1.2" />
+    <path
+        android:pathData="M6,12 C6,8.6 8.6,6 12,6"
+        android:strokeColor="#E9D49B"
+        android:strokeLineCap="round"
+        android:strokeWidth="0.9" />
+</vector>

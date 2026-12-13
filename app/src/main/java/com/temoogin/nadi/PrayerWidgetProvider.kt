@@ -71,32 +71,73 @@ class PrayerWidgetProvider : AppWidgetProvider() {
          * night-qualified palette, so the card cannot end up stuck in one appearance
          * when the phone's own theme says otherwise.
          */
+        private val CORNER_IDS = intArrayOf(
+            R.id.wCornerTopStart, R.id.wCornerTopEnd,
+            R.id.wCornerBottomStart, R.id.wCornerBottomEnd
+        )
+
+        /**
+         * Day or night for the whole card, decided by the theme he set inside the app
+         * and by nothing else. Every colour the card wears is written out here or in
+         * the card's own drawables: the launcher inflates the card, so anything left to
+         * a @color token would follow the launcher's night mode instead of his choice.
+         */
+        /**
+         * The largest size, up to [max], at which [text] stays on one line inside the
+         * coming-prayer panel. With no width to go on it is simply [max].
+         */
+        private fun countdownSize(
+            context: Context,
+            text: String,
+            max: Float,
+            widthDp: Int
+        ): Float {
+            if (widthDp <= 0 || text.isEmpty()) return max
+            val dm = context.resources.displayMetrics
+            // the panel is this share of the card, less the card's margins and its padding
+            val panelPx = ((widthDp - 40f) * (0.88f / 1.88f) - 10f) * dm.density
+            val paint = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG).apply {
+                typeface = android.graphics.Typeface.DEFAULT_BOLD
+            }
+            var sp = max
+            while (sp > 9f) {
+                paint.textSize = sp * dm.scaledDensity
+                if (paint.measureText(text) <= panelPx) return sp
+                sp -= 0.25f
+            }
+            return sp
+        }
+
         private fun paint(views: RemoteViews, dark: Boolean) {
-            val ink = if (dark) 0xFFE9E1CE.toInt() else 0xFF2A2118.toInt()
-            val goldDeep = if (dark) 0xFFA9873C.toInt() else 0xFF8A6A28.toInt()
-            val accent = if (dark) 0xFF6EE7A0.toInt() else 0xFF1B7F4B.toInt()
-            val dim = if (dark) 0xFF9FB3A8.toInt() else 0xFF5E6F65.toInt()
-            val rule = if (dark) 0xFFF2DFA8.toInt() else 0xFFE9D49B.toInt()
+            val ink = if (dark) 0xFFFBF4E3.toInt() else 0xFF2A2118.toInt()
+            val nameInk = if (dark) 0xFFE9D49B.toInt() else 0xFF8A6A28.toInt()
             views.setInt(
                 R.id.widgetRoot, "setBackgroundResource",
                 if (dark) R.drawable.bg_widget_card_night else R.drawable.bg_widget_card_ornate
             )
-            views.setImageViewResource(
-                R.id.wWatermark,
-                R.drawable.ic_crescent_watermark
+            views.setInt(
+                R.id.wNextBlock, "setBackgroundResource",
+                if (dark) R.drawable.bg_widget_next_panel_night
+                else R.drawable.bg_widget_next_panel
             )
+            val corner = if (dark) R.drawable.ic_corner_ornament_night
+            else R.drawable.ic_corner_ornament
+            for (id in CORNER_IDS) views.setImageViewResource(id, corner)
+            views.setImageViewResource(R.id.wWatermark, R.drawable.ic_crescent_watermark)
             views.setImageViewResource(
                 R.id.wSkyIcon,
-                if (dark) R.drawable.ic_widget_moon else R.drawable.ic_widget_sky
+                if (dark) R.drawable.ic_widget_moon else R.drawable.ic_widget_sun
             )
-            // the next-prayer half is a green panel: its words are paper, and the
-            // countdown is the pale green the panel carries
-            val panelInk = if (dark) 0xFFE9E1CE.toInt() else 0xFFFBF4E3.toInt()
+            // The next-prayer half is the panel: paper type on it, the caption in the
+            // pale gold, and the countdown the light green that reads on deep green.
             views.setTextColor(R.id.wLabel, 0xFFE9D49B.toInt())
-            views.setTextColor(R.id.wNextName, panelInk)
+            views.setTextColor(R.id.wNextName, 0xFFFBF4E3.toInt())
             views.setTextColor(R.id.wCountdownLabel, 0xFFE9D49B.toInt())
-            views.setTextColor(R.id.wCountdown, if (dark) 0xFF6EE7A0.toInt() else 0xFF6EE7A0.toInt())
-            for (id in NAME_IDS) views.setTextColor(id, goldDeep)
+            views.setTextColor(
+                R.id.wCountdown,
+                if (dark) 0xFF9BF0BE.toInt() else 0xFF6EE7A0.toInt()
+            )
+            for (id in NAME_IDS) views.setTextColor(id, nameInk)
             for (id in TIME_IDS) views.setTextColor(id, ink)
             views.setTextColor(R.id.wEmptyText, ink)
         }
@@ -108,6 +149,13 @@ class PrayerWidgetProvider : AppWidgetProvider() {
                 // The height the card has now. MIN_HEIGHT is the height it has in the
                 // other orientation, so taking it alone made a normal card look tiny and
                 // collapsed it; the larger of the two is the one it is drawn at here.
+                val width = runCatching {
+                    val o = manager.getAppWidgetOptions(id)
+                    maxOf(
+                        o.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, 0),
+                        o.getInt(AppWidgetManager.OPTION_APPWIDGET_MAX_WIDTH, 0)
+                    )
+                }.getOrDefault(0)
                 val height = runCatching {
                     val o = manager.getAppWidgetOptions(id)
                     maxOf(
@@ -115,11 +163,16 @@ class PrayerWidgetProvider : AppWidgetProvider() {
                         o.getInt(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT, 0)
                     )
                 }.getOrDefault(0)
-                manager.updateAppWidget(id, build(context, state, height))
+                manager.updateAppWidget(id, build(context, state, height, width))
             }
         }
 
-        fun build(context: Context, state: WidgetState, heightDp: Int = 400): RemoteViews {
+        fun build(
+            context: Context,
+            state: WidgetState,
+            heightDp: Int = 400,
+            widthDp: Int = 0
+        ): RemoteViews {
             val views = RemoteViews(context.packageName, R.layout.widget_prayer)
             paint(views, state.dark)
             views.setViewVisibility(R.id.wLabel, View.VISIBLE)
@@ -146,7 +199,10 @@ class PrayerWidgetProvider : AppWidgetProvider() {
             // card until the next line would wrap, then they stop: a taller card is no
             // wider, so beyond that point the only thing more size buys is a second line.
             size(R.id.wCountdownLabel, minOf(15f * head, 12.5f))
-            size(R.id.wCountdown, 17f * head)
+            // The countdown is one line, always. The panel's width follows from the
+            // card's own width, so the size is measured against it and stepped down
+            // only as far as the longest countdown needs.
+            size(R.id.wCountdown, countdownSize(context, state.countdown, 17f * head, widthDp))
             for (id in NAME_IDS) size(id, 18f * foot)
             for (id in TIME_IDS) size(id, 18f * foot)
             if (!state.hasCity) {
@@ -170,7 +226,7 @@ class PrayerWidgetProvider : AppWidgetProvider() {
                     views.setImageViewResource(
                         ICON_IDS[i],
                         when {
-                            i < 3 -> R.drawable.ic_widget_sky
+                            i < 3 -> R.drawable.ic_widget_sun
                             state.dark -> R.drawable.ic_widget_moon
                             else -> R.drawable.ic_widget_moon_gold
                         }
@@ -181,7 +237,7 @@ class PrayerWidgetProvider : AppWidgetProvider() {
                 views.setImageViewResource(
                     R.id.wSkyIcon,
                     when {
-                        nextIndex < 3 -> R.drawable.ic_widget_sky
+                        nextIndex < 3 -> R.drawable.ic_widget_sun
                         state.dark -> R.drawable.ic_widget_moon
                         else -> R.drawable.ic_widget_moon_gold
                     }
@@ -192,8 +248,10 @@ class PrayerWidgetProvider : AppWidgetProvider() {
                     views.setInt(
                         COL_IDS[i], "setBackgroundResource",
                         when {
-                            !marked -> R.drawable.bg_widget_row_bar
-                            else -> R.drawable.bg_widget_row_bar_next
+                            !state.dark && !marked -> R.drawable.bg_widget_row_bar
+                            !state.dark -> R.drawable.bg_widget_row_bar_next
+                            !marked -> R.drawable.bg_widget_row_bar_night
+                            else -> R.drawable.bg_widget_row_bar_next_night
                         }
                     )
                     if (marked) {

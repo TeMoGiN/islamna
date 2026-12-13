@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A plain prayer row at night: a deep green bar, quiet, with a gold hairline,
+     so the cream type reads at a glance without the bar glowing. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="#1B3B2C" />
+    <corners android:radius="6dp" />
+    <stroke android:width="1dp" android:color="#6E5C2C" />
+</shape>

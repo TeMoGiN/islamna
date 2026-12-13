@@ -70,7 +70,7 @@
                     android:layout_height="19dp"
                     android:layout_marginStart="6dp"
                     android:contentDescription="@null"
-                    android:src="@drawable/ic_widget_sky" />
+                    android:src="@drawable/ic_widget_sun" />
             </LinearLayout>
 
             <!-- The countdown as he asked for it: the words on top, the number under. -->
@@ -129,7 +129,7 @@
                     android:layout_width="14dp"
                     android:layout_height="14dp"
                     android:contentDescription="@null"
-                    android:src="@drawable/ic_widget_sky" />
+                    android:src="@drawable/ic_widget_sun" />
 
                 <TextView
                     android:id="@+id/wFajrName"
@@ -172,7 +172,7 @@
                     android:layout_width="14dp"
                     android:layout_height="14dp"
                     android:contentDescription="@null"
-                    android:src="@drawable/ic_widget_sky" />
+                    android:src="@drawable/ic_widget_sun" />
 
                 <TextView
                     android:id="@+id/wDhuhrName"
@@ -215,7 +215,7 @@
                     android:layout_width="14dp"
                     android:layout_height="14dp"
                     android:contentDescription="@null"
-                    android:src="@drawable/ic_widget_sky" />
+                    android:src="@drawable/ic_widget_sun" />
 
                 <TextView
                     android:id="@+id/wAsrName"
@@ -258,7 +258,7 @@
                     android:layout_width="14dp"
                     android:layout_height="14dp"
                     android:contentDescription="@null"
-                    android:src="@drawable/ic_widget_sky" />
+                    android:src="@drawable/ic_widget_sun" />
 
                 <TextView
                     android:id="@+id/wMaghribName"
@@ -301,7 +301,7 @@
                     android:layout_width="14dp"
                     android:layout_height="14dp"
                     android:contentDescription="@null"
-                    android:src="@drawable/ic_widget_sky" />
+                    android:src="@drawable/ic_widget_sun" />
 
                 <TextView
                     android:id="@+id/wIshaName"
@@ -341,7 +341,7 @@
             android:layout_width="30dp"
             android:layout_height="30dp"
             android:contentDescription="@null"
-            android:src="@drawable/ic_widget_sky" />
+            android:src="@drawable/ic_widget_sun" />
 
         <TextView
             android:id="@+id/wEmptyText"
@@ -357,6 +357,7 @@
     </LinearLayout>
 
     <ImageView
+        android:id="@+id/wCornerTopStart"
         android:layout_width="18dp"
         android:layout_height="18dp"
         android:layout_gravity="top|start"
@@ -367,6 +368,7 @@
         android:contentDescription="@null"
         android:src="@drawable/ic_corner_ornament" />
     <ImageView
+        android:id="@+id/wCornerTopEnd"
         android:layout_width="18dp"
         android:layout_height="18dp"
         android:layout_gravity="top|end"
@@ -377,6 +379,7 @@
         android:contentDescription="@null"
         android:src="@drawable/ic_corner_ornament" />
     <ImageView
+        android:id="@+id/wCornerBottomStart"
         android:layout_width="18dp"
         android:layout_height="18dp"
         android:layout_gravity="bottom|start"
@@ -387,6 +390,7 @@
         android:contentDescription="@null"
         android:src="@drawable/ic_corner_ornament" />
     <ImageView
+        android:id="@+id/wCornerBottomEnd"
         android:layout_width="18dp"
         android:layout_height="18dp"
         android:layout_gravity="bottom|end"

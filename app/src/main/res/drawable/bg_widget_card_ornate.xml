@@ -1,12 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The card's own frame: the app's paper, a gold line, and a second finer line
-     inside it, the way the app's screens are framed. -->
+<!-- The card's frame in daylight: the app's paper, a gold line, and a second finer
+     line inside it. Every colour is written out here on purpose: the launcher
+     inflates the card, so a @color token would follow the launcher's night mode
+     instead of the theme he chose in the app. -->
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
     <item>
         <shape android:shape="rectangle">
-            <solid android:color="@color/tezhip_paper" />
+            <solid android:color="#FBF4E3" />
             <corners android:radius="22dp" />
-            <stroke android:width="1.5dp" android:color="@color/tezhip_gold" />
+            <stroke android:width="1.5dp" android:color="#C9A24B" />
         </shape>
     </item>
     <item
@@ -17,7 +19,7 @@
         <shape android:shape="rectangle">
             <solid android:color="@android:color/transparent" />
             <corners android:radius="18dp" />
-            <stroke android:width="0.75dp" android:color="@color/tezhip_gold_light" />
+            <stroke android:width="0.75dp" android:color="#E9D49B" />
         </shape>
     </item>
 </layer-list>
