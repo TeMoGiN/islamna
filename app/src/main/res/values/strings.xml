@@ -362,4 +362,5 @@
     <string name="kahf_channel">تذكير سورة الكهف</string>
     <string name="kahf_notification_title">سورة الكهف</string>
     <string name="kahf_notification_body">يوم الجمعة: اقرأ سورة الكهف. اضغط لتفتحها.</string>
+    <string name="khatma_month_done_juz_only">أتممت %1$s جزءًا</string>
 </resources>

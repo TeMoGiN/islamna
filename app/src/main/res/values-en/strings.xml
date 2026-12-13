@@ -369,4 +369,5 @@
     <string name="kahf_channel">Surat al-Kahf reminder</string>
     <string name="kahf_notification_title">Surat al-Kahf</string>
     <string name="kahf_notification_body">Friday: read Surat al-Kahf. Tap to open it.</string>
+    <string name="khatma_month_done_juz_only">%1$s juz completed</string>
 </resources>

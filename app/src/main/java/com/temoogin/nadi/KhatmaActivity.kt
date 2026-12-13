@@ -53,8 +53,16 @@ class KhatmaActivity : AppCompatActivity() {
             getString(R.string.khatma_today_need, number(state.perDay))
         findViewById<TextView>(R.id.tvKhatmaTodayDone).text =
             getString(R.string.khatma_read_so_far, number(state.read), number(state.monthGoal))
+        // A finished khatma is worth naming; zero is not.
         findViewById<TextView>(R.id.tvKhatmaMonthDone).text =
-            getString(R.string.khatma_month_done, number(state.juzDone), number(state.khatmasDone))
+            if (state.khatmasDone == 0) {
+                getString(R.string.khatma_month_done_juz_only, number(state.juzDone))
+            } else {
+                getString(
+                    R.string.khatma_month_done,
+                    number(state.juzDone), number(state.khatmasDone)
+                )
+            }
         findViewById<TextView>(R.id.tvKhatmaRemaining).text =
             getString(R.string.khatma_remaining, number(state.remaining), number(state.daysLeft))
         val pace = findViewById<TextView>(R.id.tvKhatmaPace)
