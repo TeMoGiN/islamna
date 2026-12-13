@@ -271,6 +271,28 @@ class MushafActivity : AppCompatActivity() {
 
     // ---- page turning by finger -------------------------------------------------
     //
+    /** The page he is on, and when he landed on it. */
+    private var countingPage: Int = -1
+    private var landedAt: Long = 0L
+
+    /**
+     * A page counts for the khatma once it has been in front of him for
+     * [READ_MILLISECONDS]. Five seconds is long enough that a quick flip through to a
+     * surah does not count, and short enough that real reading is never questioned.
+     */
+    private fun countIfRead(page: Int) {
+        val now = System.currentTimeMillis()
+        val previous = countingPage
+        val stayed = now - landedAt
+        if (previous > 0 && previous != page && stayed >= READ_MILLISECONDS) {
+            Khatma.recordPage(this, previous)
+        }
+        if (page != previous) {
+            countingPage = page
+            landedAt = now
+        }
+    }
+
     // The page follows the finger while he drags and settles when he lets go. The
     // direction is the Arabic book's: the leaf turns from left to right, so moving
     // the page right shows the NEXT page (which comes in from the left), and moving
@@ -378,8 +400,9 @@ class MushafActivity : AppCompatActivity() {
         // The daily wird counts the page the first time he opens it today, and
         // says so the moment the target is met — once, on that day.
         val wird = Wird.record(this, page.number)
-        // The khatma counts what he actually reads, page by page, in this reader.
-        Khatma.recordPage(this, page.number)
+        // The khatma counts what he actually reads, but only once he has stayed on the
+        // page long enough to be reading it rather than flipping past it to a surah.
+        countIfRead(page.number)
         if (wird.doneToday && Wird.announceOnce(this)) showWirdDone()
         updateMarkChips(page)
 
@@ -671,5 +694,8 @@ class MushafActivity : AppCompatActivity() {
     companion object {
         /** Ask the page view for a particular printed page. */
         const val EXTRA_PAGE = "page"
+
+        /** How long a page must stay in front of him before the khatma counts it. */
+        private const val READ_MILLISECONDS = 5_000L
     }
 }

@@ -359,4 +359,9 @@
     <string name="khatma_channel">Khatmas</string>
     <string name="khatma_reminder_title">Your khatma is a little behind</string>
     <string name="khatma_reminder_body">The share for today is %1$s pages, with %2$s days left this month</string>
+    <string name="khatma_target_field_hint">Current target: %1$s</string>
+    <string name="khatma_target_field_hint_empty">Type how many khatmas a month</string>
+    <string name="khatma_target_save">Save</string>
+    <string name="khatma_target_bad">Type a number from 1 to 99</string>
+    <string name="kahf_banner">Friday · read Surat al-Kahf</string>
 </resources>

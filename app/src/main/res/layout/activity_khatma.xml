@@ -71,6 +71,42 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="10dp"
                         android:orientation="horizontal" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <android.widget.EditText
+                            android:id="@+id/etKhatmaTarget"
+                            android:layout_width="0dp"
+                            android:layout_height="52dp"
+                            android:layout_weight="1"
+                            android:background="@drawable/bg_khatma_juz"
+                            android:hint="@string/khatma_target_field_hint_empty"
+                            android:inputType="number"
+                            android:maxLength="2"
+                            android:paddingStart="14dp"
+                            android:paddingEnd="14dp"
+                            android:textColor="@color/tezhip_ink"
+                            android:textColorHint="@color/tezhip_gold_deep"
+                            android:textSize="16sp" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnKhatmaTargetSave"
+                            style="@style/Widget.MaterialComponents.Button"
+                            android:layout_width="wrap_content"
+                            android:layout_height="52dp"
+                            android:layout_marginStart="8dp"
+                            android:text="@string/khatma_target_save"
+                            android:textColor="@color/row_ink"
+                            android:textSize="15sp"
+                            app:backgroundTint="@color/row_fill"
+                            app:cornerRadius="12dp"
+                            app:elevation="0dp" />
+                    </LinearLayout>
                 </LinearLayout>
 
                 <!-- اليوم والشهر -->

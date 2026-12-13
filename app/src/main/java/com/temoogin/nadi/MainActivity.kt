@@ -18,6 +18,9 @@ import kotlin.math.floor
 
 private const val REQ_LOCATION = 2
 
+/** سورة الكهف, the surah the Friday strip opens. */
+private const val KAHF_SURAH = 18
+
 class MainActivity : AppCompatActivity() {
 
     private lateinit var prefs: Prefs
@@ -33,6 +36,7 @@ class MainActivity : AppCompatActivity() {
     private val ticker = object : Runnable {
         override fun run() {
             updateCountdown()
+            refreshFridayBanner()
             handler.postDelayed(this, 1000L)
         }
     }
@@ -57,6 +61,15 @@ class MainActivity : AppCompatActivity() {
         tvNextTime = findViewById(R.id.tvNextTime)
         listTimes = findViewById(R.id.listTimes)
 
+
+        // The Friday reminder for سورة الكهف: it sits at the top of the home screen
+        // from midnight until Maghrib that day, and takes no room at all otherwise.
+        findViewById<TextView>(R.id.kahfBanner).setOnClickListener {
+            startActivity(
+                Intent(this, MushafActivity::class.java)
+                    .putExtra(MushafActivity.EXTRA_PAGE, Mushaf.pageOf(this, KAHF_SURAH, 1))
+            )
+        }
 
         // The update notice: filled in only if the silent check finds a newer
         // version, and gone the rest of the time, so the home screen is the same
@@ -272,6 +285,45 @@ class MainActivity : AppCompatActivity() {
             }
         } catch (t: Throwable) {
             null
+        }
+    }
+
+    /** Maghrib on the Friday in front of him, or 0 when today is not Friday. */
+    private var kahfUntil = 0L
+    private var kahfDayKey = -1
+    private var kahfCheckedAt = 0L
+
+    /**
+     * The strip is up while the phone's own clock says Friday and has not reached
+     * Maghrib yet. Maghrib is the day's own computed time for his place, not a fixed
+     * hour, so it moves with the season the way the prayer times do.
+     */
+    internal fun refreshFridayBanner(now: Long = System.currentTimeMillis()) {
+        val strip = findViewById<TextView>(R.id.kahfBanner) ?: return
+        val tz = tzOf(prefs.city())
+        // The day the phone's own clock is in, not a day worked out from scratch.
+        val today = Calendar.getInstance(tz).apply { timeInMillis = now }
+        today.set(Calendar.HOUR_OF_DAY, 0)
+        today.set(Calendar.MINUTE, 0)
+        today.set(Calendar.SECOND, 0)
+        today.set(Calendar.MILLISECOND, 0)
+        val dayKey = today.get(Calendar.YEAR) * 1000 + today.get(Calendar.DAY_OF_YEAR)
+        // Recomputed on a new day and once every half minute, so the strip closes at
+        // Maghrib by itself while the screen is open.
+        if (dayKey != kahfDayKey || now - kahfCheckedAt > 30_000L) {
+            kahfDayKey = dayKey
+            kahfCheckedAt = now
+            kahfUntil = if (today.get(Calendar.DAY_OF_WEEK) == Calendar.FRIDAY) {
+                val t = timesFor(prefs.city(), prefs.method(), prefs.hanafi(), today)
+                when {
+                    t == null || !t.valid -> midnight(tz, 1).timeInMillis
+                    else -> instantOf(today.timeInMillis, t.maghrib)
+                }
+            } else 0L
+        }
+        val show = kahfUntil > now
+        if (show != (strip.visibility == View.VISIBLE)) {
+            strip.visibility = if (show) View.VISIBLE else View.GONE
         }
     }
 

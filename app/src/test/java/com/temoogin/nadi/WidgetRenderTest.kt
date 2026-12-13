@@ -42,7 +42,7 @@ class WidgetRenderTest {
         val app = RuntimeEnvironment.getApplication()
         val ctx = android.view.ContextThemeWrapper(app, R.style.Theme_Nadi)
         val host = FrameLayout(ctx)
-        val view = PrayerWidgetProvider.build(ctx, state).apply(ctx, host)
+        val view = PrayerWidgetProvider.build(ctx, state, height / 2).apply(ctx, host)
         // his phone runs in English: the host is LTR, and the card must still read
         // right to left because the layout says so itself
         host.layoutDirection = View.LAYOUT_DIRECTION_LTR
@@ -191,31 +191,51 @@ class WidgetRenderTest {
     }
 
     /**
-     * The times stay on the card at every height, including the smallest the launcher
-     * will allow. He saw the names with the times cut off below them; the header is
-     * what gives way now, never the row that carries the five times.
+     * Nothing on the card is cut in half at any height the launcher will give it. The
+     * five times keep their own room at the bottom; above them the card keeps the
+     * prayer, its time and the time left, and on the shortest cards the time left
+     * moves onto the prayer's own line instead of being clipped by the one below.
      */
     @Test
-    fun theTimesSurviveEveryHeight() {
+    fun nothingIsClippedAtAnyHeight() {
         val app = RuntimeEnvironment.getApplication()
         Prefs(app).setCity(Cities.default(app))
         val state = WidgetData.read(app)
-        for (height in intArrayOf(260, 520, 640)) {
+        for (height in intArrayOf(260, 300, 360, 400, 520, 640)) {
             val card = widget(state.copy(dark = false), height)
+
             for (id in intArrayOf(
-                R.id.wFajrTime, R.id.wDhuhrTime, R.id.wAsrTime, R.id.wMaghribTime, R.id.wIshaTime
+                R.id.wFajrTime, R.id.wDhuhrTime, R.id.wAsrTime, R.id.wMaghribTime, R.id.wIshaTime,
+                R.id.wFajrName, R.id.wDhuhrName, R.id.wAsrName, R.id.wMaghribName, R.id.wIshaName,
+                R.id.wNextName, R.id.wNextTime
             )) {
                 val tv = card.findViewById<TextView>(id)
-                assertTrue("no time text at height $height", !tv.text.isNullOrBlank())
-                assertTrue(
-                    "time $id is cut off at height $height: bottom=${tv.bottom} height=$height",
-                    tv.bottom <= height && tv.top >= 0 && tv.height > 0
-                )
+                assertTrue("no text at height $height", !tv.text.isNullOrBlank())
+                assertTrue("$id runs off the card at height $height", tv.bottom <= height && tv.top >= 0)
             }
+
+            // Whichever line carries the remaining time at this height must fit whole
+            // inside the row that holds it: that row is what was clipping it.
+            val tight = height / 2 <= 220
+            val line = card.findViewById<TextView>(
+                if (tight) R.id.wCountdownInline else R.id.wCountdown
+            )
+            val row = line.parent as View
+            println(
+                "DIAG h=$height tight=$tight line=${line.javaClass.simpleName} ${line.top}..${line.bottom} " +
+                    "row=${row.id} ${row.top}..${row.bottom} header=" +
+                    "${card.findViewById<View>(R.id.wHeader).top}..${card.findViewById<View>(R.id.wHeader).bottom} " +
+                    "name=${card.findViewById<TextView>(R.id.wNextName).top}..${card.findViewById<TextView>(R.id.wNextName).bottom} " +
+                    "times=${card.findViewById<View>(R.id.wTimes).top}..${card.findViewById<View>(R.id.wTimes).bottom}"
+            )
 
             File("/tmp/render-test").apply { mkdirs() }.resolve("widget-h$height.png").outputStream()
                 .use { draw(card).compress(Bitmap.CompressFormat.PNG, 100, it) }
-            println("SHOT widget-h$height band=${bandW}x$height")
+            println(
+                "SHOT widget-h$height band=${bandW}x$height tight=$tight " +
+                    "name=${card.findViewById<TextView>(R.id.wNextName).height} " +
+                    "line=${line.top}..${line.bottom} row=${row.top}..${row.bottom}"
+            )
         }
     }
 

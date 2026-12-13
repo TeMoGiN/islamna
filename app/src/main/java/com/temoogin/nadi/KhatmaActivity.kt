@@ -38,23 +38,23 @@ class KhatmaActivity : AppCompatActivity() {
         val state = Khatma.state(this)
         buildTargets(state)
         findViewById<TextView>(R.id.tvKhatmaTodayNeed).text =
-            getString(R.string.khatma_today_need, pagesText(state.perDay))
+            getString(R.string.khatma_today_need, number(state.perDay))
         findViewById<TextView>(R.id.tvKhatmaTodayDone).text =
             getString(R.string.khatma_read_so_far, number(state.read), number(state.monthGoal))
         findViewById<TextView>(R.id.tvKhatmaMonthDone).text =
             getString(R.string.khatma_month_done, number(state.juzDone), number(state.khatmasDone))
         findViewById<TextView>(R.id.tvKhatmaRemaining).text =
-            getString(R.string.khatma_remaining, pagesText(state.remaining.toDouble()), number(state.daysLeft))
+            getString(R.string.khatma_remaining, number(state.remaining), number(state.daysLeft))
         val pace = findViewById<TextView>(R.id.tvKhatmaPace)
         val ahead = state.ahead
         pace.text = when {
-            ahead >= 1.0 -> getString(R.string.khatma_ahead, number(ahead.toInt()))
-            ahead <= -1.0 -> getString(R.string.khatma_behind, number((-ahead).toInt()))
+            ahead >= 1 -> getString(R.string.khatma_ahead, number(ahead))
+            ahead <= -1 -> getString(R.string.khatma_behind, number(-ahead))
             else -> getString(R.string.khatma_onpace)
         }
         pace.setTextColor(
             ContextCompat.getColor(
-                this, if (ahead < -1.0) R.color.tezhip_gold_deep else R.color.nadi_accent
+                this, if (ahead < -1) R.color.tezhip_gold_deep else R.color.nadi_accent
             )
         )
         buildGrid(state)
@@ -62,6 +62,22 @@ class KhatmaActivity : AppCompatActivity() {
     }
 
     private fun buildTargets(state: Khatma.State) {
+        val field = findViewById<android.widget.EditText>(R.id.etKhatmaTarget)
+        field.hint = getString(R.string.khatma_target_field_hint, number(state.target))
+        findViewById<com.google.android.material.button.MaterialButton>(R.id.btnKhatmaTargetSave)
+            .setOnClickListener {
+                val typed = field.text.toString().trim().toIntOrNull()
+                if (typed == null || typed < 1 || typed > 99) {
+                    android.widget.Toast.makeText(
+                        this, getString(R.string.khatma_target_bad), android.widget.Toast.LENGTH_SHORT
+                    ).show()
+                } else {
+                    Khatma.setTarget(this, typed)
+                    field.text?.clear()
+                    field.clearFocus()
+                    refresh()
+                }
+            }
         val row = findViewById<LinearLayout>(R.id.rowKhatmaTargets)
         row.removeAllViews()
         for (n in 1..4) {
@@ -152,13 +168,6 @@ class KhatmaActivity : AppCompatActivity() {
     }
 
     private fun number(value: Int): String = TimeFormat.arabic(value)
-
-    /** Pages as a whole number, or one decimal when the day's share is fractional. */
-    private fun pagesText(value: Double): String {
-        val whole = value.toInt()
-        val tenth = ((value - whole) * 10).toInt().coerceIn(0, 9)
-        return if (tenth == 0) number(whole) else "${number(whole)}٫${number(tenth)}"
-    }
 
     private fun dp(v: Int): Int = (v * resources.displayMetrics.density).toInt()
 }

@@ -90,6 +90,9 @@ android {
 
     testOptions {
         unitTests.isIncludeAndroidResources = true
+        // The test JVM is sized so the build daemon and the tests fit the machine at
+        // the same time; without this the daemon is killed for memory mid-run.
+        unitTests.all { it.maxHeapSize = "384m" }
     }
 }
 

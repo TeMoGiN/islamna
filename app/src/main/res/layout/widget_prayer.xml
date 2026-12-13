@@ -52,11 +52,24 @@
                 android:layout_marginStart="7dp"
                 android:textColor="@color/tezhip_ink"
                 android:textSize="26sp" />
+
+            <!-- The remaining time on the same line as the prayer, shown only on the
+                 shortest cards, where a second line would be clipped. -->
+            <TextView
+                android:id="@+id/wCountdownInline"
+                android:textDirection="rtl"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:textColor="@color/nadi_accent"
+                android:textSize="13sp"
+                android:visibility="gone" />
         </LinearLayout>
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:id="@+id/wCountdownRow"
             android:layout_marginTop="2dp"
             android:gravity="center"
             android:orientation="horizontal">

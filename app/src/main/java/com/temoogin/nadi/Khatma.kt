@@ -36,12 +36,19 @@ object Khatma {
         val monthGoal: Int get() = target * PAGES_PER_KHATMA
         val remaining: Int get() = (monthGoal - read).coerceAtLeast(0)
         val daysLeft: Int get() = (daysInMonth - dayOfMonth + 1).coerceAtLeast(1)
-        /** Today's share in pages, recomputed every time from what is left. */
-        val perDay: Double get() = remaining.toDouble() / daysLeft
+        /**
+         * Today's share in whole pages: what is left over the days left, rounded up so
+         * the share is never a fraction and never falls short of the target.
+         */
+        val perDay: Int get() = if (remaining == 0) 0 else ((remaining + daysLeft - 1) / daysLeft)
         /** What the month expected by the end of yesterday. */
         val expectedSoFar: Double get() = monthGoal.toDouble() * (dayOfMonth - 1) / daysInMonth
-        /** Positive when ahead of the month, negative when behind. */
-        val ahead: Double get() = read - expectedSoFar
+        /** Positive when ahead of the month, negative when behind, in whole pages. */
+        val ahead: Int get() {
+            val diff = read - expectedSoFar
+            return if (diff >= 0) kotlin.math.floor(diff).toInt()
+            else -kotlin.math.ceil(-diff).toInt()
+        }
         val juzDone: Int get() = read / PAGES_PER_JUZ
         val khatmasDone: Int get() = log.size
     }
@@ -67,7 +74,7 @@ object Khatma {
     fun state(context: Context): State {
         val p = sp(context)
         val month = monthKey()
-        val target = p.getInt("target", 1).coerceIn(1, 12)
+        val target = p.getInt("target", 1).coerceIn(1, 99)
         val log = readLog(p)
         if (p.getString("month", null) != month) {
             // A new month starts with nothing read; the finished khatmas stay.
@@ -77,8 +84,9 @@ object Khatma {
         return State(target, month, readPages(p), log)
     }
 
+    /** Any number he types wins: it is the target the whole calculation runs on. */
     fun setTarget(context: Context, khatmas: Int) {
-        sp(context).edit().putInt("target", khatmas.coerceIn(1, 12)).apply()
+        sp(context).edit().putInt("target", khatmas.coerceIn(1, 99)).apply()
     }
 
     /**

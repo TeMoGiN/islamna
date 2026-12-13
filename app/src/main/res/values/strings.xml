@@ -352,4 +352,9 @@
     <string name="khatma_channel">الختمات</string>
     <string name="khatma_reminder_title">ختمتك متأخرة قليلًا</string>
     <string name="khatma_reminder_body">حصة اليوم %1$s صفحة، وباقي %2$s يومًا في الشهر</string>
+    <string name="khatma_target_field_hint">الهدف الحالي: %1$s ختمة</string>
+    <string name="khatma_target_field_hint_empty">اكتب عدد الختمات في الشهر</string>
+    <string name="khatma_target_save">حفظ</string>
+    <string name="khatma_target_bad">اكتب رقمًا من ١ إلى ٩٩</string>
+    <string name="kahf_banner">الجمعة · اقرأ سورة الكهف</string>
 </resources>

@@ -21,6 +21,28 @@
         android:paddingEnd="21dp"
         android:paddingBottom="26dp">
 
+        <!-- Friday only, until Maghrib: a reminder for سورة الكهف that opens it. -->
+        <TextView
+            android:id="@+id/kahfBanner"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            android:background="@drawable/bg_update_banner"
+            android:clickable="true"
+            android:focusable="true"
+            android:drawableEnd="@drawable/ic_chevron_panel"
+            android:drawablePadding="8dp"
+            android:gravity="center"
+            android:paddingStart="14dp"
+            android:paddingTop="11dp"
+            android:paddingEnd="14dp"
+            android:paddingBottom="11dp"
+            android:text="@string/kahf_banner"
+            android:textColor="@color/tezhip_ink"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:visibility="gone" />
+
         <TextView
             android:id="@+id/updateBanner"
             android:layout_width="match_parent"
