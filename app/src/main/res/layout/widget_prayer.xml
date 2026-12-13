@@ -53,6 +53,10 @@
                 android:textColor="@color/tezhip_gold_deep"
                 android:textSize="14sp"
                 android:textDirection="rtl"     android:textStyle="bold"
+                android:shadowColor="@color/tezhip_gold_deep"
+                android:shadowRadius="0.8"
+                android:shadowDx="0.3"
+                android:shadowDy="0.3"
                 />
 
             <TextView
@@ -63,6 +67,10 @@
                 android:layout_marginStart="8dp"
                 android:textColor="@color/tezhip_ink"
                 android:textSize="26sp"     android:textStyle="bold"
+                android:shadowColor="@color/tezhip_ink"
+                android:shadowRadius="0.8"
+                android:shadowDx="0.3"
+                android:shadowDy="0.3"
                 />
 
             <TextView
@@ -73,6 +81,10 @@
                 android:layout_marginStart="7dp"
                 android:textColor="@color/tezhip_ink"
                 android:textSize="26sp"     android:textStyle="bold"
+                android:shadowColor="@color/tezhip_ink"
+                android:shadowRadius="0.8"
+                android:shadowDx="0.3"
+                android:shadowDy="0.3"
                 />
         </LinearLayout>
 
@@ -91,6 +103,10 @@
                 android:layout_height="wrap_content"
                 android:textColor="@color/tezhip_gold_deep"
                 android:textSize="11sp"     android:textStyle="bold"
+                android:shadowColor="@color/tezhip_gold_deep"
+                android:shadowRadius="0.8"
+                android:shadowDx="0.3"
+                android:shadowDy="0.3"
                 />
 
             <TextView
@@ -101,6 +117,10 @@
                 android:layout_marginStart="4dp"
                 android:textColor="@color/nadi_accent"
                 android:textSize="15sp"     android:textStyle="bold"
+                android:shadowColor="@color/nadi_accent"
+                android:shadowRadius="0.8"
+                android:shadowDx="0.3"
+                android:shadowDy="0.3"
                 />
         </LinearLayout>
 
@@ -142,6 +162,10 @@
                     android:layout_height="wrap_content"
                     android:textColor="@color/tezhip_gold_deep"
                     android:textSize="14sp"     android:textStyle="bold"
+                android:shadowColor="@color/tezhip_gold_deep"
+                android:shadowRadius="0.8"
+                android:shadowDx="0.3"
+                android:shadowDy="0.3"
                 />
 
                 <TextView
@@ -151,6 +175,10 @@
                     android:layout_marginTop="1dp"
                     android:textColor="@color/tezhip_ink"
                     android:textSize="18sp"     android:textStyle="bold"
+                android:shadowColor="@color/tezhip_ink"
+                android:shadowRadius="0.8"
+                android:shadowDx="0.3"
+                android:shadowDy="0.3"
                 />
             </LinearLayout>
 
@@ -174,6 +202,10 @@
                     android:layout_height="wrap_content"
                     android:textColor="@color/tezhip_gold_deep"
                     android:textSize="14sp"     android:textStyle="bold"
+                android:shadowColor="@color/tezhip_gold_deep"
+                android:shadowRadius="0.8"
+                android:shadowDx="0.3"
+                android:shadowDy="0.3"
                 />
 
                 <TextView
@@ -183,6 +215,10 @@
                     android:layout_marginTop="1dp"
                     android:textColor="@color/tezhip_ink"
                     android:textSize="18sp"     android:textStyle="bold"
+                android:shadowColor="@color/tezhip_ink"
+                android:shadowRadius="0.8"
+                android:shadowDx="0.3"
+                android:shadowDy="0.3"
                 />
             </LinearLayout>
 
@@ -206,6 +242,10 @@
                     android:layout_height="wrap_content"
                     android:textColor="@color/tezhip_gold_deep"
                     android:textSize="14sp"     android:textStyle="bold"
+                android:shadowColor="@color/tezhip_gold_deep"
+                android:shadowRadius="0.8"
+                android:shadowDx="0.3"
+                android:shadowDy="0.3"
                 />
 
                 <TextView
@@ -215,6 +255,10 @@
                     android:layout_marginTop="1dp"
                     android:textColor="@color/tezhip_ink"
                     android:textSize="18sp"     android:textStyle="bold"
+                android:shadowColor="@color/tezhip_ink"
+                android:shadowRadius="0.8"
+                android:shadowDx="0.3"
+                android:shadowDy="0.3"
                 />
             </LinearLayout>
 
@@ -238,6 +282,10 @@
                     android:layout_height="wrap_content"
                     android:textColor="@color/tezhip_gold_deep"
                     android:textSize="14sp"     android:textStyle="bold"
+                android:shadowColor="@color/tezhip_gold_deep"
+                android:shadowRadius="0.8"
+                android:shadowDx="0.3"
+                android:shadowDy="0.3"
                 />
 
                 <TextView
@@ -247,6 +295,10 @@
                     android:layout_marginTop="1dp"
                     android:textColor="@color/tezhip_ink"
                     android:textSize="18sp"     android:textStyle="bold"
+                android:shadowColor="@color/tezhip_ink"
+                android:shadowRadius="0.8"
+                android:shadowDx="0.3"
+                android:shadowDy="0.3"
                 />
             </LinearLayout>
 
@@ -270,6 +322,10 @@
                     android:layout_height="wrap_content"
                     android:textColor="@color/tezhip_gold_deep"
                     android:textSize="14sp"     android:textStyle="bold"
+                android:shadowColor="@color/tezhip_gold_deep"
+                android:shadowRadius="0.8"
+                android:shadowDx="0.3"
+                android:shadowDy="0.3"
                 />
 
                 <TextView
@@ -279,6 +335,10 @@
                     android:layout_marginTop="1dp"
                     android:textColor="@color/tezhip_ink"
                     android:textSize="18sp"     android:textStyle="bold"
+                android:shadowColor="@color/tezhip_ink"
+                android:shadowRadius="0.8"
+                android:shadowDx="0.3"
+                android:shadowDy="0.3"
                 />
             </LinearLayout>
         </LinearLayout>
@@ -307,6 +367,10 @@
             android:text="@string/widget_no_city"
             android:textColor="@color/tezhip_ink"
             android:textSize="18sp"     android:textStyle="bold"
+                android:shadowColor="@color/tezhip_ink"
+                android:shadowRadius="0.8"
+                android:shadowDx="0.3"
+                android:shadowDy="0.3"
                 />
     </LinearLayout>
 </FrameLayout>

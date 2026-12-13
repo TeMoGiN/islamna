@@ -23,6 +23,12 @@
 
     <style name="NadiText" parent="android:Widget.TextView">
         <item name="android:textStyle">bold</item>
+        <!-- The same thickening the widget uses: the glyphs themselves grow a little
+             wider than the fake bold alone, and nothing moves or shrinks. -->
+        <item name="android:shadowColor">#8C000000</item>
+        <item name="android:shadowRadius">0.8</item>
+        <item name="android:shadowDx">0.3</item>
+        <item name="android:shadowDy">0.3</item>
     </style>
 
     <style name="NadiButton" parent="Widget.MaterialComponents.Button">

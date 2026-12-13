@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The app's face as one family: the regular cut for plain text and the real bold
+     cut (weight 700) for bold text. Without this pairing Android fakes the bold by
+     smearing the regular glyphs, which is barely visible in Arabic. -->
+<font-family xmlns:android="http://schemas.android.com/apk/res/android">
+    <font
+        android:font="@font/scheherazade_new"
+        android:fontStyle="normal"
+        android:fontWeight="400" />
+    <font
+        android:font="@font/scheherazade_bold"
+        android:fontStyle="normal"
+        android:fontWeight="700" />
+</font-family>
