@@ -16,7 +16,13 @@
     <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- The update downloads inside the app and hands the file to Android's own
+         installer. The system install screen always shows and he taps install. -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
+    <!-- The download runs in a dataSync foreground service so it survives a locked
+         screen. -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
 
     <!-- The only network use in the app: the update check he asks for by tapping
          التحقق من وجود تحديث. Nothing else reaches the internet. -->
@@ -52,6 +58,10 @@
             android:name=".AdhkarReceiver"
             android:exported="false" />
 
+        <receiver
+            android:name=".InstallResultReceiver"
+            android:exported="false" />
+
         <!-- The home screen's host is another app: with this closed the system
              cannot deliver the update broadcast and the launcher shows its own
              "error loading widget" in place of the card. -->
@@ -74,6 +84,21 @@
             android:showOnLockScreen="true"
             android:turnScreenOn="true"
             android:theme="@style/Theme.Nadi" />
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.updates"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/update_paths" />
+        </provider>
+
+        <service
+            android:name=".UpdateService"
+            android:exported="false"
+            android:foregroundServiceType="dataSync" />
+
         <service
             android:name=".AdhanService"
             android:exported="false"

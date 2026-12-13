@@ -64,7 +64,7 @@ class MainActivity : AppCompatActivity() {
         val banner = findViewById<TextView>(R.id.updateBanner)
         banner.setOnClickListener {
             banner.visibility = View.GONE
-            UpdateCheck.openReleases(this)
+            UpdateCheck.resumeFound(this)
         }
         UpdateCheck.quiet(this) { version ->
             banner.text = getString(R.string.update_banner_body, version)
@@ -197,14 +197,36 @@ class MainActivity : AppCompatActivity() {
         PrayerAlarm.scheduleAll(this)
     }
 
+    /**
+     * The download's progress on the screen itself, so the percentage is in front of
+     * him whether or not the system's notification is showing.
+     */
+    private val downloadTicker = object : Runnable {
+        override fun run() {
+            val banner = findViewById<TextView>(R.id.updateBanner) ?: return
+            val percent = UpdateService.progressPercent
+            if (UpdateService.running || percent >= 0) {
+                banner.text = getString(R.string.update_dl_inline, TimeFormat.arabic(percent.coerceAtLeast(0)))
+                banner.visibility = View.VISIBLE
+                handler.postDelayed(this, 700)
+            } else if (banner.text?.toString()?.startsWith(getString(R.string.update_dl_short)) == true) {
+                banner.visibility = View.GONE
+            }
+        }
+    }
+
     override fun onResume() {
+        UpdateCheck.offerInstall(this)
         super.onResume()
         handler.removeCallbacks(ticker)
         handler.post(ticker)
+        handler.removeCallbacks(downloadTicker)
+        handler.post(downloadTicker)
         PrayerAlarm.scheduleAll(this)
     }
 
     override fun onPause() {
+        handler.removeCallbacks(downloadTicker)
         super.onPause()
         handler.removeCallbacks(ticker)
     }

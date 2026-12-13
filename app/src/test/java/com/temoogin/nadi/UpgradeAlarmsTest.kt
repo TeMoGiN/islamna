@@ -3,6 +3,7 @@ package com.temoogin.nadi
 import android.app.AlarmManager
 import android.content.Context
 import android.content.Intent
+import android.content.pm.PackageInstaller
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -56,4 +57,19 @@ class UpgradeAlarmsTest {
         assertTrue(booked().isEmpty())
     }
 
+    /**
+     * The full-screen grant is carried over only when he had already given it: the
+     * installer writes what he chose, and never grants a permission he did not.
+     */
+    @Test
+    fun theFullScreenGrantIsCarriedOnlyWhenItWasAlreadyGiven() {
+        assertEquals(
+            PackageInstaller.SessionParams.PERMISSION_STATE_GRANTED,
+            UpdateCheck.permissionStateFor(true)
+        )
+        assertEquals(
+            PackageInstaller.SessionParams.PERMISSION_STATE_DEFAULT,
+            UpdateCheck.permissionStateFor(false)
+        )
+    }
 }

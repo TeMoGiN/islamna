@@ -1,28 +1,35 @@
 package com.temoogin.nadi
 
 import android.app.AlertDialog
+import android.app.PendingIntent
 import android.content.Intent
-import android.net.Uri
+import android.content.pm.PackageInstaller
+import android.os.Build
 import android.os.Handler
 import android.os.Looper
+import android.provider.Settings
+import android.util.Log
+import android.view.ViewGroup
 import android.widget.LinearLayout
 import android.widget.ProgressBar
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.FileProvider
 import org.json.JSONArray
 import org.json.JSONObject
+import java.io.File
 import java.net.HttpURLConnection
 import java.net.URL
 
 /**
- * التحقق من وجود تحديث: reads the release feed and says whether a newer version
- * exists.
+ * التحقق من وجود تحديث: asks the release feed for the latest version, and when
+ * there is a newer one it downloads that APK and hands it to Android's own
+ * installer. Nothing is installed silently: the system install screen always
+ * comes up and he taps install.
  *
- * The app no longer installs anything itself. It reads the feed, compares it with
- * its own version, and when there is something newer it offers to open the release
- * page; the download and the install belong to the browser and to Android. That is
- * why there is no install permission in the manifest and no download service in the
- * app: there is nothing left to install with.
+ * The feed address is a string resource and is empty until the code is
+ * published. With it empty the row says it cannot check, rather than pointing
+ * at an address that does not exist.
  */
 object UpdateCheck {
 
@@ -31,14 +38,10 @@ object UpdateCheck {
     private val main = Handler(Looper.getMainLooper())
     private const val TIMEOUT = 15000
 
-    /** Six hours between silent checks, so a launch never means a request. */
-    private const val QUIET_INTERVAL_MS = 6L * 60L * 60L * 1000L
-
-    private var foundVersion: String? = null
-
-    /** The row in المزيد: a fresh read, then either "you are current" or the page. */
     fun run(activity: AppCompatActivity) {
-        foundVersion = null
+        // A check is a fresh read: nothing found by an earlier check survives it.
+        foundTag = null
+        foundApk = null
         val feed = activity.getString(R.string.update_check_url).trim()
         if (feed.isEmpty()) {
             message(activity, activity.getString(R.string.update_no_address))
@@ -48,14 +51,22 @@ object UpdateCheck {
         val wait = busy(activity, activity.getString(R.string.update_checking))
         Thread {
             try {
-                val found = newestOfThisApp(fetch(feed), current)
+                val list = fetch(feed)
+                val found = newestOfThisApp(list, current)
                 main.post {
                     wait.dismiss()
-                    if (found == null || compare(found, current) <= 0) {
-                        message(activity, activity.getString(R.string.update_latest, current))
-                    } else {
-                        foundVersion = found
-                        offer(activity, found)
+                    when {
+                        found == null -> {
+                            clearPending(activity)
+                            message(activity, activity.getString(R.string.update_latest, current))
+                        }
+                        compare(found.first, current) <= 0 -> {
+                            clearPending(activity)
+                            message(activity, activity.getString(R.string.update_latest, current))
+                        }
+                        found.second == null ->
+                            message(activity, activity.getString(R.string.update_no_apk, found.first))
+                        else -> proceed(activity, found.first, found.second!!)
                     }
                 }
             } catch (t: Throwable) {
@@ -67,14 +78,24 @@ object UpdateCheck {
         }.start()
     }
 
+    // ---- the silent check on launch ----
+
+    /** Six hours between silent checks, so a launch never means a request. */
+    private const val QUIET_INTERVAL_MS = 6L * 60L * 60L * 1000L
+
+    private var foundTag: String? = null
+    private var foundApk: String? = null
+
     /**
      * The check that runs by itself when the app opens.
      *
-     * Nothing about it may interrupt: a background thread, no dialog, silence when
-     * it fails — no connection, no release, a broken answer, all of it ends quietly —
-     * and nothing at all if the last check was less than six hours ago. When it finds
-     * a newer version it calls [found] on the main thread and the screen decides how
-     * to say so.
+     * Nothing about it is allowed to interrupt: it is a background thread, it
+     * shows no dialog, it says nothing when it fails — no connection, no release,
+     * a broken answer, all of it ends quietly — and it does nothing at all if the
+     * last successful check was less than six hours ago. When it does find a
+     * newer version it calls [found] on the main thread with that version, and
+     * the screen decides how to say so. The version and its download link are
+     * kept, so the tap that follows does not fetch the feed a second time.
      */
     fun quiet(activity: AppCompatActivity, found: (String) -> Unit) {
         val prefs = Prefs(activity)
@@ -87,23 +108,23 @@ object UpdateCheck {
         Thread {
             try {
                 val newest = newestOfThisApp(fetch(feed), current) ?: return@Thread
+                val apk = newest.second ?: return@Thread
                 prefs.setLastUpdateCheck(now)
-                if (compare(newest, current) <= 0) return@Thread
-                foundVersion = newest
-                main.post { found(newest) }
+                if (compare(newest.first, current) <= 0) return@Thread
+                foundTag = newest.first
+                foundApk = apk
+                main.post { found(newest.first) }
             } catch (t: Throwable) {
                 // Silent by design: a launch must never wait on the network.
             }
         }.start()
     }
 
-    /** What the banner's tap does: the release page for the version already found. */
-    fun openReleases(activity: AppCompatActivity) {
-        val address = activity.getString(R.string.update_releases_page).trim()
-        val intent = Intent(Intent.ACTION_VIEW, Uri.parse(address))
-            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-        runCatching { activity.startActivity(intent) }
-            .onFailure { message(activity, activity.getString(R.string.update_failed)) }
+    /** What the banner's tap does: the update the silent check already found. */
+    fun resumeFound(activity: AppCompatActivity) {
+        val tag = foundTag ?: return
+        val apk = foundApk ?: return
+        proceed(activity, tag, apk)
     }
 
     // ---- the feed ----
@@ -114,7 +135,7 @@ object UpdateCheck {
         conn.connectTimeout = TIMEOUT
         conn.readTimeout = TIMEOUT
         conn.setRequestProperty("Accept", "application/vnd.github+json")
-        conn.setRequestProperty("User-Agent", "nadi-update-check")
+        conn.setRequestProperty("User-Agent", "islamna-update-check")
         try {
             if (conn.responseCode !in 200..299) error("HTTP " + conn.responseCode)
             return JSONArray(conn.inputStream.bufferedReader().use { it.readText() })
@@ -124,7 +145,7 @@ object UpdateCheck {
     }
 
     /**
-     * The newest release that belongs to THIS app, as its version, or null.
+     * The newest release that belongs to THIS app, as (version, apk url), or null.
      *
      * The repository holds more than one line. The app is com.temoogin.nadi and its
      * versions are 0.x; the tags v1.0.x belong to the abandoned com.temoogin.islamna
@@ -133,21 +154,36 @@ object UpdateCheck {
      * 0-dot-something version is skipped, which also drops the islamna line and the
      * test tags without naming them.
      */
-    internal fun newestOfThisApp(list: JSONArray, current: String): String? {
+    internal fun newestOfThisApp(list: JSONArray, current: String): Pair<String, String?>? {
         var best: String? = null
+        var bestApk: String? = null
         for (i in 0 until list.length()) {
             val rel = list.optJSONObject(i) ?: continue
             if (rel.optBoolean("draft") || rel.optBoolean("prerelease")) continue
             val tag = rel.optString("tag_name").trim().removePrefix("v").removePrefix("V")
             if (tag.isEmpty()) continue
-            // every part must be a number: 0.26.1 yes, 1.0.41 no, app-v1.0.0 no
+            // every part must be a number: 0.26.4 yes, 1.0.41 no, app-v1.0.0 no
             val parts = tag.split('.')
             if (parts.size < 2 || parts.any { it.isEmpty() || it.any { c -> !c.isDigit() } }) continue
             val major = parts.first().toIntOrNull() ?: continue
             if (major != 0) continue
-            if (best == null || compare(tag, best) > 0) best = tag
+            if (best == null || compare(tag, best) > 0) {
+                best = tag
+                bestApk = firstApk(rel)
+            }
         }
-        return best
+        return best?.let { it to bestApk }
+    }
+
+    private fun firstApk(json: JSONObject): String? {
+        val assets = json.optJSONArray("assets") ?: return null
+        for (i in 0 until assets.length()) {
+            val a = assets.optJSONObject(i) ?: continue
+            val name = a.optString("name")
+            val link = a.optString("browser_download_url")
+            if (name.endsWith(".apk", true) && link.isNotEmpty()) return link
+        }
+        return null
     }
 
     private fun versionName(activity: AppCompatActivity): String = runCatching {
@@ -166,18 +202,207 @@ object UpdateCheck {
         return 0
     }
 
-    // ---- small helpers ----
+    // ---- the flow ----
 
-    private fun offer(activity: AppCompatActivity, version: String) {
+    /**
+     * The whole point: one tap on the row and the update starts. Nothing else is
+     * asked. The only stop is Android's own install permission, the first time.
+     */
+    private fun proceed(activity: AppCompatActivity, tag: String, apkUrl: String) {
+        if (canInstall(activity)) download(activity, tag, apkUrl)
+        else askPermission(activity, tag, apkUrl)
+    }
+
+    /** A download from an older check is stale the moment the feed says otherwise. */
+    private fun clearPending(activity: AppCompatActivity) {
+        val path = Prefs(activity).updateFilePath()
+        if (path != null) runCatching { File(path).delete() }
+        Prefs(activity).setUpdateFile(null, null)
+    }
+
+    private fun canInstall(activity: AppCompatActivity): Boolean =
+        Build.VERSION.SDK_INT < Build.VERSION_CODES.O ||
+            activity.packageManager.canRequestPackageInstalls()
+
+    /** First time only: Android will not hand an APK to the installer without this. */
+    private fun askPermission(activity: AppCompatActivity, tag: String, apkUrl: String) {
+        pendingTag = tag
+        pendingUrl = apkUrl
         AlertDialog.Builder(activity)
-            .setTitle(activity.getString(R.string.update_title))
-            .setMessage(activity.getString(R.string.update_newer, version))
-            .setPositiveButton(activity.getString(R.string.update_open_page)) { _, _ ->
-                openReleases(activity)
+            .setTitle(activity.getString(R.string.update_permission_title))
+            .setMessage(activity.getString(R.string.update_permission_body))
+            .setPositiveButton(activity.getString(R.string.update_open_settings)) { _, _ ->
+                val intent = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                    Intent(
+                        Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
+                        android.net.Uri.parse("package:" + activity.packageName)
+                    )
+                } else {
+                    Intent(Settings.ACTION_SECURITY_SETTINGS)
+                }
+                runCatching { activity.startActivity(intent) }
             }
             .setNegativeButton(activity.getString(R.string.update_close), null)
             .runCatching { show() }
     }
+
+    /** Set while Android's install permission is being granted, so the download
+     *  carries on by itself when he comes back to the app. */
+    private var pendingTag: String? = null
+    private var pendingUrl: String? = null
+
+    fun resume(activity: AppCompatActivity) {
+        val tag = pendingTag ?: return
+        val url = pendingUrl ?: return
+        if (!canInstall(activity)) return
+        pendingTag = null
+        pendingUrl = null
+        download(activity, tag, url)
+    }
+
+    /**
+     * Hands the APK to Android's downloader, which keeps going when the screen is
+     * closed or the phone is locked. The screen only says so and gets out of the way.
+     */
+    private fun download(activity: AppCompatActivity, tag: String, apkUrl: String) {
+        // Ours, not the system downloader: it follows GitHub's redirects itself and
+        // verifies the bytes before anything is offered for install.
+        runCatching { UpdateService.start(activity, tag, apkUrl) }.onFailure {
+            message(activity, activity.getString(R.string.update_download_failed))
+            return
+        }
+        // No dialog: the banner's own progress line is the whole feedback, and the
+        // app telling him he may close it is telling him what he already knows.
+    }
+
+    /**
+     * Called when the app comes back: if the download finished while he was away,
+     * it is checked and offered. Nothing happens while it is still running.
+     */
+    fun offerInstall(activity: AppCompatActivity) {
+        val path = Prefs(activity).updateFilePath() ?: return
+        val file = File(path)
+        val verdict = UpdateVerify.check(activity, file)
+        if (!verdict.ok) {
+            // A file from an earlier check is not an error he caused: drop it
+            // quietly. Only a file this check downloaded is worth a word.
+            file.delete()
+            Prefs(activity).setUpdateFile(null, null)
+            val installed = versionName(activity)
+            Log.i(TAG, "dropped a downloaded update: " + verdict.detail)
+            if (verdict.detail.startsWith("versionCode")) {
+                message(activity, activity.getString(R.string.update_latest, installed))
+            } else {
+                badDownload(activity, verdict.detail)
+            }
+            return
+        }
+        val tag = Prefs(activity).updateFileTag() ?: ""
+        AlertDialog.Builder(activity)
+            .setTitle(activity.getString(R.string.update_ready_title))
+            .setMessage(activity.getString(R.string.update_ready_body, tag))
+            .setPositiveButton(activity.getString(R.string.update_install)) { _, _ ->
+                if (canInstall(activity)) install(activity, file)
+                else askPermission(activity, tag, "")
+            }
+            .setNegativeButton(activity.getString(R.string.update_cancel), null)
+            .runCatching { show() }
+    }
+
+    /**
+     * The file downloaded was not the next version of this app. Nothing is handed
+     * to the installer; the release page is opened instead so he can install it
+     * himself, which is the only path that works when the download went wrong.
+     */
+    private fun badDownload(activity: AppCompatActivity, detail: String) {
+        AlertDialog.Builder(activity)
+            .setTitle(activity.getString(R.string.update_bad_file_title))
+            // The technical line is there so a screenshot of this dialog says which
+            // check failed; it is also written to the log.
+            .setMessage(activity.getString(R.string.update_bad_file_body))
+            .setPositiveButton(activity.getString(R.string.update_open_page)) { _, _ ->
+                runCatching {
+                    activity.startActivity(
+                        Intent(Intent.ACTION_VIEW, android.net.Uri.parse(
+                            activity.getString(R.string.update_releases_page)
+                        ))
+                    )
+                }
+            }
+            .setNegativeButton(activity.getString(R.string.update_cancel), null)
+            .runCatching { show() }
+    }
+
+    private fun install(activity: AppCompatActivity, file: File) {
+        if (installThroughSession(activity, file)) return
+        // The session path failed for some reason; the plain installer screen still works.
+        try {
+            val uri = FileProvider.getUriForFile(
+                activity, activity.packageName + ".updates", file
+            )
+            val intent = Intent(Intent.ACTION_VIEW).apply {
+                setDataAndType(uri, "application/vnd.android.package-archive")
+                addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_ACTIVITY_NEW_TASK)
+            }
+            activity.startActivity(intent)
+        } catch (t: Throwable) {
+            // The file was already checked and accepted; what failed here is the
+            // hand-off to Android. Saying "not a valid copy" would be a lie.
+            android.util.Log.w("IslamnaUpdate", "the install could not start: " + t)
+            message(activity, activity.getString(R.string.update_install_failed))
+        }
+    }
+
+    /**
+     * The state the installer should leave the full-screen grant in: what he chose,
+     * kept. Granted stays granted, and anything else stays the device default, so the
+     * app never grants a permission he did not choose himself.
+     */
+    internal fun permissionStateFor(granted: Boolean): Int =
+        if (granted) PackageInstaller.SessionParams.PERMISSION_STATE_GRANTED
+        else PackageInstaller.SessionParams.PERMISSION_STATE_DEFAULT
+
+    /**
+     * Installs the downloaded file through our own PackageInstaller session instead of
+     * handing it to the file viewer. From Android 14 the full-screen grant is special
+     * app access, and the installer is what sets its state at install time; through the
+     * file viewer the state resets to the device default on every update, which is why
+     * he had to allow it again each time. This is the one place it can be carried over.
+     */
+    private fun installThroughSession(activity: AppCompatActivity, file: File): Boolean = try {
+        val installer = activity.packageManager.packageInstaller
+        val params = PackageInstaller.SessionParams(
+            PackageInstaller.SessionParams.MODE_FULL_INSTALL
+        )
+        params.setAppPackageName(activity.packageName)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+            params.setPermissionState(
+                android.Manifest.permission.USE_FULL_SCREEN_INTENT,
+                permissionStateFor(ScreenPolicy.canFullScreen(activity))
+            )
+        }
+        val id = installer.createSession(params)
+        installer.openSession(id).use { session ->
+            file.inputStream().use { input ->
+                session.openWrite("islamna-update", 0, file.length()).use { out ->
+                    input.copyTo(out)
+                    session.fsync(out)
+                }
+            }
+            val result = Intent(activity, InstallResultReceiver::class.java)
+            val flags = PendingIntent.FLAG_UPDATE_CURRENT or
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) PendingIntent.FLAG_MUTABLE else 0
+            val pending = PendingIntent.getBroadcast(activity, id, result, flags)
+            session.commit(pending.intentSender)
+        }
+        Log.i("IslamnaUpdate", "install session $id committed")
+        true
+    } catch (t: Throwable) {
+        Log.w("IslamnaUpdate", "install session failed, falling back: ${t.message}")
+        false
+    }
+
+    // ---- small helpers ----
 
     private fun message(activity: AppCompatActivity, text: String) {
         AlertDialog.Builder(activity)
