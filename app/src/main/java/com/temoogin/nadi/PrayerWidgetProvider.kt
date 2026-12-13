@@ -106,7 +106,7 @@ class PrayerWidgetProvider : AppWidgetProvider() {
             val paint = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG).apply {
                 typeface = android.graphics.Typeface.DEFAULT_BOLD
             }
-            paint.textSize = max * dm.scaledDensity
+            paint.textSize = max * dm.density
             val need = paint.measureText(text)
             if (need <= panelPx) return max
             return max * (panelPx / need)
@@ -194,8 +194,11 @@ class PrayerWidgetProvider : AppWidgetProvider() {
             // they are given, not by the height: a taller card is no wider, and growing
             // the type there only buys a clipped name. It keeps one size at every height.
             val foot = 0.8f
-            fun size(id: Int, sp: Float) =
-                views.setTextViewTextSize(id, android.util.TypedValue.COMPLEX_UNIT_SP, sp)
+            // dp, not sp: the card is laid out by the launcher, and an sp size would
+            // follow the phone's font scale, so the same card would come out smaller on
+            // a phone set to a small font and the renders would stop matching the screen.
+            fun size(id: Int, dp: Float) =
+                views.setTextViewTextSize(id, android.util.TypedValue.COMPLEX_UNIT_DIP, dp)
             size(R.id.wLabel, 12.5f * head)
             size(R.id.wNextName, 39f * head)
             // The countdown words are the longest line on the card. They grow with the

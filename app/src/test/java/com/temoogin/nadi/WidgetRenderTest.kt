@@ -27,16 +27,18 @@ import java.io.File
  * around it are only there to show the size.
  */
 @RunWith(RobolectricTestRunner::class)
-@Config(sdk = [34], qualifiers = "ar-rEG-w360dp-h800dp-xhdpi")
+@Config(sdk = [34], qualifiers = "ar-rEG-w411dp-h891dp-440dpi")
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 class WidgetRenderTest {
 
-    private val screenW = 720
-    private val screenH = 1600
-    private val bandLeft = 16
-    private val bandTop = 200
-    private val bandW = 688
-    private val bandH = 640
+    // His phone's own card, measured from his screenshot: 951x409 pixels, ratio 2.325.
+    // At 440 dpi that is 345.8 x 148.7 dp, which is what the launcher gives the widget.
+    private val screenW = 1130
+    private val screenH = 2450
+    private val bandLeft = 90
+    private val bandTop = 300
+    private val bandW = 951
+    private val bandH = 409
 
     private fun widget(state: WidgetState, height: Int = bandH): View {
         val app = RuntimeEnvironment.getApplication()
@@ -45,7 +47,12 @@ class WidgetRenderTest {
         // and shadow and shows a card bolder than the one on his phone.
         val ctx = app
         val host = FrameLayout(ctx)
-        val view = PrayerWidgetProvider.build(ctx, state, height / 2, bandW / 2).apply(ctx, host)
+        val d = ctx.resources.displayMetrics.density
+        val view = PrayerWidgetProvider.build(
+            ctx, state,
+            (height / d).toInt(),
+            (bandW / d).toInt()
+        ).apply(ctx, host)
         // his phone runs in English: the host is LTR, and the card must still read
         // right to left because the layout says so itself
         host.layoutDirection = View.LAYOUT_DIRECTION_LTR
@@ -210,13 +217,17 @@ class WidgetRenderTest {
         Prefs(app).setCity(Cities.default(app))
         val state = WidgetData.read(app)
         // his real card: 2x2 cells, 688x274 at his density
-        val dayView = widget(state.copy(dark = false), 274)
+        val dayView = widget(state.copy(dark = false), bandH)
         val cd = dayView.findViewById<TextView>(R.id.wCountdown)
         val nm = dayView.findViewById<TextView>(R.id.wNextName)
         val panel = dayView.findViewById<View>(R.id.wNextBlock)
-        println("CD digits=${cd.textSize}px lines=${cd.lineCount} name=${nm.textSize}px panelW=${panel.width} need=${cd.paint.measureText(cd.text.toString())}")
+        val body = dayView.findViewById<View>(R.id.wBody)
+        val times = dayView.findViewById<View>(R.id.wTimes)
+        val row = dayView.findViewById<View>(R.id.wColFajr)
+        println("CD digits=${cd.textSize}px lines=${cd.lineCount} name=${nm.textSize}px panelW=${panel.width}")
+        println("BOUNDS card=${dayView.width}x${dayView.height} body=${body.width}x${body.height} times=${times.width}x${times.height} row=${row.width}x${row.height} density=${dayView.resources.displayMetrics.density}")
         homeScreen(draw(dayView), "widget-pair-day")
-        homeScreen(draw(widget(state.copy(dark = true), 274)), "widget-pair-night", darkWall = true)
+        homeScreen(draw(widget(state.copy(dark = true), bandH)), "widget-pair-night", darkWall = true)
     }
 
     /**
