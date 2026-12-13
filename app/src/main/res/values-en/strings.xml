@@ -215,6 +215,7 @@
     <string name="update_permission_title">Install permission needed</string>
     <string name="update_permission_body">Once only: allow this app to install apps, and after that the update opens the install screen directly.</string>
     <string name="update_open_settings">Open settings</string>
+    <string name="update_newer">A newer version is available: %1$s. Download it from the releases page and install it.</string>
     <string name="update_no_apk">Version %1$s exists but its page has no APK file.</string>
     <string name="update_cancel">Cancel</string>
     <string name="update_close">OK</string>

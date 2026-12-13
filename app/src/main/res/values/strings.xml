@@ -204,6 +204,7 @@
     <string name="update_permission_title">يلزم إذن التثبيت</string>
     <string name="update_permission_body">في المرة الأولى فقط: اسمح للتطبيق بتثبيت التطبيقات، وبعدها سيفتح التحديث شاشة التثبيت مباشرة.</string>
     <string name="update_open_settings">فتح الإعدادات</string>
+    <string name="update_newer">توجد نسخة أحدث: %1$s. نزّلها من صفحة الإصدارات وثبّتها.</string>
     <string name="update_no_apk">النسخة %1$s موجودة لكن لا يوجد ملف APK في صفحتها.</string>
     <string name="update_cancel">إلغاء</string>
     <string name="update_close">حسنًا</string>

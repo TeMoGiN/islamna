@@ -43,7 +43,9 @@ object PowerHelp {
             // The app's own page first: on OPPO, Xiaomi and the rest, the
             // background switches live there, not on the global battery screen.
             Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, packageUri),
-            Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, packageUri),
+            // The app used to be able to ask Android to exempt it outright. That
+            // permission is gone, so it opens the battery screen and lets him set
+            // it himself, which is also what the OEM phones need anyway.
             Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS)
         )
         for (intent in candidates) {

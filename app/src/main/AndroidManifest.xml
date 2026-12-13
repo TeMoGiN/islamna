@@ -8,18 +8,15 @@
          is compared against the city list on the device; nothing is sent anywhere. -->
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
-    <!-- Granted at install, no prompt: this app is an alarm (the adhan). Without
-         it Android 13+ refuses the exact alarm and the adhan arrives late or not
-         at all. -->
+    <!-- Kept on purpose. The adhan is the app's whole job and it has to land on the
+         minute; Play grants USE_EXACT_ALARM at install for exactly this kind of app,
+         and without it Android 13+ falls back to an inexact alarm and the adhan can
+         arrive minutes late. SCHEDULE_EXACT_ALARM above covers the phones that do
+         not grant this one. -->
     <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
-    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.INTERNET" />
-    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
-    <!-- The update download runs in a dataSync foreground service so it survives a
-         locked screen; agreed with Adel. -->
-    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
 
     <!-- The only network use in the app: the update check he asks for by tapping
          التحقق من وجود تحديث. Nothing else reaches the internet. -->
@@ -55,10 +52,6 @@
             android:name=".AdhkarReceiver"
             android:exported="false" />
 
-        <receiver
-            android:name=".InstallResultReceiver"
-            android:exported="false" />
-
         <!-- The home screen's host is another app: with this closed the system
              cannot deliver the update broadcast and the launcher shows its own
              "error loading widget" in place of the card. -->
@@ -81,21 +74,6 @@
             android:showOnLockScreen="true"
             android:turnScreenOn="true"
             android:theme="@style/Theme.Nadi" />
-<provider
-            android:name="androidx.core.content.FileProvider"
-            android:authorities="${applicationId}.updates"
-            android:exported="false"
-            android:grantUriPermissions="true">
-            <meta-data
-                android:name="android.support.FILE_PROVIDER_PATHS"
-                android:resource="@xml/update_paths" />
-        </provider>
-
-        <service
-            android:name=".UpdateService"
-            android:exported="false"
-            android:foregroundServiceType="dataSync" />
-
         <service
             android:name=".AdhanService"
             android:exported="false"
