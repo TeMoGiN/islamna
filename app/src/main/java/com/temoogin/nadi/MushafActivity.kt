@@ -402,8 +402,8 @@ class MushafActivity : AppCompatActivity() {
             tvHeaderSurah.text = page.surahNames.joinToString(" · ")
         }
         // the ornament pieces keep their designed proportions
-        sizeBox(boxSurahBand, 0.15f, tvSurahBand, 0.052f)
-        sizeBox(boxBasmalah, 0.217f, tvBasmalah, 0.08f)
+        sizeBox(boxSurahBand, 0.15f, tvSurahBand, 0.058f)
+        sizeBox(boxBasmalah, 0.217f, tvBasmalah, 0.072f)
         sizeBox(findViewById(R.id.boxFoot), 0.13f)
 
         // A printed page holds a fixed amount of text, so the default size
