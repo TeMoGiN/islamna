@@ -1,16 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The prayer widget: the same card as the app's home screen, at widget sizes.
-     RemoteViews only allows the plain views, so the card is a rounded drawable
-     with the day and night colourways instead of the drawn sky. -->
+<!-- The prayer widget: the coming prayer named large, the time left to it, then the
+     five times across the card with the coming one marked. It displays and nothing
+     else: no buttons, no toggles, no hint line. RemoteViews only inflates the plain
+     views, so no bare View and no custom class. -->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/widgetRoot"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@drawable/bg_widget_card"
-    android:paddingStart="20dp"
-    android:paddingTop="18dp"
-    android:paddingEnd="20dp"
-    android:paddingBottom="16dp">
+    android:paddingStart="12dp"
+    android:paddingTop="9dp"
+    android:paddingEnd="12dp"
+    android:paddingBottom="8dp">
 
     <LinearLayout
         android:id="@+id/wBody"
@@ -18,200 +19,227 @@
         android:layout_height="match_parent"
         android:orientation="vertical">
 
-        <LinearLayout
+        <TextView
+            android:id="@+id/wLabel"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:gravity="center_vertical"
-            android:orientation="horizontal">
-
-            <TextView
-                android:id="@+id/wLabel"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:text="@string/next_prayer"
-                android:textColor="@color/tezhip_gold_deep"
-                android:textSize="14sp" />
-
-            <ImageView
-                android:layout_width="26dp"
-                android:layout_height="26dp"
-                android:contentDescription="@null"
-                android:src="@drawable/ic_widget_sky" />
-        </LinearLayout>
+            android:gravity="center"
+            android:text="@string/next_prayer"
+            android:textColor="@color/tezhip_gold_deep"
+            android:textSize="11sp" />
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
-            android:gravity="center_vertical"
+            android:layout_marginTop="1dp"
+            android:gravity="center"
             android:orientation="horizontal">
 
             <TextView
                 android:id="@+id/wNextName"
-                android:layout_width="0dp"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
                 android:textColor="@color/tezhip_ink"
-                android:textSize="40sp"
-                android:textStyle="bold" />
+                android:textSize="21sp" />
 
             <TextView
                 android:id="@+id/wNextTime"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:layout_marginStart="7dp"
                 android:textColor="@color/tezhip_ink"
-                android:textSize="30sp" />
+                android:textSize="21sp" />
         </LinearLayout>
 
-        <TextView
-            android:id="@+id/wCountdown"
-            android:layout_width="wrap_content"
+        <LinearLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="2dp"
-            android:textColor="@color/nadi_accent"
-            android:textSize="22sp" />
+            android:gravity="center"
+            android:orientation="horizontal">
 
-        <!-- A bare View is not in the classes RemoteViews will inflate: the host
-             refuses it and the launcher shows "error loading widget". An ImageView
-             is allowed and carries the same hairline. -->
+            <TextView
+                android:id="@+id/wCountdownLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/tezhip_gold_deep"
+                android:textSize="10sp" />
+
+            <TextView
+                android:id="@+id/wCountdown"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="4dp"
+                android:textColor="@color/nadi_accent"
+                android:textSize="12sp" />
+        </LinearLayout>
+
         <ImageView
             android:layout_width="match_parent"
             android:layout_height="1dp"
-            android:layout_marginTop="12dp"
+            android:layout_marginTop="6dp"
             android:background="@color/tezhip_gold_light"
             android:contentDescription="@null" />
 
         <LinearLayout
+            android:id="@+id/wTimes"
             android:layout_width="match_parent"
             android:layout_height="0dp"
-            android:layout_marginTop="10dp"
+            android:layout_marginTop="4dp"
             android:layout_weight="1"
+            android:gravity="center_vertical"
             android:orientation="horizontal">
 
             <LinearLayout
+                android:id="@+id/wColFajr"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
+                android:layout_marginStart="1dp"
+                android:layout_marginEnd="1dp"
                 android:layout_weight="1"
-                android:gravity="center_horizontal"
-                android:orientation="vertical">
+                android:gravity="center"
+                android:orientation="vertical"
+                android:paddingStart="2dp"
+                android:paddingTop="7dp"
+                android:paddingEnd="2dp"
+                android:paddingBottom="7dp">
 
                 <TextView
                     android:id="@+id/wFajrName"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:textColor="@color/tezhip_gold_deep"
-                    android:textSize="14sp" />
+                    android:textSize="11sp" />
 
                 <TextView
                     android:id="@+id/wFajrTime"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
+                    android:layout_marginTop="1dp"
                     android:textColor="@color/tezhip_ink"
-                    android:textSize="17sp" />
+                    android:textSize="13sp" />
             </LinearLayout>
 
             <LinearLayout
+                android:id="@+id/wColDhuhr"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
+                android:layout_marginStart="1dp"
+                android:layout_marginEnd="1dp"
                 android:layout_weight="1"
-                android:gravity="center_horizontal"
-                android:orientation="vertical">
+                android:gravity="center"
+                android:orientation="vertical"
+                android:paddingStart="2dp"
+                android:paddingTop="7dp"
+                android:paddingEnd="2dp"
+                android:paddingBottom="7dp">
 
                 <TextView
                     android:id="@+id/wDhuhrName"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:textColor="@color/tezhip_gold_deep"
-                    android:textSize="14sp" />
+                    android:textSize="11sp" />
 
                 <TextView
                     android:id="@+id/wDhuhrTime"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
+                    android:layout_marginTop="1dp"
                     android:textColor="@color/tezhip_ink"
-                    android:textSize="17sp" />
+                    android:textSize="13sp" />
             </LinearLayout>
 
             <LinearLayout
+                android:id="@+id/wColAsr"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
+                android:layout_marginStart="1dp"
+                android:layout_marginEnd="1dp"
                 android:layout_weight="1"
-                android:gravity="center_horizontal"
-                android:orientation="vertical">
+                android:gravity="center"
+                android:orientation="vertical"
+                android:paddingStart="2dp"
+                android:paddingTop="7dp"
+                android:paddingEnd="2dp"
+                android:paddingBottom="7dp">
 
                 <TextView
                     android:id="@+id/wAsrName"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:textColor="@color/tezhip_gold_deep"
-                    android:textSize="14sp" />
+                    android:textSize="11sp" />
 
                 <TextView
                     android:id="@+id/wAsrTime"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
+                    android:layout_marginTop="1dp"
                     android:textColor="@color/tezhip_ink"
-                    android:textSize="17sp" />
+                    android:textSize="13sp" />
             </LinearLayout>
 
             <LinearLayout
+                android:id="@+id/wColMaghrib"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
+                android:layout_marginStart="1dp"
+                android:layout_marginEnd="1dp"
                 android:layout_weight="1"
-                android:gravity="center_horizontal"
-                android:orientation="vertical">
+                android:gravity="center"
+                android:orientation="vertical"
+                android:paddingStart="2dp"
+                android:paddingTop="7dp"
+                android:paddingEnd="2dp"
+                android:paddingBottom="7dp">
 
                 <TextView
                     android:id="@+id/wMaghribName"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:textColor="@color/tezhip_gold_deep"
-                    android:textSize="14sp" />
+                    android:textSize="11sp" />
 
                 <TextView
                     android:id="@+id/wMaghribTime"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
+                    android:layout_marginTop="1dp"
                     android:textColor="@color/tezhip_ink"
-                    android:textSize="17sp" />
+                    android:textSize="13sp" />
             </LinearLayout>
 
             <LinearLayout
+                android:id="@+id/wColIsha"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
+                android:layout_marginStart="1dp"
+                android:layout_marginEnd="1dp"
                 android:layout_weight="1"
-                android:gravity="center_horizontal"
-                android:orientation="vertical">
+                android:gravity="center"
+                android:orientation="vertical"
+                android:paddingStart="2dp"
+                android:paddingTop="7dp"
+                android:paddingEnd="2dp"
+                android:paddingBottom="7dp">
 
                 <TextView
                     android:id="@+id/wIshaName"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:textColor="@color/tezhip_gold_deep"
-                    android:textSize="14sp" />
+                    android:textSize="11sp" />
 
                 <TextView
                     android:id="@+id/wIshaTime"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
+                    android:layout_marginTop="1dp"
                     android:textColor="@color/tezhip_ink"
-                    android:textSize="17sp" />
+                    android:textSize="13sp" />
             </LinearLayout>
         </LinearLayout>
-
-        <TextView
-            android:id="@+id/wHint"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:gravity="center"
-            android:textColor="@color/tezhip_gold_deep"
-            android:textSize="12sp" />
     </LinearLayout>
 
     <LinearLayout
@@ -223,8 +251,8 @@
         android:visibility="gone">
 
         <ImageView
-            android:layout_width="34dp"
-            android:layout_height="34dp"
+            android:layout_width="30dp"
+            android:layout_height="30dp"
             android:contentDescription="@null"
             android:src="@drawable/ic_widget_sky" />
 
@@ -232,10 +260,10 @@
             android:id="@+id/wEmptyText"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
+            android:layout_marginTop="8dp"
             android:gravity="center"
             android:text="@string/widget_no_city"
             android:textColor="@color/tezhip_ink"
-            android:textSize="16sp" />
+            android:textSize="14sp" />
     </LinearLayout>
 </FrameLayout>

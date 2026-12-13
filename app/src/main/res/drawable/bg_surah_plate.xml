@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The plate the concept B page is titled on: deep green, gold edge, soft corners. -->
+<!-- The surah name's plate: the page's own ground inside one thin gold rectangle.
+     No fill, no dark green, no second frame: the weight he approved. -->
 <shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
-    <solid android:color="@color/tezhip_ground_deep" />
-    <stroke android:width="1.2dp" android:color="@color/tezhip_gold" />
-    <corners android:radius="12dp" />
+    <solid android:color="@android:color/transparent" />
+    <stroke android:width="1dp" android:color="@color/tezhip_gold" />
 </shape>

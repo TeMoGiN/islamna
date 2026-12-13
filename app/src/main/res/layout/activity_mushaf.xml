@@ -104,45 +104,58 @@
             android:orientation="vertical"
             android:visibility="gone">
 
-            <!-- The name on a gold cartouche, echoing the basmala plate under it.
-                 The band keeps the height the page allots it, so the text area is
-                 exactly what it was before: no line is pushed off the page. -->
+            <!-- The surah name inside the thin rectangle plate, the page's own ground
+                 showing through it: one thin gold rule, nothing heavy around it. -->
             <TextView
                 android:id="@+id/tvSurahBand"
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"
+                android:layout_height="wrap_content"
                 android:layout_marginStart="26dp"
                 android:layout_marginEnd="26dp"
-                android:background="@drawable/bg_surah_cartouche"
-                android:fontFamily="@font/scheherazade_new"
+                android:background="@drawable/bg_surah_plate"
+                android:fontFamily="@font/lateef"
                 android:gravity="center"
+                android:includeFontPadding="false"
+                android:paddingTop="5dp"
+                android:paddingBottom="5dp"
                 android:textColor="@color/tezhip_ink"
                 android:textSize="22sp" />
         </LinearLayout>
 
-        <FrameLayout
+        <LinearLayout
             android:id="@+id/boxBasmalah"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="6dp"
             android:layout_marginBottom="6dp"
+            android:orientation="vertical"
             android:visibility="gone">
 
-            <ImageView
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:scaleType="fitXY"
-                android:src="@drawable/tezhip_basmalah" />
-
+            <!-- The basmala on the page's own ground, over the same thin ornamented
+                 rule the name carries, at the same width: one family. -->
             <TextView
                 android:id="@+id/tvBasmalah"
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="26dp"
+                android:layout_marginEnd="26dp"
+                android:fontFamily="@font/lateef"
                 android:gravity="center"
+                android:includeFontPadding="false"
                 android:text="@string/basmalah"
-                android:textColor="@color/tezhip_ink_on_panel"
+                android:textColor="@color/tezhip_ink"
                 android:textSize="16sp" />
-        </FrameLayout>
+
+            <ImageView
+                android:layout_width="match_parent"
+                android:layout_height="10dp"
+                android:layout_marginStart="26dp"
+                android:layout_marginTop="2dp"
+                android:layout_marginEnd="26dp"
+                android:contentDescription="@null"
+                android:scaleType="fitXY"
+                android:src="@drawable/tezhip_foot_rule" />
+        </LinearLayout>
 
         <!-- The head and the foot are pinned outside this scroll, so the body must
              not paint past its own box. -->

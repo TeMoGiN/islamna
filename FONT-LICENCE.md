@@ -5,6 +5,7 @@ Five faces ship in `app/src/main/res/font/`. Four of them are offered in «خط 
 | file | face | version | terms |
 |---|---|---|---|
 | `scheherazade_new.ttf` | Scheherazade New (SIL International) | 3.300 | SIL Open Font License 1.1 — `licences/OFL-ScheherazadeNew.txt` |
+| `scheherazade_bold.ttf` | Scheherazade New Bold, weight 700 (SIL International) | v21, fetched 2026-12-13 from fonts.gstatic.com (Google Fonts build of the SIL release) | SIL Open Font License 1.1 — `licences/OFL-ScheherazadeNew.txt` |
 | `noto_naskh_arabic.ttf` | Noto Naskh Arabic (Noto Project Authors) | 2.021 | SIL Open Font License 1.1 — `licences/OFL-NotoNaskhArabic.txt` |
 | `digitalkhatt_indopak.otf` | DigitalKhatt IndoPak (Amine Anane, Tarteel Inc.) | 0.1 | SIL Open Font License 1.1 — `licences/OFL-DigitalKhattIndoPak.txt` |
 | `lateef.ttf` | Lateef (SIL Global, silnrsi/font-lateef, via google/fonts ofl/lateef) | 4.400 | SIL Open Font License 1.1 — `licences/OFL-Lateef.txt` |

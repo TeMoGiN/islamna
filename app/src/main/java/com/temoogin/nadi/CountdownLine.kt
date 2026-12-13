@@ -31,9 +31,9 @@ object CountdownLine {
         view.maxLines = 1
     }
 
-    fun build(context: Context, countdown: String): CharSequence {
+    fun build(context: Context, countdown: String, prayerName: String): CharSequence {
         val out = SpannableStringBuilder()
-        val label = context.getString(R.string.countdown_label)
+        val label = context.getString(R.string.countdown_label_named, prayerName)
         out.append(label)
         out.setSpan(RelativeSizeSpan(LABEL_RATIO), 0, out.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
         out.append(' ')

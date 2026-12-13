@@ -536,7 +536,7 @@ class MainActivity : AppCompatActivity() {
         } else {
             String.format(Locale.US, getString(R.string.countdown_format), h, m, s)
         }
-        tvCountdown.text = CountdownLine.build(this, countdownText)
+        tvCountdown.text = CountdownLine.build(this, countdownText, target.name)
         paintSky(now, tz)
     }
 

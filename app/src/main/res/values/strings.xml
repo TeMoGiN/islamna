@@ -301,6 +301,7 @@
     <string name="resume_page">صفحة %1$s</string>
     <string name="mark_close">حسنًا</string>
     <string name="countdown_label">المتبقي على الصلاة القادمة</string>
+    <string name="countdown_label_named">المتبقي على صلاة %1$s</string>
     <string name="times_hint">لجعل الأذان صامتًا اضغط على الهلال</string>
     <string name="update_bad_file_title">التحديث الذي نزل غير سليم</string>
     <string name="update_bad_file_body">الملف الذي نزل ليس نسخة صالحة من التطبيق، فلن يُعرَض تثبيته. ستُفتح صفحة التحديث لتنزيل النسخة من هناك وتثبيتها بنفسك.</string>
@@ -311,9 +312,9 @@
     <string name="widget_description">بطاقة الصلاة القادمة ومواقيت اليوم</string>
     <string name="widget_no_city">اختر مدينتك لعرض مواقيت الصلاة</string>
     <string name="widget_count_now">حان الآن وقت الصلاة</string>
-    <string name="widget_count_hours">باقي %1$s ساعات</string>
-    <string name="widget_count_minutes">باقي %1$s دقيقة</string>
-    <string name="widget_count_minute">باقي دقيقة</string>
+    <string name="widget_count_hours">%1$s ساعات</string>
+    <string name="widget_count_minutes">%1$s دقيقة</string>
+    <string name="widget_count_minute">دقيقة</string>
     <string name="surah_mark_here">آخر قراءة</string>
     <string name="surah_list_count">%1$s سورة · %2$s آية</string>
     <string name="verse_card_ref">سورة %1$s · آية %2$s</string>

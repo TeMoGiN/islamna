@@ -1,6 +1,7 @@
 package com.temoogin.nadi
 
 import android.graphics.Bitmap
+import android.os.Looper
 import android.graphics.Canvas
 import android.view.LayoutInflater
 import android.view.View
@@ -11,7 +12,9 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.robolectric.Robolectric
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.Shadows.shadowOf
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
@@ -40,7 +43,10 @@ class HomeOrderRenderTest {
         // His phone reads Arabic, so the render has to as well: start is the right.
         view.layoutDirection = View.LAYOUT_DIRECTION_RTL
         view.findViewById<TextView>(R.id.tvNextLabel).text = ctx.getString(R.string.next_prayer)
-        view.findViewById<TextView>(R.id.tvNextName).text = "العشاء"
+        // One value for the header and the countdown, the way the screen itself does
+        // it, so the render can never show two different prayers on one card.
+        val nextName = "العشاء"
+        view.findViewById<TextView>(R.id.tvNextName).text = nextName
         view.findViewById<TextView>(R.id.tvNextTime).text = "٦:٢٢ م"
         view.findViewById<TextView>(R.id.tvCountdown).text = "١ ساعة ١٠ دقيقة"
         // Name only on the entry; the progress stays inside the wird screen.
@@ -80,7 +86,7 @@ class HomeOrderRenderTest {
         val countdownView = view.findViewById<TextView>(R.id.tvCountdown)
         CountdownLine.prepare(countdownView)
         countdownView.setTextColor(accent)
-        countdownView.text = CountdownLine.build(ctx, "١ ساعة ١٠ دقيقة")
+        countdownView.text = CountdownLine.build(ctx, "١ ساعة ١٠ دقيقة", "الظهر")
 
         // The prayer-time digits must be the same size as the prayer names, and the
         // countdown label must actually be laid out with room, not pushed off the edge.
@@ -166,7 +172,10 @@ class HomeOrderRenderTest {
         )
         val view = LayoutInflater.from(ctx).inflate(R.layout.activity_main, null)
         view.findViewById<TextView>(R.id.tvNextLabel).text = ctx.getString(R.string.next_prayer)
-        view.findViewById<TextView>(R.id.tvNextName).text = "العشاء"
+        // One value for the header and the countdown, the way the screen itself does
+        // it, so the render can never show two different prayers on one card.
+        val nextName = "العشاء"
+        view.findViewById<TextView>(R.id.tvNextName).text = nextName
         view.findViewById<TextView>(R.id.tvNextTime).text = "٦:٢٢ م"
 
         val city = Prefs(app).city()
@@ -207,7 +216,7 @@ class HomeOrderRenderTest {
         val countdown = view.findViewById<TextView>(R.id.tvCountdown)
         CountdownLine.prepare(countdown)
         countdown.setTextColor(accent)
-        countdown.text = CountdownLine.build(ctx, "١ ساعة ١٠ دقيقة")
+        countdown.text = CountdownLine.build(ctx, "١ ساعة ١٠ دقيقة", nextName)
 
         val d = ctx.resources.displayMetrics.density
         val w = ctx.resources.displayMetrics.widthPixels
@@ -263,6 +272,21 @@ class HomeOrderRenderTest {
             assertTrue("the Hijri line is empty", hijri.text.isNotEmpty())
         }
         save("screen-$name", view, w, h)
+    }
+
+    /** The card's two lines must name the same prayer, from the real Activity. */
+    @Test
+    fun theCountdownNamesTheSamePrayerAsTheHeader() {
+        val app = RuntimeEnvironment.getApplication()
+        Prefs(app).setCity(Cities.default(app))
+        val controller = Robolectric.buildActivity(MainActivity::class.java).setup()
+        shadowOf(Looper.getMainLooper()).idle()
+        val activity = controller.get()
+        val header = activity.findViewById<TextView>(R.id.tvNextName).text.toString()
+        val line = activity.findViewById<TextView>(R.id.tvCountdown).text.toString()
+        println("NAMES header=$header line=$line")
+        assertTrue("the header names no prayer", header.isNotEmpty())
+        assertTrue("the countdown does not name the header's prayer: $line", line.contains(header))
     }
 
     @Test

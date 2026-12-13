@@ -36,7 +36,7 @@ class WidgetRenderTest {
     private val bandLeft = 16
     private val bandTop = 200
     private val bandW = 688
-    private val bandH = 880
+    private val bandH = 440
 
     private fun widget(state: WidgetState): View {
         val app = RuntimeEnvironment.getApplication()
@@ -134,15 +134,29 @@ class WidgetRenderTest {
         homeScreen(draw(view), "widget-home-nocity")
     }
 
+    /** The same card at night, at the same size, from the same layout. */
+    @Test
+    @Config(sdk = [34], qualifiers = "ar-rEG-w360dp-h800dp-night-xhdpi")
+    fun theWidgetAtNight() {
+        val app = RuntimeEnvironment.getApplication()
+        Prefs(app).setCity(Cities.default(app))
+        val state = WidgetData.read(app)
+        val view = widget(state)
+        val bmp = draw(view)
+        File("/tmp/render-test").apply { mkdirs() }.resolve("widget-night.png").outputStream()
+            .use { bmp.compress(Bitmap.CompressFormat.PNG, 100, it) }
+        println("SHOT widget-night band=${bandW}x${bandH}")
+    }
+
     /** The countdown never claims more precision than the refresh can keep. */
     @Test
     fun theCountdownMatchesTheRefreshItGets() {
         val ctx = RuntimeEnvironment.getApplication()
         val hour = 60L * 60_000L
-        assertEquals("باقي ٣ ساعات", WidgetData.countdownText(ctx, 3 * hour + 12 * 60_000L))
-        assertEquals("باقي ٥٥ دقيقة", WidgetData.countdownText(ctx, 57 * 60_000L))
-        assertEquals("باقي ٧ دقيقة", WidgetData.countdownText(ctx, 7 * 60_000L))
-        assertEquals("باقي دقيقة", WidgetData.countdownText(ctx, 40_000L))
+        assertEquals("٣ ساعات", WidgetData.countdownText(ctx, 3 * hour + 12 * 60_000L))
+        assertEquals("٥٥ دقيقة", WidgetData.countdownText(ctx, 57 * 60_000L))
+        assertEquals("٧ دقيقة", WidgetData.countdownText(ctx, 7 * 60_000L))
+        assertEquals("دقيقة", WidgetData.countdownText(ctx, 40_000L))
         assertEquals("حان الآن وقت الصلاة", WidgetData.countdownText(ctx, 0L))
         assertEquals(15 * 60_000L, WidgetData.refreshDelayMillis(200, true))
         assertEquals(5 * 60_000L, WidgetData.refreshDelayMillis(30, true))

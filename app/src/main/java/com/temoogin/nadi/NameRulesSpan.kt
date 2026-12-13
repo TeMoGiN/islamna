@@ -14,7 +14,9 @@ import android.text.style.LineBackgroundSpan
 class NameRulesSpan(
     private val color: Int,
     private val thickness: Float,
-    private val inset: Float
+    private val inset: Float,
+    /** Only the rule underneath: the basmala sits plain over one thin gold line. */
+    private val underOnly: Boolean = false
 ) : LineBackgroundSpan {
 
     override fun drawBackground(
@@ -37,7 +39,7 @@ class NameRulesSpan(
         paint.style = Paint.Style.FILL
         val l = left + inset
         val r = right - inset
-        canvas.drawRect(l, top.toFloat(), r, top + thickness, paint)
+        if (!underOnly) canvas.drawRect(l, top.toFloat(), r, top + thickness, paint)
         canvas.drawRect(l, bottom - thickness, r, bottom.toFloat(), paint)
         paint.color = wasColor
         paint.style = wasStroke

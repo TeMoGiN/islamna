@@ -15,6 +15,7 @@ class AdhkarActivity : AppCompatActivity() {
     private lateinit var tvProgress: TextView
     private lateinit var tvDone: TextView
     private var quranFont: android.graphics.Typeface? = null
+    private var adhkarFace: android.graphics.Typeface? = null
     private var shownFont = ""
     private var shownScript = ""
 
@@ -28,6 +29,9 @@ class AdhkarActivity : AppCompatActivity() {
         // The face he chose in «خط المصحف», so the adhkar read in the same face as
         // the page. Amiri until he picks another; QuranFonts owns that default.
         quranFont = QuranFonts.faceFor(this, prefs.quranScript(), prefs.quranFont())
+        adhkarFace = androidx.core.content.res.ResourcesCompat.getFont(
+            this, R.font.scheherazade_bold
+        )
         shownFont = prefs.quranFont()
         shownScript = prefs.quranScript()
         list = findViewById(R.id.listAdhkar)
@@ -89,6 +93,11 @@ class AdhkarActivity : AppCompatActivity() {
             card.orientation = LinearLayout.VERTICAL
             card.setBackgroundResource(R.drawable.bg_tezhip_card)
             card.setPadding(dp(16), dp(14), dp(16), dp(14))
+            // Every card is at least tall enough for one line of dhikr, the gap and a
+            // full-size counter: a one-line dhikr must not squeeze the tap target the
+            // way a full card never does. The content centres in the extra room, so a
+            // short card reads as deliberate rather than stretched.
+            card.minimumHeight = dp(158)
             val lp = LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT,
                 LinearLayout.LayoutParams.WRAP_CONTENT
@@ -98,36 +107,48 @@ class AdhkarActivity : AppCompatActivity() {
 
             val text = TextView(this)
             text.text = Basmalah.layout(dhikr.text, plain = true)
-            // The dhikr itself is Arabic religious text, so it is set in the
-            // same face as the mushaf. Counters and numerals stay in the
-            // interface font, where digits read more clearly.
-            quranFont?.let { text.typeface = it }
+            // Every dhikr is set in the heavy cut of Scheherazade New, the family the
+            // mushaf face comes from: a real 700 weight, so the strokes thicken without
+            // the smeared harakat a synthetic bold gives. One face, one weight, whether
+            // the dhikr is one line or ten.
+            text.typeface = adhkarFace ?: quranFont
             val bodySp = (17f + prefs.fontStep() * 2f).coerceIn(13f, 34f)
             text.textSize = bodySp
             TextSpacing.apply(text)
             text.setTextColor(getColor(R.color.tezhip_ink))
-            card.addView(text)
+            // The dhikr takes all the room the counter leaves, and centres in it, so the
+            // counter sits at the bottom of the card on every card, short or long.
+            card.addView(
+                text,
+                LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT,
+                    LinearLayout.LayoutParams.WRAP_CONTENT,
+                    1f
+                )
+            )
 
             // A short dhikr — one that fits in two lines at the size he is reading
-            // at — is centred and bold, so it sits in the middle of the card instead
-            // of hanging at the right with an empty half beside it. Anything longer
-            // keeps the right-aligned flow, because centring a full passage reads
-            // worse, not better. The line count is measured here, before layout, so
-            // the decision costs one measurement and no relayout.
+            // at — is centred, so it sits in the middle of the card instead of hanging
+            // at the right with an empty half beside it. Anything longer keeps the
+            // right-aligned flow, because centring a full passage reads worse, not
+            // better. The weight is the same for every dhikr: no bold on the short
+            // ones, so no entry looks heavier than its neighbour.
+            text.gravity = Gravity.CENTER
             if (isShort(text.text, text.typeface, bodySp, cardWidthPx())) {
-                text.gravity = Gravity.CENTER_HORIZONTAL
-                text.setTypeface(text.typeface, android.graphics.Typeface.BOLD)
+                text.gravity = Gravity.CENTER
             }
 
             val row = LinearLayout(this)
             row.orientation = LinearLayout.HORIZONTAL
             row.gravity = Gravity.CENTER_VERTICAL
             row.setPadding(0, dp(12), 0, 0)
+            row.minimumHeight = dp(48)
 
             val target = dhikr.repeat.coerceAtLeast(1)
             val counter = MaterialButton(this, null, com.google.android.material.R.attr.materialButtonOutlinedStyle)
             counter.textSize = 14f
             counter.isAllCaps = false
+            counter.minimumHeight = dp(48)
 
             // The count follows the reading: a tap on the dhikr or on the number
             // adds one, and it stops at the target rather than running past it.

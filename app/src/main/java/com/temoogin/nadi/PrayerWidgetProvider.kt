@@ -48,6 +48,9 @@ class PrayerWidgetProvider : AppWidgetProvider() {
         private val TIME_IDS = intArrayOf(
             R.id.wFajrTime, R.id.wDhuhrTime, R.id.wAsrTime, R.id.wMaghribTime, R.id.wIshaTime
         )
+        private val COL_IDS = intArrayOf(
+            R.id.wColFajr, R.id.wColDhuhr, R.id.wColAsr, R.id.wColMaghrib, R.id.wColIsha
+        )
 
         fun push(context: Context, manager: AppWidgetManager, ids: IntArray) {
             if (ids.isEmpty()) return
@@ -67,10 +70,20 @@ class PrayerWidgetProvider : AppWidgetProvider() {
                 views.setTextViewText(R.id.wLabel, context.getString(R.string.next_prayer))
                 views.setTextViewText(R.id.wNextName, state.nextName)
                 views.setTextViewText(R.id.wNextTime, state.nextTime)
+                views.setTextViewText(
+                    R.id.wCountdownLabel,
+                    context.getString(R.string.countdown_label_named, state.nextName)
+                )
                 views.setTextViewText(R.id.wCountdown, state.countdown)
                 for (i in 0 until minOf(NAME_IDS.size, state.times.size)) {
                     views.setTextViewText(NAME_IDS[i], state.times[i].first)
                     views.setTextViewText(TIME_IDS[i], state.times[i].second)
+                }
+                // The coming prayer is marked in the row; every other column is plain.
+                val nextIndex = state.times.indexOfFirst { it.first == state.nextName }
+                for (i in COL_IDS.indices) {
+                    val bg = if (i == nextIndex) R.drawable.bg_widget_marked else 0
+                    views.setInt(COL_IDS[i], "setBackgroundResource", bg)
                 }
             }
             // Tapping anywhere on the card opens the app; it changes nothing by itself.

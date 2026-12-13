@@ -402,8 +402,8 @@ class MushafActivity : AppCompatActivity() {
             tvHeaderSurah.text = page.surahNames.joinToString(" · ")
         }
         // the ornament pieces keep their designed proportions
-        sizeBox(boxSurahBand, 0.15f, tvSurahBand, 0.052f)
-        sizeBox(boxBasmalah, 0.217f, tvBasmalah, 0.08f)
+        sizeBox(boxSurahBand, 0.125f, tvSurahBand, 0.048f)
+        sizeBox(boxBasmalah, 0.10f, tvBasmalah, 0.05f)
         sizeBox(findViewById(R.id.boxFoot), 0.13f)
 
         // A printed page holds a fixed amount of text, so the default size
@@ -495,16 +495,38 @@ class MushafActivity : AppCompatActivity() {
                     nameStart, spanned.length, android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
                 )
                 spanned.setSpan(
-                    NameRulesSpan(
+                    SurahPlateSpan(
                         androidx.core.content.ContextCompat.getColor(this, R.color.tezhip_gold),
-                        1.4f * resources.displayMetrics.density,
-                        2f * resources.displayMetrics.density
+                        4f * resources.displayMetrics.density,
+                        resources.displayMetrics.density,
+                        true
                     ),
                     nameStart, spanned.length, android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
                 )
                 spanned.append("\n")
                 if (surah != 9) {
+                    val basStart = spanned.length
                     spanned.append(Basmalah.TEXT)
+                    spanned.setSpan(
+                        android.text.style.AlignmentSpan.Standard(
+                            android.text.Layout.Alignment.ALIGN_CENTER
+                        ),
+                        basStart, spanned.length, android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
+                    )
+                    // The basmala carries the same calm plate as the name above it, so a
+                    // surah that begins mid-page reads as one family with one at the top.
+                    spanned.setSpan(
+                        SurahPlateSpan(
+                            androidx.core.content.ContextCompat.getColor(this, R.color.tezhip_gold),
+                            3f * resources.displayMetrics.density,
+                            resources.displayMetrics.density,
+                            false,
+                            androidx.core.content.ContextCompat.getDrawable(
+                                this, R.drawable.tezhip_foot_rule
+                            )
+                        ),
+                        basStart, spanned.length, android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
+                    )
                     spanned.append("\n")
                 }
             }
