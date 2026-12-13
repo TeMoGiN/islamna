@@ -71,6 +71,14 @@ class PrayerWidgetProvider : AppWidgetProvider() {
          * night-qualified palette, so the card cannot end up stuck in one appearance
          * when the phone's own theme says otherwise.
          */
+        private val CORNER_DAY = intArrayOf(
+            R.drawable.ic_corner_tl, R.drawable.ic_corner_tr,
+            R.drawable.ic_corner_bl, R.drawable.ic_corner_br
+        )
+        private val CORNER_NIGHT = intArrayOf(
+            R.drawable.ic_corner_tl_night, R.drawable.ic_corner_tr_night,
+            R.drawable.ic_corner_bl_night, R.drawable.ic_corner_br_night
+        )
         private val CORNER_IDS = intArrayOf(
             R.id.wCornerTopStart, R.id.wCornerTopEnd,
             R.id.wCornerBottomStart, R.id.wCornerBottomEnd
@@ -120,9 +128,10 @@ class PrayerWidgetProvider : AppWidgetProvider() {
                 if (dark) R.drawable.bg_widget_next_panel_night
                 else R.drawable.bg_widget_next_panel
             )
-            val corner = if (dark) R.drawable.ic_corner_ornament_night
-            else R.drawable.ic_corner_ornament
-            for (id in CORNER_IDS) views.setImageViewResource(id, corner)
+            // each corner has its own orientation, so the bracket hugs the corner
+            // it belongs to instead of lying across it
+            val corners = if (dark) CORNER_NIGHT else CORNER_DAY
+            for (i in CORNER_IDS.indices) views.setImageViewResource(CORNER_IDS[i], corners[i])
             views.setImageViewResource(R.id.wWatermark, R.drawable.ic_crescent_watermark)
             views.setImageViewResource(
                 R.id.wSkyIcon,
@@ -193,18 +202,18 @@ class PrayerWidgetProvider : AppWidgetProvider() {
             val foot = 0.8f
             fun size(id: Int, sp: Float) =
                 views.setTextViewTextSize(id, android.util.TypedValue.COMPLEX_UNIT_SP, sp)
-            size(R.id.wLabel, 13f * head)
+            size(R.id.wLabel, 14.5f * head)
             size(R.id.wNextName, 34f * head)
             // The countdown words are the longest line on the card. They grow with the
             // card until the next line would wrap, then they stop: a taller card is no
             // wider, so beyond that point the only thing more size buys is a second line.
-            size(R.id.wCountdownLabel, minOf(15f * head, 12.5f))
+            size(R.id.wCountdownLabel, minOf(16.5f * head, 13.5f))
             // The countdown is one line, always. The panel's width follows from the
             // card's own width, so the size is measured against it and stepped down
             // only as far as the longest countdown needs.
-            size(R.id.wCountdown, countdownSize(context, state.countdown, 17f * head, widthDp))
-            for (id in NAME_IDS) size(id, 18f * foot)
-            for (id in TIME_IDS) size(id, 18f * foot)
+            size(R.id.wCountdown, countdownSize(context, state.countdown, 18.5f * head, widthDp))
+            for (id in NAME_IDS) size(id, 19f * foot)
+            for (id in TIME_IDS) size(id, 19f * foot)
             if (!state.hasCity) {
                 views.setViewVisibility(R.id.wBody, View.GONE)
                 views.setViewVisibility(R.id.wEmpty, View.VISIBLE)

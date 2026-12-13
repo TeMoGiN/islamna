@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One corner of the frame, drawn in the orientation of that corner so it reads as
+     a bracket on the frame rather than a mark lying across it. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="20dp"
+    android:height="20dp"
+    android:viewportWidth="26"
+    android:viewportHeight="26">
+    <path
+        android:pathData="M2,23 C2,11 11,2 23,2"
+        android:strokeColor="#8A6A28"
+        android:strokeLineCap="round"
+        android:strokeWidth="1.3" />
+    <path
+        android:pathData="M2,17 C2,9 9,2 17,2"
+        android:strokeColor="#C9A24B"
+        android:strokeLineCap="round"
+        android:strokeWidth="0.9" />
+</vector>
