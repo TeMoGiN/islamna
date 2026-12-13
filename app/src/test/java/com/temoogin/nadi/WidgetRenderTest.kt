@@ -229,6 +229,27 @@ class WidgetRenderTest {
         val words = dayView.findViewById<TextView>(R.id.wCountdownLabel)
         println("LBL label=${lbl.textSize}px name=${nm.textSize}px words=${words.textSize}px digits=${cd.textSize}px lines=${cd.lineCount}")
         println("BOUNDS card=${dayView.width}x${dayView.height} body=${body.width}x${body.height} times=${times.width}x${times.height} row=${row.width}x${row.height} density=${dayView.resources.displayMetrics.density}")
+        // does every line still fit the box it was given?
+        val probe = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG)
+        fun fit(tag: String, t: TextView, boxW: Int) {
+            probe.typeface = t.typeface
+            probe.textSize = t.textSize
+            val need = probe.measureText(t.text.toString()).toInt()
+            val have = boxW - t.paddingLeft - t.paddingRight
+            println("FIT $tag need=${need} have=${have} lines=${t.lineCount} slack=${have - need}")
+        }
+        val col = times as android.view.ViewGroup
+        for (i in 0 until col.childCount) {
+            val r = col.getChildAt(i) as? android.view.ViewGroup ?: continue
+            for (j in 0 until r.childCount) {
+                val t = r.getChildAt(j) as? TextView ?: continue
+                fit("row$i", t, t.width)
+            }
+        }
+        fit("panelLabel", lbl, panel.width)
+        fit("panelName", nm, nm.width)
+        fit("panelWords", words, words.width)
+        fit("panelDigits", cd, cd.width)
         homeScreen(draw(dayView), "widget-pair-day")
         homeScreen(draw(widget(state.copy(dark = true), bandH)), "widget-pair-night", darkWall = true)
     }

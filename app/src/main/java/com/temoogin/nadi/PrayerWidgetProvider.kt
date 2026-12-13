@@ -94,7 +94,11 @@ class PrayerWidgetProvider : AppWidgetProvider() {
          * The largest size, up to [max], at which [text] stays on one line inside the
          * coming-prayer panel. With no width to go on it is simply [max].
          */
-        private fun countdownSize(
+        /** The card splits by these weights: the column of five times, then the panel. */
+        private const val TIMES_WEIGHT = 1f
+        private const val PANEL_WEIGHT = 1.42f
+
+        private fun oneLineSize(
             context: Context,
             text: String,
             max: Float,
@@ -102,7 +106,7 @@ class PrayerWidgetProvider : AppWidgetProvider() {
         ): Float {
             if (widthDp <= 0 || text.isEmpty()) return max
             val dm = context.resources.displayMetrics
-            val panelPx = ((widthDp - 40f) * (1.18f / 2.18f) - 8f) * dm.density
+            val panelPx = ((widthDp - 40f) * (PANEL_WEIGHT / (PANEL_WEIGHT + TIMES_WEIGHT)) - 8f) * dm.density
             val paint = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG).apply {
                 typeface = android.graphics.Typeface.DEFAULT_BOLD
             }
@@ -199,16 +203,17 @@ class PrayerWidgetProvider : AppWidgetProvider() {
             // a phone set to a small font and the renders would stop matching the screen.
             fun size(id: Int, dp: Float) =
                 views.setTextViewTextSize(id, android.util.TypedValue.COMPLEX_UNIT_DIP, dp)
-            size(R.id.wLabel, 15.5f * head)
+            val words = context.getString(R.string.widget_countdown_words, state.nextName)
+            size(R.id.wLabel, 20f * head)
             size(R.id.wNextName, 46f * head)
             // The countdown words are the longest line on the card. They grow with the
             // card until the next line would wrap, then they stop: a taller card is no
             // wider, so beyond that point the only thing more size buys is a second line.
-            size(R.id.wCountdownLabel, minOf(16f * head, 13f))
+            size(R.id.wCountdownLabel, oneLineSize(context, words, 19f * head, widthDp))
             // The countdown is one line, always. The panel's width follows from the
             // card's own width, so the size is measured against it and stepped down
             // only as far as the longest countdown needs.
-            size(R.id.wCountdown, countdownSize(context, state.countdown, 24f * head, widthDp))
+            size(R.id.wCountdown, oneLineSize(context, state.countdown, 24f * head, widthDp))
             for (id in NAME_IDS) size(id, 19f * foot)
             for (id in TIME_IDS) size(id, 19f * foot)
             if (!state.hasCity) {
@@ -220,10 +225,7 @@ class PrayerWidgetProvider : AppWidgetProvider() {
                 views.setViewVisibility(R.id.wEmpty, View.GONE)
                 views.setTextViewText(R.id.wLabel, context.getString(R.string.next_prayer))
                 views.setTextViewText(R.id.wNextName, state.nextName)
-                views.setTextViewText(
-                    R.id.wCountdownLabel,
-                    context.getString(R.string.widget_countdown_words, state.nextName)
-                )
+                views.setTextViewText(R.id.wCountdownLabel, words)
                 views.setTextViewText(R.id.wCountdown, state.countdown)
                 for (i in 0 until minOf(NAME_IDS.size, state.times.size)) {
                     views.setTextViewText(NAME_IDS[i], state.times[i].first)

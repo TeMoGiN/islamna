@@ -34,7 +34,7 @@
             android:id="@+id/wNextBlock"
             android:layout_width="0dp"
             android:layout_height="match_parent"
-            android:layout_weight="1.18"
+            android:layout_weight="1.42"
             android:background="@drawable/bg_widget_next_panel"
             android:gravity="center"
             android:orientation="vertical"
@@ -44,7 +44,7 @@
                 android:id="@+id/wLabel"
                 android:layout_width="wrap_content"
                 android:layout_height="0dp"
-                android:layout_weight="0.75"
+                android:layout_weight="1"
                 android:gravity="center"
                 android:includeFontPadding="false"
                 android:text="@string/next_prayer"
@@ -86,7 +86,7 @@
                 android:id="@+id/wCountdownRow"
                 android:layout_width="wrap_content"
                 android:layout_height="0dp"
-                android:layout_weight="2.2"
+                android:layout_weight="2"
                 android:gravity="center"
                 android:orientation="vertical">
 
@@ -138,8 +138,8 @@
                 android:gravity="center"
                 android:background="@drawable/bg_widget_row_bar"
                 android:orientation="horizontal"
-                android:paddingStart="4dp"
-                android:paddingEnd="13dp">
+                android:paddingStart="3dp"
+                android:paddingEnd="7dp">
 
                 <ImageView
                     android:id="@+id/wFajrIcon"
@@ -153,7 +153,7 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:layout_marginStart="6dp"
+                    android:layout_marginStart="4dp"
                     android:gravity="start"
                     android:includeFontPadding="false"
                     android:maxLines="1"
@@ -168,7 +168,7 @@
                     android:id="@+id/wFajrTime"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="8dp"
+                    android:layout_marginStart="6dp"
                     android:gravity="start"
                     android:minEms="3"
                     android:includeFontPadding="false"
@@ -191,8 +191,8 @@
                 android:gravity="center"
                 android:background="@drawable/bg_widget_row_bar"
                 android:orientation="horizontal"
-                android:paddingStart="4dp"
-                android:paddingEnd="13dp">
+                android:paddingStart="3dp"
+                android:paddingEnd="7dp">
 
                 <ImageView
                     android:id="@+id/wDhuhrIcon"
@@ -206,7 +206,7 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:layout_marginStart="6dp"
+                    android:layout_marginStart="4dp"
                     android:gravity="start"
                     android:includeFontPadding="false"
                     android:maxLines="1"
@@ -221,7 +221,7 @@
                     android:id="@+id/wDhuhrTime"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="8dp"
+                    android:layout_marginStart="6dp"
                     android:gravity="start"
                     android:minEms="3"
                     android:includeFontPadding="false"
@@ -244,8 +244,8 @@
                 android:gravity="center"
                 android:background="@drawable/bg_widget_row_bar"
                 android:orientation="horizontal"
-                android:paddingStart="4dp"
-                android:paddingEnd="13dp">
+                android:paddingStart="3dp"
+                android:paddingEnd="7dp">
 
                 <ImageView
                     android:id="@+id/wAsrIcon"
@@ -259,7 +259,7 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:layout_marginStart="6dp"
+                    android:layout_marginStart="4dp"
                     android:gravity="start"
                     android:includeFontPadding="false"
                     android:maxLines="1"
@@ -274,7 +274,7 @@
                     android:id="@+id/wAsrTime"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="8dp"
+                    android:layout_marginStart="6dp"
                     android:gravity="start"
                     android:minEms="3"
                     android:includeFontPadding="false"
@@ -297,8 +297,8 @@
                 android:gravity="center"
                 android:background="@drawable/bg_widget_row_bar"
                 android:orientation="horizontal"
-                android:paddingStart="4dp"
-                android:paddingEnd="13dp">
+                android:paddingStart="3dp"
+                android:paddingEnd="7dp">
 
                 <ImageView
                     android:id="@+id/wMaghribIcon"
@@ -312,7 +312,7 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:layout_marginStart="6dp"
+                    android:layout_marginStart="4dp"
                     android:gravity="start"
                     android:includeFontPadding="false"
                     android:maxLines="1"
@@ -327,7 +327,7 @@
                     android:id="@+id/wMaghribTime"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="8dp"
+                    android:layout_marginStart="6dp"
                     android:gravity="start"
                     android:minEms="3"
                     android:includeFontPadding="false"
@@ -350,8 +350,8 @@
                 android:gravity="center"
                 android:background="@drawable/bg_widget_row_bar"
                 android:orientation="horizontal"
-                android:paddingStart="4dp"
-                android:paddingEnd="13dp">
+                android:paddingStart="3dp"
+                android:paddingEnd="7dp">
 
                 <ImageView
                     android:id="@+id/wIshaIcon"
@@ -365,7 +365,7 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:layout_marginStart="6dp"
+                    android:layout_marginStart="4dp"
                     android:gravity="start"
                     android:includeFontPadding="false"
                     android:maxLines="1"
@@ -380,7 +380,7 @@
                     android:id="@+id/wIshaTime"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="8dp"
+                    android:layout_marginStart="6dp"
                     android:gravity="start"
                     android:minEms="3"
                     android:includeFontPadding="false"
