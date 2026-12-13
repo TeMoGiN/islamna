@@ -23,8 +23,8 @@ android {
         applicationId = "com.temoogin.islamna"
         minSdk = 24
         targetSdk = 34
-        versionCode = 37
-        versionName = "1.0.36"
+        versionCode = 38
+        versionName = "1.0.37"
     }
 
     signingConfigs {
@@ -73,4 +73,16 @@ dependencies {
 
     testImplementation("junit:junit:4.13.2")
     testImplementation("org.robolectric:robolectric:4.14.1")
+}
+
+/**
+ * Each test class gets its own JVM. Several render tests set the night mode at
+ * runtime, and that is global state: run in one shared JVM, a class that builds an
+ * activity after another class has switched the mode throws on setup, while the same
+ * class passes on its own. A fresh JVM per class costs time and removes the class of
+ * failure entirely.
+ */
+tasks.withType<Test>().configureEach {
+    forkEvery = 1
+    maxParallelForks = 1
 }
