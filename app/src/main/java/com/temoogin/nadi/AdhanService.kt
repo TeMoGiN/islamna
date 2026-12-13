@@ -97,7 +97,9 @@ class AdhanService : Service() {
     }
 
     private fun attrs() = AudioAttributes.Builder()
-        .setUsage(AudioAttributes.USAGE_ALARM)
+        // Media, not alarm: he asked to be able to quiet the adhan with the volume
+        // keys, and the rocker only reaches the stream that is playing.
+        .setUsage(AudioAttributes.USAGE_MEDIA)
         .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC)
         .build()
 
@@ -148,7 +150,7 @@ class AdhanService : Service() {
                 am.requestAudioFocus(request)
             } else {
                 @Suppress("DEPRECATION")
-                am.requestAudioFocus(listener, AudioManager.STREAM_ALARM, AudioManager.AUDIOFOCUS_GAIN_TRANSIENT)
+                am.requestAudioFocus(listener, AudioManager.STREAM_MUSIC, AudioManager.AUDIOFOCUS_GAIN_TRANSIENT)
                 legacyFocus = listener
             }
         }

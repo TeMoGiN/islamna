@@ -130,37 +130,8 @@ class SettingsActivity : AppCompatActivity() {
         row(getString(R.string.set_reminder), reminderLabel()) {
             SettingsDialogs.reminder(this, prefs) { PrayerAlarm.scheduleAll(this) }
         }
-        row(
-            getString(R.string.set_fullscreen),
-            if (prefs.fullScreenAdhan()) getString(R.string.set_fullscreen_on)
-            else getString(R.string.set_fullscreen_off)
-        ) {
-            SettingsDialogs.fullScreen(this, prefs.fullScreenAdhan()) { on ->
-                prefs.setFullScreenAdhan(on)
-                recreate()
-            }
-        }
-        // Only when he wants the adhan screen and the system is actually refusing it:
-        // from Android 14 the app has to send him to the page that grants it, and that
-        // page is the only way back. With his own switch off there is nothing to ask for.
-        if (prefs.fullScreenAdhan() && !ScreenPolicy.canFullScreen(this)) {
-            row(
-                getString(R.string.set_fullscreen_missing),
-                getString(R.string.required),
-                getString(R.string.set_fullscreen_missing_hint)
-            ) {
-                try {
-                    startActivity(
-                        android.content.Intent(
-                            android.provider.Settings.ACTION_MANAGE_APP_USE_FULL_SCREEN_INTENT,
-                            android.net.Uri.parse("package:$packageName")
-                        )
-                    )
-                } catch (t: Throwable) {
-                    // some builds do not expose that page; the setting stays visible
-                }
-            }
-        }
+        // The adhan screen is gone: the adhan comes as a card that stays in the
+        // notification shade, so there is no takeover left to switch on or off.
         addAdhkarSection()
         row(
             getString(R.string.set_language),

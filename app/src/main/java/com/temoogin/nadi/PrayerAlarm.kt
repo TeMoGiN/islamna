@@ -353,32 +353,22 @@ open class PrayerReceiver : BroadcastReceiver() {
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )
 
-        // The takeover is decided here, from what the phone is doing right now:
-        // locked or asleep gets the adhan as a screen, in his hand gets a banner.
-        // If the system will not allow the screen, the notification still goes out
-        // on the same high channel, so the floor is a heads-up banner.
-        val takeover = wantsAdhan &&
-            prefs.fullScreenAdhan() &&
-            ScreenPolicy.canFullScreen(context) &&
-            ScreenPolicy.isIdle(context)
-
         val notification = NotificationCompat.Builder(context, channel)
             .setSmallIcon(R.drawable.ic_notification)
             .setContentTitle(context.getString(R.string.alert_title, name))
-            .apply {
-                if (takeover) {
-                    val screen = PendingIntent.getActivity(
-                        context, 4,
-                        Intent(context, AdhanScreenActivity::class.java)
-                            .putExtra(AdhanScreenActivity.EXTRA_NAME, name)
-                            .putExtra(AdhanScreenActivity.EXTRA_PLACE, place)
-                            .putExtra(AdhanScreenActivity.EXTRA_TIME, time)
-                            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
-                        PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
-                    )
-                    setFullScreenIntent(screen, true)
-                }
-            }
+            // The adhan is a card now, not a screen: it comes down from the top and
+            // stays in the shade with its own stop, so he can silence it without
+            // leaving whatever he was doing.
+            .addAction(
+                0,
+                context.getString(R.string.alert_stop),
+                PendingIntent.getService(
+                    context, 5,
+                    Intent(context, AdhanService::class.java)
+                        .setAction(AdhanService.ACTION_STOP),
+                    PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+                )
+            )
             .setContentText(
                 (if (nightRule) context.getString(R.string.alert_body_night_rule, place, time)
                 else context.getString(R.string.alert_body, place, time)) + fallbackNote(context, prefs)
