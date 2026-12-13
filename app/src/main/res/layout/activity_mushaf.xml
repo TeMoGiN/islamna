@@ -108,6 +108,7 @@
                  showing through it: one thin gold rule, nothing heavy around it. -->
             <TextView
                 android:id="@+id/tvSurahBand"
+                android:textStyle="normal"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="26dp"
@@ -135,6 +136,7 @@
                  rule the name carries, at the same width: one family. -->
             <TextView
                 android:id="@+id/tvBasmalah"
+                android:textStyle="normal"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="26dp"
@@ -171,6 +173,7 @@
 
             <TextView
                 android:id="@+id/tvMushafBody"
+                android:textStyle="normal"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:breakStrategy="simple"
