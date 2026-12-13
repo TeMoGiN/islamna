@@ -43,7 +43,9 @@ class WidgetRenderTest {
         val ctx = android.view.ContextThemeWrapper(app, R.style.Theme_Nadi)
         val host = FrameLayout(ctx)
         val view = PrayerWidgetProvider.build(ctx, state).apply(ctx, host)
-        view.layoutDirection = View.LAYOUT_DIRECTION_RTL
+        // his phone runs in English: the host is LTR, and the card must still read
+        // right to left because the layout says so itself
+        host.layoutDirection = View.LAYOUT_DIRECTION_LTR
         view.measure(
             View.MeasureSpec.makeMeasureSpec(bandW, View.MeasureSpec.EXACTLY),
             View.MeasureSpec.makeMeasureSpec(height, View.MeasureSpec.EXACTLY)
@@ -143,6 +145,22 @@ class WidgetRenderTest {
             R.id.wSkyIcon
         )
         assertTrue("no sky mark on the card", dayIcon != null)
+
+        // The prayer name sits to the right of its time, and the countdown label to
+        // the right of its number, even when the phone's own layout is left to right.
+        val card = widget(state.copy(dark = false))
+        val name = card.findViewById<TextView>(R.id.wNextName)
+        val time = card.findViewById<TextView>(R.id.wNextTime)
+        val label = card.findViewById<TextView>(R.id.wCountdownLabel)
+        val value = card.findViewById<TextView>(R.id.wCountdown)
+        assertTrue(
+            "the prayer name is not to the right of the time: name=${name.left} time=${time.left}",
+            name.left >= time.left
+        )
+        assertTrue(
+            "the countdown label is not to the right of the number: label=${label.left} value=${value.left}",
+            label.left >= value.left
+        )
     }
 
     @Test
