@@ -33,10 +33,15 @@ import java.net.URL
  */
 object UpdateCheck {
 
+    private const val TAG = "IslamnaUpdate"
+
     private val main = Handler(Looper.getMainLooper())
     private const val TIMEOUT = 15000
 
     fun run(activity: AppCompatActivity) {
+        // A check is a fresh read: nothing found by an earlier check survives it.
+        foundTag = null
+        foundApk = null
         val feed = activity.getString(R.string.update_check_url).trim()
         if (feed.isEmpty()) {
             message(activity, activity.getString(R.string.update_no_address))
@@ -51,10 +56,14 @@ object UpdateCheck {
                 main.post {
                     wait.dismiss()
                     when {
-                        found == null ->
+                        found == null -> {
+                            clearPending(activity)
                             message(activity, activity.getString(R.string.update_latest, current))
-                        compare(found.first, current) <= 0 ->
+                        }
+                        compare(found.first, current) <= 0 -> {
+                            clearPending(activity)
                             message(activity, activity.getString(R.string.update_latest, current))
+                        }
                         found.second == null ->
                             message(activity, activity.getString(R.string.update_no_apk, found.first))
                         else -> proceed(activity, found.first, found.second!!)
@@ -202,6 +211,13 @@ object UpdateCheck {
         else askPermission(activity, tag, apkUrl)
     }
 
+    /** A download from an older check is stale the moment the feed says otherwise. */
+    private fun clearPending(activity: AppCompatActivity) {
+        val path = Prefs(activity).updateFilePath()
+        if (path != null) runCatching { File(path).delete() }
+        Prefs(activity).setUpdateFile(null, null)
+    }
+
     private fun canInstall(activity: AppCompatActivity): Boolean =
         Build.VERSION.SDK_INT < Build.VERSION_CODES.O ||
             activity.packageManager.canRequestPackageInstalls()
@@ -266,9 +282,17 @@ object UpdateCheck {
         val file = File(path)
         val verdict = UpdateVerify.check(activity, file)
         if (!verdict.ok) {
+            // A file from an earlier check is not an error he caused: drop it
+            // quietly. Only a file this check downloaded is worth a word.
             file.delete()
             Prefs(activity).setUpdateFile(null, null)
-            badDownload(activity, verdict.detail)
+            val installed = versionName(activity)
+            Log.i(TAG, "dropped a downloaded update: " + verdict.detail)
+            if (verdict.detail.startsWith("versionCode")) {
+                message(activity, activity.getString(R.string.update_latest, installed))
+            } else {
+                badDownload(activity, verdict.detail)
+            }
             return
         }
         val tag = Prefs(activity).updateFileTag() ?: ""
@@ -293,7 +317,7 @@ object UpdateCheck {
             .setTitle(activity.getString(R.string.update_bad_file_title))
             // The technical line is there so a screenshot of this dialog says which
             // check failed; it is also written to the log.
-            .setMessage(activity.getString(R.string.update_bad_file_body) + "\n\n" + detail)
+            .setMessage(activity.getString(R.string.update_bad_file_body))
             .setPositiveButton(activity.getString(R.string.update_open_page)) { _, _ ->
                 runCatching {
                     activity.startActivity(

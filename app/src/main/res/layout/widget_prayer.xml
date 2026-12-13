@@ -72,11 +72,15 @@
             android:textColor="@color/nadi_accent"
             android:textSize="22sp" />
 
-        <View
+        <!-- A bare View is not in the classes RemoteViews will inflate: the host
+             refuses it and the launcher shows "error loading widget". An ImageView
+             is allowed and carries the same hairline. -->
+        <ImageView
             android:layout_width="match_parent"
             android:layout_height="1dp"
             android:layout_marginTop="12dp"
-            android:background="@color/tezhip_gold_light" />
+            android:background="@color/tezhip_gold_light"
+            android:contentDescription="@null" />
 
         <LinearLayout
             android:layout_width="match_parent"

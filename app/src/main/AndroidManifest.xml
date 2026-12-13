@@ -59,9 +59,12 @@
             android:name=".InstallResultReceiver"
             android:exported="false" />
 
+        <!-- The home screen's host is another app: with this closed the system
+             cannot deliver the update broadcast and the launcher shows its own
+             "error loading widget" in place of the card. -->
         <receiver
             android:name=".PrayerWidgetProvider"
-            android:exported="false">
+            android:exported="true">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
