@@ -7,13 +7,20 @@ plugins {
 }
 
 // Release signing reads a properties file that lives OUTSIDE this repository
-// (~/.nadi-signing.properties), so the upload keystore and its passwords are
-// never committed. Without that file the release build is simply unsigned and
-// the debug build still works, which keeps the tree buildable for anyone.
+// (~/.nadi-signing.properties), so the keystore and its passwords are never
+// committed. Without that file the release build is simply unsigned and the
+// debug build still works, which keeps the tree buildable for anyone.
+//
+// WHICH key signs is one line in that file: `signer=debug` or `signer=release`.
+// - debug: the original debug key, the one every install up to 1.0.38 carries, so
+//   those phones update in place. Its password is public, which is the price.
+// - release: the key in the vault (islamna-release-2026), which nothing older can
+//   update over. Moving between them is that one word, never a code change.
 val signingPropsFile = File(System.getProperty("user.home"), ".nadi-signing.properties")
 val signingProps = Properties().apply {
     if (signingPropsFile.exists()) signingPropsFile.inputStream().use { load(it) }
 }
+val signer = (signingProps.getProperty("signer") ?: "debug").trim().lowercase()
 
 android {
     namespace = "com.temoogin.nadi"
@@ -23,17 +30,27 @@ android {
         applicationId = "com.temoogin.islamna"
         minSdk = 24
         targetSdk = 34
-        versionCode = 40
-        versionName = "1.0.39"
+        versionCode = 41
+        versionName = "1.0.40"
     }
 
     signingConfigs {
         if (signingPropsFile.exists()) {
             create("release") {
-                storeFile = File(signingProps.getProperty("storeFile"))
-                storePassword = signingProps.getProperty("storePassword")
-                keyAlias = signingProps.getProperty("keyAlias")
-                keyPassword = signingProps.getProperty("keyPassword")
+                if (signer == "release") {
+                    storeFile = File(signingProps.getProperty("storeFile"))
+                    storePassword = signingProps.getProperty("storePassword")
+                    keyAlias = signingProps.getProperty("keyAlias")
+                    keyPassword = signingProps.getProperty("keyPassword")
+                } else {
+                    storeFile = File(
+                        signingProps.getProperty("debugStoreFile")
+                            ?: File(System.getProperty("user.home"), ".android/debug.keystore").absolutePath
+                    )
+                    storePassword = signingProps.getProperty("debugStorePassword") ?: "android"
+                    keyAlias = signingProps.getProperty("debugKeyAlias") ?: "androiddebugkey"
+                    keyPassword = signingProps.getProperty("debugKeyPassword") ?: "android"
+                }
             }
         }
     }
