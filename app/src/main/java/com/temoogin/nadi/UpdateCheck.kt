@@ -1,6 +1,7 @@
 package com.temoogin.nadi
 
 import android.app.AlertDialog
+import android.content.Context
 import android.app.PendingIntent
 import android.content.Intent
 import android.content.pm.PackageInstaller
@@ -209,7 +210,7 @@ object UpdateCheck {
      * asked. The only stop is Android's own install permission, the first time.
      */
     private fun proceed(activity: AppCompatActivity, tag: String, apkUrl: String) {
-        if (canInstall(activity)) download(activity, tag, apkUrl)
+        if (canInstallNow(activity)) download(activity, tag, apkUrl)
         else askPermission(activity, tag, apkUrl)
     }
 
@@ -220,9 +221,9 @@ object UpdateCheck {
         Prefs(activity).setUpdateFile(null, null)
     }
 
-    private fun canInstall(activity: AppCompatActivity): Boolean =
+    internal fun canInstallNow(context: Context): Boolean =
         Build.VERSION.SDK_INT < Build.VERSION_CODES.O ||
-            activity.packageManager.canRequestPackageInstalls()
+            context.packageManager.canRequestPackageInstalls()
 
     /** First time only: Android will not hand an APK to the installer without this. */
     private fun askPermission(activity: AppCompatActivity, tag: String, apkUrl: String) {
@@ -254,7 +255,7 @@ object UpdateCheck {
     fun resume(activity: AppCompatActivity) {
         val tag = pendingTag ?: return
         val url = pendingUrl ?: return
-        if (!canInstall(activity)) return
+        if (!canInstallNow(activity)) return
         pendingTag = null
         pendingUrl = null
         download(activity, tag, url)
@@ -298,15 +299,10 @@ object UpdateCheck {
             return
         }
         val tag = Prefs(activity).updateFileTag() ?: ""
-        AlertDialog.Builder(activity)
-            .setTitle(activity.getString(R.string.update_ready_title))
-            .setMessage(activity.getString(R.string.update_ready_body, tag))
-            .setPositiveButton(activity.getString(R.string.update_install)) { _, _ ->
-                if (canInstall(activity)) install(activity, file)
-                else askPermission(activity, tag, "")
-            }
-            .setNegativeButton(activity.getString(R.string.update_cancel), null)
-            .runCatching { show() }
+        // Nothing of ours stands between the file and Android's installer: a verified
+        // download goes straight there, and the only screen left is the system's own.
+        if (canInstallNow(activity)) install(activity, file)
+        else askPermission(activity, tag, "")
     }
 
     /**
@@ -333,23 +329,34 @@ object UpdateCheck {
             .runCatching { show() }
     }
 
-    private fun install(activity: AppCompatActivity, file: File) {
-        if (installThroughSession(activity, file)) return
+    /**
+     * The whole hand-off, usable from the download service as well as from a screen:
+     * the verified file is committed to Android's installer with nothing of ours in
+     * between. Returns false when this device has not allowed installs from here.
+     */
+    fun installNow(context: Context, file: File): Boolean {
+        if (!canInstallNow(context)) return false
+        install(context, file)
+        return true
+    }
+
+    private fun install(context: Context, file: File) {
+        if (installThroughSession(context, file)) return
         // The session path failed for some reason; the plain installer screen still works.
         try {
             val uri = FileProvider.getUriForFile(
-                activity, activity.packageName + ".updates", file
+                context, context.packageName + ".updates", file
             )
             val intent = Intent(Intent.ACTION_VIEW).apply {
                 setDataAndType(uri, "application/vnd.android.package-archive")
                 addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_ACTIVITY_NEW_TASK)
             }
-            activity.startActivity(intent)
+            context.startActivity(intent)
         } catch (t: Throwable) {
             // The file was already checked and accepted; what failed here is the
             // hand-off to Android. Saying "not a valid copy" would be a lie.
             android.util.Log.w("IslamnaUpdate", "the install could not start: " + t)
-            message(activity, activity.getString(R.string.update_install_failed))
+            if (context is AppCompatActivity) message(context, context.getString(R.string.update_install_failed))
         }
     }
 
@@ -369,16 +376,16 @@ object UpdateCheck {
      * file viewer the state resets to the device default on every update, which is why
      * he had to allow it again each time. This is the one place it can be carried over.
      */
-    private fun installThroughSession(activity: AppCompatActivity, file: File): Boolean = try {
-        val installer = activity.packageManager.packageInstaller
+    private fun installThroughSession(context: Context, file: File): Boolean = try {
+        val installer = context.packageManager.packageInstaller
         val params = PackageInstaller.SessionParams(
             PackageInstaller.SessionParams.MODE_FULL_INSTALL
         )
-        params.setAppPackageName(activity.packageName)
+        params.setAppPackageName(context.packageName)
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
             params.setPermissionState(
                 android.Manifest.permission.USE_FULL_SCREEN_INTENT,
-                permissionStateFor(ScreenPolicy.canFullScreen(activity))
+                permissionStateFor(ScreenPolicy.canFullScreen(context))
             )
         }
         val id = installer.createSession(params)
@@ -389,10 +396,10 @@ object UpdateCheck {
                     session.fsync(out)
                 }
             }
-            val result = Intent(activity, InstallResultReceiver::class.java)
+            val result = Intent(context, InstallResultReceiver::class.java)
             val flags = PendingIntent.FLAG_UPDATE_CURRENT or
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) PendingIntent.FLAG_MUTABLE else 0
-            val pending = PendingIntent.getBroadcast(activity, id, result, flags)
+            val pending = PendingIntent.getBroadcast(context, id, result, flags)
             session.commit(pending.intentSender)
         }
         Log.i("IslamnaUpdate", "install session $id committed")

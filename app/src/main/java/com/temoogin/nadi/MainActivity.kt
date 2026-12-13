@@ -233,6 +233,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     override fun onResume() {
+        visible = true
         UpdateCheck.offerInstall(this)
         super.onResume()
         // A city or a method changed on another screen while this one was in the
@@ -252,9 +253,22 @@ class MainActivity : AppCompatActivity() {
     }
 
     override fun onPause() {
+        visible = false
         handler.removeCallbacks(downloadTicker)
         super.onPause()
         handler.removeCallbacks(ticker)
+    }
+
+    companion object {
+        /**
+         * Whether the home screen is in front. A download that finishes while it is
+         * open can go straight to Android's installer; one that finishes behind
+         * another app waits for the notification, because Android will not let a
+         * background app put a screen up.
+         */
+        @Volatile
+        var visible = false
+            private set
     }
 
     // ---------- computation ----------

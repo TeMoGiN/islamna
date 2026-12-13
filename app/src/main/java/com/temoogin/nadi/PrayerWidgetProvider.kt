@@ -140,9 +140,12 @@ class PrayerWidgetProvider : AppWidgetProvider() {
             }
             fun size(id: Int, sp: Float) =
                 views.setTextViewTextSize(id, android.util.TypedValue.COMPLEX_UNIT_SP, sp)
-            size(R.id.wLabel, 12f * head)
+            size(R.id.wLabel, 15f * head)
             size(R.id.wNextName, 34f * head)
-            size(R.id.wCountdownLabel, 13.5f * head)
+            // The countdown words are the longest line on the card. They grow with the
+            // card until the next line would wrap, then they stop: a taller card is no
+            // wider, so beyond that point the only thing more size buys is a second line.
+            size(R.id.wCountdownLabel, minOf(17f * head, 15.5f))
             size(R.id.wCountdown, 22f * head)
             for (id in NAME_IDS) size(id, 20f * foot)
             for (id in TIME_IDS) size(id, 22f * foot)

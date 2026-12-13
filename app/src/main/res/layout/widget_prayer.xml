@@ -37,7 +37,7 @@
                 android:includeFontPadding="false"
                 android:text="@string/next_prayer"
                 android:textColor="@color/tezhip_gold_deep"
-                android:textSize="12sp"
+                android:textSize="15sp"
                 android:textStyle="bold" />
 
             <LinearLayout
@@ -78,7 +78,8 @@
                     android:layout_height="wrap_content"
                     android:includeFontPadding="false"
                     android:textColor="@color/tezhip_gold_deep"
-                    android:textSize="13.5sp" />
+                    android:textSize="17sp"
+                    android:textStyle="bold" />
 
                 <TextView
                     android:id="@+id/wCountdown"

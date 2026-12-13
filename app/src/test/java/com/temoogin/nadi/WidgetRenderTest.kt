@@ -266,6 +266,21 @@ class WidgetRenderTest {
                 )
             }
 
+            // The two label lines are the big ones now: neither may wrap, and both
+            // have to stay inside the half they belong to.
+            val countLabel = card.findViewById<TextView>(R.id.wCountdownLabel)
+            assertEquals("the countdown words wrapped at height $height", 1, countLabel.lineCount)
+            val caption = card.findViewById<TextView>(R.id.wLabel)
+            assertEquals("the caption wrapped at height $height", 1, caption.lineCount)
+            val half = card.findViewById<View>(R.id.wNextBlock)
+            for (tv in listOf(caption, countLabel)) {
+                assertTrue(
+                    "a label is wider than the next-prayer half at height $height: " +
+                        "label=${tv.width} half=${half.width}",
+                    tv.width <= half.width
+                )
+            }
+
             // One right edge for the five names and one edge for their times, so the
             // rows line up under each other instead of each row centring on its own.
             val nameEdges = intArrayOf(

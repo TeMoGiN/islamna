@@ -123,7 +123,14 @@ class UpdateService : Service() {
                 return
             }
             Prefs(this).setUpdateFile(target.absolutePath, tag)
-            notifyDone(true)
+            // The file is verified. If the home screen is in front, it goes to
+            // Android's installer now, with no screen of ours in between; if it is
+            // not, the notification brings him back and the install starts on arrival.
+            if (MainActivity.visible && UpdateCheck.installNow(this, target)) {
+                Log.i(TAG, "install session committed from the download")
+            } else {
+                notifyDone(true)
+            }
         } catch (t: Throwable) {
             Log.i(TAG, "download stopped: ${t.javaClass.simpleName}: ${t.message}")
             notifyDone(false)
