@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.28.13
+
+- The spoken reminder now says «صلاة <الاسم> بعد قليل», without «قادمة», in the matched
+  five-clip set Adel approved. The voice notification's text matches the spoken wording.
+- Five clips, 152 KB in total. See REMINDER-VOICE.md.
+
 ## 0.28.12
 
 - Reminder card ten minutes before each prayer, as before, and again five minutes before.

@@ -7,29 +7,29 @@ sentence naming the prayer, unless the phone is silent or in do-not-disturb.
 ## What is bundled
 
 Five clips, one per prayer, in the voice Adel chose from the four samples sent to him.
-Each clip says «صلاة <الاسم> قادمة بعد قليل».
+Each clip says «صلاة <الاسم> بعد قليل».
 
 | File | Prayer | Says | Length |
 | --- | --- | --- | --- |
-| `assets/reminders/fajr.ogg` | Fajr | صلاة الفجر قادمة بعد قليل | 3.80 s |
-| `assets/reminders/dhuhr.ogg` | Dhuhr | صلاة الظهر قادمة بعد قليل | 3.80 s |
-| `assets/reminders/asr.ogg` | Asr | صلاة العصر قادمة بعد قليل | 3.80 s |
-| `assets/reminders/maghrib.ogg` | Maghrib | صلاة المغرب قادمة بعد قليل | 3.80 s |
-| `assets/reminders/isha.ogg` | Isha | صلاة العشاء قادمة بعد قليل | 3.80 s |
+| `assets/reminders/fajr.ogg` | Fajr | صلاة الفجر بعد قليل | 3.19 s |
+| `assets/reminders/dhuhr.ogg` | Dhuhr | صلاة الظهر بعد قليل | 3.19 s |
+| `assets/reminders/asr.ogg` | Asr | صلاة العصر بعد قليل | 3.19 s |
+| `assets/reminders/maghrib.ogg` | Maghrib | صلاة المغرب بعد قليل | 3.19 s |
+| `assets/reminders/isha.ogg` | Isha | صلاة العشاء بعد قليل | 3.19 s |
 
 ## Source and conversion
 
 The five clips were delivered as WAV, mono, 44100 Hz, 16-bit, time-stretched to an
-identical 3.80 s each and loudness-normalised to -16 LUFS and -1.5 dBTP, about 335 KB
-each. They are bundled as Ogg Vorbis, mono, 44100 Hz, quality 4: 35-38 KB each, 182 KB
-for all five instead of 1.6 MB. Nothing else was changed: no trimming, no gain, no
+identical 3.20 s each and loudness-normalised to -16 LUFS and -1.5 dBTP, about 280 KB
+each. They are bundled as Ogg Vorbis, mono, 44100 Hz, quality 4: 30-32 KB each, 152 KB
+for all five instead of 1.4 MB. Nothing else was changed: no trimming, no gain, no
 re-recording, so the matched pace and level of the delivered set is what plays.
 
 Earlier sets are not bundled. The first was performed prayer by prayer and drifted in tone
 and pace between the five; Adel caught it. Later batches were superseded in turn until he
-picked the isha take as the tone reference. Every clip shipped here is built on that take:
-same voice, each time-matched to its 3.80 s, so the pace is identical across the five.
-Only this set ships.
+picked the isha take as the tone reference, and then he asked for the word «قادمة» to be
+dropped from the line. This set is that final wording: «صلاة <الاسم> بعد قليل», same
+voice, all five time-matched to 3.20 s. Only this set ships.
 
 The spoken text is the app's own string `reminder_voice_body`, filled with the prayer
 name from the same `fajr`/`dhuhr`/`asr`/`maghrib`/`isha` keys the alarm and the widget

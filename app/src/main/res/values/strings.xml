@@ -369,5 +369,5 @@
     <string name="channel_reminder_voice">تنبيه صوتي قبل الصلاة</string>
     <string name="channel_reminder_voice_desc">قناة صامتة: الصوت يشغّله التطبيق نفسه، ويمكن إيقافه.</string>
     <string name="reminder_voice_title">تنبيه قبل الصلاة</string>
-    <string name="reminder_voice_body">صلاة %1$s قادمة بعد قليل</string>
+    <string name="reminder_voice_body">صلاة %1$s بعد قليل</string>
 </resources>
