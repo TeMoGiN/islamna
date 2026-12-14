@@ -138,6 +138,20 @@ class AdhkarActivity : AppCompatActivity() {
                 text.gravity = Gravity.CENTER
             }
 
+            // The virtue, inside the card and under the dhikr, in a small muted line:
+            // it belongs to the dhikr, so it reads as part of it, and it never takes
+            // room the counter needs.
+            if (dhikr.fadl.isNotEmpty()) {
+                val fadl = TextView(this)
+                fadl.text = dhikr.fadl
+                fadl.textSize = 12.5f
+                fadl.gravity = Gravity.CENTER
+                fadl.setTextColor(getColor(R.color.tezhip_ink))
+                fadl.alpha = 0.66f
+                fadl.setPadding(0, dp(10), 0, 0)
+                card.addView(fadl)
+            }
+
             val row = LinearLayout(this)
             row.orientation = LinearLayout.HORIZONTAL
             row.gravity = Gravity.CENTER_VERTICAL

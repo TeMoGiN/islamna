@@ -21,7 +21,9 @@ object Adhkar {
         val text: String,
         val repeat: Int,
         val note: String = "",
-        val prayers: List<String> = emptyList()
+        val prayers: List<String> = emptyList(),
+        /** The virtue the dhikr carries, or empty when none is established for it. */
+        val fadl: String = ""
     )
 
     const val KIND_MORNING = "morning"
@@ -59,6 +61,7 @@ object Adhkar {
         try {
             val json = context.assets.open("adhkar.json").bufferedReader().use { it.readText() }
             val array = JSONObject(json).getJSONArray(key)
+            val fadl = fadlOf(context, key)
             for (i in 0 until array.length()) {
                 val o = array.getJSONObject(i)
                 items.add(
@@ -68,7 +71,8 @@ object Adhkar {
                         note = o.optString("note", ""),
                         prayers = o.optJSONArray("prayers")?.let { a ->
                             (0 until a.length()).map { a.getString(it) }
-                        } ?: emptyList()
+                        } ?: emptyList(),
+                        fadl = fadl[i] ?: ""
                     )
                 )
             }
@@ -81,6 +85,29 @@ object Adhkar {
         else items.filter { it.prayers.isEmpty() || it.prayers.contains(passed) }
         cache[cacheKey] = shown
         return shown
+    }
+
+    /**
+     * The virtues, by the position of the dhikr in its set, from assets/adhkar_fadl.json.
+     *
+     * Kept out of the generated adhkar file on purpose: that file is rebuilt from the
+     * dataset, and a virtue is a researched statement about the dhikr, recorded with
+     * its sources in ADHKAR-FADL.md, not a field of the dataset.
+     */
+    private fun fadlOf(context: Context, key: String): Map<Int, String> {
+        return try {
+            val json = context.assets.open("adhkar_fadl.json").bufferedReader().use { it.readText() }
+            val set = JSONObject(json).optJSONObject(key) ?: return emptyMap()
+            val out = HashMap<Int, String>()
+            for (name in set.keys()) {
+                val text = set.optString(name, "").trim()
+                val at = name.toIntOrNull()
+                if (text.isNotEmpty() && at != null) out[at] = text
+            }
+            out
+        } catch (t: Throwable) {
+            emptyMap()
+        }
     }
 
     fun source(context: Context): JSONObject? = try {

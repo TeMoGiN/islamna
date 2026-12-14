@@ -77,6 +77,18 @@ class AfterPrayerRenderTest {
 
         // the head of the section: the استغفار, the salutation after it, and the ×1 card
         shot("after-prayer-head.png", 0, (620 * d).toInt())
+        // the cards that carry a virtue, with the card above each for context
+        // card 7 is short, so its shot starts above it; the Ayat al-Kursi card is tall,
+        // so its shot starts near its end, where the virtue and the counter sit
+        val short7 = list.getChildAt(7)
+        shot("after-prayer-fadl.png", (short7.top - (24 * d).toInt()).coerceAtLeast(0), (520 * d).toInt())
+        val tall11 = list.getChildAt(11)
+        shot(
+            "after-prayer-fadl-kursi.png",
+            (tall11.bottom - (430 * d).toInt()).coerceAtLeast(0),
+            (470 * d).toInt()
+        )
+
         // the tail: the tasbih, the hundred, and the notes under their cards
         val tailH = minOf(list.measuredHeight, (700 * d).toInt())
         shot("after-prayer-tail.png", list.measuredHeight - tailH, tailH)

@@ -1,0 +1,14 @@
+{
+ "source": {
+  "rule": "Only a virtue that two independent sources state for this same dhikr is written here. A dhikr with no such virtue carries no line.",
+  "checked": "2026-12-14"
+ },
+ "after_prayer": {
+  "7": "إذا سبّح ٣٣ وحمِد ٣٣ وكبّر ٣٣ وأتمّ المائة غُفرت خطاياه وإن كانت مثل زبد البحر",
+  "11": "من قرأ آية الكرسي دبر كل صلاة لم يمنعه من دخول الجنة إلا الموت"
+ },
+ "morning": {
+  "14": "من قالها ثلاثاً حين يصبح لم تصبه فجأة بلاء حتى يمسي",
+  "23": "من قالها مائة مرة في يوم حُطَّت خطاياه وإن كانت مثل زبد البحر"
+ }
+}
