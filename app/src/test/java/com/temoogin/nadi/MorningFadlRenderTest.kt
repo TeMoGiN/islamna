@@ -44,17 +44,19 @@ class MorningFadlRenderTest {
         root.layout(0, 0, w, h)
         val list = activity.findViewById<ViewGroup>(R.id.listAdhkar)
         val cw = w - (21 * 2 * d).toInt()
-        val card = list.getChildAt(23)
-        val from = (card.top - (18 * d).toInt()).coerceAtLeast(0)
-        val height = (330 * d).toInt()
-        val bmp = Bitmap.createBitmap(cw, height, Bitmap.Config.ARGB_8888)
-        val c = Canvas(bmp)
-        c.drawColor(0xFFFBF4E3.toInt())
-        c.translate(0f, -from.toFloat())
-        list.draw(c)
-        File("/tmp/render-test").apply { mkdirs() }
-            .resolve("morning-fadl.png").outputStream()
-            .use { bmp.compress(Bitmap.CompressFormat.PNG, 100, it) }
-        println("SHOT morning-fadl.png ${bmp.width}x${bmp.height} from=$from")
+        for ((index, name) in listOf(23 to "morning-fadl.png", 24 to "morning-fadl-tahlil.png")) {
+            val card = list.getChildAt(index)
+            val from = (card.top - (18 * d).toInt()).coerceAtLeast(0)
+            val height = (380 * d).toInt()
+            val bmp = Bitmap.createBitmap(cw, height, Bitmap.Config.ARGB_8888)
+            val c = Canvas(bmp)
+            c.drawColor(0xFFFBF4E3.toInt())
+            c.translate(0f, -from.toFloat())
+            list.draw(c)
+            File("/tmp/render-test").apply { mkdirs() }
+                .resolve(name).outputStream()
+                .use { bmp.compress(Bitmap.CompressFormat.PNG, 100, it) }
+            println("SHOT $name ${bmp.width}x${bmp.height} from=$from")
+        }
     }
 }

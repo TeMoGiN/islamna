@@ -109,6 +109,20 @@ al-Hakim, but the graded wording ends «وبمحمد رسولاً», while the a
 The line may not be attached to a wording the source does not carry; the choice between
 changing the card's word and leaving the line off belongs to Adel.
 
+### morning[24] — «لا إله إلا الله وحده لا شريك له…» (a hundred times)
+
+Line: «من قالها مائة مرة في يوم كانت له عدل عشر رقاب، وكُتبت له مائة حسنة، ومُحيت عنه مائة سيئة، وكانت له حرزاً من الشيطان يومه ذلك»
+
+Sources that agree:
+1. Sahih al-Bukhari 3293, the hadith of Abu Huraira: whoever says it a hundred times in a
+   day gets the reward of freeing ten slaves, a hundred good deeds are written, a hundred
+   bad deeds erased, and he is protected from Satan that day until evening. Read at
+   https://sunnah.com/bukhari:3293
+2. Ibn al-Mulaqqin, شرح البخاري, records the same narration with «إسناده جيد», at
+   dorar.net's الموسوعة الحديثية.
+
+The card's count is a hundred, matching the hadith.
+
 ## What is still to research
 
 Everything else in the four sets Adel named: morning, evening, sleep, and the rest of the
