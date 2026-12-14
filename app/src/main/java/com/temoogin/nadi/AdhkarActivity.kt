@@ -146,9 +146,12 @@ class AdhkarActivity : AppCompatActivity() {
 
             val target = dhikr.repeat.coerceAtLeast(1)
             val counter = MaterialButton(this, null, com.google.android.material.R.attr.materialButtonOutlinedStyle)
-            counter.textSize = 14f
+            counter.textSize = 20f
             counter.isAllCaps = false
             counter.minimumHeight = dp(48)
+            // The count is bold by weight, like every other bold line in the app, not
+            // by size: the number has to read from arm's length without the box growing.
+            counter.setTypeface(counter.typeface, android.graphics.Typeface.BOLD)
 
             // The count follows the reading: a tap on the dhikr or on the number
             // adds one, and it stops at the target rather than running past it.

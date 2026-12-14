@@ -91,6 +91,42 @@ def derive_evening(morning):
     return s
 
 
+# Some dataset records hold two adhkar in one string, separated by a full stop and
+# nothing else, because the book prints them as one numbered item. On screen they read
+# as one paragraph, which is wrong: they are two supplications. The rule below divides
+# an entry at its own sentence boundary when the next sentence opens a new supplication,
+# and gives each part the record's own count. No wording is added, removed or changed:
+# the text is only cut where the record itself already ends a sentence.
+OPENERS = (
+    'اللهم', 'اللَّهُمَّ', 'أعوذ', 'أَعُوذُ', 'أستغفر', 'أَسْتَغْفِرُ', 'سبحان', 'سُبْحَانَ',
+    'الحمد', 'الْحَمْدُ', 'بسم الله', 'بِسْمِ اللَّهِ', 'حسبي', 'حَسْبِيَ', 'رضيت', 'رَضِيتُ',
+    'لا إله', 'لاَ إِلَهَ',
+)
+
+
+def split_merged(text):
+    """The parts of one record that are really several adhkar, in order."""
+    parts = []
+    rest = text
+    while True:
+        cut = None
+        for match in re.finditer(r'\.\s+', rest):
+            tail = rest[match.end():]
+            if any(tail.startswith(opener) for opener in OPENERS):
+                cut = match.end()
+                break
+        if cut is None:
+            parts.append(rest)
+            return [p for p in parts if p.strip()]
+        parts.append(rest[:cut])
+        rest = rest[cut:]
+
+
+def expand(text, repeat):
+    """One record as the rows the screen shows, split where it holds more than one."""
+    return [{'text': part.strip(), 'repeat': repeat} for part in split_merged(text)]
+
+
 morning, evening = [], []
 for e in category('الصباح')['array']:
     text = e['text']
@@ -105,12 +141,12 @@ for e in category('الصباح')['array']:
     morning_only = 'إذا أصبح' in b and 'أمسى' not in b
     evening_only = 'إذا أمسى' in b and 'أصبح' not in b
     if evening_only:
-        evening.append({'text': m, 'repeat': repeat})
+        evening.extend(expand(m, repeat))
     elif morning_only:
-        morning.append({'text': m, 'repeat': repeat})
+        morning.extend(expand(m, repeat))
     else:
-        morning.append({'text': m, 'repeat': repeat})
-        evening.append({'text': ev, 'repeat': repeat})
+        morning.extend(expand(m, repeat))
+        evening.extend(expand(ev, repeat))
 
 # The other two sets the app ships. The dataset states counts in the same way,
 # and these categories carry no morning/evening variants, so each entry goes in
@@ -119,10 +155,7 @@ def plain(name_part):
     items = []
     for e in category(name_part)['array']:
         text = e['text']
-        items.append({
-            'text': strip_counts(text),
-            'repeat': count_of(text, e.get('count') or 1),
-        })
+        items.extend(expand(strip_counts(text), count_of(text, e.get('count') or 1)))
     return items
 
 
@@ -164,7 +197,7 @@ def selected(pairs):
     for cat_name, position in pairs:
         e = category(cat_name)['array'][position]
         text = e['text']
-        items.append({'text': strip_counts(text), 'repeat': count_of(text, 1)})
+        items.extend(expand(strip_counts(text), count_of(text, 1)))
     return items
 
 
