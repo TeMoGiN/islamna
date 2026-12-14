@@ -366,4 +366,8 @@
     <string name="kahf_notification_title">سورة الكهف</string>
     <string name="kahf_notification_body">يوم الجمعة: اقرأ سورة الكهف. اضغط لتفتحها.</string>
     <string name="khatma_month_done_juz_only">أتممت %1$s جزءًا</string>
+    <string name="channel_reminder_voice">تنبيه صوتي قبل الصلاة</string>
+    <string name="channel_reminder_voice_desc">قناة صامتة: الصوت يشغّله التطبيق نفسه، ويمكن إيقافه.</string>
+    <string name="reminder_voice_title">تنبيه قبل الصلاة</string>
+    <string name="reminder_voice_body">صلاة %1$s قادمة بعد قليل</string>
 </resources>

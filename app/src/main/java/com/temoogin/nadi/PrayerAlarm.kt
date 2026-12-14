@@ -177,25 +177,29 @@ object PrayerAlarm {
                 )
                 book(context, manager, at, pending, alarmClockFallback = true)
 
-                // The reminder ten minutes before, on the same exact path, so it
-                // survives the phone sleeping just as the adhan does. Its time is
-                // the prayer's own time, offsets already applied above.
-                val lead = prefs.reminderMinutes()
-                if (lead > 0) {
-                    val remindAt = at - lead * 60_000L
-                    if (remindAt > now + 30_000L) {
-                        val remindIntent = Intent(context, PrayerReceiver::class.java).apply {
-                            putExtra("remind", lead)
-                            putExtra("name", name)
-                            putExtra("place", city.name)
-                            putExtra("time", TimeFormat.clock(hours, Prefs(context).hour24()))
-                        }
-                        val remindPending = PendingIntent.getBroadcast(
-                            context, REQ_BASE + 50 + idx + dayShift * 10, remindIntent,
-                            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
-                        )
-                        book(context, manager, remindAt, remindPending, alarmClockFallback = false)
+                // The reminders before it, on the same exact path, so they survive
+                // the phone sleeping just as the adhan does. Their times are the
+                // prayer's own time, offsets already applied above. Two of them: the
+                // card at the lead in Settings, then the card and the spoken sentence
+                // at the fixed five minutes.
+                for ((slot, lead) in reminderLeads(prefs.reminderMinutes()).withIndex()) {
+                    val remindAt = reminderAt(at, lead)
+                    if (remindAt <= now + 30_000L) continue
+                    val remindIntent = Intent(context, PrayerReceiver::class.java).apply {
+                        putExtra("remind", lead)
+                        // The card is posted for every lead; the sentence is spoken once,
+                        // on the last call before the prayer.
+                        putExtra("voice", lead == SECOND_LEAD_MINUTES)
+                        putExtra("key", PRAYER_KEYS[idx])
+                        putExtra("name", name)
+                        putExtra("place", city.name)
+                        putExtra("time", TimeFormat.clock(hours, Prefs(context).hour24()))
                     }
+                    val remindPending = PendingIntent.getBroadcast(
+                        context, REQ_BASE + 50 + slot * 40 + idx + dayShift * 10, remindIntent,
+                        PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+                    )
+                    book(context, manager, remindAt, remindPending, alarmClockFallback = false)
                 }
             }
         }
@@ -252,6 +256,20 @@ object PrayerAlarm {
         }
         manager.set(AlarmManager.RTC_WAKEUP, at, pending)
     }
+
+    /** The second reminder, in minutes before the prayer. Fixed, not a setting. */
+    const val SECOND_LEAD_MINUTES = 5
+
+    /**
+     * Every lead a reminder is booked for: the one in Settings and the fixed five
+     * minutes, never the same twice and never a lead that is not in the future.
+     */
+    fun reminderLeads(settingsLead: Int): List<Int> =
+        listOf(settingsLead, SECOND_LEAD_MINUTES).filter { it > 0 }.distinct().sortedDescending()
+
+    /** The moment the reminder is due: the prayer's own time minus the lead. */
+    fun reminderAt(prayerAt: Long, leadMinutes: Int): Long =
+        prayerAt - leadMinutes.coerceAtLeast(0) * 60_000L
 
     fun cancelAll(context: Context) {
         val manager = context.getSystemService(AlarmManager::class.java) ?: return
@@ -330,6 +348,20 @@ open class PrayerReceiver : BroadcastReceiver() {
         val lead = intent.getIntExtra("remind", 0)
         if (lead > 0) {
             showReminder(context, name, time, lead)
+            // The spoken sentence, when the build carries this prayer's clip and the
+            // phone is not in silent, vibrate or do-not-disturb: a spoken reminder in a
+            // silent room is the one thing silent mode exists to prevent.
+            val voiceKey = if (intent.getBooleanExtra("voice", false)) {
+                intent.getStringExtra("key").orEmpty()
+            } else {
+                ""
+            }
+            if (voiceKey.isNotEmpty() &&
+                ReminderVoice.hasClip(context, voiceKey) &&
+                !ReminderVoice.heldBack(context)
+            ) {
+                ReminderVoice.start(context, voiceKey)
+            }
             return
         }
         val prefs = Prefs(context)

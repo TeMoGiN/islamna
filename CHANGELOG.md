@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.28.12
+
+- Reminder card ten minutes before each prayer, as before, and again five minutes before.
+- Spoken reminder on the five-minute one: one short sentence naming the prayer, played on
+  the alarm stream by its own service, in the voice chosen from the samples.
+- The voice stays quiet when the phone is silent, on vibrate or in do-not-disturb; the
+  cards still arrive.
+- Five clips bundled as Ogg Vorbis, 180 KB in total. See REMINDER-VOICE.md.
+
 ## 0.25.3
 
 - The corner medallion no longer paints a background square. It filled its own

@@ -370,4 +370,8 @@
     <string name="kahf_notification_title">Surat al-Kahf</string>
     <string name="kahf_notification_body">Friday: read Surat al-Kahf. Tap to open it.</string>
     <string name="khatma_month_done_juz_only">%1$s juz completed</string>
+    <string name="channel_reminder_voice">Spoken pre-prayer reminder</string>
+    <string name="channel_reminder_voice_desc">Silent channel: the app plays the clip itself, and it can be stopped.</string>
+    <string name="reminder_voice_title">Before the prayer</string>
+    <string name="reminder_voice_body">%1$s is coming up shortly</string>
 </resources>
