@@ -94,11 +94,19 @@ class WirdActivity : AppCompatActivity() {
             R.id.btnWird10 to 10, R.id.btnWirdJuz to Wird.PAGES_PER_JUZ
         )) {
             val button = findViewById<MaterialButton>(id)
-            button.isSelected = status.target == pages
-            button.alpha = if (status.target == pages) 1f else 0.62f
+            val chosen = status.target == pages
+            button.isSelected = chosen
+            // The boxes sit on the page, not on a green panel: an unchosen one is the
+            // page's own cream inside the frame's gold line, and only the chosen one
+            // takes the green. Its number is dark ink on cream either way, so it stays
+            // readable at a glance.
+            button.backgroundTintList = null
+            button.setBackgroundResource(
+                if (chosen) R.drawable.bg_wird_chip_selected else R.drawable.bg_wird_chip
+            )
+            button.alpha = 1f
             button.setTextColor(
-                if (status.target == pages) getColor(R.color.nadi_accent_dark)
-                else getColor(R.color.tezhip_ink)
+                if (chosen) getColor(R.color.tezhip_paper) else getColor(R.color.tezhip_ink)
             )
         }
     }
