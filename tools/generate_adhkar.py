@@ -37,12 +37,22 @@ WORDS = [('مائة', 100), ('مِائَة', 100), ('عشر', 10), ('سبع', 7)
 
 
 def count_of(text, default):
-    """The count the entry states in words; the dataset's own count field is not reliable."""
+    """The count one record states.
+
+    The dataset's own count field is the count of the record as a whole, so a real
+    number there wins. Where it is the placeholder 1 while the text states the number
+    in words (the morning and the sleep records do that), the words are the only count
+    there is. A number word never overrides a count the record itself states, and the
+    after-prayer section does not use this at all: there the number belongs to the part
+    in front of the note that carries it, not to the record.
+    """
+    if default and default > 1:
+        return default
     b = bare(text)
     for w, n in WORDS:
         if bare(w) in b:
             return n
-    return default
+    return default or 1
 
 
 def strip_counts(s):
@@ -53,6 +63,8 @@ def strip_counts(s):
                      or 'إذا أصبح' in b or 'إذا أمسى' in b)
         return ' ' if (has_count and len(seg) <= 45) else seg
     s = s.replace('\uFF08', '(').replace('\uFF09', ')')
+    # the dataset types a Latin comma in one record; Arabic text takes the Arabic one
+    s = s.replace(',', '\u060C')
     # the dataset wraps each dhikr in (( )), which would otherwise pair with the
     # first inner ")" and swallow the text, so unwrap first
     s = s.replace('((', ' ').replace('))', ' ')
@@ -161,7 +173,98 @@ def plain(name_part):
 
 sleep = plain('أذكار النوم')
 waking = plain('أذكار الاستيقاظ')
-after_prayer = plain('الأذكار بعد السلام من الصلاة')
+# ---- after the prayer ----
+# The book numbers this section one item at a time, but a numbered item can hold two
+# supplications, and the count it prints in brackets belongs to the part in front of
+# it, not to the whole item. Cutting at the book's own count notes is what lets every
+# part keep its own number: the استغفار is three, the salutation after it is one, and
+# the hundred is completed by a single declaration after the three thirties. A part
+# with no note of its own is said once.
+#
+# The timing note the book prints after the dhikr is not part of the words being said,
+# so it comes out of the text and becomes the card's own note.
+TIMING = ('بعد', 'عقب', 'قبل')
+
+# Which records show their timing note. The three Quls carry the same «بعد كل صلاة»
+# the section itself already says, so their note stays out as it always has.
+NOTE_POSITIONS = (5, 6, 7)
+
+# The two the book ties to a particular prayer: the app knows which prayer has just
+# passed, so these two appear only after that one, and everything else after all five.
+PRAYER_ONLY = {6: ['maghrib', 'fajr'], 7: ['fajr']}
+
+
+def count_note(note):
+    """The number a bracketed count note states, or None when it states none."""
+    b = bare(note)
+    for w, n in (('وثلاثين', 33), ('مائة', 100), ('عشر', 10), ('سبع', 7), ('أربع', 4), ('ثلاث', 3)):
+        if bare(w) in b:
+            return n
+    return None
+
+
+def timing_of(raw):
+    """(the dhikr itself, the book's timing note after it or '').
+
+    The note sits outside the dhikr: after the closing )) the book wraps a dhikr in,
+    or after the last ﴾ of a passage. It is a note about when to say the dhikr, not
+    part of the words, so it is cut off here and carried as the card's own note.
+    """
+    t = raw.strip()
+    for close in ('))', '\ufd3e', ')'):
+        at = t.rfind(close)
+        if at < 0:
+            continue
+        tail = t[at + len(close):].strip(' .\u060c')
+        if tail and len(tail) <= 60 and any(bare(w) in bare(tail) for w in TIMING):
+            return t[:at + len(close)], tail
+    return t, ''
+
+
+def split_at_counts(raw):
+    """(part, count) pairs: a bracketed count closes the part in front of it."""
+    t = raw.replace('((', ' ').replace('))', ' ')
+    parts, last = [], 0
+    for m in re.finditer(r'\([^)]{0,45}\)', t):
+        n = count_note(m.group(0))
+        if n is None:
+            continue
+        parts.append((t[last:m.start()], n))
+        last = m.end()
+    parts.append((t[last:], None))
+    return [(p, c) for p, c in parts if bare(p).strip(' .\u060c')]
+
+
+def after_prayer_items():
+    items = []
+    for position, e in enumerate(category('الأذكار بعد السلام من الصلاة')['array']):
+        raw, note = timing_of(e['text']) if position in NOTE_POSITIONS else (e['text'], '')
+        prayers = PRAYER_ONLY.get(position, [])
+        parts = split_at_counts(raw)
+        marked = any(c is not None for _, c in parts)
+        for part, count in parts:
+            body = strip_counts(part)
+            if not body:
+                continue
+            repeat = count if marked else int(e.get('count') or 1)
+            if not repeat or repeat < 1:
+                repeat = 1
+            # a part that lists short tasbih one after another is a card each, so the
+            # number is read per line rather than as a block
+            segs = [x.strip() for x in body.split('\u060C') if x.strip()]
+            rows = segs if (repeat > 1 and len(segs) > 1
+                            and all(len(bare(x)) <= 40 for x in segs)) else [body]
+            for text in rows:
+                item = {'text': text, 'repeat': repeat}
+                if note:
+                    item['note'] = note
+                if prayers:
+                    item['prayers'] = prayers
+                items.append(item)
+    return items
+
+
+after_prayer = after_prayer_items()
 
 # Two sections that are a selection of entries rather than a whole category.
 # Each pair is (dataset category, position in that category); nothing is edited.

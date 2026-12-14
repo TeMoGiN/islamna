@@ -12,7 +12,17 @@ import org.json.JSONObject
  */
 object Adhkar {
 
-    data class Item(val text: String, val repeat: Int)
+    /**
+     * One card. [note] is the book's own timing note for the dhikr, shown under the
+     * card instead of inside the words; [prayers] is empty for a dhikr said after any
+     * prayer and names the one prayer a dhikr belongs to when the book ties it to one.
+     */
+    data class Item(
+        val text: String,
+        val repeat: Int,
+        val note: String = "",
+        val prayers: List<String> = emptyList()
+    )
 
     const val KIND_MORNING = "morning"
     const val KIND_EVENING = "evening"
@@ -25,8 +35,16 @@ object Adhkar {
 
     private val cache = HashMap<String, List<Item>>()
 
-    fun set(context: Context, kind: String): List<Item> {
-        cache[kind]?.let { return it }
+    /**
+     * The cards of one set. [prayer] is only read for the after-prayer section, where
+     * the two adhkar the book ties to a particular prayer appear only after that one;
+     * every other card appears after all five. Left null, the prayer is the one the
+     * app's own times say has just passed.
+     */
+    fun set(context: Context, kind: String, prayer: String? = null): List<Item> {
+        val passed = if (kind == KIND_AFTER_PRAYER) (prayer ?: LastPrayer.key(context)) else ""
+        val cacheKey = kind + "|" + passed
+        cache[cacheKey]?.let { return it }
         val key = when (kind) {
             KIND_EVENING -> "evening"
             KIND_SLEEP -> "sleep"
@@ -43,14 +61,26 @@ object Adhkar {
             val array = JSONObject(json).getJSONArray(key)
             for (i in 0 until array.length()) {
                 val o = array.getJSONObject(i)
-                items.add(Item(o.getString("text"), o.optInt("repeat", 1)))
+                items.add(
+                    Item(
+                        text = o.getString("text"),
+                        repeat = o.optInt("repeat", 1),
+                        note = o.optString("note", ""),
+                        prayers = o.optJSONArray("prayers")?.let { a ->
+                            (0 until a.length()).map { a.getString(it) }
+                        } ?: emptyList()
+                    )
+                )
             }
         } catch (t: Throwable) {
             // A missing or unreadable asset leaves the set empty rather than
             // showing invented text.
         }
-        cache[kind] = items
-        return items
+        val shown = if (kind != KIND_AFTER_PRAYER) items
+        else if (passed.isEmpty()) items.filter { it.prayers.isEmpty() }
+        else items.filter { it.prayers.isEmpty() || it.prayers.contains(passed) }
+        cache[cacheKey] = shown
+        return shown
     }
 
     fun source(context: Context): JSONObject? = try {

@@ -204,7 +204,11 @@ def main():
         for entry in items:
             for m in re.finditer('﴿', entry['text']):
                 head = entry['text'][:m.start()].rstrip()
-                if head.endswith('\n') or _skel(head[max(head.rfind('\n'), -1) + 1:]).endswith('بسماللهالرحمنالرحيم'):
+                last_line = head[max(head.rfind('\n'), -1) + 1:]
+                # the mushaf's basmalah, not the plain one the dataset types inline:
+                # the Uthmani wording carries the wasla alef, the dataset's does not
+                if head.endswith('\n') or ('ٱ' in last_line
+                                            and _skel(last_line).endswith('بسماللهالرحمنالرحيم')):
                     done += 1
     if done:
         print('This asset has already been through this pass (%d passages carry the mushaf basmalah).' % done)
@@ -289,8 +293,13 @@ def main():
                 tidy = re.sub(r'[^\S\n]+', ' ', out_text)
                 tidy = re.sub(r'\n+', '\n', tidy)
                 tidy = '\n'.join(line.strip() for line in tidy.split('\n')).strip()
-                out.append({'text': tidy,
-                            'repeat': entry['repeat']})
+                row = {'text': tidy, 'repeat': entry['repeat']}
+                # the card's own note and the prayers it belongs to are not this
+                # pass's business: they travel with the entry untouched
+                for extra in ('note', 'prayers'):
+                    if extra in entry:
+                        row[extra] = entry[extra]
+                out.append(row)
         data[kind] = out
 
     ADHKAR.write_text(json.dumps(data, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')

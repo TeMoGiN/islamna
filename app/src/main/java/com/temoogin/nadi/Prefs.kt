@@ -335,7 +335,7 @@ class Prefs(context: Context) {
         private const val KEY_BOOKMARK_SURAH = "bookmark_surah"
         private const val KEY_BOOKMARK_AYAH = "bookmark_ayah"
         private const val KEY_ADHKAR_LAYOUT = "adhkar:layout"
-        private const val LAYOUT_ADHKAR = 2
+        private const val LAYOUT_ADHKAR = 3
 
         private const val KEY_QURAN_FONT = "quran_font"
         private const val KEY_QURAN_STEP = "quran_step"

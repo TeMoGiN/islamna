@@ -190,6 +190,19 @@ class AdhkarActivity : AppCompatActivity() {
             card.addView(row)
 
             list.addView(card)
+
+            // The book's timing note for this dhikr, under its card rather than inside
+            // the words being said: it says when to say the dhikr, not what to say.
+            if (dhikr.note.isNotEmpty()) {
+                val note = TextView(this)
+                note.text = dhikr.note
+                note.textSize = 14f
+                note.gravity = Gravity.CENTER
+                note.setTextColor(getColor(R.color.tezhip_ink))
+                note.alpha = 0.72f
+                note.setPadding(dp(16), dp(2), dp(16), dp(12))
+                list.addView(note)
+            }
         }
 
         updateProgress(items)
