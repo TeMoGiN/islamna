@@ -65,6 +65,32 @@ class SettingsActivity : AppCompatActivity() {
             }
         }
 
+        // The alarm is booked as the phone's own alarm clock, which needs no
+        // permission; this row is here because an OEM build can still refuse that
+        // call, and then the exact-alarm permission is what the fallback needs. One
+        // line, so he can see what the phone is actually allowing.
+        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.S) {
+            val alarmManager = getSystemService(android.app.AlarmManager::class.java)
+            if (alarmManager != null && !alarmManager.canScheduleExactAlarms()) {
+                row(
+                    getString(R.string.set_exact_alarms_off),
+                    getString(R.string.allow),
+                    getString(R.string.set_exact_alarms_off_hint)
+                ) {
+                    try {
+                        startActivity(
+                            android.content.Intent(
+                                android.provider.Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM,
+                                android.net.Uri.parse("package:$packageName")
+                            )
+                        )
+                    } catch (t: Throwable) {
+                        // some builds hide that page; the alarm clock path still works
+                    }
+                }
+            }
+        }
+
         row(getString(R.string.set_city), city.name) {
             SettingsDialogs.country(this, prefs) {
                 PrayerAlarm.scheduleAll(this)

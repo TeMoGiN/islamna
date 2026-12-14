@@ -104,9 +104,17 @@ object PrayerAlarm {
         }
     }
 
-    /** Books the next alarm for every prayer still ahead today, plus tomorrow's fajr. */
+    /**
+     * Books every prayer ahead, today and tomorrow.
+     *
+     * Every pending alarm this object owns is cancelled first. Without that, a
+     * booking that skips a prayer already past leaves the alarm booked for the same
+     * request code from the last schedule - the previous place's time, or the time
+     * before a settings change - armed and waiting to ring at the wrong minute.
+     */
     fun scheduleAll(context: Context) {
         ensureChannels(context)
+        cancelAll(context)
         val prefs = Prefs(context)
         val city = prefs.city()
         val method = prefs.method()
@@ -163,7 +171,6 @@ object PrayerAlarm {
             for ((idx, name, hours) in prayers) {
                 val at = midnight + Math.round(hours * 3_600_000.0)
                 if (at <= now + 30_000L) continue
-                if (dayShift == 1 && idx != 0) continue
                 val intent = Intent(context, PrayerReceiver::class.java).apply {
                     putExtra("key", PRAYER_KEYS[idx])
                     putExtra("name", name)
@@ -273,15 +280,20 @@ object PrayerAlarm {
 
     fun cancelAll(context: Context) {
         val manager = context.getSystemService(AlarmManager::class.java) ?: return
+        // Every code scheduleAll can book: two days, five prayers, and the two
+        // reminder slots in front of each. A code left out here is an alarm that
+        // outlives the schedule that made it.
         for (dayShift in 0..1) {
             for (idx in 0..4) {
-                val remind = Intent(context, PrayerReceiver::class.java)
-                manager.cancel(
-                    PendingIntent.getBroadcast(
-                        context, REQ_BASE + 50 + idx + dayShift * 10, remind,
-                        PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+                for (slot in 0..1) {
+                    val remind = Intent(context, PrayerReceiver::class.java)
+                    manager.cancel(
+                        PendingIntent.getBroadcast(
+                            context, REQ_BASE + 50 + slot * 40 + idx + dayShift * 10, remind,
+                            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+                        )
                     )
-                )
+                }
                 val intent = Intent(context, PrayerReceiver::class.java)
                 val pending = PendingIntent.getBroadcast(
                     context, REQ_BASE + idx + dayShift * 10, intent,
@@ -495,6 +507,24 @@ open class PrayerReceiver : BroadcastReceiver() {
  * cases need the same answer, book them again, and neither should wait for him to
  * open the app.
  */
+/**
+ * A clock or a time zone that moves under a booked alarm makes it ring at the wrong
+ * wall-clock minute: the alarms are absolute instants, the times are wall-clock. The
+ * system says so, and the answer is to work the times out again.
+ */
+class TimeChangeReceiver : BroadcastReceiver() {
+    override fun onReceive(context: Context, intent: Intent) {
+        when (intent.action) {
+            Intent.ACTION_TIME_CHANGED,
+            Intent.ACTION_TIMEZONE_CHANGED,
+            Intent.ACTION_DATE_CHANGED -> {
+                PrayerAlarm.scheduleAll(context)
+                PrayerWidgetProvider.refresh(context)
+            }
+        }
+    }
+}
+
 class BootReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
         if (intent.action == Intent.ACTION_BOOT_COMPLETED ||

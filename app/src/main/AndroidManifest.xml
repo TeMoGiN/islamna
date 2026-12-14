@@ -117,6 +117,16 @@
             </intent-filter>
         </receiver>
 
+        <receiver
+            android:name=".TimeChangeReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+                <action android:name="android.intent.action.DATE_CHANGED" />
+            </intent-filter>
+        </receiver>
+
         <activity
             android:name=".MushafActivity"
             android:exported="false"

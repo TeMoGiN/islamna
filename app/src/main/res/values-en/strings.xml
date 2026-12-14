@@ -374,4 +374,6 @@
     <string name="channel_reminder_voice_desc">Silent channel: the app plays the clip itself, and it can be stopped.</string>
     <string name="reminder_voice_title">Before the prayer</string>
     <string name="reminder_voice_body">%1$s is coming up</string>
+    <string name="set_exact_alarms_off">Exact alarms are not allowed</string>
+    <string name="set_exact_alarms_off_hint">Without it the adhan can be late or missed. Tap to allow.</string>
 </resources>

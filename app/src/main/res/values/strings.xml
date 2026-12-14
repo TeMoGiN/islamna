@@ -370,4 +370,6 @@
     <string name="channel_reminder_voice_desc">قناة صامتة: الصوت يشغّله التطبيق نفسه، ويمكن إيقافه.</string>
     <string name="reminder_voice_title">تنبيه قبل الصلاة</string>
     <string name="reminder_voice_body">صلاة %1$s بعد قليل</string>
+    <string name="set_exact_alarms_off">المنبهات المضبوطة مش مسموحة</string>
+    <string name="set_exact_alarms_off_hint">من غير الإذن ده الأذان ممكن يتأخر أو ميجيش. دوس للسماح.</string>
 </resources>
