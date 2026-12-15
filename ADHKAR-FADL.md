@@ -207,6 +207,36 @@ Allah more than seventy times in a day, and a hundred times in another report (a
 who says it a hundred times. A practice of the Prophet ﷺ is not a reward, so the card stays
 without a line.
 
+## Sleep
+
+### sleep[1] — آية الكرسي عند النوم
+
+Line: «مَن قرأها حين يأوي إلى فراشه لم يزل عليه من الله حافظ، ولا يقربه شيطان حتى يصبح»
+
+Source: Sahih al-Bukhari 2311, the hadith of Abu Huraira about the one who stole from the
+zakat of Ramadan: «إذا أويت إلى فراشك فاقرأ آية الكرسي … فإنك لن يزال عليك من الله حافظ،
+ولا يقربنك شيطان حتى تصبح», and the Prophet ﷺ confirmed it: «صدقك وهو كذوب». Read at
+https://sunnah.com/bukhari:2311
+
+### sleep[2] — الآيتان من آخر سورة البقرة
+
+Line: «مَن قرأ بالآيتين من آخر سورة البقرة في ليلة كفتاه»
+
+Source: متفق عليه - al-Bukhari and Muslim, the hadith of Abu Mas'ud al-Badri, recorded in
+إسلام ويب's رياض الصالحين, باب الحث على سور وآيات مخصوصة, رقم 1017, with «متفق عليه» after
+it: https://www.islamweb.net/ar/library/content/402/1058/
+
+### sleep[14] — «اللهم أسلمت نفسي إليك…»
+
+Line: «إذا أخذتَ مضجعك فقلها، فإن متَّ متَّ على الفطرة»
+
+The hadith ties the reward to making it the last thing said, so the line names the act of
+saying it at the bedside rather than promising Paradise to anyone who reads the card.
+
+Source: متفق عليه - the hadith of al-Bara' ibn Azib in إسلام ويب's رياض الصالحين, باب ما
+يقوله عند النوم, رقم 1462: «فإن مت، مت على الفطرة، واجعلهن آخر ما تقول»:
+https://www.islamweb.net/ar/library/content/402/1520/
+
 ## Every card in morning and evening, decided
 
 One row per card, in the order it appears in the app. «line» means the card carries a virtue
@@ -292,3 +322,23 @@ the three Quls, whose hadith is an instruction to recite them after every prayer
 stated reward, and «يحيي ويميت» ten times, whose reports establish the practice but state no
 reward in the sources checked. Each needs the same two-source check before it gets a line, and each
 card that fails it stays without one.
+
+### sleep — 15 cards: 3 with a line, 12 without
+
+| # | card | × | decision |
+|---|---|---|---|
+| 1 | يجمع كفيه ثم ينفث فيهما فيقرأ بسم ٱلله… | 3 | قراءة المعوذات والنفث: سنة عملية في الصحيح، ولا أجر منصوص |
+| 2 | بسم ٱلله ٱلرحمن ٱلرحيم ﴿ٱلله لا إله إل… | 1 | **line** — see its entry above |
+| 3 | بسم ٱلله ٱلرحمن ٱلرحيم ﴿ءامن ٱلرسول بم… | 1 | **line** — see its entry above |
+| 4 | باسمك ربي وضعت جنبي، وبك أرفعه، فإن أم… | 1 | لا أجر منصوص في المصادر المقروءة |
+| 5 | اللهم إنك خلقت نفسي وأنت توفاها، لك مم… | 1 | لا أجر منصوص في المصادر المقروءة |
+| 6 | اللهم إني أسألك العافية | 1 | لا أجر منصوص في المصادر المقروءة |
+| 7 | اللهم قني عذابك يوم تبعث عبادك | 1 | لا أجر منصوص في المصادر المقروءة |
+| 8 | باسمك اللهم أموت وأحيا | 1 | لا أجر منصوص في المصادر المقروءة |
+| 9 | سبحان الله والحمد لله والله أكبر | 4 | لا أجر منصوص، والتسبيح المشهور ثلاث وثلاثون وأربع وثلاثون لا أربع |
+| 10 | اللهم رب السموات السبع ورب الأرض، ورب … | 7 | لا أجر منصوص في المصادر المقروءة |
+| 11 | اللهم أنت الأول فليس قبلك شيء، وأنت ال… | 7 | لا أجر منصوص في المصادر المقروءة |
+| 12 | الحمد لله الذي أطعمنا وسقانا، وكفانا، … | 1 | لا أجر منصوص في المصادر المقروءة |
+| 13 | اللهم عالم الغيب والشهادة فاطر السموات… | 1 | لا أجر منصوص في المصادر المقروءة |
+| 14 | يقرأ ﴿الم﴾ تنزيل السجدة ، وتبارك الذي … | 1 | مؤجَّل: خبر «سورة الملك تمنع من عذاب القبر» يحتاج فحص تخريجه قبل أي سطر |
+| 15 | اللهم أسلمت نفسي إليك، وفوضت أمري إليك… | 1 | **line** — see its entry above |
