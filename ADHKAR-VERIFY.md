@@ -120,3 +120,21 @@ They are checked against their hadith in ADHKAR-FADL.md instead.
 
 Sets still to compare against إسلام ويب: sleep, waking, jawami, prophetic, ruqyah,
 after-prayer. The same article does not cover them; each needs its own إسلام ويب page.
+
+## Sleep: compared against إسلام ويب
+
+Source: إسلام ويب's answer listing the adhkar of sleep with their hadiths, ten entries.
+`https://www.islamweb.net/ar/fatwa/4514/`
+
+Agreed with the app, entry by entry: باسمك ربي وضعت جنبي (sleep 4), the Quls with the نفث
+three times (sleep 1), the last two of al-Baqarah (sleep 3), «اللهم أسلمت نفسي إليك» (sleep
+15), آية الكرسي at the bedside (sleep 2), «باسمك اللهم أموت وأحيا» (sleep 8, إسلام ويب prints
+the same dhikr in the other order, both in al-Bukhari).
+
+Three differences:
+
+| card | app says | إسلام ويب says | note |
+|---|---|---|---|
+| sleep 7, «اللهم قني عذابك يوم تبعث عبادك» | once | «ثلاث مرات»، رواه أبو داود، عن حفصة | The count differs. Not changed: Hisn prints the dhikr without a count of three, and choosing one is Adel's. |
+| sleep 9, «سبحان الله والحمد لله والله أكبر» | ×4 | «فكبرا ثلاثاً وثلاثين، وسبحا ثلاثاً وثلاثين، واحمدا ثلاثاً وثلاثين»، وفي رواية «التكبير أربعاً وثلاثين» | Four has no support in either source; the sunna is thirty-three of each with thirty-four takbir. Not changed, because the card's shape - one card for the three phrases - does not say which of them the count belongs to. |
+| sleep 10 and 11, «اللهم رب السماوات السبع…» and «اللهم أنت الأول…» | two cards, each ×7 | one dhikr: «اللهم ربّ السماوات، وربّ الأرض، وربّ العرش العظيم… أنت الأول فليس قبلك شيء، وأنت الآخر… اقض عنا الدين وأغنني من الفقر» | Same pattern as the «عافني» pair: one dhikr split in two, each card carrying the full seven, so a reader says it fourteen times. Not changed yet - it is the same kind of fix Adel ruled on for «عافني», and the same ruling would apply here. |
