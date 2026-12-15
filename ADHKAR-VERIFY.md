@@ -269,3 +269,21 @@ Checked 2026-12-15, so the table can say plainly what was checked against what.
 No difference in the waking set. Waking 4 is the only card in the app that is pure Quran
 text with no dhikr wording around it, so its check belongs to the mushaf source recorded in
 ADHKAR-DATA.md.
+
+## After-prayer: what the set contains, and the three tahlil cards
+
+The set holds fourteen cards and its shape is Hisn's after-prayer chapter, split into one
+card per dhikr. Three cards begin with the same tahlil and are **not** duplicates - each
+continues differently, and the plain one is the hundredth of the tasbih:
+
+- card 3: «لا إله إلا الله وحده لا شريك له… قدير، اللهم لا مانع لما أعطيت، ولا معطي لما منعت،
+  ولا ينفع ذا الجد منك الجد»
+- card 4: «… قدير. لا حول ولا قوة إلا بالله، لا إله إلا الله، ولا نعبد إلا إياه، له النعمة
+  وله الفضل وله الثناء الحسن، لا إله إلا الله مخلصين له الدين ولو كره الكافرون»
+- card 8: the plain tahlil alone, which is the hundredth declaration that completes the
+  33 + 33 + 33, and its virtue line names the whole act for that reason.
+
+Card 13 is the ten-times tahlil **with** «يحيي ويميت», and its note says «عشر مرات بعد صلاة
+المغرب والصبح» - which is exactly the slot the four-source check found for that wording, and
+is the strongest evidence that the app already carries both narrations in the right places:
+the plain form in the morning and evening sets, the «يحيي ويميت» form after Maghrib and Fajr.
