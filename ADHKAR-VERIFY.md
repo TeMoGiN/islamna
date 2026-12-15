@@ -1,0 +1,72 @@
+# Verification pass on the 115 adhkar cards
+
+Adel asked for every card checked against إسلام ويب (islamweb.net) and إسلام واي
+(islamway.net) for wording, diacritics and count, so that nothing in the app is wrong. This
+file records the method, what has been checked, what each source can actually be checked
+against, and what is still open.
+
+## What the app holds
+
+115 cards in eight sets: morning 26, evening 24, sleep 15, waking 4, jawami 13, prophetic
+15, ruqyah 4, after-prayer 14. The text comes from the Hisn al-Muslim dataset recorded in
+`ADHKAR-DATA.md`; the evening set was generated from the bracketed evening variants inside
+the morning entries of that dataset.
+
+## Tools built for this pass
+
+- `tools/align_adhkar.py` matches every card to its Hisn entry and writes
+  `tools/adhkar-align.json`. Result: 107 of 115 aligned; the 8 without a match are the six
+  Quls cards, waking card 4 (mushaf orthography against the dataset's plain spelling) and
+  evening card 5 (the bracketed variant).
+- `tools/diff_adhkar.py` compares each aligned card with its entry word by word, with
+  diacritics and mushaf spelling folded away, and prints every real difference. Output is in
+  `tools/adhkar-diff.txt`.
+
+## What the diff found
+
+Among the cards whose text matches their entry closely enough to compare word for word:
+**no wording difference**. Every flag raised was the mushaf's spelling against the dataset's
+plain spelling - «سُبْحَٰنَ» against «سُبْحَانَ», «هَٰذَا» against «هَذَا», «إِلَىٰ» against
+«إِلَى», «مَلَٰئِكَة» against «ملائكة». Those are not errors and the text is left as it is.
+
+55 cards were aligned by containment rather than by close text match (mostly the morning and
+evening pairs, the sleep pair, the after-prayer splits) and 8 have no dataset match at all.
+Those 63 need their إسلام ويب page read by hand.
+
+## What each source offers
+
+**إسلام ويب (islamweb.net).** Usable. Its المكتبة carries the adhkar chapters with the full
+wording and the hadith chapter for each dhikr, for example
+`https://www.islamweb.net/ar/library/index.php?ID=26079&page=listing` (أذكار الصباح والمساء,
+26 entries), `.../content/402/1520/` (رياض الصالحين, باب ما يقوله عند النوم) and
+`.../content/402/1058/` (باب الحث على سور وآيات مخصوصة). Comparison is a page read per card.
+
+**إسلام واي (islamway.net). No readable text route, and this is recorded rather than
+skipped.** Checked on 2026-12-15:
+- `https://ar.islamway.net/book/38/` is حصن المسلم itself, the same book the app is built
+  from, but it is offered only as two PDFs
+  (`https://books.islamway.net/1/608/15_SAQhtani_HossnMoslimM.pdf`, 2.78 MB, and a larger
+  one). The PDF downloads, and `pdftotext` extracts 125 KB of text that is unusable: the
+  Arabic comes out as mangled letter substitutions («فهدا قحنصر احثصرلأ»), so the booklet is
+  a font-encoded scan, not a text PDF.
+- The أذكار الصباح والمساء pages on the site are audio lessons
+  (`ar.islamway.net/lesson/23406`, `.../lesson/95542`), a collection page with no text
+  (`ar.islamway.net/collection/15774`) and PDF booklets (`ar.islamway.net/book/21365`).
+- `ar.islamway.net/azkar` and `ar.islamway.net/azkar/1` return no content at all.
+
+So every card stands as **unchecked against إسلام واي, reason: no readable text route**, until
+a text copy of the book on that site is found. This applies to all 115 cards, not a subset.
+
+## Still open
+
+1. Read the إسلام ويب page for each of the 63 cards that the diff could not settle, and record
+   wording, count and diacritics against the app with the URL.
+2. Build the differences table, card by card, with what the source says against what the app
+   says, fixing what is unambiguous and listing for Adel anything where the sources disagree.
+3. Then resume the virtues: sleep (3 lines of 15), waking, jawami, prophetic, ruqyah.
+
+## Fixed in this pass
+
+The two evening cards that carried almost no diacritics (evening 6 and evening 18) are now
+vocalized by analogy with their morning counterparts; `ADHKAR-DATA.md` records that the marks
+are ours, not the dataset's.
