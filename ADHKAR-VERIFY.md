@@ -95,5 +95,28 @@ evening 21) and «سبحان الله وبحمده» ×100 (morning 23, evening 
 «سبحان الله وبحمده. أو: سبحان الله العظيم وبحمده» with «مائة مرة أو أكثر», which does cover it).
 They are checked against their hadith in ADHKAR-FADL.md instead.
 
+## Rulings on the six differences (parent, 2026-12-15)
+
+1. **The ten-times tahlil stays as it is.** Two narrations exist for this dhikr: the plain
+   wording «لا إله إلا الله وحده لا شريك له، له الملك وله الحمد، وهو على كل شيء قدير»,
+   which is Ahmad's narration through مجمع الزوائد 16986 - «من قالها عشر مرات حين يصبح كتب
+   له بها مائة حسنة…» - and the wording that adds «يحيي ويميت», which is Abu Ayyub's
+   narration in صحيح ابن حبان and صحيح الترغيب. **The app follows the plain one, and the
+   virtue line on the card is the virtue of that same narration**, so the card and its line
+   belong together. Swapping the wording would leave a line quoting a hadith the card no
+   longer carries. Recorded; no change.
+2. **The «عافني» pair was merged.** It is one dhikr in إسلام ويب, so it is one card now, with
+   count 3: «اللهم عافني في بدني، اللهم عافني في سمعي، اللهم عافني في بصري، لا إله إلا أنت،
+   اللهم إني أعوذ بك من الكفر والفقر، اللهم إني أعوذ بك من عذاب القبر، لا إله إلا أنت».
+   Morning is 25 cards and evening 23. A reader who did both cards said it six times instead
+   of three. The wording is the app's existing diacritized text joined in إسلام ويب's order,
+   because إسلام ويب prints it undiacritized. The virtue-line positions were remapped and
+   `LAYOUT_ADHKAR` bumped to 4, which clears today's counts once.
+3, 4, 5. **No change.** The app follows Hisn al-Muslim, and the hadith supports the app's
+   form: the Juwairiya hadith for «سبحان الله وبحمده عدد خلقه…», and the same narration for
+   the two orderings and the joins.
+6. **No change.** «أستغفر الله وأتوب إليه» is the Bukhari form; إسلام ويب prints the shorter
+   one for the hundred.
+
 Sets still to compare against إسلام ويب: sleep, waking, jawami, prophetic, ruqyah,
 after-prayer. The same article does not cover them; each needs its own إسلام ويب page.
