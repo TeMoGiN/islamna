@@ -324,16 +324,16 @@ Against Hisn al-Muslim, word for word with diacritics and mushaf spelling folded
 
 - **jawami, all 13 cards**: exact match, no difference in any of them.
 - **prophetic, 15 cards**: 13 exact. Two need a hand read before anything is said about them:
-  - **prophetic 2** - the app carries «أعوذ بالله العظيم، وبوجهه الكريم، وسلطانه القديم، من
-    الشيطان الرجيم» with the note that the right foot goes first, and the nearest Hisn entry
-    also carries «بسم الله والصلاة والسلام على رسول الله», which the app's card does not. The
-    alignment here is uncertain (0.854) because two Hisn entries share this wording, so this is
-    a card to read by hand against إسلام ويب before calling it either way - it may be the wrong
-    entry matched, not a missing phrase.
+  - **prophetic 2**, resolved by hand: it is the dua for entering the mosque. Hisn prints
+    «أعوذ بالله العظيم، وبوجهه الكريم، وسلطانه القديم، من الشيطان الرجيم» and then prints
+    «[بسم الله، والصلاة]» as a bracketed variant (the same shape seen in the text copy at
+    islamicbook.ws). ألوكة and إسلام ويب 3741 give the dua without that opening at all. The app
+    follows the dua without it, which is what the two published sources print. **Variant, not
+    an omission** - the table lists it as one.
   - **prophetic 7** - «الحمد لله حمداً كثيراً طيباً مباركاً فيه، غير مودَّع، ولا مستغنًى عنه
-    ربنا»: Hisn prints «غير [مكفي ولا] مودَّع» with «مكفي ولا» in brackets as a variant, and
-    the app follows the shorter one. That is a variant, not an error, but it belongs in the
-    table as one, with the four sources read.
+    ربنا»: Hisn prints «غير [مكفي ولا] مودَّع» with «مكفي ولا» inside brackets, which in Hisn's
+    own typography marks a variant reading rather than part of the text, so the app following
+    the shorter one is following the source's main line. **Variant, not an error.**
 
 Everything else in both sets is word for word what the dataset holds, so the remaining work on
 them is citation and variant work, not correction.
