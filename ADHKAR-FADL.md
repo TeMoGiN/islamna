@@ -73,7 +73,7 @@ Sources that agree:
 3. Shu'ayb al-Arna'ut grades its chain «إسناده حسن» in his checking, recorded at
    dorar.net's الموسوعة الحديثية.
 
-### morning[22] — «سبحان الله وبحمده» (a hundred times)
+### morning[23] — «سبحان الله وبحمده» (a hundred times)
 
 Line: «من قالها مائة مرة في يوم حُطَّت خطاياه وإن كانت مثل زبد البحر»
 
@@ -95,21 +95,30 @@ The circulated virtue - «كفاه الله ما أهمّه» - is graded «من
 chain but not from the Prophet ﷺ (dorar.net's الموسوعة الحديثية, مجموع فتاوى ابن باز). A
 reward that is not established from the Prophet is not printed as one.
 
-### morning[7] — «سيد الاستغفار»
+### morning[6] and evening[6] — «سيد الاستغفار»
 
-Held, not yet written. Sahih al-Bukhari 6306 states the reward - whoever says it during
-the day with firm faith and dies that day before evening is among the people of Paradise -
-and dorar.net records the dhikr itself as «ثابت». One source for the reward sentence is not
-enough under the rule, so it waits for a second.
+Line: «مَن قالها من النهار موقناً بها فمات من يومه قبل أن يمسي فهو من أهل الجنة، ومَن قالها من الليل وهو موقن بها فمات قبل أن يصبح فهو من أهل الجنة»
 
-### morning[16] — «رضيت بالله رباً وبالإسلام ديناً وبمحمد…»
+The line is the hadith's own sentence, kept whole: it carries the day half and the night
+half, which is why the same line sits under the morning card and the evening card. The
+reward is tied to saying it with certainty, so the line keeps «موقناً بها» in it.
+
+Sources:
+1. Sahih al-Bukhari 6306, the hadith of Shaddad ibn Aws, in كتاب الدعوات, باب أفضل
+   الاستغفار. Read through إسلام ويب's copy of the chapter in عمدة القاري and التوضيح لشرح
+   الجامع الصحيح: https://www.islamweb.net/ar/library/content/303/27123/
+2. إسلام ويب repeats the reward in its own answer on the meaning of «موقناً بها» (فتوى
+   507886), quoting Ibn Battal and Mulla Ali al-Qari on what certainty means here:
+   https://www.islamweb.net/ar/fatwa/507886/
+
+### morning[15] — «رضيت بالله رباً وبالإسلام ديناً وبمحمد…»
 
 Held. The virtue «وجبت له الجنة» is graded «صحيح» by al-Albani and «صحيح الإسناد» by
 al-Hakim, but the graded wording ends «وبمحمد رسولاً», while the app's card says «نبياً».
 The line may not be attached to a wording the source does not carry; the choice between
 changing the card's word and leaving the line off belongs to Adel.
 
-### morning[23] — «لا إله إلا الله وحده لا شريك له…» (a hundred times)
+### morning[24] — «لا إله إلا الله وحده لا شريك له…» (a hundred times)
 
 Line: «من قالها مائة مرة في يوم كانت له عدل عشر رقاب، وكُتبت له مائة حسنة، ومُحيت عنه مائة سيئة، وكانت له حرزاً من الشيطان يومه ذلك»
 
@@ -123,7 +132,7 @@ Sources that agree:
 
 The card's count is a hundred, matching the hadith.
 
-### morning[21] and evening[21] — «اللهم صل وسلم على نبينا محمد» (ten times)
+### morning[22] and evening[21] — «اللهم صل وسلم على نبينا محمد» (ten times)
 
 Line: «من صلّى على النبي ﷺ صلاةً صلّى الله عليه بها عشراً»
 
@@ -149,13 +158,27 @@ sentence «لو قلت حين أمسيت أعوذ بكلمات الله التا
 The line names the act - saying it in the evening - and claims no particular count, so it
 does not conflict with the card's three.
 
-## The ten-times tahlil was merged into the hundred
+### morning[19] and evening[19] — «لا إله إلا الله وحده لا شريك له…» (ten times)
 
-Adel's instruction: one card for this dhikr, the hundred, not two. The ten-times card was
-removed from the morning set, so every line after it moved up one position; the four
-morning lines are recorded here under their new positions. The evening set has no
-hundred-times card of this dhikr, only the ten, so nothing was merged there and the card
-stays as the set's only copy.
+Line: «مَن قالها عشرَ مراتٍ حين يُصبح كُتِب له بها مائةُ حسنة، ومُحِي عنه بها مائةُ سيئة، وكانت له عِدلَ رقبة، وحُفِظ بها يومَه حتى يمسي، ومَن قالها مثلَ ذلك حين يُمسي كان له مثلُ ذلك»
+
+This is a different reward from the hundred-times card's, not a shorter version of it: the
+ten-times narration promises a hundred good deeds, a hundred bad deeds erased, one slave's
+worth, and being guarded until evening. The card's count is ten, matching the narration,
+and the line keeps the hadith's own split between the morning and the evening saying.
+
+Source: إسلام ويب's copy of مجمع الزوائد ومنبع الفوائد, كتاب الأذكار, باب ما يقول إذا أصبح
+وإذا أمسى, رقم 16986, from Abu Huraira: «رواه أحمد، ورجاله رجال الصحيح». Read at
+https://www.islamweb.net/ar/library/content/87/17229/
+
+## Both tahlil cards stay
+
+Adel is deciding whether to keep the ten-times card next to the hundred-times one. The
+merge that had removed it was reverted on the parent's instruction, so morning is 26 cards
+again and both cards carry their own line. If he chooses to merge, the ten-times card comes
+out of the morning set and every line after it moves up one position; the evening set has
+no hundred-times copy of this dhikr, so a merge there would remove the dhikr rather than
+merge a pair.
 
 ## A note on the card sites
 
