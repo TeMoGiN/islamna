@@ -422,3 +422,42 @@ quotes the Prophet's response about the Greatest Name, citing al-Tirmidhi's hasa
 and al-Hakim's sahih grading. The line avoids stating that a particular word is the Name.
 
 https://www.islamweb.net/ar/fatwa/107638/
+
+
+Jawami 11: the exact wording is in Nasai 1301, graded sahih by al-Albani in Sahih al-Nasai
+(numbered 1300 there). IslamWeb also gives Ahmad's version of the same incident. The three
+repetitions were of the Prophet's response, not a repeat count for the supplication. The line
+reports what he said to the man who made this dua at tashahhud, not a general guarantee.
+
+https://www.islamweb.net/ar/library/content/308/17428/%D9%85%D8%AD%D8%AC%D9%86-%D8%A8%D9%86-%D8%A7%D9%84%D8%A3%D8%AF%D8%B1%D8%B9
+https://dorar.net/h/EP1jHA8m?osoul=1
+
+## Ruqyah set, final decisions
+
+- Card 1 stays blank. Bukhari 5656 records the words spoken to a sick person on a visit.
+  It is a supplication/reassurance, not a separate reward for the person who says it.
+- Card 2: the line is limited to fright during sleep. IslamWeb 18705 gives the wording
+  and its benefit, grading reported from al-Hakim there; the related Tirmidhi 3528 wording
+  is graded hasan in al-Albani's Sahih al-Jami 701. No repetition is specified there.
+- Card 3: the line is limited to saying it on arriving at a place, until departure.
+  The evening use goes with a different narration and is not what this card's line claims.
+- Card 4 stays blank. The Ibn Abbas narration establishes the practice with al-Hasan and
+  al-Husayn, and refers to Ibrahim's practice, but states no separate reward or count.
+
+https://sunnah.com/bukhari:5656
+https://www.islamweb.net/ar/fatwa/18705/%D9%85%D8%A7-%D9%8A%D8%B3%D8%AA%D8%AD%D8%A8-%D9%82%D9%88%D9%84%D9%87-%D9%84%D9%85%D9%86-%D9%81%D8%B2%D8%B9-%D9%81%D9%8A-%D9%86%D9%88%D9%85%D9%87
+https://www.islamweb.net/ar/library/content/317/4555/%D8%A8%D8%A7%D8%A8-%D9%85%D8%A7-%D9%8A%D9%82%D9%88%D9%84-%D8%A5%D8%B0%D8%A7-%D9%86%D8%B2%D9%84-%D9%85%D9%86%D8%B2%D9%84%D8%A7-%D9%88%D8%A5%D8%B0%D8%A7-%D8%A3%D9%85%D8%B3%D9%89
+https://www.islamweb.net/ar/library/content/1017/122/%D8%A8%D8%A7%D8%A8-%D9%85%D8%A7-%D9%83%D8%A7%D9%86-%D8%A7%D9%84%D9%86%D8%A8%D9%8A-%D8%B5%D9%84%D9%89-%D8%A7%D9%84%D9%84%D9%87-%D8%B9%D9%84%D9%8A%D9%87-%D9%88%D8%B3%D9%84%D9%85-%D9%8A%D8%B3%D8%AA%D8%B9%D9%8A%D8%B0-%D8%A8%D9%83%D9%84%D9%85%D8%A7%D8%AA-%D8%A7%D9%84%D9%84%D9%87-%D9%84%D8%A7-%D8%A8%D9%83%D9%84%D8%A7%D9%85-%D8%BA%D9%8A%D8%B1%D9%87
+
+## Sleep set, current card numbers and decisions
+
+- Lines only on 2 (Ayat al-Kursi), 3 (the final two verses of al-Baqarah) and 16
+  (the bedtime submission dua). The source links for these three are above.
+- Cards 1, 4, 5, 6, 7, 8, 12, 13, 14: the reports prescribe the acts or record the
+  Prophet's own practice, without stating a separate reward for saying these lines.
+  Cards 5 and 6 are consecutive parts of one dua in the Muslim version. Card 12 asks for
+  relief from debt and poverty; the wording of the request is not itself a promise.
+- Cards 9, 10 and 11: the comparison in the report is addressed to Ali and Fatima for
+  the full 33/33/34 practice. No virtue is assigned to one phrase or one counter alone.
+- Card 15: the nightly al-Mulk benefit is sourced, but no reward is established for the
+  app's combined al-Sajdah and al-Mulk card. It remains blank.
