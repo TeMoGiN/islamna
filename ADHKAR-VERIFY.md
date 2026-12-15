@@ -297,9 +297,12 @@ Four cards. Two checked so far:
   and صحيح الترمذي, all three with the same words the card carries. **Agrees.**
 - **ruqyah 2**, «أعوذ بكلمات الله التامات من غضبه وعقابه، وشر عباده، ومن همزات الشياطين وأن
   يحضرون»: the wording is سنن الترمذي 3528, from عمرو بن شعيب عن أبيه عن جده, in the chapter on
-  what to say when frightened in sleep. The card's words match the hadith. **The grading has
-  not been read yet** - al-Albani's صحيح وضعيف سنن الترمذي carries it at that number, and the
-  ruling is the next thing to read before this card is called done.
+  what to say when frightened in sleep. The card's words match the hadith, and the grading is
+  **حسن** - al-Albani in صحيح الجامع 701, and «حسن لغيره» in صحيح الترغيب 1601 (dorar.net's
+  الموسوعة الحديثية). **Agrees.** One thing for the table: the hadith gives this dhikr for
+  «إذا فزع أحدكم في النوم», so a reader meeting it in the ruqyah set is not told when it is
+  said. A book note saying so would be the same kind of note the sleep cards already carry;
+  I have not added it, because it is a change to the card and his call.
 
 - ruqyah 1, «لا بأس طهور إن شاء الله», and ruqyah 3, «أعوذ بكلمات الله التامات من شر ما خلق»:
   not yet compared. Card 3's wording was already checked in the evening set (islamweb 4514,
