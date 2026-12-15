@@ -89,8 +89,11 @@ prints the evening form of these two adhkar inside brackets as a variant of the 
 vocalized morning card, and prints that variant unvocalized. The app reproduces the source
 rather than introducing an error, but the result is inconsistent with the other 113 cards.
 
-Whether to vocalize them by analogy with the morning counterparts is Adel's call; it is not
-done in the data, and this note is the record until he decides.
+Both cards have since been vocalized by analogy with their fully vocalized morning
+counterparts. **The vocalization is ours, not the source's**: the dataset prints those two
+evening forms unvocalized, so a reader comparing the app against Hisn al-Muslim will find
+diacritics the book does not print. The wording is unchanged, only the marks were added, and
+the change can be reverted by taking the two strings back from the dataset.
 
 The same pass found no card text ending on a conjunction or hanging particle, and no card
 whose text contradicts its repeat count.
