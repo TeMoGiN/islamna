@@ -317,3 +317,23 @@ Four cards. Two checked so far:
 
 That is where the pass stands: morning, evening, sleep, waking and after-prayer are compared
 and recorded; ruqyah is half done; jawami and prophetic are untouched.
+
+## Jawami and prophetic: the machine pass
+
+Against Hisn al-Muslim, word for word with diacritics and mushaf spelling folded away:
+
+- **jawami, all 13 cards**: exact match, no difference in any of them.
+- **prophetic, 15 cards**: 13 exact. Two need a hand read before anything is said about them:
+  - **prophetic 2** - the app carries «أعوذ بالله العظيم، وبوجهه الكريم، وسلطانه القديم، من
+    الشيطان الرجيم» with the note that the right foot goes first, and the nearest Hisn entry
+    also carries «بسم الله والصلاة والسلام على رسول الله», which the app's card does not. The
+    alignment here is uncertain (0.854) because two Hisn entries share this wording, so this is
+    a card to read by hand against إسلام ويب before calling it either way - it may be the wrong
+    entry matched, not a missing phrase.
+  - **prophetic 7** - «الحمد لله حمداً كثيراً طيباً مباركاً فيه، غير مودَّع، ولا مستغنًى عنه
+    ربنا»: Hisn prints «غير [مكفي ولا] مودَّع» with «مكفي ولا» in brackets as a variant, and
+    the app follows the shorter one. That is a variant, not an error, but it belongs in the
+    table as one, with the four sources read.
+
+Everything else in both sets is word for word what the dataset holds, so the remaining work on
+them is citation and variant work, not correction.
