@@ -137,6 +137,18 @@ Sources that agree:
 The card's count of ten does not conflict with the source: the reward is stated per single
 blessing, so it holds for any number said.
 
+### evening[20] — «أعوذ بكلمات الله التامات من شر ما خلق» (three times)
+
+Line: «من قالها حين يمسي لم تضره»
+
+Source: إسلام ويب's topic index for أذكار الصباح والمساء, which lists this dhikr with the
+sentence «لو قلت حين أمسيت أعوذ بكلمات الله التامات من شر ما خلق لم تضرك» and ties it to
+صحيح مسلم > كتاب الذكر والدعاء والتوبة والاستغفار > باب في التعوذ من سوء القضاء ودرك الشقاء
+وغيره. That is the virtue stated with its hadith, which is the standard Adel set.
+
+The line names the act - saying it in the evening - and claims no particular count, so it
+does not conflict with the card's three.
+
 ## A note on the card sites
 
 doacollection.com and wesalna.com both print a virtue with each dhikr, but doacollection
