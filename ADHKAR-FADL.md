@@ -180,6 +180,28 @@ out of the morning set and every line after it moves up one position; the evenin
 no hundred-times copy of this dhikr, so a merge there would remove the dhikr rather than
 merge a pair.
 
+### morning[0] and evening[0] — آية الكرسي
+
+No line, and it must stay that way for now.
+
+The virtue everyone quotes for this card - «من قالها حين يصبح أُجير من الجن حتى يمسي» - is
+printed on إسلام ويب (فتوى 11882) with the attribution «أخرجه الحاكم، وصححه الألباني», and
+that is the kind of source this file normally accepts. But the grading check says otherwise:
+dorar.net's الموسوعة الحديثية records al-Albani himself, in السلسلة الصحيحة 7/743, calling
+exactly that clause «هذه زيادة شاذة» in the narration of Ubayy ibn Ka'b. Where the two
+disagree the grading check governs, so no line goes on the card and the reason is recorded
+here.
+
+### morning[25] and evening[23] — «أستغفر الله وأتوب إليه» (a hundred times)
+
+No line.
+
+The hundred is the Prophet's own practice - he said he sought forgiveness and turned to
+Allah more than seventy times in a day, and a hundred times in another report (al-Bukhari
+6307, Sahih Muslim 2702) - but none of the reports read states a reward promised to the one
+who says it a hundred times. A practice of the Prophet ﷺ is not a reward, so the card stays
+without a line.
+
 ## A note on the card sites
 
 doacollection.com and wesalna.com both print a virtue with each dhikr, but doacollection
