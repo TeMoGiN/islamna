@@ -138,3 +138,53 @@ Three differences:
 | sleep 7, «اللهم قني عذابك يوم تبعث عبادك» | once | «ثلاث مرات»، رواه أبو داود، عن حفصة | The count differs. Not changed: Hisn prints the dhikr without a count of three, and choosing one is Adel's. |
 | sleep 9, «سبحان الله والحمد لله والله أكبر» | ×4 | «فكبرا ثلاثاً وثلاثين، وسبحا ثلاثاً وثلاثين، واحمدا ثلاثاً وثلاثين»، وفي رواية «التكبير أربعاً وثلاثين» | Four has no support in either source; the sunna is thirty-three of each with thirty-four takbir. Not changed, because the card's shape - one card for the three phrases - does not say which of them the count belongs to. |
 | sleep 10 and 11, «اللهم رب السماوات السبع…» and «اللهم أنت الأول…» | two cards, each ×7 | one dhikr: «اللهم ربّ السماوات، وربّ الأرض، وربّ العرش العظيم… أنت الأول فليس قبلك شيء، وأنت الآخر… اقض عنا الدين وأغنني من الفقر» | Same pattern as the «عافني» pair: one dhikr split in two, each card carrying the full seven, so a reader says it fourteen times. Not changed yet - it is the same kind of fix Adel ruled on for «عافني», and the same ruling would apply here. |
+
+## Four-source checks
+
+Method from Adel (2026-12-15): no difference is decided on one source. Each is checked
+against Hisn al-Muslim (the dataset and the printed text), إسلام ويب, الدرر السنية,
+المكتبة الشاملة / صحيح الترغيب, and the hadith itself, and the majority wording wins - unless
+the sources split by narration rather than by printing, in which case that is said plainly
+instead of one being forced.
+
+### 1. The ten-times tahlil (morning 20, evening 20) - the test case
+
+| source | wording | hadith it comes from | grading |
+|---|---|---|---|
+| Hisn al-Muslim, entry 92 (dataset `ar.json` [0][17]; printed text at `https://www.imadislam.com/hisnulmuslim/027.htm`) | «لا إله إلا الله وحده لا شريك له، له الملك وله الحمد، وهو على كل شيء قدير» عشر مرات، أو مرة واحدة عند الكسل | النسائي، عمل اليوم والليلة 24 | صحيح الترغيب |
+| Hisn al-Muslim, the after-prayer entry (dataset [26][6]) | the same with «يحيي ويميت», عشر مرات بعد صلاة المغرب والصبح | ابن حبان | - |
+| إسلام ويب، أذكار الصباح والمساء `https://www.islamweb.net/ar/article/178309/` | with «يحيي ويميت», عشر مرات | رواه ابن حبان | - |
+| الدرر السنية `https://dorar.net/h/qebFkGrO` | with «يحيي ويميت», عشر مرات، في دبر صلاة الفجر | أبو ذر | - |
+| إسلام سؤال وجواب 439549 `https://islamqa.info/ar/answers/439549/` | states that the tahlil in the morning and evening adhkar came in **two forms** | - | - |
+| صحيح الترغيب والترهيب ص320 (المكتبة الشاملة) | the يحيي ويميت form belongs to the adhkar said after Fajr, Asr and Maghrib | أبو ذر | حسن لغيره |
+
+**The split is by narration, not by printing.** The plain wording is the morning-and-evening
+dhikr (Hisn 92, النسائي); the «يحيي ويميت» wording is the ten said after Fajr and Maghrib
+(Abu Dharr, ابن حبان; Hisn's own after-prayer entry prints it that way). The app's card sits
+in the morning and evening sets, so the plain wording is the right one for that slot, and its
+virtue line - Ahmad's narration through مجمع الزوائد 16986 - belongs to the same wording.
+**No change**, and the virtue line does not move.
+
+### 2. The «عافني» merge - was إسلام ويب's order the order the other sources print?
+
+| source | order | grading |
+|---|---|---|
+| Hisn al-Muslim (dataset [0][7]) | «اللهم عافني في بدني، اللهم عافني في سمعي، اللهم عافني في بصري، لا إله إلا أنت. اللهم إني أعوذ بك من الكفر، والفقر، وأعوذ بك من عذاب القبر، لا إله إلا أنت» (ثلاث مرات) | - |
+| إسلام ويب 178309 | identical order, ثلاث مرات | - |
+| سنن أبي داود 5090 (the hadith itself, `https://alsa7i7.com/hadith/abudawud/5090`) | identical order, from عبد الرحمن بن أبي بكرة عن أبيه | حسن الإسناد (الألباني) |
+| surahquran.com's collection of the same hadith | identical order | - |
+
+**The merge is right and the order is right**: four sources print the same order, so the card
+as merged stands. **No change.**
+
+### 3. Sleep 7, «اللهم قني عذابك يوم تبعث عبادك» - one or three?
+
+| source | count | grading |
+|---|---|---|
+| إسلام ويب 4514 `https://www.islamweb.net/ar/fatwa/4514/` | «ثلاث مرات»، أبو داود عن حفصة | - |
+| الدرر السنية `https://dorar.net/h/n3HwZ2PI` | the narration carries «ثلاث مرار» but the ruling reads **«صحيح دون قوله: ثلاث مرار»** | the three is not established |
+| سنن أبي داود 5045 (Hafsa) | authentic, and the text graded authentic is the dhikr without the three | صحيح |
+| Hisn al-Muslim | prints the dhikr with no count of three | - |
+
+**Majority and grading both point to once.** إسلام ويب is alone in the three, and the grading
+marks the three as an addition. **No change** - the app's count of one is the sound one.
