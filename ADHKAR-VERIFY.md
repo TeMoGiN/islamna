@@ -70,3 +70,30 @@ a text copy of the book on that site is found. This applies to all 115 cards, no
 The two evening cards that carried almost no diacritics (evening 6 and evening 18) are now
 vocalized by analogy with their morning counterparts; `ADHKAR-DATA.md` records that the marks
 are ours, not the dataset's.
+
+## First source comparison: morning and evening against إسلام ويب
+
+Source read: إسلام ويب's own أذكار الصباح والمساء article, 24 morning entries and 20 evening
+entries, each with its wording, its count and the hadith it comes from.
+`https://www.islamweb.net/ar/article/178309/`
+
+Where the app and إسلام ويب disagree, card by card. Nothing below has been changed in the
+data: each is either a disagreement between the two sources, or a difference that would
+change what the card says, and those are Adel's to settle.
+
+| card | app says | إسلام ويب says | note |
+|---|---|---|---|
+| morning 20 and evening 20, the ten-times tahlil | «لا إله إلا الله وحده لا شريك له، له الملك وله الحمد، وهو على كل شيء قدير» ×10 | «لا إله إلا الله وحده، لا شريك له، له الملك، وله الحمد، **يحيي ويميت**، وهو على كل شيء قدير» (عشر مرات)، رواه ابن حبان | The app's ×10 card carries the ×100 wording with a ten count. The ten-times form with «يحيي ويميت» is also the one al-Albani graded صحيح from Abu Ayyub in صحيح الترمذي. Hisn al-Muslim prints the plain form for both counts, so the two sources disagree and the card stands as it is. |
+| morning 9 and 10, evening 9 and 10 | two cards: «اللهم عافني في بدني…» ×3 and «اللهم إني أعوذ بك من الكفر والفقر…» ×3 | one entry: «اللهم عافني في بدني، اللهم عافني في سمعي، اللهم عافني في بصري، لا إله إلا أنت، اللهم إني أعوذ بك من الكفر والفقر، اللهم إني أعوذ بك من عذاب القبر، لا إله إلا أنت» (ثلاث مرات)، رواه أبو داود | The app split one dhikr into two cards and gave each the full three. A reader who counts both cards says the whole dhikr six times. |
+| morning 4, evening 4 | «أصبحنا وأصبح الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له… رب أسألك خير ما في هذا اليوم…» | «أصبحنا وأصبح الملك لله، والحمد لله ولا إله إلا الله وحده لا شريك له، له الملك وله الحمد، وهو على كل شيء قدير، أسألك خير ما في هذا اليوم…» | Same dhikr, slightly different joins and a «له الملك وله الحمد» the app's Hisn text carries too; no substantive difference, recorded for completeness. |
+| morning 13, evening 13 | «اللهم عالم الغيب والشهادة فاطر السموات والأرض…» | «اللهم فاطر السموات والأرض، عالم الغيب والشهادة…» | Word order only; the app follows Hisn. |
+| morning 20, evening 20 (the three-times tasbih count) | «سبحان الله وبحمده: عدد خلقه، ورضا نفسه، وزنة عرشه، ومداد كلماته» ×3 | «سبحان الله عدد خلقه، سبحان الله رضا نفسه، سبحان الله زنة عرشه، سبحان الله مداد كلماته» (ثلاث مرات)، رواه مسلم | Different construction of the same dhikr: the app says «وبحمده» once and lists the four, إسلام ويب repeats «سبحان الله» four times. The hadith of Juwairiya supports the app's form; recorded, not changed. |
+| morning 25, evening 23 | «أستغفر الله وأتوب إليه» ×100 | «أستغفر الله» (مائة مرة)، رواه ابن أبي شيبة | The app's addition «وأتوب إليه» is the well-known Bukhari form; إسلام ويب prints the shorter one for the hundred. Recorded. |
+
+Two cards in the app have no entry in this إسلام ويب list at all: the salawat ×10 (morning 22,
+evening 21) and «سبحان الله وبحمده» ×100 (morning 23, evening 22 - إسلام ويب carries
+«سبحان الله وبحمده. أو: سبحان الله العظيم وبحمده» with «مائة مرة أو أكثر», which does cover it).
+They are checked against their hadith in ADHKAR-FADL.md instead.
+
+Sets still to compare against إسلام ويب: sleep, waking, jawami, prophetic, ruqyah,
+after-prayer. The same article does not cover them; each needs its own إسلام ويب page.
