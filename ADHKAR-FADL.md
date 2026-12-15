@@ -342,3 +342,26 @@ card that fails it stays without one.
 | 13 | اللهم عالم الغيب والشهادة فاطر السموات… | 1 | لا أجر منصوص في المصادر المقروءة |
 | 14 | يقرأ ﴿الم﴾ تنزيل السجدة ، وتبارك الذي … | 1 | مؤجَّل: خبر «سورة الملك تمنع من عذاب القبر» يحتاج فحص تخريجه قبل أي سطر |
 | 15 | اللهم أسلمت نفسي إليك، وفوضت أمري إليك… | 1 | **line** — see its entry above |
+
+## Sleep: the three candidates checked next (2026-12-15)
+
+**The bedtime tasbih, now three cards (33/33/34).** The hadith states a virtue for the whole
+unit, in the Prophet's own words to Ali and Fatima: «ألا أدلّكما على خير لكما من خادم؟
+تسبّحان ثلاثاً وثلاثين، وتحمدان ثلاثاً وثلاثين، وتكبّران أربعاً وثلاثين» - صحيح البخاري 5959
+(باب التكبير والتسبيح عند المنام) and 6318. The virtue sentence is «خير لكما من خادم», which
+is a comparison, not a promised reward, and it is addressed to two people. A line built on it
+would have to quote the hadith rather than promise something to the reader, so the card is
+left without one for now and the question is Adel's: quote the hadith under the first of the
+three cards, or leave them bare.
+
+**«يقرأ الم تنزيل السجدة، وتبارك» (sleep 15).** The virtue attached to تبارك is sound -
+«سورةُ تبارك هي المانعةُ من عذابِ القبر»، صحيح الجامع 3643 «صحيح»، السلسلة الصحيحة 1140
+«إسناده حسن»، السيوطي وابن حجر «حسن» - but it is stated for the surah, not for an act at
+bedtime, and the report that ties it to reading it every night («من قرأها كل ليلة») is not one
+I have confirmed the grading of. Held, with that reason, rather than printing a line that
+claims an act the hadith does not name.
+
+**The grief supplication, jawami 1** («اللهم إني عبدك، ابن عبدك…»). The virtue «أذهب الله همه
+وغمه وأبدله مكانه فرجاً» is in أحمد and صحيح ابن حبان per dorar, and the chain is discussed at
+length in the hadith forums. **Not decided**: the grading needs reading at dorar before any
+line goes on it, and that is the next thing to do in the jawami set.
