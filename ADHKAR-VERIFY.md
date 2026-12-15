@@ -188,3 +188,31 @@ as merged stands. **No change.**
 
 **Majority and grading both point to once.** إسلام ويب is alone in the three, and the grading
 marks the three as an addition. **No change** - the app's count of one is the sound one.
+
+### 4. Sleep 9, «سبحان الله والحمد لله والله أكبر» - the shape, not just the count
+
+| source | what it prescribes |
+|---|---|
+| Hisn al-Muslim, sleep entry (dataset [1][7]) | one unit: «سبحان الله (ثلاثاً وثلاثين) والحمد لله (ثلاثاً وثلاثين) والله أكبر (أربعاً وثلاثين)» |
+| صحيح البخاري 6318، باب التكبير والتسبيح عند المنام `https://sunnah.com/bukhari:6318` | علي وفاطمة: التسبيح ثلاث وثلاثون، والتحميد ثلاث وثلاثون، والتكبير أربع وثلاثون |
+| صحيح مسلم 2727 (islamweb `https://www.islamweb.net/ar/library/content/1/4978/`) | the same counts |
+| إسلام ويب، العرض الموضوعي «التسبيح عند النوم» `https://www.islamweb.net/ar/library/index.php?ID=26071&page=listing` | «فكبرا الله أربعاً وثلاثين واحمدا ثلاثاً وثلاثين وسبحا ثلاثاً وثلاثين فإن ذلك خير لكما مما سألتماه» |
+| الدرر السنية `https://dorar.net/h/GplOuysh` | the same, at bedtime |
+
+The app's card says the three phrases once and counts them four times, which matches nothing.
+**Recommended shape, for Adel to accept or refuse:** one card, count 1, text «سبحان الله،
+والحمد لله، والله أكبر», and the counts in the book-note slot the tahlil cards already use:
+«ثلاثاً وثلاثين، ثلاثاً وثلاثين، وأربعاً وثلاثين». That keeps the whole unit in one card, as
+every source prints it, without inventing a count for the three phrases together. Not applied.
+
+### 5. Sleep 10 and 11, «اللهم رب السماوات السبع…» and «اللهم أنت الأول…»
+
+| source | shape |
+|---|---|
+| Hisn al-Muslim, sleep entry (dataset [1][8]) | **one** dhikr containing both halves, in the app's order |
+| إسلام ويب، أذكار النوم `https://www.islamweb.net/ar/fatwa/4514/` (entry 9) | the same single dhikr, same order: «اللهم ربّ السماوات، وربّ الأرض، وربّ العرش العظيم… أنت الأول فليس قبلك شيء، وأنت الآخر… اقض عنا الدين وأغنني من الفقر» |
+| صحيح مسلم وأبو داود والترمذي والنسائي وابن ماجه (cited by إسلام ويب for that entry) | one dhikr, from أبو هريرة |
+
+Both sources print it as one dhikr, so the app's two cards are a split of a single entry, each
+carrying the full seven. **Recommendation:** merge into one card of seven, joined in the order
+the cards already sit, which is the order both sources print. Not applied.
