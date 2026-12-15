@@ -73,7 +73,7 @@ Sources that agree:
 3. Shu'ayb al-Arna'ut grades its chain «إسناده حسن» in his checking, recorded at
    dorar.net's الموسوعة الحديثية.
 
-### morning[23] — «سبحان الله وبحمده» (a hundred times)
+### morning[22] — «سبحان الله وبحمده» (a hundred times)
 
 Line: «من قالها مائة مرة في يوم حُطَّت خطاياه وإن كانت مثل زبد البحر»
 
@@ -109,7 +109,7 @@ al-Hakim, but the graded wording ends «وبمحمد رسولاً», while the a
 The line may not be attached to a wording the source does not carry; the choice between
 changing the card's word and leaving the line off belongs to Adel.
 
-### morning[24] — «لا إله إلا الله وحده لا شريك له…» (a hundred times)
+### morning[23] — «لا إله إلا الله وحده لا شريك له…» (a hundred times)
 
 Line: «من قالها مائة مرة في يوم كانت له عدل عشر رقاب، وكُتبت له مائة حسنة، ومُحيت عنه مائة سيئة، وكانت له حرزاً من الشيطان يومه ذلك»
 
@@ -123,7 +123,7 @@ Sources that agree:
 
 The card's count is a hundred, matching the hadith.
 
-### morning[22] and evening[21] — «اللهم صل وسلم على نبينا محمد» (ten times)
+### morning[21] and evening[21] — «اللهم صل وسلم على نبينا محمد» (ten times)
 
 Line: «من صلّى على النبي ﷺ صلاةً صلّى الله عليه بها عشراً»
 
@@ -148,6 +148,14 @@ sentence «لو قلت حين أمسيت أعوذ بكلمات الله التا
 
 The line names the act - saying it in the evening - and claims no particular count, so it
 does not conflict with the card's three.
+
+## The ten-times tahlil was merged into the hundred
+
+Adel's instruction: one card for this dhikr, the hundred, not two. The ten-times card was
+removed from the morning set, so every line after it moved up one position; the four
+morning lines are recorded here under their new positions. The evening set has no
+hundred-times card of this dhikr, only the ten, so nothing was merged there and the card
+stays as the set's only copy.
 
 ## A note on the card sites
 

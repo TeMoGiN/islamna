@@ -71,6 +71,10 @@ def strip_counts(s):
     s = re.sub(r'\([^)]{0,60}\)', drop, s)
     s = re.sub(r'\[[^\]]*\]', '', s)
     s = re.sub(r'\s+', ' ', s).strip(' .')
+    # a note that ends the record can leave its conjunction behind once the
+    # parenthetical is gone: «(عشر مرات) ، أو (مرة واحدة عند الكسل)» left a body
+    # ending in «، أو». The dhikr ends at its last word, never on a conjunction.
+    s = re.sub(r'\s*[،,]\s*أو\s*$', '', s).strip(' ،,')
     # a dhikr wrapped in a single pair of parentheses around the whole text
     while s.startswith('(') and s.endswith(')') and s.count('(') == 1 and s.count(')') == 1:
         s = s[1:-1].strip(' .')
@@ -163,11 +167,23 @@ for e in category('الصباح')['array']:
 # The other two sets the app ships. The dataset states counts in the same way,
 # and these categories carry no morning/evening variants, so each entry goes in
 # as it stands.
+def alternative_note(text):
+    """A count note that offers an alternative, e.g. «عشر مرات، أو مرة واحدة عند الكسل»."""
+    for n in re.findall(r'\(([^)]{0,60})\)', text):
+        if 'أو' in n and ('مرة' in n or 'مرات' in n):
+            return re.sub(r'\s+', ' ', n).strip(' .،')
+    return ''
+
+
 def plain(name_part):
     items = []
     for e in category(name_part)['array']:
         text = e['text']
-        items.extend(expand(strip_counts(text), count_of(text, e.get('count') or 1)))
+        note = alternative_note(text)
+        for item in expand(strip_counts(text), count_of(text, e.get('count') or 1)):
+            if note:
+                item['note'] = note
+            items.append(item)
     return items
 
 
