@@ -1,8 +1,12 @@
 {
-  "versionName": "0.25.6",
-  "versionCode": 33,
+  "versionName": "0.28.17",
+  "versionCode": 111,
   "applicationId": "com.temoogin.nadi",
   "minSdk": 24,
   "targetSdk": 34,
-  "compileSdk": 34
+  "compileSdk": 34,
+  "url": "https://github.com/TeMoGiN/islamna/releases/download/v0.28.17/islamna-nadi-0.28.17.apk",
+  "size": 8963812,
+  "sha256": "1628daa81e945425422abf6c4ae3b2ccd5bbce2459ed5edc01e466147d76b7a7",
+  "notes": "مراجعة نصية لكل بطاقات الأذكار: بطاقة «اللهم عافني» بقت بطاقة واحدة بدل اتنين، وتسبيح النوم بقى تلات بطاقات ٣٣ و٣٣ و٣٤، ودعاء «رب السماوات السبع» و«أنت الأول» اتجمعوا في بطاقة واحدة، وبطاقتين في أذكار المساء اتظبطت بالشكل الكامل. وفضل الأذكار بقى تحت كل بطاقة من مصادره."
 }
