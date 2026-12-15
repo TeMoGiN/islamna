@@ -17,8 +17,9 @@ plugins {
 // - release: the key in the vault (islamna-release-2026), which nothing older can
 //   update over. Moving between them is that one word, never a code change.
 val signingPropsFile = File(System.getProperty("user.home"), ".nadi-signing.properties")
+val useReleaseSigning = !providers.gradleProperty("skipReleaseSigning").isPresent && signingPropsFile.exists()
 val signingProps = Properties().apply {
-    if (signingPropsFile.exists()) signingPropsFile.inputStream().use { load(it) }
+    if (useReleaseSigning) signingPropsFile.inputStream().use { load(it) }
 }
 // A build may override the file with -Psigner=..., so one tree can be signed by
 // either key without touching this file.
@@ -46,7 +47,7 @@ android {
     }
 
     signingConfigs {
-        if (signingPropsFile.exists()) {
+        if (useReleaseSigning) {
             create("release") {
                 if (signer == "release") {
                     storeFile = File(signingProps.getProperty("storeFile"))
@@ -73,7 +74,7 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
-            if (signingPropsFile.exists()) {
+            if (useReleaseSigning) {
                 signingConfig = signingConfigs.getByName("release")
             }
         }

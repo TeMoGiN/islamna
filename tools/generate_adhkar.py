@@ -33,35 +33,43 @@ def bare(s):
     return DIAC.sub('', s)
 
 
-WORDS = [('مائة', 100), ('مِائَة', 100), ('عشر', 10), ('سبع', 7), ('أربع', 4), ('ثلاث', 3)]
+REPETITIONS = {
+    'مائة مرة': 100, 'مئة مرة': 100, 'عشر مرات': 10,
+    'سبع مرات': 7, 'سبع مرار': 7, 'أربع مرات': 4, 'أربع مرار': 4,
+    'ثلاث مرات': 3, 'ثلاث مرار': 3,
+}
+REPETITION_NOTE = re.compile(r'\([^()]{1,45}\)')
 
 
 def count_of(text, default):
-    """The count one record states.
+    """Prefer the dataset count. Fallback only to an explicit repetition note.
 
-    The dataset's own count field is the count of the record as a whole, so a real
-    number there wins. Where it is the placeholder 1 while the text states the number
-    in words (the morning and the sleep records do that), the words are the only count
-    there is. A number word never overrides a count the record itself states, and the
-    after-prayer section does not use this at all: there the number belongs to the part
-    in front of the note that carries it, not to the record.
+    A number in the prayer is never a counter. Multiple notes can belong to
+    different phrases; leave their counts to the section-specific generator.
     """
     if default and default > 1:
         return default
-    b = bare(text)
-    for w, n in WORDS:
-        if bare(w) in b:
-            return n
-    return default or 1
+    notes = [n for m in REPETITION_NOTE.finditer(text) if (n := count_note(m.group(0))) is not None]
+    return notes[0] if len(notes) == 1 else default or 1
+
+
+def count_note(note):
+    """A bracketed annotation must be an entire repetition expression."""
+    value = ' '.join(bare(note).strip('()[] ').split())
+    value = re.sub(r'^يفعل ذلك ', '', value)
+    value = re.sub(r' (?:إذا أصبح|إذا أمسى|في اليوم)$', '', value)
+    return REPETITIONS.get(value, {
+        'ثلاثا': 3, 'ثلاثا وثلاثين': 33, 'أربعا وثلاثين': 34,
+    }.get(value))
 
 
 def strip_counts(s):
     def drop(m):
         seg = m.group(0)
-        b = bare(seg)
-        has_count = (any(bare(w) in b for w, _ in WORDS) or 'مرة' in b or 'مرات' in b
-                     or 'إذا أصبح' in b or 'إذا أمسى' in b)
-        return ' ' if (has_count and len(seg) <= 45) else seg
+        note = ' '.join(bare(seg[1:-1]).split())
+        alternative = note in {'مرة واحدة', 'مرة واحدة عند الكسل'}
+        timing = note.startswith(('إذا أصبح', 'إذا أمسى'))
+        return ' ' if (count_note(seg) is not None or alternative or timing) else seg
     s = s.replace('\uFF08', '(').replace('\uFF09', ')')
     # the dataset types a Latin comma in one record; Arabic text takes the Arabic one
     s = s.replace(',', '\u060C')
@@ -210,13 +218,6 @@ NOTE_POSITIONS = (5, 6, 7)
 PRAYER_ONLY = {6: ['maghrib', 'fajr'], 7: ['fajr']}
 
 
-def count_note(note):
-    """The number a bracketed count note states, or None when it states none."""
-    b = bare(note)
-    for w, n in (('وثلاثين', 33), ('مائة', 100), ('عشر', 10), ('سبع', 7), ('أربع', 4), ('ثلاث', 3)):
-        if bare(w) in b:
-            return n
-    return None
 
 
 def timing_of(raw):

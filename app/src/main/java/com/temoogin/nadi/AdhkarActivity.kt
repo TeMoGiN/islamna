@@ -170,7 +170,8 @@ class AdhkarActivity : AppCompatActivity() {
             // The count follows the reading: a tap on the dhikr or on the number
             // adds one, and it stops at the target rather than running past it.
             fun render() {
-                val now = prefs.count(kind, index)
+                // A target can be corrected without changing the card's stored index.
+                val now = prefs.count(kind, index).coerceAtMost(target)
                 val reached = now >= target
                 counter.text = if (reached) {
                     getString(R.string.adhkar_done, digits(now), digits(target))

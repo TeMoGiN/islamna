@@ -337,3 +337,35 @@ Against Hisn al-Muslim, word for word with diacritics and mushaf spelling folded
 
 Everything else in both sets is word for word what the dataset holds, so the remaining work on
 them is citation and variant work, not correction.
+
+## Bedtime card 12: why the published counter said seven
+
+The source entry is Hisn al-Muslim 107. The source dataset stores `count: 1`. The old
+`count_of()` searched for Arabic number words anywhere, and matched the word for seven in
+"Lord of the seven heavens". The initial bundled asset at 14c8b43 already had the bad count.
+eeb0ea1 copied it to both halves; 539f284 preserved it when the card was rejoined. It is
+an app-data error, not a separate narration.
+
+- Sahih Muslim 2713a: https://sunnah.com/muslim:2713a
+- Sunan Abu Dawud 5051: https://sunnah.com/abudawud:5051
+- Jami al-Tirmidhi 3481 (the seven is part of the invocation): https://sunnah.com/tirmidhi:3481
+- IslamWeb 4514, item 9: https://www.islamweb.net/ar/fatwa/4514/
+- Hisn al-Muslim 107: https://www.imadislam.com/hisnulmuslim/028.htm
+
+Keep the combined card and wording, set the completion target to one, and don't present
+one as a prescribed numeric repetition. Card positions and `LAYOUT_ADHKAR` stay unchanged.
+The counter caps a previously stored count at the current target for display only; it
+does not reset or rewrite any stored count.
+
+A regenerated comparison across all eight sets changed no card wording and no set sizes.
+Only three generated targets differed: the old sleep tasbih target 4 (already replaced in
+0.28.17 by 33/33/34) and the two generated fragments of this card (both 7 to 1). The release
+asset, which differs from raw generator output because of curated changes, was edited only
+at sleep card 12. Do not replace it with wholesale regenerated output. The source's explicit
+seven recitations for `حسبي الله` is not the same parsing problem; the grading is tracked
+separately. These checks are not a new independent hadith audit of all repetition counts.
+
+Separate grouping question, not changed: sleep cards 5 and 6 are consecutive parts of one
+dua in Muslim as quoted in IslamWeb and in Nasai. Both already count once and reading them
+in order recites the complete dua once. See https://www.islamweb.net/ar/library/content/405/3879/%D8%A8%D8%A7%D8%A8-%D9%85%D9%86%D9%87
+and https://www.islamweb.net/ar/library/content/406/10858/%D9%86%D9%88%D8%B9-%D8%A2%D8%AE%D8%B1.
