@@ -58,9 +58,14 @@ exactly why only this wording is used.
 
 ## Morning
 
-### morning[14] — «بسم الله الذي لا يضر مع اسمه شيء…» (three times)
+### morning[14] and evening[14] — «بسم الله الذي لا يضر مع اسمه شيء…» (three times)
 
-Line: «من قالها ثلاثاً حين يصبح لم تصبه فجأة بلاء حتى يمسي»
+Line, morning: «من قالها ثلاثاً حين يصبح لم تصبه فجأة بلاء حتى يمسي»
+Line, evening: «من قالها ثلاثاً حين يمسي لم تصبه فجأة بلاء حتى يصبح»
+
+The hadith names both halves, so each card carries the half that matches when it is read;
+the evening card must not promise «حتى يمسي», which would be the morning promise printed at
+night.
 
 The card's count is three, which is the count the hadith names, so the line matches the act.
 
