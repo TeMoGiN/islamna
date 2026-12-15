@@ -79,3 +79,18 @@ bedtime entry that recites the three Quls inside a narration - quotes it in the
 narrator's sentence and keeps it inline, because there it is part of the
 sentence and not the opening of a passage. The earlier "18 of 21" above predates
 the split of the three-Quls entries into one entry per surah.
+
+## Verification note: the two unvocalized evening cards
+
+A pass over all 115 cards (2026-12-15) found exactly two whose text carries almost no
+diacritics, both in the evening set: card 6 «اللهم بك أمسينا، وبك أصبحنا…» and card 18
+«أمسينا وأمسى الملك لله رب العالمين…». Both are faithful to the dataset: Hisn al-Muslim
+prints the evening form of these two adhkar inside brackets as a variant of the fully
+vocalized morning card, and prints that variant unvocalized. The app reproduces the source
+rather than introducing an error, but the result is inconsistent with the other 113 cards.
+
+Whether to vocalize them by analogy with the morning counterparts is Adel's call; it is not
+done in the data, and this note is the record until he decides.
+
+The same pass found no card text ending on a conjunction or hanging particle, and no card
+whose text contradicts its repeat count.

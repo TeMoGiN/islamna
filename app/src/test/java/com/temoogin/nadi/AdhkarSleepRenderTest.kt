@@ -5,7 +5,6 @@ import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.view.View
 import android.view.ViewGroup
-import android.widget.TextView
 import androidx.appcompat.app.AppCompatDelegate
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -16,21 +15,21 @@ import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 import java.io.File
 
-/** أذكار النوم as it draws, so the basmalah at the top of a Quranic entry can be seen. */
+/** أذكار الصباح at the reader's size, to see how the sentences sit on their lines. */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34], qualifiers = "ar-rEG-w411dp-h891dp-xxhdpi")
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 class AdhkarSleepRenderTest {
 
     @Test
-    fun sleep() {
+    fun sleepSet() {
         val app = RuntimeEnvironment.getApplication()
         Prefs(app).setDark(false)
+        Prefs(app).setQuranStep(4)
         AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO)
         val controller = Robolectric.buildActivity(
             AdhkarActivity::class.java,
-            Intent(app, AdhkarActivity::class.java)
-                .putExtra(AdhkarActivity.EXTRA_KIND, Adhkar.KIND_SLEEP)
+            Intent(app, AdhkarActivity::class.java).putExtra(AdhkarActivity.EXTRA_KIND, Adhkar.KIND_SLEEP)
         ).setup()
         val activity = controller.get()
         val d = activity.resources.displayMetrics.density
@@ -42,26 +41,18 @@ class AdhkarSleepRenderTest {
             View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED)
         )
         list.layout(0, 0, cw, list.measuredHeight)
-
-        // every text view's paragraph alignment, so the report is not guesswork
+        val tops = StringBuilder()
         for (i in 0 until list.childCount) {
-            val card = list.getChildAt(i) as ViewGroup
-            val tv = card.getChildAt(0) as TextView
-            val lay = tv.layout
-            val firstLine = tv.text.toString().substringBefore("\n").take(30)
-            println(
-                "ITEM $i lines=${tv.lineCount} w=${tv.width}" +
-                    " lineLeft=${lay?.getLineLeft(0)} lineRight=${lay?.getLineRight(0)}" +
-                    " first=${firstLine}"
-            )
+            val card = list.getChildAt(i)
+            tops.append("CARD $i top=${card.top} h=${card.height}\n")
         }
-
+        File("/tmp/render-test/sleep-cards.txt").writeText(tops.toString())
         val bmp = Bitmap.createBitmap(cw, list.measuredHeight, Bitmap.Config.ARGB_8888)
         val c = Canvas(bmp)
         c.drawColor(0xFFFBF4E3.toInt())
         list.draw(c)
         File("/tmp/render-test").apply { mkdirs() }
-            .resolve("adhkar-sleep.png").outputStream()
+            .resolve("adhkar-sleep-full.png").outputStream()
             .use { bmp.compress(Bitmap.CompressFormat.PNG, 100, it) }
         println("SLEEP h=" + bmp.height)
         controller.pause().stop().destroy()
