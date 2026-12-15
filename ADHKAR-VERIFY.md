@@ -304,9 +304,16 @@ Four cards. Two checked so far:
   said. A book note saying so would be the same kind of note the sleep cards already carry;
   I have not added it, because it is a change to the card and his call.
 
-- ruqyah 1, «لا بأس طهور إن شاء الله», and ruqyah 3, «أعوذ بكلمات الله التامات من شر ما خلق»:
-  not yet compared. Card 3's wording was already checked in the evening set (islamweb 4514,
-  صحيح مسلم), so it only needs its own citation recorded here.
+- **ruqyah 1**, «لا بأس طهور إن شاء الله»: the hadith of Ibn Abbas in صحيح البخاري 3616 (كتاب
+  المناقب، باب علامات النبوة) and 5656 (كتاب المرضى، باب عيادة الأعراب), and إسلام ويب carries
+  it in فتح الباري on that chapter. The card's words are the hadith's words. **Agrees.**
+- **ruqyah 3**, «أعوذ بكلمات الله التامات من شر ما خلق»: صحيح مسلم 2708, the hadith of خولة بنت
+  حكيم - «من نزل منزلاً ثم قال: أعوذ بكلمات الله التامات من شر ما خلق لم يضره شيء حتى يرتحل
+  من منزله ذلك» - with إسلام ويب's explanation at `https://www.islamweb.net/ar/fatwa/72333/`
+  and alukah on the same narration. **Agrees.** Its virtue was already recorded in the evening
+  set from إسلام ويب 4514.
+
+**The ruqyah set is closed: four cards, four agreements, no difference.**
 
 That is where the pass stands: morning, evening, sleep, waking and after-prayer are compared
 and recorded; ruqyah is half done; jawami and prophetic are untouched.
