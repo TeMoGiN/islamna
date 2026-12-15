@@ -365,3 +365,60 @@ claims an act the hadith does not name.
 وغمه وأبدله مكانه فرجاً» is in أحمد and صحيح ابن حبان per dorar, and the chain is discussed at
 length in the hadith forums. **Not decided**: the grading needs reading at dorar before any
 line goes on it, and that is the next thing to do in the jawami set.
+
+
+## Sleep and waking follow-up
+
+Sleep 15 (al-Sajdah and al-Mulk together) stays blank pending a decision. The nightly
+wording for al-Mulk is now sourced, but it is Ibn Mas'ud's statement, not a reward for
+reciting the two surahs together. IslamWeb fatwa 143499 gives the Nasai report; al-Albani
+grades it hasan in Sahih al-Targhib 1589. Do not label it a Prophetic reward for the combined card.
+
+https://www.islamweb.net/ar/fatwa/143499/%D8%A7%D9%84%D8%B3%D9%88%D8%B1%D8%A9-%D8%A7%D9%84%D9%85%D9%86%D8%AC%D9%8A%D8%A9-%D9%85%D9%86-%D8%B9%D8%B0%D8%A7%D8%A8-%D8%A7%D9%84%D9%82%D8%A8%D8%B1
+https://dorar.net/h/yIkiWl5d?osoul=1
+
+Waking 2 (one recitation upon waking in the night): the line gives only the shared
+conclusion of the reports, acceptance of the prayer after ablution and prayer. The card
+matches Ibn Majah 3878, including the order of the tasbih and praise and the final request.
+IslamWeb 200507 quotes Bukhari with the same prayer conclusion. It is not a promise for
+simply reading the card or for waking in the morning.
+
+https://www.islamweb.net/ar/fatwa/200507/%D9%81%D9%88%D8%A7%D8%A6%D8%AF-%D9%85%D9%86-%D8%AD%D8%AF%D9%8A%D8%AB-%D9%85%D9%86-%D8%AA%D8%B9%D8%A7%D8%B1-%D9%85%D9%86-%D8%A7%D9%84%D9%84%D9%8A%D9%84
+https://sunnah.com/ibnmajah:3878
+
+Waking 1, 3 and 4 stay blank. IslamWeb 365395 and 144295 give the practice for waking 1 and
+3, but no separate reward for either utterance. IslamWeb 144295 also records the Prophet's
+practice of reading the final ten verses of Al Imran; no promise specific to that act is
+stated there. No general reward was imported from another act.
+
+Jawami 1 (one recitation when struck by worry or grief): IslamWeb fatwa 103409 quotes the
+narration and describes it as established. Ahmad 3712 is graded sahih by al-Albani in
+al-Silsilah al-Sahihah 199. Both versions name the same act and the relief; the card uses
+«ونور صدري» as in Ahmad, so the line retains Ahmad's conclusion rather than substituting
+wording from the Ibn Hibban version.
+
+https://www.islamweb.net/ar/fatwa/103409/
+https://dorar.net/h/2cmaZ8GL
+
+Jawami 5: the supplication of Yunus is identified by the Prophet in the narration of Sa'd.
+IslamWeb gives al-Hakim 1905 with its sahih assessment of the chain; Dorar records
+al-Albani's sahih assessment of Tirmidhi 3505. The line preserves the version quoted in
+al-Hakim and refers to making this supplication, not merely reciting it as a phrase.
+
+https://www.islamweb.net/ar/library/content/74/1750/
+https://dorar.net/hadith/sharh/86503
+
+Jawami 7: Ali teaches this supplication to someone in debt, with the benefit recorded in
+Tirmidhi 3563 and Zawa'id al-Musnad 1319. IslamWeb 67949 reports the hasan grading;
+Dorar gives al-Albani's hasan chain for the Ahmad-family version. The mount is spelled
+differently between editions, so the line keeps the wording of the graded version used,
+and attributes it to Ali's instruction rather than promising a deadline or fixed count.
+
+https://www.islamweb.net/ar/fatwa/67949/
+https://dorar.net/hadith/sharh/82095
+
+Jawami 13: the Buraidah narration in IslamWeb 107638 carries the card's wording and
+quotes the Prophet's response about the Greatest Name, citing al-Tirmidhi's hasan grading
+and al-Hakim's sahih grading. The line avoids stating that a particular word is the Name.
+
+https://www.islamweb.net/ar/fatwa/107638/
