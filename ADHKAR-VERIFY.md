@@ -287,3 +287,23 @@ Card 13 is the ten-times tahlil **with** «يحيي ويميت», and its note s
 المغرب والصبح» - which is exactly the slot the four-source check found for that wording, and
 is the strongest evidence that the app already carries both narrations in the right places:
 the plain form in the morning and evening sets, the «يحيي ويميت» form after Maghrib and Fajr.
+
+## Ruqyah: started, not finished
+
+Four cards. Two checked so far:
+
+- **ruqyah 4**, «أعيذكما بكلمات الله التامة من كل شيطان وهامة ومن كل عين لامة»: the wording is
+  the hadith of Ibn Abbas in صحيح البخاري 3371, سنن أبي داود 4737 (كتاب السنة, باب في القرآن)
+  and صحيح الترمذي, all three with the same words the card carries. **Agrees.**
+- **ruqyah 2**, «أعوذ بكلمات الله التامات من غضبه وعقابه، وشر عباده، ومن همزات الشياطين وأن
+  يحضرون»: the wording is سنن الترمذي 3528, from عمرو بن شعيب عن أبيه عن جده, in the chapter on
+  what to say when frightened in sleep. The card's words match the hadith. **The grading has
+  not been read yet** - al-Albani's صحيح وضعيف سنن الترمذي carries it at that number, and the
+  ruling is the next thing to read before this card is called done.
+
+- ruqyah 1, «لا بأس طهور إن شاء الله», and ruqyah 3, «أعوذ بكلمات الله التامات من شر ما خلق»:
+  not yet compared. Card 3's wording was already checked in the evening set (islamweb 4514,
+  صحيح مسلم), so it only needs its own citation recorded here.
+
+That is where the pass stands: morning, evening, sleep, waking and after-prayer are compared
+and recorded; ruqyah is half done; jawami and prophetic are untouched.
