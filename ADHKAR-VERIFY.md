@@ -256,3 +256,16 @@ Checked 2026-12-15, so the table can say plainly what was checked against what.
 - **إذاعة القرآن الكريم المصرية.** No text surface found yet; it is a broadcast service. Until
   a readable page is found it counts as unusable for wording, and that is what the table will
   say.
+
+## Waking: compared against إسلام ويب and the hadith
+
+| card | app says | sources | result |
+|---|---|---|---|
+| waking 1 | «الحمد لله الذي أحيانا بعد ما أماتنا وإليه النشور» | صحيح البخاري 6318 (باب التكبير والتسبيح عند المنام), the same wording in both narrations | agrees |
+| waking 2 | «لا إله إلا الله وحده لا شريك له… سبحان الله، والحمد لله، ولا إله إلا الله، والله أكبر، ولا حول ولا قوة إلا بالله العلي العظيم، رب اغفر لي» | Hisn al-Muslim, waking entry (dataset [2][1]), word for word | agrees with Hisn |
+| waking 3 | «الحمد لله الذي عافاني في جسدي، ورد علي روحي، وأذن لي بذكره» | إسلام ويب `https://www.islamweb.net/ar/fatwa/60335/`: سنن الترمذي عن أبي هريرة, «وحسنه الشيخ الألباني», same wording | agrees |
+| waking 4 | آل عمران 190 إلى آخر السورة | Quran text | to be checked against the mushaf, not against an adhkar site - the app carries the mushaf's orthography |
+
+No difference in the waking set. Waking 4 is the only card in the app that is pure Quran
+text with no dhikr wording around it, so its check belongs to the mushaf source recorded in
+ADHKAR-DATA.md.
