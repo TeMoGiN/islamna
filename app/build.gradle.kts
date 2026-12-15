@@ -50,10 +50,15 @@ android {
         if (useReleaseSigning) {
             create("release") {
                 if (signer == "release") {
+                    val passwordFile = providers.environmentVariable("ISLAMNA_VAULT_PASSWORD_FILE").orNull
+                        ?: error("The Islamna release signer requires a temporary vault password file.")
+                    val password = File(passwordFile).readText(Charsets.US_ASCII).trimEnd('\r', '\n')
+                    check(password.isNotBlank()) { "The Islamna release signing password file is empty." }
                     storeFile = File(signingProps.getProperty("storeFile"))
-                    storePassword = signingProps.getProperty("storePassword")
+                    storeType = "PKCS12"
+                    storePassword = password
                     keyAlias = signingProps.getProperty("keyAlias")
-                    keyPassword = signingProps.getProperty("keyPassword")
+                    keyPassword = password
                 } else {
                     storeFile = File(
                         signingProps.getProperty("debugStoreFile")
