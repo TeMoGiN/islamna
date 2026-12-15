@@ -206,8 +206,8 @@ class AdhkarActivity : AppCompatActivity() {
 
             list.addView(card)
 
-            // The book's timing note for this dhikr, under its card rather than inside
-            // the words being said: it says when to say the dhikr, not what to say.
+            // The book's note is reference material under its card, outside the
+            // words being counted. The note itself does not increment the counter.
             if (dhikr.note.isNotEmpty()) {
                 val note = TextView(this)
                 note.text = dhikr.note

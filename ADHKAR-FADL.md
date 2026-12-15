@@ -461,3 +461,90 @@ https://www.islamweb.net/ar/library/content/1017/122/%D8%A8%D8%A7%D8%A8-%D9%85%D
   the full 33/33/34 practice. No virtue is assigned to one phrase or one counter alone.
 - Card 15: the nightly al-Mulk benefit is sourced, but no reward is established for the
   app's combined al-Sajdah and al-Mulk card. It remains blank.
+
+## Jawami set, final decisions (6 lines, 7 blank)
+
+- Card 12: the shorter witnesses do not carry every word on the card. IslamWeb prints the
+  complete supplication in fatwa 38885 and the Prophet's response with a shorter Anas
+  witness in its commentary on Abu Dawud. Dorar gives the complete Anas wording, with
+  the same response, from al-Albani's al-Tawassul, p. 31 (sahih chain). The line keeps
+  the man's tashahhud context, and does not identify one particular word as the Name.
+  https://www.islamweb.net/ar/fatwa/38885/
+  https://audio.islamweb.net/audio/lectures/fullcontent/465497
+  https://dorar.net/h/gYqiJRib?sims=1
+- Card 13: additional grading witness for Buraidah's wording:
+  https://dorar.net/h/5lANgUmP
+- Card 2: Bukhari records repeated practice, not a stated promise for this wording.
+  IslamWeb's benefit summary is commentary, not part of the hadith. Do not import the
+  relief/debt outcome from the different Abu Umama version or its morning/evening wording.
+  https://www.islamweb.net/ar/fatwa/120538/
+  https://sunnah.com/abudawud:5072
+- Cards 3, 4 and 6: the reports establish use at distress, not a separate reward or a
+  fixed outcome for each wording. The request for relief is not a promise of relief.
+  https://www.islamweb.net/ar/library/content/0/6086/
+  https://www.islamweb.net/ar/fatwa/65176/
+  https://www.islamweb.net/ar/library/content/5/3873/
+- Card 8: the words ask Allah to make a difficulty easy; not a separate promised result.
+  https://www.islamweb.net/ar/fatwa/114229/
+- Card 9: advice to Mu'adh on what to say in connection with every prayer, not a stated
+  separate reward for saying it. Do not infer a promise from how the advice began.
+  https://www.islamweb.net/ar/library/content/6/21111/
+  https://www.islamweb.net/ar/fatwa/65176/
+- Card 10: the Prophet's reply affirms what he and Mu'adh ask for when praying; it does
+  not say that reciting the words alone brings Paradise or protection from the Fire.
+  https://www.islamweb.net/ar/library/content/6/15333/
+
+## Prophetic set, final decisions (4 lines, 11 blank)
+
+- Card 2: Abu Dawud 466 records the benefit for the opening refuge at mosque entry,
+  not for every instruction and wording on the combined card. Keep Satan's words
+  and the rest-of-day limit. IslamWeb reports al-Albani's sahih grading; Dorar also
+  gives al-Nawawi's hasan grading and the primary text.
+  https://www.islamweb.net/ar/fatwa/127619/
+  https://dorar.net/h/odqztpZl?osoul=1
+- Card 6: the after-meal praise merits forgiveness of prior sins. IslamWeb's Nail
+  al-Awtar gives the exact variant and the grading by al-Tirmidhi. Dorar gives
+  al-Albani's hasan li-ghayrihi grading for the matching wording. Do not add future sins.
+  https://www.islamweb.net/ar/library/content/47/2608/
+  https://dorar.net/hadith/sharh/62359
+- Card 13: Tirmidhi 3432 in IslamWeb gives the exact words and limits the benefit to
+  that affliction. Al-Tirmidhi judges that route hasan gharib; al-Albani considers
+  Abu Hurayra's wording strong by multiple routes. No repeat added.
+  https://www.islamweb.net/ar/library/content/2/3354/
+  https://dorar.net/h/degfSq4h
+- Card 14: IslamWeb quotes al-Adab al-Mufrad 716 and al-Albani's authentication;
+  Dorar records the equivalent graded version. The line is framed as the teaching to
+  Abu Bakr about protection from shirk. The weaker variant with three repetitions is
+  not a basis for a count, and the line does not say that this replaces repentance.
+  https://www.islamweb.net/ar/fatwa/214432/
+  https://www.islamweb.net/ar/library/content/1016/718/
+  https://dorar.net/hadith/sharh/148912
+- Card 1: the travel narration prescribes the supplication and return wording, with
+  no separate promise. Card 3: the mosque-exit words are requests; the protection
+  report used for card 2 belongs to entering, not exiting.
+  https://www.islamweb.net/ar/fatwa/3741/
+- Card 4: the report in Muslim 1910 on Satan having no lodging or supper ties it to
+  remembrance on entering the house and at the meal. It does not cover every case
+  on this card. The other candidate, Satan vomiting his share when the person
+  remembers to say God's name at the end, is weak per al-Albani.
+  https://www.islamweb.net/ar/library/content/402/767/
+  https://dorar.net/h/E4WF5mXR
+- Cards 5 and 7: the food/milk formula asks for blessing, and the after-meal praise
+  is recorded practice. Neither report gives a separate merit for saying these words.
+  https://www.islamweb.net/ar/library/content/47/2608/
+- Cards 8 and 9: the former says that the fast's reward is established, Allah willing,
+  not that a new reward is gained by reciting these words. The latter is attributed
+  to Abdullah ibn Amr's own practice. The nearby claim about an answered prayer is
+  about the fasting person's timing, not a benefit attached to this formula.
+  https://www.islamweb.net/ar/fatwa/162607/
+  https://www.islamweb.net/ar/library/content/5/1743/
+- Cards 10, 11 and 12: requests for rain. Muslim 897 records rain after the Prophet's
+  supplication in one incident, not an unconditional promise for that formula.
+  https://www.islamweb.net/ar/library/content/1/1565/
+  https://www.islamweb.net/ar/library/content/4/988/
+- Card 15: no separate promise for istikhara. The book author's accompanying
+  commentary and Qur'an citation are now marked as an author note after the card's
+  counter, not part of the narration or a virtue. The two voluntary rak'ah instruction
+  precedes the visually separated dua. Keep the book's report and wording intact.
+  https://www.imadislam.com/hisnulmuslim/026.htm
+  https://sunnah.com/bukhari:1166

@@ -13,7 +13,7 @@ import org.json.JSONObject
 object Adhkar {
 
     /**
-     * One card. [note] is the book's own timing note for the dhikr, shown under the
+     * One card. [note] is the book's own note for the dhikr, shown under the
      * card instead of inside the words; [prayers] is empty for a dhikr said after any
      * prayer and names the one prayer a dhikr belongs to when the book ties it to one.
      */

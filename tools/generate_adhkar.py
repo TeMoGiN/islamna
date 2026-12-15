@@ -312,12 +312,27 @@ PROPHETIC = [
 ]
 
 
+def istikhara_card(raw):
+    """Separate the commentary after the close of the book's hadith quotation."""
+    hadith, commentary = raw.rsplit('))', 1)
+    text = strip_counts(hadith)
+    instruction, prayer = text.split('ثُمَّ لْيَقُلْ:', 1)
+    return {
+        'text': instruction + 'ثُمَّ لْيَقُلْ:\n«' + prayer.strip() + '»',
+        'repeat': count_of(hadith, 1),
+        'note': 'تعليق مؤلف حصن المسلم:\n' + strip_counts(commentary),
+    }
+
+
 def selected(pairs):
     items = []
     for cat_name, position in pairs:
         e = category(cat_name)['array'][position]
         text = e['text']
-        items.extend(expand(strip_counts(text), count_of(text, 1)))
+        if cat_name == 'دعاء صلاة الاستخارة':
+            items.append(istikhara_card(text))
+        else:
+            items.extend(expand(strip_counts(text), count_of(text, 1)))
     return items
 
 
