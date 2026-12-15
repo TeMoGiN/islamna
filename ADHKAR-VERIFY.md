@@ -216,3 +216,43 @@ every source prints it, without inventing a count for the three phrases together
 Both sources print it as one dhikr, so the app's two cards are a split of a single entry, each
 carrying the full seven. **Recommendation:** merge into one card of seven, joined in the order
 the cards already sit, which is the order both sources print. Not applied.
+
+## Applied: the sleep tasbih split and the sleep pair merge (2026-12-15)
+
+Both were ruled on by Adel.
+
+**Sleep 9 became three counted cards**, not one card with a note, because this is a counting
+app and the numbers are the point of the dhikr: «سبحان الله» ×33, «الحمد لله» ×33, «الله
+أكبر» ×34 - the sunna as Hisn and the two Sahihs give it (البخاري 6318، مسلم 2727). The
+whole unit is named once, in the first card's note only: «التسبيح ثلاثاً وثلاثين، والتحميد
+ثلاثاً وثلاثين، والتكبير أربعاً وثلاثين». To flip back to one card with a note, replace the
+three entries with the single Hisn entry and put the counts in the note; it is one commit
+either way.
+
+**Sleep 10 and 11 became one card of seven**, joined in the order they already sat, which is
+the order Hisn [1][8] and إسلام ويب's fatwa 4514 both print.
+
+**Sleep is 16 cards** (15, minus one for the merge, plus two for the split). The ruling
+message said 17; the arithmetic gives 16, and the file records 16.
+
+`LAYOUT_ADHKAR` is 5 now, so today's counts clear once. The virtue lines were re-pointed by
+finding the card each line belongs to, not by shifting numbers: آية الكرسي (card 2), the last
+two of al-Baqarah (card 3), «اللهم أسلمت نفسي إليك» (card 16).
+
+## The extra sources Adel added: what each can actually be used for
+
+Checked 2026-12-15, so the table can say plainly what was checked against what.
+
+- **دار الإفتاء المصرية (dar-alifta.org).** Usable where a fatwa prints the wording or the
+  count. It has fatwas on the times of the morning and evening adhkar
+  (`https://www.dar-alifta.org/ar/fatwa/details/20149/`) and on related points, but no
+  card-by-card adhkar text; each card therefore needs a fatwa that quotes it, and a card with
+  no such fatwa is marked unchecked against دار الإفتاء rather than skipped.
+- **الأزهر الشريف (azhar.eg, service.azhar.eg).** Its fatwa bank is readable
+  (`http://service.azhar.eg/Services/FatawaBank/Home?mode=bank`), but a search of it turns up
+  fatwas about adhkar rather than a full adhkar text, so the same rule applies: usable where
+  a fatwa quotes the wording, otherwise unchecked with the reason. `alazhar.gov.eg` returned
+  no search results at all.
+- **إذاعة القرآن الكريم المصرية.** No text surface found yet; it is a broadcast service. Until
+  a readable page is found it counts as unusable for wording, and that is what the table will
+  say.
