@@ -123,6 +123,29 @@ Sources that agree:
 
 The card's count is a hundred, matching the hadith.
 
+### morning[22] and evening[21] — «اللهم صل وسلم على نبينا محمد» (ten times)
+
+Line: «من صلّى على النبي ﷺ صلاةً صلّى الله عليه بها عشراً»
+
+Sources that agree:
+1. doacollection.com, the dhikr card for the salawat, which states this virtue and cites
+   muslim:408, and adds that the virtue belongs to the act of sending blessings, not to
+   this particular wording alone.
+2. al-Albani, صحيح الترمذي, «صحيح», for the same wording: whoever sends one blessing upon
+   me, Allah sends ten upon him.
+
+The card's count of ten does not conflict with the source: the reward is stated per single
+blessing, so it holds for any number said.
+
+## A note on the card sites
+
+doacollection.com and wesalna.com both print a virtue with each dhikr, but doacollection
+carries many generic cards whose virtue is a general line - «ورد أنه أفضل الذكر»,
+«ورد أنها تكفيه من كل شيء في هذا الموضع» - attached to several different adhkar at once.
+Matching by text alone therefore produces wrong attributions, and a general line is exactly
+what the rule forbids. Every match from those sites is read by hand before it is used, and
+only a virtue that names the act of that card is taken.
+
 ## What is still to research
 
 Everything else in the four sets Adel named: morning, evening, sleep, and the rest of the

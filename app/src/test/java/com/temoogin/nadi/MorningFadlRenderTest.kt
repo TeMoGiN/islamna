@@ -44,7 +44,7 @@ class MorningFadlRenderTest {
         root.layout(0, 0, w, h)
         val list = activity.findViewById<ViewGroup>(R.id.listAdhkar)
         val cw = w - (21 * 2 * d).toInt()
-        for ((index, name) in listOf(23 to "morning-fadl.png", 24 to "morning-fadl-tahlil.png")) {
+        for ((index, name) in listOf(22 to "morning-fadl-salawat.png")) {
             val card = list.getChildAt(index)
             val from = (card.top - (18 * d).toInt()).coerceAtLeast(0)
             val height = (380 * d).toInt()
