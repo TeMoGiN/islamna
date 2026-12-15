@@ -98,7 +98,11 @@ class RepoShotsRenderTest {
     @Test
     fun mushaf() {
         light()
-        Prefs(RuntimeEnvironment.getApplication()).setLastPage(2)
+        // A page from the middle of the mushaf, where the page is full: the opening
+        // page of Al-Baqarah is mostly empty paper.
+        val page = (System.getProperty("temo.mushafPage") ?: "300").toInt()
+        Prefs(RuntimeEnvironment.getApplication()).setLastPage(page)
+        println("MUSHAF page=$page")
         val activity = Robolectric.buildActivity(MushafActivity::class.java).setup().get()
         shot("repo-mushaf", activity)
     }
