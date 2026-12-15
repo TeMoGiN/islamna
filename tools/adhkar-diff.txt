@@ -1,0 +1,6 @@
+
+prophetic[0]  repeat=1  align=0.999
+   replace: source «هذا»  app «هاذا»
+   replace: source «الي»  app «اليا»
+
+cards with a real wording difference: 1
