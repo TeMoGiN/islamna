@@ -9,6 +9,7 @@ import android.view.Gravity
 import android.view.View
 import android.widget.LinearLayout
 import android.widget.TextView
+import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import com.google.android.material.button.MaterialButton
 import java.util.Calendar
@@ -165,6 +166,7 @@ class MainActivity : AppCompatActivity() {
      * city list in memory; nothing is sent anywhere and no service is called.
      */
     private fun ensurePlace() {
+        if (prefs.cityIsManual()) return
         if (prefs.hasCity()) return
         if (Locator.hasPermission(this)) {
             resolvePlace()
@@ -174,7 +176,13 @@ class MainActivity : AppCompatActivity() {
             .setTitle(R.string.place_title)
             .setMessage(R.string.place_message)
             .setPositiveButton(R.string.place_allow) { _, _ ->
-                requestPermissions(arrayOf(android.Manifest.permission.ACCESS_COARSE_LOCATION), REQ_LOCATION)
+                requestPermissions(
+                    arrayOf(
+                        android.Manifest.permission.ACCESS_COARSE_LOCATION,
+                        android.Manifest.permission.ACCESS_FINE_LOCATION
+                    ),
+                    REQ_LOCATION
+                )
             }
             .setNegativeButton(R.string.place_manual) { _, _ -> pickCountry() }
             .show()
@@ -186,8 +194,8 @@ class MainActivity : AppCompatActivity() {
         if (grantResults.isNotEmpty() && grantResults[0] == android.content.pm.PackageManager.PERMISSION_GRANTED) {
             resolvePlace()
         } else {
-            // No permission: fall back to the phone's timezone, then to the list.
-            placeFromTimeZone()
+            // No permission: keep whatever place is already settled, and say so.
+            placeUnavailable()
         }
     }
 
@@ -198,8 +206,22 @@ class MainActivity : AppCompatActivity() {
             return
         }
         Locator.requestFix(this) { loc ->
-            if (loc != null) placeAt(loc.latitude, loc.longitude) else placeFromTimeZone()
+            if (loc != null) placeAt(loc.latitude, loc.longitude) else placeUnavailable()
         }
+    }
+
+    /**
+     * No fix, so no city can be claimed. A place already settled — by hand or by an
+     * earlier fix — stays exactly as it is; the only guess left is the phone's own
+     * time zone, and that one is said out loud instead of happening quietly.
+     */
+    private fun placeUnavailable() {
+        if (prefs.hasCity()) {
+            Toast.makeText(this, R.string.place_not_found_keeping, Toast.LENGTH_LONG).show()
+            return
+        }
+        placeFromTimeZone()
+        Toast.makeText(this, R.string.place_not_found_guess, Toast.LENGTH_LONG).show()
     }
 
     private fun placeAt(latitude: Double, longitude: Double) {

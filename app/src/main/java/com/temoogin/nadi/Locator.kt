@@ -43,10 +43,16 @@ object Locator {
     }
 
     /**
-     * Asks for one fresh fix. [onResult] runs on the main thread with null if no
-     * provider answers in time, so the caller always gets an answer.
+     * Asks for one fresh fix from every provider the phone has on, at the same
+     * time, and answers with the freshest one that arrives inside [timeoutMs].
+     *
+     * Asking one provider at a time was the reason a phone in Alexandria landed on
+     * Cairo: indoors the network provider answers nothing and the GPS fix never came
+     * within the old window, so the caller fell back to the time zone. The freshest
+     * fix already on the phone is used as the floor, and [onResult] runs on the main
+     * thread with null only when nothing at all is available.
      */
-    fun requestFix(context: Context, timeoutMs: Long = 12_000, onResult: (Location?) -> Unit) {
+    fun requestFix(context: Context, timeoutMs: Long = 20_000, onResult: (Location?) -> Unit) {
         if (!hasPermission(context)) {
             onResult(null)
             return
@@ -56,32 +62,57 @@ object Locator {
             onResult(null)
             return
         }
-        val provider = when {
-            manager.isProviderEnabled(LocationManager.NETWORK_PROVIDER) -> LocationManager.NETWORK_PROVIDER
-            manager.isProviderEnabled(LocationManager.GPS_PROVIDER) -> LocationManager.GPS_PROVIDER
-            else -> null
-        }
-        if (provider == null) {
+        val providers = listOf(
+            LocationManager.NETWORK_PROVIDER,
+            LocationManager.GPS_PROVIDER,
+            LocationManager.PASSIVE_PROVIDER
+        ).filter { runCatching { manager.isProviderEnabled(it) }.getOrDefault(false) }
+        if (providers.isEmpty()) {
             onResult(null)
             return
         }
+
         val main = Handler(Looper.getMainLooper())
-        var answered = false
-        fun answer(loc: Location?) {
-            if (answered) return
-            answered = true
-            main.post { onResult(loc) }
-        }
-        main.postDelayed({ answer(null) }, timeoutMs)
-        try {
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-                manager.getCurrentLocation(provider, null, context.mainExecutor) { loc -> answer(loc) }
-            } else {
-                @Suppress("DEPRECATION")
-                manager.requestSingleUpdate(provider, { loc -> answer(loc) }, Looper.getMainLooper())
+        val lock = Any()
+        var best: Location? = lastFix(context)
+        var settled = false
+        var waiting = providers.size
+
+        fun deliver() {
+            val answer: Location?
+            synchronized(lock) {
+                if (settled) return
+                settled = true
+                answer = best
             }
-        } catch (t: Throwable) {
-            answer(null)
+            main.post { onResult(answer) }
+        }
+
+        fun got(loc: Location?) {
+            synchronized(lock) {
+                if (loc != null && (best == null || loc.time > (best?.time ?: Long.MIN_VALUE))) {
+                    best = loc
+                }
+                waiting -= 1
+                // A fix ends the wait at once; a provider that gave nothing only ends
+                // it when every provider has given nothing.
+                if (loc == null && waiting > 0) return
+            }
+            deliver()
+        }
+
+        main.postDelayed({ deliver() }, timeoutMs)
+        for (provider in providers) {
+            try {
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                    manager.getCurrentLocation(provider, null, context.mainExecutor) { loc -> got(loc) }
+                } else {
+                    @Suppress("DEPRECATION")
+                    manager.requestSingleUpdate(provider, { loc -> got(loc) }, Looper.getMainLooper())
+                }
+            } catch (t: Throwable) {
+                got(null)
+            }
         }
     }
 }
