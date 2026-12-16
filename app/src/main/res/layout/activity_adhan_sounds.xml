@@ -51,7 +51,7 @@
                 android:layout_marginTop="6dp"
                 android:gravity="center"
                 android:padding="14dp"
-                android:text="@string/fonts_close"
+                android:text="@string/more_close"
                 android:textColor="@color/nadi_accent"
                 android:textSize="18.5sp"
                 android:textStyle="bold" />
