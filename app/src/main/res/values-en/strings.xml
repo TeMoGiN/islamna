@@ -190,7 +190,7 @@
     <string name="script_uthmani">Uthmani</string>
     <string name="script_indopak">IndoPak</string>
     <string name="adhan_sounds_title">The adhan sound</string>
-    <string name="adhan_sounds_note">Choose what plays at prayer time. A recording you have not downloaded is fetched once and kept on the device.</string>
+    <string name="adhan_sounds_note">The adhan that plays at prayer time, by Sheikh Abdul Basit Abdus Samad.</string>
     <string name="adhan_bundled_name">The bundled adhan</string>
     <string name="adhan_bundled_note">Muezzin Abdul Basit Abdus Samad. Inside the app, works with no internet.</string>
     <string name="adhan_at_mosque">Muezzin %1$s · %2$s mosque</string>

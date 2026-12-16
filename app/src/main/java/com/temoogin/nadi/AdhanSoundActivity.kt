@@ -44,43 +44,21 @@ class AdhanSoundActivity : AppCompatActivity() {
 
     private fun build() {
         list.removeAllViews()
-        val chosen = prefs.adhanSound()
-
-        // The bundled recording: no download, no network, always there.
+        // The downloadable muezzins are out of this screen until he has listened to the
+        // recordings himself and sent the ones he wants: one bundled adhan, always
+        // there, always the one that plays. The manifest and its release stay as they
+        // are, ready for a reviewed set.
+        if (prefs.adhanSound() != AdhanSounds.BUNDLED) prefs.setAdhanSound(AdhanSounds.BUNDLED)
         list.addView(
             card(
                 id = AdhanSounds.BUNDLED,
                 title = getString(R.string.adhan_bundled_name),
                 note = getString(R.string.adhan_bundled_note),
-                chosen = chosen == AdhanSounds.BUNDLED,
+                chosen = true,
                 downloaded = true,
                 sound = null
             )
         )
-
-        for (sound in AdhanSounds.all(this)) {
-            list.addView(
-                card(
-                    id = sound.id,
-                    title = if (sound.muezzin.isEmpty()) sound.mosque
-                    else getString(R.string.adhan_at_mosque, sound.muezzin, sound.mosque),
-                    note = "",
-                    chosen = chosen == sound.id,
-                    downloaded = AdhanSounds.isDownloaded(this, sound.id),
-                    sound = sound
-                )
-            )
-        }
-
-        if (AdhanSounds.all(this).isEmpty()) {
-            val empty = TextView(this)
-            empty.text = getString(R.string.adhan_empty)
-            empty.setTextColor(getColor(R.color.nadi_text_secondary))
-            empty.textSize = 13f
-            empty.gravity = Gravity.CENTER
-            empty.setPadding(0, dp(14), 0, 0)
-            list.addView(empty)
-        }
     }
 
     private fun card(

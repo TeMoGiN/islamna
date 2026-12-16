@@ -178,7 +178,7 @@
     <string name="script_uthmani">عثماني</string>
     <string name="script_indopak">إندوباك</string>
     <string name="adhan_sounds_title">صوت الأذان</string>
-    <string name="adhan_sounds_note">اختر الأذان الذي يعمل وقت الصلاة. غير المنزَّل يُنزَّل مرة واحدة ويبقى على الجهاز.</string>
+    <string name="adhan_sounds_note">الأذان الذي يعمل وقت الصلاة، بصوت الشيخ عبد الباسط عبد الصمد.</string>
     <string name="adhan_bundled_name">الأذان المرفق</string>
     <string name="adhan_bundled_note">بصوت الشيخ عبد الباسط عبد الصمد. مضمَّن داخل التطبيق ويعمل بدون إنترنت.</string>
     <string name="adhan_at_mosque">مؤذن %1$s · جامع %2$s</string>
