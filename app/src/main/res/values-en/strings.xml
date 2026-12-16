@@ -109,6 +109,8 @@
     <string name="set_notifications_off_hint">The prayer alert will not show. Tap to allow it.</string>
     <string name="city_search_none">Nothing matches that name</string>
     <string name="place_title">Your location</string>
+    <string name="place_not_found_keeping">We could not read your location just now, so the place you chose stays as it is.</string>
+    <string name="place_not_found_guess">We could not read your location, so we picked a city from your phone\'s time zone. Tap the city name to change it.</string>
     <string name="place_message">To set your city, the prayer times and the adhan automatically, the app needs your location once. It is worked out on the phone and is never sent anywhere.</string>
     <string name="place_allow">Allow location</string>
     <string name="place_manual">I will pick my city</string>

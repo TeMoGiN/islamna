@@ -18,6 +18,15 @@ class Prefs(context: Context) {
     fun hasCity(): Boolean =
         sp.getBoolean(KEY_CITY_SET, false) || sp.getString(KEY_CITY, null) != null
 
+    /** True when he picked the place himself: the automatic path must not overwrite it. */
+    fun cityIsManual(): Boolean = sp.getBoolean(KEY_CITY_MANUAL, false)
+
+    /** A place he chose by hand, marked so nothing automatic replaces it. */
+    fun setCityManual(city: City) {
+        setCity(city)
+        sp.edit().putBoolean(KEY_CITY_MANUAL, true).commit()
+    }
+
     fun setCity(city: City) {
         sp.edit()
             .putString(KEY_CITY, "${city.country}|${city.name}")
@@ -346,6 +355,7 @@ class Prefs(context: Context) {
         private const val KEY_WELCOME_DONE = "welcome_done"
         private const val KEY_CITY = "city"
         private const val KEY_CITY_SET = "city_set"
+        private const val KEY_CITY_MANUAL = "city_manual"
         private const val KEY_METHOD = "method"
         private const val KEY_HANAFI = "asr_hanafi"
         const val SOUND_ADHAN = "adhan"

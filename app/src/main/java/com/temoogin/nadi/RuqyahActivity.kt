@@ -28,6 +28,7 @@ class RuqyahActivity : AppCompatActivity() {
             tv.text = text
             tv.textSize = captionSize + 1f
             tv.setTextColor(getColor(R.color.nadi_accent_dark))
+            tv.gravity = Gravity.CENTER
             tv.setPadding(0, dp(18), 0, dp(6))
             column.addView(tv)
         }
@@ -59,6 +60,7 @@ class RuqyahActivity : AppCompatActivity() {
             val head = TextView(this)
             head.text = if (reference.isEmpty()) title else "$title  ·  $reference"
             head.textSize = 14f
+            head.gravity = Gravity.CENTER
             head.setTextColor(getColor(R.color.nadi_text_secondary))
             box.addView(head)
 
@@ -68,6 +70,7 @@ class RuqyahActivity : AppCompatActivity() {
             tv.textSize = bodySize
             TextSpacing.apply(tv)
             tv.setTextColor(getColor(R.color.tezhip_ink))
+            tv.gravity = Gravity.CENTER
             tv.setPadding(0, dp(6), 0, 0)
             box.addView(tv)
 
@@ -151,7 +154,7 @@ class RuqyahActivity : AppCompatActivity() {
         guide.text = getString(R.string.ruqyah_guidance_body)
         guide.textSize = bodySize - 1f
         TextSpacing.apply(guide)
-        guide.gravity = Gravity.START
+        guide.gravity = Gravity.CENTER
         guide.setTextColor(getColor(R.color.nadi_text))
         column.addView(guide)
     }

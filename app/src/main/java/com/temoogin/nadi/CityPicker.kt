@@ -98,7 +98,7 @@ object CityPicker {
 
         results.setOnItemClickListener { _, _, position, _ ->
             shown.getOrNull(position)?.let { city ->
-                prefs.setCity(city)
+                prefs.setCityManual(city)
                 prefs.setMethod(CalcMethod.forCountry(city.code))
                 dialog.dismiss()
                 onChanged()

@@ -109,6 +109,8 @@
     <string name="set_notifications_off_hint">لن يظهر تنبيه الصلاة — اضغط للسماح به</string>
     <string name="city_search_none">لا توجد نتائج بهذا الاسم</string>
     <string name="place_title">تحديد مكانك</string>
+    <string name="place_not_found_keeping">تعذّر تحديد موقعك الآن، وأبقينا المكان الذي اخترته كما هو.</string>
+    <string name="place_not_found_guess">تعذّر تحديد موقعك، فاخترنا مدينة حسب توقيت هاتفك. اضغط على اسم المدينة لتغييرها.</string>
     <string name="place_message">لتحديد مدينتك وأوقات الصلاة والأذان تلقائيًا، نحتاج معرفة موقعك مرة واحدة. يُحدَّد الموقع على الهاتف نفسه، ولا يُرسَل إلى أي جهة.</string>
     <string name="place_allow">السماح بالموقع</string>
     <string name="place_manual">اختيار مدينتي بنفسي</string>
