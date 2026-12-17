@@ -72,6 +72,25 @@ android {
         }
     }
 
+    /**
+     * Two editions of one app.
+     *
+     * full:     «إسلامنا» as it is published, following its own releases.
+     * memorial: a standalone copy with its own package and name, so it installs
+     *           beside the original and never touches its data. It carries no
+     *           update code at all: nothing in it phones home for a version.
+     */
+    flavorDimensions += "edition"
+    productFlavors {
+        create("full") {
+            dimension = "edition"
+        }
+        create("memorial") {
+            dimension = "edition"
+            applicationId = "com.temoogin.islamna.memorial"
+        }
+    }
+
     buildTypes {
         release {
             isMinifyEnabled = false

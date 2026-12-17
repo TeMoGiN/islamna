@@ -42,7 +42,11 @@ class MoreActivity : AppCompatActivity() {
             startActivity(Intent(this, SettingsActivity::class.java))
             close()
         }
-        findViewById<View>(R.id.rowUpdate).setOnClickListener { UpdateCheck.run(this) }
+        findViewById<View>(R.id.rowUpdate).apply {
+            // A build that does not follow releases does not show the row at all.
+            visibility = if (UpdateFeature.available) View.VISIBLE else View.GONE
+            setOnClickListener { UpdateFeature.run(this@MoreActivity) }
+        }
         findViewById<View>(R.id.rowSources).setOnClickListener {
             startActivity(Intent(this, SourcesActivity::class.java))
             close()
@@ -52,7 +56,7 @@ class MoreActivity : AppCompatActivity() {
     override fun onResume() {
         super.onResume()
         // Coming back from Android's install-permission screen: carry on by itself.
-        UpdateCheck.resume(this)
+        UpdateFeature.resume(this)
     }
 
     private fun openAbout() {

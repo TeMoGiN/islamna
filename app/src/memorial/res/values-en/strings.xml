@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Islamna - Sadaqah Jariyah</string>
+
+    <!-- His own words, in his own language, with his spelling and line breaks. -->
+    <string name="about_dedication">صدقه جاريه على روح الحاج محمد يس الجازوى\nوالحاج طاهر يس الجازوى\nنسألكم الدعاء بالرحمه والمغفره</string>
+
+    <string name="sources_app_body">Islamna is free software under GPL-3.0. Everything in it — the mushaf, the adhkar, the duas, the prayer times, the qibla and the daily wird — works with no internet. This copy never connects to a server, never checks for an update, and has no tracking and no advertising. The full source is at github.com/TeMoGiN/islamna.</string>
+</resources>

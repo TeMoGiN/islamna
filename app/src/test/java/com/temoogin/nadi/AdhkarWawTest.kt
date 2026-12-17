@@ -92,6 +92,38 @@ class AdhkarWawTest {
         println("STILL_WAW " + wawTexts.joinToString { it.text })
         assertTrue("no dhikr in the set opens with a و: " + wawTexts, wawTexts.isEmpty())
 
+        // The cards live in a scroll view: bring the three counted dhikr into the frame.
+        val list = activity.findViewById<ViewGroup>(R.id.listAdhkar)
+        val scroll = list.parent as? android.widget.ScrollView
+        val shown = Adhkar.set(app, Adhkar.KIND_AFTER_PRAYER)
+        val countedText = counted.first().text
+        val index = shown.indexOfFirst { it.text == countedText }
+        println("COUNTED_AT " + index + " of " + shown.size)
+        if (scroll != null) {
+            // listAdhkar may be the column itself; scroll by the card's own top.
+            var target: View? = null
+            fun findText(v: View) {
+                if (v is TextView && v.text.contains(countedText)) { target = v; return }
+                if (v is ViewGroup) for (i in 0 until v.childCount) findText(v.getChildAt(i))
+            }
+            findText(list)
+            var y = 0
+            var walkUp: View? = target
+            while (walkUp != null && walkUp !== list) {
+                y += walkUp.top
+                walkUp = walkUp.parent as? View
+            }
+            println("SCROLL_Y " + y)
+            scroll.scrollTo(0, (y - 40).coerceAtLeast(0))
+        }
+        shadowOf(android.os.Looper.getMainLooper()).idle()
+        root.measure(
+            View.MeasureSpec.makeMeasureSpec(w, View.MeasureSpec.EXACTLY),
+            View.MeasureSpec.makeMeasureSpec(h, View.MeasureSpec.EXACTLY)
+        )
+        root.layout(0, 0, w, h)
+        shadowOf(android.os.Looper.getMainLooper()).idle()
+
         val bmp = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
         root.draw(Canvas(bmp))
         val out = File("/downloads/nadi-0.28.21-after-prayer-no-waw.png")

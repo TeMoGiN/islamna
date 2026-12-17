@@ -2,7 +2,6 @@
 <!-- English interface. The Quran, the adhkar and the duas stay in Arabic:
      they are scripture and are not translated here. -->
 <resources>
-    <string name="app_name">Islamna</string>
     <string name="next_prayer">Next prayer</string>
     <string name="now">Now</string>
     <string name="today">Today\u2019s prayer times</string>

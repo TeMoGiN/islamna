@@ -81,11 +81,11 @@ class MainActivity : AppCompatActivity() {
             // real percentage, instead of starting silently behind a closed strip.
             banner.text = getString(R.string.update_dl_inline, TimeFormat.arabic(0))
             banner.visibility = View.VISIBLE
-            UpdateCheck.resumeFound(this)
+            UpdateFeature.resumeFound(this)
             handler.removeCallbacks(downloadTicker)
             handler.post(downloadTicker)
         }
-        UpdateCheck.quiet(this) { version ->
+        UpdateFeature.quiet(this) { version ->
             banner.text = getString(R.string.update_banner_body, version)
             banner.visibility = View.VISIBLE
         }
@@ -248,14 +248,14 @@ class MainActivity : AppCompatActivity() {
     private val downloadTicker = object : Runnable {
         override fun run() {
             val banner = findViewById<TextView>(R.id.updateBanner) ?: return
-            val percent = UpdateService.progressPercent
-            if (UpdateService.handedOff) {
+            val percent = UpdateFeature.progressPercent
+            if (UpdateFeature.handedOff) {
                 // the file is verified and Android's installer is up
                 banner.text = getString(R.string.update_handoff)
                 banner.visibility = View.VISIBLE
                 return
             }
-            if (UpdateService.running || percent >= 0) {
+            if (UpdateFeature.running || percent >= 0) {
                 banner.text = getString(R.string.update_dl_inline, TimeFormat.arabic(percent.coerceAtLeast(0)))
                 banner.visibility = View.VISIBLE
                 handler.postDelayed(this, 700)
@@ -267,7 +267,7 @@ class MainActivity : AppCompatActivity() {
 
     override fun onResume() {
         visible = true
-        UpdateCheck.offerInstall(this)
+        UpdateFeature.offerInstall(this)
         super.onResume()
         // A city or a method changed on another screen while this one was in the
         // background: the times, the countdown and the widget all follow it.
