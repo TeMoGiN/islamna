@@ -92,6 +92,12 @@ class AdhkarActivity : AppCompatActivity() {
             val card = LinearLayout(this)
             card.orientation = LinearLayout.VERTICAL
             card.setBackgroundResource(R.drawable.bg_tezhip_card)
+            // The count box is 40dp, four over the 36dp the uploaded build actually drew.
+            // What it gives up against the 48dp step goes into the card: on a one-line
+            // dhikr the card ends up 216dp, eight more than it reached at 48. The room
+            // sits above the box, so the box keeps its place at the foot of the card
+            // instead of leaving an empty band under it.
+            val counterGiveBack = dp(48)
             card.setPadding(dp(16), dp(14), dp(16), dp(14))
             // Every card is at least tall enough for one line of dhikr, the gap and a
             // full-size counter: a one-line dhikr must not squeeze the tap target the
@@ -152,17 +158,23 @@ class AdhkarActivity : AppCompatActivity() {
                 card.addView(fadl)
             }
 
+            // One height for every card, short dhikr or long: the box he taps is the
+            // same box everywhere, and it takes the whole width of the card.
+            val counterHeight = dp(40)
             val row = LinearLayout(this)
             row.orientation = LinearLayout.HORIZONTAL
             row.gravity = Gravity.CENTER_VERTICAL
-            row.setPadding(0, dp(12), 0, 0)
-            row.minimumHeight = dp(48)
+            row.setPadding(0, dp(12) + counterGiveBack, 0, 0)
+            row.minimumHeight = counterHeight
 
             val target = dhikr.repeat.coerceAtLeast(1)
             val counter = MaterialButton(this, null, com.google.android.material.R.attr.materialButtonOutlinedStyle)
             counter.textSize = 20f
             counter.isAllCaps = false
-            counter.minimumHeight = dp(48)
+            counter.minimumHeight = counterHeight
+            counter.insetTop = 0
+            counter.insetBottom = 0
+            counter.gravity = Gravity.CENTER
             // The count is bold by weight, like every other bold line in the app, not
             // by size: the number has to read from arm's length without the box growing.
             counter.setTypeface(counter.typeface, android.graphics.Typeface.BOLD)
@@ -199,9 +211,15 @@ class AdhkarActivity : AppCompatActivity() {
             }
 
             render()
-            text.setOnClickListener { bump() }
+            // The whole card is the tap target: the dhikr, the virtue under it and the
+            // count line itself all add one. The children are not clickable, so a tap
+            // anywhere inside the card reaches the card's own listener.
+            card.isClickable = true
+            card.isFocusable = true
+            card.setOnClickListener { bump() }
+            text.isClickable = false
             counter.setOnClickListener { bump() }
-            row.addView(counter, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f))
+            row.addView(counter, LinearLayout.LayoutParams(0, counterHeight, 1f))
             card.addView(row)
 
             list.addView(card)
