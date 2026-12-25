@@ -1,12 +1,12 @@
 {
-  "versionName": "0.29.0",
-  "versionCode": 161,
+  "versionName": "0.29.1",
+  "versionCode": 162,
   "applicationId": "com.temoogin.nadi",
   "minSdk": 24,
   "targetSdk": 34,
   "compileSdk": 34,
-  "url": "https://github.com/TeMoGiN/islamna/releases/download/v0.29.0/islamna-nadi-0.29.0.apk",
-  "size": 29413811,
-  "sha256": "5bab9c9a0f85f3d864ae6e3bfa1c59594844e5936beb8fe4d8f36df0640eef47",
-  "notes": "إصلاح: التكبير والتصغير في المصحف والأذكار بقى يحافظ على نفس الموضع — نفس الصفحة ونفس السطر في المصحف، ونفس الكارت في الأذكار. التقليب يبدأ من فوق، والحدود 44sp و12sp ما بتحرّكش الموضع."
+  "url": "https://github.com/TeMoGiN/islamna/releases/download/v0.29.1/islamna-nadi-0.29.1.apk",
+  "size": 29414131,
+  "sha256": "b393642c4646ed0b26bbbc32e911aeb3907d571f0f055b972b5205740d004244",
+  "notes": "إصلاح: زر التكبير بيبهت ويتعطّل عند آخر المدى؛ فتح المصحف بيرجع لآخر موضع قراءة (الصفحة المفتوحة للاطّلاع ما بتمسحش الموضع)؛ الأقسام بتفتح على آخر موضع مش على العلامة؛ أول سطر في الصفحات اللي من غير شريط سورة ما بقاش يتقطع تحت الترويسة."
 }
