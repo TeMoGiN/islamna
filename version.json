@@ -1,12 +1,12 @@
 {
-  "versionName": "0.28.17",
-  "versionCode": 111,
+  "versionName": "0.29.0",
+  "versionCode": 161,
   "applicationId": "com.temoogin.nadi",
   "minSdk": 24,
   "targetSdk": 34,
   "compileSdk": 34,
-  "url": "https://github.com/TeMoGiN/islamna/releases/download/v0.28.17/islamna-nadi-0.28.17.apk",
-  "size": 8963812,
-  "sha256": "1628daa81e945425422abf6c4ae3b2ccd5bbce2459ed5edc01e466147d76b7a7",
-  "notes": "مراجعة نصية لكل بطاقات الأذكار: بطاقة «اللهم عافني» بقت بطاقة واحدة بدل اتنين، وتسبيح النوم بقى تلات بطاقات ٣٣ و٣٣ و٣٤، ودعاء «رب السماوات السبع» و«أنت الأول» اتجمعوا في بطاقة واحدة، وبطاقتين في أذكار المساء اتظبطت بالشكل الكامل. وفضل الأذكار بقى تحت كل بطاقة من مصادره."
+  "url": "https://github.com/TeMoGiN/islamna/releases/download/v0.29.0/islamna-nadi-0.29.0.apk",
+  "size": 29413811,
+  "sha256": "5bab9c9a0f85f3d864ae6e3bfa1c59594844e5936beb8fe4d8f36df0640eef47",
+  "notes": "إصلاح: التكبير والتصغير في المصحف والأذكار بقى يحافظ على نفس الموضع — نفس الصفحة ونفس السطر في المصحف، ونفس الكارت في الأذكار. التقليب يبدأ من فوق، والحدود 44sp و12sp ما بتحرّكش الموضع."
 }
