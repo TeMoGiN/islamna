@@ -43,9 +43,6 @@ object UpdateCheck {
         // A check is a fresh read: nothing found by an earlier check survives it.
         foundTag = null
         foundApk = null
-        // Asking again from التحديثات is the one way to be offered a file that was
-        // already handed to the installer once.
-        Prefs(activity).setUpdateOffered(null)
         val feed = activity.getString(R.string.update_check_url).trim()
         if (feed.isEmpty()) {
             message(activity, activity.getString(R.string.update_no_address))
@@ -227,9 +224,6 @@ object UpdateCheck {
         val path = Prefs(activity).updateFilePath()
         if (path != null) runCatching { File(path).delete() }
         Prefs(activity).setUpdateFile(null, null)
-        // No file, nothing offered: the next download gets its own single offer.
-        Prefs(activity).setUpdateOffered(null)
-        Prefs(activity).setUpdateSessionId(-1)
     }
 
     internal fun canInstallNow(context: Context): Boolean =
@@ -334,11 +328,6 @@ object UpdateCheck {
             return
         }
         val tag = Prefs(activity).updateFileTag() ?: ""
-        // This exact file has already been handed to the installer. Offering it again
-        // would put Android's window back in front of him on every return to the app,
-        // and cancelling it would only make it come back. He can ask again from
-        // التحديثات, which is the one place that clears this.
-        if (Prefs(activity).updateOffered() == offerKey(activity, file)) return
         // Nothing of ours stands between the file and Android's installer: a verified
         // download goes straight there, and the only screen left is the system's own.
         if (canInstallNow(activity)) install(activity, file)
@@ -412,57 +401,34 @@ object UpdateCheck {
      * file viewer the state resets to the device default on every update, which is why
      * he had to allow it again each time. This is the one place it can be carried over.
      */
-    private fun installThroughSession(context: Context, file: File): Boolean {
-        try {
-            val installer = context.packageManager.packageInstaller
-            // One session at a time: while the installer still holds ours, a second
-            // commit is a second window in front of the first.
-            val live = Prefs(context).updateSessionId()
-            if (live >= 0) {
-                val stillThere = runCatching { installer.getSessionInfo(live) != null }
-                    .getOrDefault(false)
-                if (stillThere) {
-                    Log.i("IslamnaUpdate", "install session $live is still live")
-                    Prefs(context).setUpdateOffered(offerKey(context, file))
-                    return true
+    private fun installThroughSession(context: Context, file: File): Boolean = try {
+        val installer = context.packageManager.packageInstaller
+        val params = PackageInstaller.SessionParams(
+            PackageInstaller.SessionParams.MODE_FULL_INSTALL
+        )
+        params.setAppPackageName(context.packageName)
+        val id = installer.createSession(params)
+        installer.openSession(id).use { session ->
+            file.inputStream().use { input ->
+                session.openWrite("islamna-update", 0, file.length()).use { out ->
+                    input.copyTo(out)
+                    session.fsync(out)
                 }
-                Prefs(context).setUpdateSessionId(-1)
             }
-            val params = PackageInstaller.SessionParams(
-                PackageInstaller.SessionParams.MODE_FULL_INSTALL
-            )
-            params.setAppPackageName(context.packageName)
-            val id = installer.createSession(params)
-            installer.openSession(id).use { session ->
-                file.inputStream().use { input ->
-                    session.openWrite("islamna-update", 0, file.length()).use { out ->
-                        input.copyTo(out)
-                        session.fsync(out)
-                    }
-                }
-                val result = Intent(context, InstallResultReceiver::class.java)
-                val flags = PendingIntent.FLAG_UPDATE_CURRENT or
-                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) PendingIntent.FLAG_MUTABLE else 0
-                val pending = PendingIntent.getBroadcast(context, id, result, flags)
-                session.commit(pending.intentSender)
-            }
-            Log.i("IslamnaUpdate", "install session $id committed")
-            Prefs(context).setUpdateSessionId(id)
-            Prefs(context).setUpdateOffered(offerKey(context, file))
-            return true
-        } catch (t: Throwable) {
-            Log.w("IslamnaUpdate", "install session failed, falling back: ${t.message}")
-            return false
+            val result = Intent(context, InstallResultReceiver::class.java)
+            val flags = PendingIntent.FLAG_UPDATE_CURRENT or
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) PendingIntent.FLAG_MUTABLE else 0
+            val pending = PendingIntent.getBroadcast(context, id, result, flags)
+            session.commit(pending.intentSender)
         }
+        Log.i("IslamnaUpdate", "install session $id committed")
+        true
+    } catch (t: Throwable) {
+        Log.w("IslamnaUpdate", "install session failed, falling back: ${t.message}")
+        false
     }
 
     // ---- small helpers ----
-
-    /** The identity of one downloaded update: where it is and which build it carries. */
-    private fun offerKey(context: Context, file: File): String {
-        val tag = runCatching { Prefs(context).updateFileTag() }.getOrNull() ?: ""
-        return file.absolutePath + "#" + tag
-    }
 
     private fun message(activity: AppCompatActivity, text: String) {
         AppDialog.show(

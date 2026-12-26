@@ -31,28 +31,12 @@ class InstallResultReceiver : BroadcastReceiver() {
                 runCatching { context.startActivity(confirm) }
                     .onFailure { Log.w(TAG, "the install screen did not open: ${it.message}") }
             }
-            PackageInstaller.STATUS_SUCCESS -> {
-                Log.i(TAG, "install accepted")
-                // The file has done its job: clear the offer and drop it.
-                val prefs = Prefs(context)
-                prefs.setUpdateOffered(null)
-                prefs.setUpdateSessionId(-1)
-                prefs.updateFilePath()?.let { path -> runCatching { java.io.File(path).delete() } }
-                prefs.setUpdateFile(null, null)
-            }
-            else -> {
-                Log.w(
-                    TAG,
-                    "install failed: status=$status " +
-                        (intent.getStringExtra(PackageInstaller.EXTRA_STATUS_MESSAGE) ?: "")
-                )
-                // He cancelled, or the install did not go through. The offer is spent:
-                // the window must not come back by itself, and the file stays on disk
-                // so التحديثات can hand it over again.
-                val prefs = Prefs(context)
-                prefs.setUpdateOffered(null)
-                prefs.setUpdateSessionId(-1)
-            }
+            PackageInstaller.STATUS_SUCCESS -> Log.i(TAG, "install accepted")
+            else -> Log.w(
+                TAG,
+                "install failed: status=$status " +
+                    (intent.getStringExtra(PackageInstaller.EXTRA_STATUS_MESSAGE) ?: "")
+            )
         }
     }
 

@@ -305,26 +305,6 @@ class Prefs(context: Context) {
         sp.edit().putString("update_file_path", path).putString("update_file_tag", tag).apply()
     }
 
-    /**
-     * The update file that has already been handed to Android's installer.
-     *
-     * Without this the app offered the same file again on every resume: the installer's
-     * window came back each time he returned to the app, and cancelling it only brought
-     * it back once more. The pair is the file's path and its versionCode.
-     */
-    fun updateOffered(): String? = sp.getString("update_offered", null)
-
-    fun setUpdateOffered(value: String?) {
-        sp.edit().putString("update_offered", value).apply()
-    }
-
-    /** The installer session we started and have not heard the end of. */
-    fun updateSessionId(): Int = sp.getInt("update_session_id", -1)
-
-    fun setUpdateSessionId(id: Int) {
-        sp.edit().putInt("update_session_id", id).apply()
-    }
-
     fun updateDownloadId(): Long = sp.getLong("update_dl_id", 0L)
 
     fun updateDownloadTag(): String? = sp.getString("update_dl_tag", null)
