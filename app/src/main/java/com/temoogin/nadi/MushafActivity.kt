@@ -135,6 +135,15 @@ class MushafActivity : AppCompatActivity() {
             applyFace()
             render()
         }
+        // Coming back to the app lands on his newest mark, the same rule a cold open
+        // uses. The first resume is the screen opening, which open() already placed, so
+        // a surah he tapped in the index still opens on that surah.
+        if (returnedOnce) {
+            val mark = prefs.newestMarkPage()
+            val index = if (mark > 0) all.indexOfFirst { it.number == mark } else -1
+            if (index >= 0 && index != pageIndex) jumpTo(mark)
+        }
+        returnedOnce = true
     }
 
     override fun onPause() {
@@ -175,7 +184,13 @@ class MushafActivity : AppCompatActivity() {
         // the place he stopped at when there is not. The place is still written as he
         // reads, so removing the mark falls back to it.
         val newestMark = prefs.newestMarkPage()
-        val markIndex = if (newestMark > 0) all.indexOfFirst { it.number == newestMark } else -1
+        val markIndex = if (newestMark > 0) {
+            val exact = all.indexOfFirst { it.number == newestMark }
+            // A page number outside the range is clamped into it, never dropped.
+            if (exact >= 0) exact else if (newestMark < all.first().number) 0 else all.lastIndex
+        } else {
+            -1
+        }
         pageIndex = if (wanted > 0) {
             all.indexOfFirst { it.number == wanted }.let { if (it >= 0) it else 0 }
         } else if (markIndex >= 0) {
@@ -523,6 +538,9 @@ class MushafActivity : AppCompatActivity() {
     /** Where the eye is, held across a redraw: the line's first character and how far
      *  into that line, so the same words stay under the eye at the new size. A fraction
      *  of the whole page's height would drift, because the height itself changes. */
+    /** The first resume belongs to opening the screen; only later ones are a return. */
+    private var returnedOnce = false
+
     private var anchorOffset = -1
     private var anchorFrac = 0f
     private var keepPlace = false
@@ -909,7 +927,7 @@ class MushafActivity : AppCompatActivity() {
                         android.widget.Toast.LENGTH_SHORT
                     ).show()
                 } else {
-                    prefs.setBookmark(surah, ayah)
+                    prefs.setBookmark(surah, ayah, Mushaf.pageOf(this, surah, ayah))
                     prefs.setNewestMarkPage(Mushaf.pageOf(this, surah, ayah))
                     android.widget.Toast.makeText(
                         this, getString(R.string.bookmark_set, TimeFormat.arabic(ayah)),

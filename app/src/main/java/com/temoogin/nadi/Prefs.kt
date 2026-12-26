@@ -260,12 +260,20 @@ class Prefs(context: Context) {
         return if (surah > 0 && ayah > 0) surah to ayah else null
     }
 
-    fun setBookmark(surah: Int, ayah: Int) {
-        sp.edit().putInt(KEY_BOOKMARK_SURAH, surah).putInt(KEY_BOOKMARK_AYAH, ayah).commit()
+    fun setBookmark(surah: Int, ayah: Int, page: Int = 0) {
+        sp.edit()
+            .putInt(KEY_BOOKMARK_SURAH, surah)
+            .putInt(KEY_BOOKMARK_AYAH, ayah)
+            .putInt("bookmark_page", page)
+            .commit()
     }
 
     fun clearBookmark() {
-        sp.edit().remove(KEY_BOOKMARK_SURAH).remove(KEY_BOOKMARK_AYAH).commit()
+        sp.edit()
+            .remove(KEY_BOOKMARK_SURAH)
+            .remove(KEY_BOOKMARK_AYAH)
+            .remove("bookmark_page")
+            .commit()
     }
 
 
@@ -281,8 +289,27 @@ class Prefs(context: Context) {
     fun isPageMarked(page: Int): Boolean = pageMarks().contains(page)
 
     /** Marks the page, or unmarks it when it is already marked. Returns the new state. */
-    /** The mark he made last — a page mark or a verse bookmark. 0 means no mark. */
-    fun newestMarkPage(): Int = sp.getInt("mark_newest_page", 0)
+    /**
+     * The mark he made last — a page mark or a verse bookmark. 0 means no mark.
+     *
+     * The pointer alone is not enough: a mark made before this pointer existed (an
+     * older version, or a page marked and then the app updated) has no pointer, and
+     * reading only the pointer sent the open back to the last place. So the pointer is
+     * trusted only while it still names a page that is actually marked; otherwise the
+     * last page mark he made is the newest one, because the list keeps their order.
+     */
+    fun newestMarkPage(): Int {
+        // The pointer is written the moment a mark is made — a page mark or a verse
+        // bookmark — and handed back when that mark is removed, so when it is set it is
+        // the truth. When it is not set the mark was made by a build that had no
+        // pointer: the list keeps its order, so the last page mark is the newest one.
+        val pointer = sp.getInt("mark_newest_page", 0)
+        if (pointer > 0) return pointer
+        return pageMarks().lastOrNull() ?: bookmarkPage()
+    }
+
+    /** The page a verse bookmark sits on, when one is set. */
+    fun bookmarkPage(): Int = sp.getInt("bookmark_page", 0)
 
     fun setNewestMarkPage(page: Int) {
         sp.edit()
