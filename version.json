@@ -1,12 +1,12 @@
 {
-  "versionName": "0.29.2",
-  "versionCode": 163,
+  "versionName": "0.29.3",
+  "versionCode": 164,
   "applicationId": "com.temoogin.nadi",
   "minSdk": 24,
   "targetSdk": 34,
   "compileSdk": 34,
-  "url": "https://github.com/TeMoGiN/islamna/releases/download/v0.29.2/islamna-nadi-0.29.2.apk",
-  "size": 29415435,
-  "sha256": "7a826192f2fcaaf1dc43d0b6bc9c101c4463043ec1a2b19445288ff83eaee2f1",
-  "notes": "إصلاح كراش إعادة ترتيب بلوكات الرئيسية (تغيير شجرة العرض بقى بعد الفريم مش جواه)، وتأجيل رسم الصفحة الجديدة ونافذة الورد في المصحف لآخر الفريم، وحماية null في أزرار التكبير."
+  "url": "https://github.com/TeMoGiN/islamna/releases/download/v0.29.3/islamna-nadi-0.29.3.apk",
+  "size": 29415699,
+  "sha256": "41834defb345909a7306891f8117263f13eb0288e6e41db8809adc50c477c330",
+  "notes": "إصلاح نافذة التثبيت اللي كانت ترجع تظهر مع كل رجوع للتطبيق: العرض بقى يتسجّل مرة واحدة، ونتيجة المثبّت (نجاح/إلغاء) بتمسح العرض؛ وإعادة العرض من زر «التحديثات» فقط، وجلسة تثبيت واحدة في المرة."
 }
