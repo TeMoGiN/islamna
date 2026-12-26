@@ -191,6 +191,17 @@ object PrayerMath {
     }
 
     /** Keeps a clock time inside one day, in hours. */
+    /**
+     * The instant of a wall-clock hour on a day whose local midnight is [midnightMillis].
+     * The naive sum assumes the day's offset held all day; on the two days a year when
+     * it does not, the difference between the offset at midnight and the offset at the
+     * prayer is exactly the hour it is out by, so it is put back here.
+     */
+    fun instantOf(midnightMillis: Long, hours: Double, tz: java.util.TimeZone): Long {
+        val naive = midnightMillis + Math.round(hours * 3_600_000.0)
+        return naive + (tz.getOffset(midnightMillis) - tz.getOffset(naive))
+    }
+
     fun fixHour(h: Double): Double {
         val r = h % 24.0
         return if (r < 0) r + 24.0 else r

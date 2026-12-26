@@ -5,6 +5,7 @@ import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.os.Looper
 import android.view.View
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.Robolectric
@@ -75,8 +76,12 @@ class AdhkarScreenRenderTest {
         // dhikr must be the same weight as a long one, and a one-line card must keep
         // room for the counter.
         val list = activity.findViewById<android.widget.LinearLayout>(R.id.listAdhkar)
+        var measured = 0
         for (i in 0 until list.childCount) {
-            val card = list.getChildAt(i) as android.widget.LinearLayout
+            // The list can hold more than cards now (a header among them), so only the
+            // card views are measured; anything else is skipped rather than crashing.
+            val card = list.getChildAt(i) as? android.widget.LinearLayout ?: continue
+            measured += 1
             val text = card.getChildAt(0) as android.widget.TextView
             val bold = text.typeface?.isBold ?: false
             println(
@@ -84,5 +89,7 @@ class AdhkarScreenRenderTest {
                     "size=${text.textSize} bold=$bold text=${text.text}"
             )
         }
+        // Skipping non-card children must not turn into measuring nothing at all.
+        assertTrue("no adhkar card was measured on the screen", measured > 0)
     }
 }

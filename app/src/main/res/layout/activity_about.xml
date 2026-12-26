@@ -59,9 +59,9 @@
                 android:lineSpacingExtra="6dp"
                 android:text="@string/about_dedication"
                 android:textColor="@color/tezhip_ink"
-                android:textSize="22sp" />
+                android:textSize="17sp" />
 
-            <!-- إسلامنا / By: AdelSaiedOrabi / Mio under his name / النسخة. -->
+            <!-- إسلامنا / AdelSaiedOrabi / Mio under his name / النسخة. -->
             <TextView
                 android:id="@+id/tvAppName"
                 android:layout_width="match_parent"

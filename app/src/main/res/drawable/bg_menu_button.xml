@@ -3,5 +3,5 @@
      loose rules, and keeps contrast against the page in both palettes. -->
 <shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="oval">
     <solid android:color="@color/nadi_surface_light" />
-    <stroke android:width="1dp" android:color="@color/nadi_outline" />
+    <stroke android:width="1dp" android:color="?attr/nadiOutline" />
 </shape>

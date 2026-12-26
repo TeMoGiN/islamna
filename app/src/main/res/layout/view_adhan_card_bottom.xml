@@ -73,6 +73,6 @@
         <FrameLayout
             android:layout_width="112dp"
             android:layout_height="3dp"
-            android:background="@color/nadi_accent" />
+            android:background="?attr/nadiAccent" />
     </FrameLayout>
 </LinearLayout>

@@ -82,4 +82,16 @@ object Sky {
         val scrim = if (f < 0.5f) 0.16f * (1f - f * 2f) else 0f
         return Look(c.first, c.second, c.third, f, 0.17f, scrim, false)
     }
+
+    /**
+     * Three night treatments of the next-prayer panel, all light ink on a dark
+     * ground. They exist so the panel can be chosen by eye; the app uses the first
+     * one until he picks.
+     */
+    /** The night card: flat near-black, cream ink, the gold frame drawn over the sky. */
+    val NIGHT_PANEL = Look(0xFF101715.toInt(), 0xFF101715.toInt(), 0xFFD9B863.toInt(), 0.5f, 0.10f, 0f, true, true)
+
+
+    /** A test's chosen sample; the app ignores it unless a sample is being rendered. */
+    var override: Look? = null
 }

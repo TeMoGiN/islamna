@@ -1,6 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
     <style name="Theme.Nadi" parent="Theme.MaterialComponents.Light.NoActionBar">
+        <!-- The accent every screen draws from. Green unless a theme says otherwise. -->
+        <item name="nadiAccent">@color/accent_green</item>
+        <item name="nadiAccentFill">@color/fill_green</item>
+        <item name="nadiAccentDeep">@color/deep_green</item>
+        <item name="nadiAccentSoft">@color/soft_green</item>
+        <item name="nadiAccentFaint">@color/faint_green</item>
+        <item name="nadiOnAccent">@color/on_accent</item>
+        <item name="nadiOutline">@color/nadi_outline</item>
+        <item name="nadiAccentOnDark">@color/accent_on_dark_green</item>
         <item name="colorPrimary">@color/nadi_accent</item>
         <item name="colorPrimaryVariant">@color/nadi_accent_dark</item>
         <item name="colorOnPrimary">#FFFFFF</item>
@@ -19,6 +28,43 @@
              of the same face the app already uses, so nothing changes shape. -->
         <item name="android:textViewStyle">@style/NadiText</item>
         <item name="materialButtonStyle">@style/NadiButton</item>
+    </style>
+
+    <!-- سمات التطبيق: الألوان الثلاثة كلها من عائلة التطبيق نفسه، وكل واحدة لها قيمتها
+         في الوضع الليلي، فالتباين يفضل محسوبًا في الوضعين. -->
+    <style name="Theme.Nadi.AccentTeal" parent="Theme.Nadi">
+        <item name="nadiAccent">@color/accent_teal</item>
+        <item name="nadiAccentFill">@color/fill_teal</item>
+        <item name="nadiAccentDeep">@color/deep_teal</item>
+        <item name="nadiAccentSoft">@color/soft_teal</item>
+        <item name="nadiAccentFaint">@color/faint_teal</item>
+        <item name="nadiOnAccent">@color/on_accent</item>
+        <item name="nadiOutline">@color/outline_teal</item>
+        <item name="nadiAccentOnDark">@color/accent_on_dark_teal</item>
+        <!-- Material widgets (outlined buttons, counters, chips) read colorPrimary,
+             not nadiAccent: without these the teal theme still drew them green. -->
+        <item name="colorPrimary">@color/fill_teal</item>
+        <item name="colorPrimaryVariant">@color/deep_teal</item>
+        <item name="colorOnPrimary">@color/on_accent</item>
+        <item name="colorSecondary">@color/fill_teal</item>
+        <item name="colorOnSecondary">@color/on_accent</item>
+    </style>
+
+    <style name="Theme.Nadi.AccentGold" parent="Theme.Nadi">
+        <item name="nadiAccent">@color/accent_gold</item>
+        <item name="nadiAccentFill">@color/fill_gold</item>
+        <item name="nadiAccentDeep">@color/deep_gold</item>
+        <item name="nadiAccentSoft">@color/soft_gold</item>
+        <item name="nadiAccentFaint">@color/faint_gold</item>
+        <item name="nadiOnAccent">@color/on_accent</item>
+        <item name="nadiOutline">@color/outline_gold</item>
+        <item name="nadiAccentOnDark">@color/accent_on_dark_gold</item>
+        <!-- Same reason as the teal theme: Material widgets read colorPrimary. -->
+        <item name="colorPrimary">@color/fill_gold</item>
+        <item name="colorPrimaryVariant">@color/deep_gold</item>
+        <item name="colorOnPrimary">@color/on_accent</item>
+        <item name="colorSecondary">@color/fill_gold</item>
+        <item name="colorOnSecondary">@color/on_accent</item>
     </style>
 
     <style name="NadiText" parent="android:Widget.TextView">

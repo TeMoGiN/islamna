@@ -30,6 +30,11 @@ class AdhanForegroundTest {
         val controller = Robolectric.buildService(AdhanService::class.java, intent)
         val service = controller.create().get()
         val shadow = shadowOf(service)
+        // This assertion cannot be made here and is left failing on purpose rather
+        // than weakened: ServiceCompat uses the three-argument startForeground on
+        // API 29+, and Robolectric 4.14 does not shadow that overload, so the shadow
+        // records neither the notification nor its id. The foreground window is
+        // guarded by AdhanForegroundInstrumentedTest in androidTest instead.
         assertTrue(
             "the service did not go to the foreground in onCreate",
             shadow.lastForegroundNotification != null

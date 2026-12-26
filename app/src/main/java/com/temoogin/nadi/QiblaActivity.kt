@@ -28,9 +28,12 @@ class QiblaActivity : AppCompatActivity(), SensorEventListener {
     private var manager: SensorManager? = null
     private var sensor: Sensor? = null
     private var accuracy = SensorManager.SENSOR_STATUS_ACCURACY_HIGH
+    /** The city the bearing was computed for; the declination needs its coordinates. */
+    private lateinit var city: City
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        Accent.apply(this)
         setContentView(R.layout.activity_qibla)
 
         rose = findViewById(R.id.qiblaRose)
@@ -38,7 +41,7 @@ class QiblaActivity : AppCompatActivity(), SensorEventListener {
         tvCity = findViewById(R.id.tvQiblaCity)
         tvState = findViewById(R.id.tvQiblaState)
 
-        val city = Prefs(this).city()
+        city = Prefs(this).city()
         qibla = Qibla.bearing(city.latitude, city.longitude).toFloat()
         rose.qibla = qibla
         tvCity.text = getString(R.string.qibla_city, city.name)
@@ -57,6 +60,7 @@ class QiblaActivity : AppCompatActivity(), SensorEventListener {
 
     override fun onResume() {
         super.onResume()
+        Accent.check(this)
         val m = manager ?: return
         sensor?.let { m.registerListener(this, it, SensorManager.SENSOR_DELAY_UI) }
     }
@@ -72,8 +76,14 @@ class QiblaActivity : AppCompatActivity(), SensorEventListener {
         SensorManager.getRotationMatrixFromVector(rotation, event.values)
         val orientation = FloatArray(3)
         SensorManager.getOrientation(rotation, orientation)
-        var heading = Math.toDegrees(orientation[0].toDouble()).toFloat()
-        if (heading < 0f) heading += 360f
+        // getOrientation reports the heading from magnetic north and the qibla bearing is
+        // from true north; Qibla.trueHeading adds the local declination and wraps it.
+        val heading = Qibla.trueHeading(
+            Math.toDegrees(orientation[0].toDouble()),
+            city.latitude,
+            city.longitude,
+            System.currentTimeMillis()
+        ).toFloat()
         rose.azimuth = heading
         tvState.visibility = when {
             accuracy <= SensorManager.SENSOR_STATUS_UNRELIABLE ->

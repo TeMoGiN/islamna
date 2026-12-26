@@ -5,4 +5,6 @@
 <paths>
     <files-path name="updates_files" path="updates/" />
     <cache-path name="updates_cache" path="updates/" />
+    <!-- صورة الآية التي تُشارك: تُكتب في مجلد المشاركة وتُسلَّم لمن يشارك معه. -->
+    <cache-path name="shared" path="shared/" />
 </paths>

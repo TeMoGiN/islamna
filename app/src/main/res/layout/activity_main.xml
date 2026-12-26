@@ -13,6 +13,7 @@
         android:scrollbars="vertical">
 
     <LinearLayout
+        android:id="@+id/colHome"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
@@ -137,7 +138,7 @@
                 android:layout_marginTop="4dp"
                 android:gravity="center"
                 android:maxLines="1"
-                android:textColor="@color/nadi_accent"
+                android:textColor="?attr/nadiAccent"
                 android:textSize="23sp"
                 android:textStyle="bold" />
 
@@ -160,6 +161,46 @@
                 android:textStyle="bold"/>
         </LinearLayout>        </com.temoogin.nadi.SkyCard>
 
+        <!-- العدّ لرمضان: from the phone's own Umm al-Qura calendar, beside the date -->
+        <!-- عدّاد رمضان في مكان واحد: كارت رمضان تحت آية اليوم، لا تحت التاريخ الهجري. -->
+        <!-- سجل الصلاة: the day's five, ticked by hand, with the run of complete days.
+             Local only: it is his own record, not a score sent anywhere. -->
+        <LinearLayout
+            android:id="@+id/cardPrayerLog"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/bg_section_tile"
+            android:orientation="vertical"
+            android:paddingStart="14dp"
+            android:paddingTop="11dp"
+            android:paddingEnd="14dp"
+            android:paddingBottom="11dp">
+
+            <TextView
+                android:id="@+id/tvPrayerLogLine"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:textColor="@color/tezhip_ink"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+
+            <LinearLayout
+                android:id="@+id/rowPrayerWeek"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:orientation="horizontal" />
+
+            <LinearLayout
+                android:id="@+id/rowPrayerPills"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:orientation="horizontal" />
+        </LinearLayout>
+
         <TextView
             android:id="@+id/tvHijri"
             android:layout_width="match_parent"
@@ -170,262 +211,232 @@
             android:textSize="16sp"
                 android:textStyle="bold"/>
 
-
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnQuran"
-            style="@style/NadiButton"
-                android:textColor="@color/row_ink"
-                app:backgroundTint="@color/row_fill"
-                app:elevation="0dp"
-            android:layout_width="match_parent"
-            android:layout_height="58dp"
-            android:layout_marginTop="14dp"
-            android:text="@string/open_quran"
-            android:textSize="17sp"
-            android:maxLines="2"
-            app:autoSizeTextType="uniform"
-            app:autoSizeMinTextSize="11sp"
-            app:autoSizeMaxTextSize="15sp"
-            app:cornerRadius="12dp"
-                android:textStyle="bold"/>
-
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnAfterPrayer"
-            style="@style/NadiButton"
-            android:textColor="@color/row_ink"
-            app:backgroundTint="@color/row_fill"
-            app:elevation="0dp"
-            android:layout_width="match_parent"
-            android:layout_height="58dp"
-            android:layout_marginTop="10dp"
-            android:text="@string/open_after_prayer"
-            android:textSize="17sp"
-            android:maxLines="2"
-            app:autoSizeTextType="uniform"
-            app:autoSizeMinTextSize="11sp"
-            app:autoSizeMaxTextSize="15sp"
-            app:cornerRadius="12dp"
-                android:textStyle="bold"/>
-
         <LinearLayout
+            android:id="@+id/cardRamadan"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="10dp"
-            android:orientation="horizontal">
+            android:background="@drawable/bg_section_tile"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="14dp"
+            android:paddingTop="12dp"
+            android:paddingEnd="14dp"
+            android:paddingBottom="12dp">
 
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnMorning"
-                style="@style/NadiButton"
-                android:textColor="@color/row_ink"
-                app:backgroundTint="@color/row_fill"
-                app:elevation="0dp"
+            <LinearLayout
                 android:layout_width="0dp"
-                android:layout_height="58dp"
+                android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:text="@string/open_morning"
-                android:textSize="16sp"
-                android:maxLines="2"
-                app:autoSizeTextType="uniform"
-                app:autoSizeMinTextSize="10sp"
-                app:autoSizeMaxTextSize="14sp"
-                app:cornerRadius="12dp"
-                android:textStyle="bold"/>
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnEvening"
-                style="@style/NadiButton"
-                android:textColor="@color/row_ink"
-                app:backgroundTint="@color/row_fill"
-                app:elevation="0dp"
-                android:layout_width="0dp"
-                android:layout_height="58dp"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/ramadan_title"
+                    android:textColor="@color/tezhip_ink"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="3dp"
+                    android:text="@string/sec_ramadan_sub"
+                    android:textColor="@color/nadi_text_secondary"
+                    android:textSize="11sp" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/tvRamadanCardLine"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
                 android:layout_marginStart="10dp"
-                android:layout_weight="1"
-                android:text="@string/open_evening"
+                android:textColor="@color/tezhip_gold_deep"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <!-- آية اليوم: the same verse all day, read from the mushaf the app already
+             carries. It sits under the date so the first thing on the screen is the
+             next prayer and the second is a verse. -->
+        <LinearLayout
+            android:id="@+id/cardAyah"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:background="@drawable/bg_section_tile"
+            android:orientation="vertical"
+            android:paddingStart="14dp"
+            android:paddingTop="12dp"
+            android:paddingEnd="14dp"
+            android:paddingBottom="12dp"
+            android:visibility="gone">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/ayah_of_day"
+                android:textColor="@color/tezhip_gold_deep"
+                android:textSize="11sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvDailyAyah"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:fontFamily="@font/quran_face_new"
+                android:gravity="center"
+                android:lineSpacingExtra="8dp"
+                android:textColor="@color/tezhip_ink"
+                android:textSize="19sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvDailyAyahRef"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:gravity="center"
+                android:textColor="@color/nadi_text_secondary"
+                android:textSize="11sp" />
+        </LinearLayout>
+
+        <!-- دعاء اليوم: من جوامع الدعاء، واحد كل يوم، والضغط يفتح الشاشة كلها. -->
+        <LinearLayout
+            android:id="@+id/cardDua"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:background="@drawable/bg_section_tile"
+            android:orientation="vertical"
+            android:paddingStart="14dp"
+            android:paddingTop="12dp"
+            android:paddingEnd="14dp"
+            android:paddingBottom="12dp"
+            android:visibility="gone">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/dua_of_day"
+                android:textColor="@color/tezhip_gold_deep"
+                android:textSize="11sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvDailyDua"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:ellipsize="end"
+                android:gravity="center"
+                android:lineSpacingExtra="7dp"
+                android:maxLines="4"
+                android:textColor="@color/tezhip_ink"
                 android:textSize="16sp"
-                android:maxLines="2"
-                app:autoSizeTextType="uniform"
-                app:autoSizeMinTextSize="10sp"
-                app:autoSizeMaxTextSize="14sp"
-                app:cornerRadius="12dp"
-                android:textStyle="bold"/>
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvDailyDuaRef"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:gravity="center"
+                android:textColor="@color/nadi_text_secondary"
+                android:textSize="11sp" />
         </LinearLayout>
 
+        <!-- حديث اليوم: من الأربعين النووية اللي في التطبيق، والضغط يفتح الحديث. -->
         <LinearLayout
+            android:id="@+id/cardHadith"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="10dp"
-            android:orientation="horizontal">
+            android:background="@drawable/bg_section_tile"
+            android:orientation="vertical"
+            android:paddingStart="14dp"
+            android:paddingTop="12dp"
+            android:paddingEnd="14dp"
+            android:paddingBottom="12dp"
+            android:visibility="gone">
 
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnWaking"
-                style="@style/NadiButton"
-                android:textColor="@color/row_ink"
-                app:backgroundTint="@color/row_fill"
-                app:elevation="0dp"
-                android:layout_width="0dp"
-                android:layout_height="58dp"
-                android:layout_weight="1"
-                android:text="@string/open_waking"
-                android:textSize="15sp"
-                android:maxLines="2"
-                app:autoSizeTextType="uniform"
-                app:autoSizeMinTextSize="10sp"
-                app:autoSizeMaxTextSize="13sp"
-                app:cornerRadius="12dp"
-                android:textStyle="bold"/>
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnSleep"
-                style="@style/NadiButton"
-                android:textColor="@color/row_ink"
-                app:backgroundTint="@color/row_fill"
-                app:elevation="0dp"
-                android:layout_width="0dp"
-                android:layout_height="58dp"
-                android:layout_marginStart="10dp"
-                android:layout_weight="1"
-                android:text="@string/open_sleep"
-                android:textSize="15sp"
-                android:maxLines="2"
-                app:autoSizeTextType="uniform"
-                app:autoSizeMinTextSize="10sp"
-                app:autoSizeMaxTextSize="13sp"
-                app:cornerRadius="12dp"
-                android:textStyle="bold"/>
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/hadith_of_day"
+                android:textColor="@color/tezhip_gold_deep"
+                android:textSize="11sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvDailyHadith"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:ellipsize="end"
+                android:maxLines="6"
+                android:textColor="@color/tezhip_ink"
+                android:textSize="15sp" />
+
+            <TextView
+                android:id="@+id/tvDailyHadithRef"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:textColor="@color/nadi_text_secondary"
+                android:textSize="11sp" />
         </LinearLayout>
 
-        <!-- الورد اليومي والختمات as one pair, the way the adhkar rows pair up. -->
+        <!-- خطة الحفظ: ورد اليوم والمراجعة المستحقة، والضغط يفتح الخطة. -->
         <LinearLayout
+            android:id="@+id/cardPlan"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="10dp"
-            android:orientation="horizontal">
+            android:background="@drawable/bg_section_tile"
+            android:orientation="vertical"
+            android:paddingStart="14dp"
+            android:paddingTop="12dp"
+            android:paddingEnd="14dp"
+            android:paddingBottom="12dp"
+            android:visibility="gone">
 
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnHomeWird"
-                style="@style/NadiButton"
-                android:layout_width="0dp"
-                android:layout_height="58dp"
-                android:layout_weight="1"
-                android:text="@string/wird_title"
-                android:textColor="@color/row_ink"
-                android:textSize="16sp"
-                android:maxLines="2"
-                app:autoSizeTextType="uniform"
-                app:autoSizeMinTextSize="10sp"
-                app:autoSizeMaxTextSize="14sp"
-                app:backgroundTint="@color/row_fill"
-                app:cornerRadius="12dp"
-                app:elevation="0dp"
-                android:textStyle="bold"/>
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/memorise_title"
+                android:textColor="@color/tezhip_gold_deep"
+                android:textSize="11sp"
+                android:textStyle="bold" />
 
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnKhatma"
-                style="@style/NadiButton"
-                android:layout_width="0dp"
-                android:layout_height="58dp"
-                android:layout_marginStart="10dp"
-                android:layout_weight="1"
-                android:text="@string/open_khatma"
-                android:textColor="@color/row_ink"
-                android:textSize="16sp"
-                android:maxLines="2"
-                app:autoSizeTextType="uniform"
-                app:autoSizeMinTextSize="10sp"
-                app:autoSizeMaxTextSize="14sp"
-                app:backgroundTint="@color/row_fill"
-                app:cornerRadius="12dp"
-                app:elevation="0dp"
-                android:textStyle="bold"/>
+            <TextView
+                android:id="@+id/tvPlanLine"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:gravity="center"
+                android:textColor="@color/tezhip_ink"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvPlanSub"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:gravity="center"
+                android:textColor="@color/nadi_text_secondary"
+                android:textSize="12sp" />
         </LinearLayout>
 
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
-            android:orientation="horizontal">
-
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnJawami"
-                style="@style/NadiButton"
-                android:layout_width="0dp"
-                android:layout_height="58dp"
-                android:layout_marginEnd="5dp"
-                android:layout_weight="1"
-                android:maxLines="2"
-                android:text="@string/open_jawami"
-                android:textColor="@color/row_ink"
-                android:textSize="15sp"
-                app:autoSizeMaxTextSize="13sp"
-                app:autoSizeMinTextSize="10sp"
-                app:autoSizeTextType="uniform"
-                app:backgroundTint="@color/row_fill"
-                app:cornerRadius="12dp"
-                app:elevation="0dp"
-                android:textStyle="bold"/>
-
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnProphetic"
-                style="@style/NadiButton"
-                android:layout_width="0dp"
-                android:layout_height="58dp"
-                android:layout_marginStart="5dp"
-                android:layout_weight="1"
-                android:maxLines="2"
-                android:text="@string/open_prophetic"
-                android:textColor="@color/row_ink"
-                android:textSize="15sp"
-                app:autoSizeMaxTextSize="13sp"
-                app:autoSizeMinTextSize="10sp"
-                app:autoSizeTextType="uniform"
-                app:backgroundTint="@color/row_fill"
-                app:cornerRadius="12dp"
-                app:elevation="0dp"
-                android:textStyle="bold"/>
-        </LinearLayout>
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
-            android:orientation="horizontal">
-
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnRuqyah"
-                style="@style/NadiButton"
-                android:textColor="@color/row_ink"
-                app:backgroundTint="@color/row_fill"
-                app:elevation="0dp"
-                android:layout_width="0dp"
-                android:layout_height="58dp"
-                android:layout_marginStart="10dp"
-                android:layout_weight="1"
-                android:text="@string/open_ruqyah"
-                android:textSize="15sp"
-                android:maxLines="2"
-                app:autoSizeTextType="uniform"
-                app:autoSizeMinTextSize="10sp"
-                app:autoSizeMaxTextSize="13sp"
-                app:cornerRadius="12dp"
-                android:textStyle="bold"/>
-        </LinearLayout>
+        <!-- مدخل رمضان: بيتحرك مع الشهر، ويفتح شاشة رمضان كاملة (الإمساكية والعبادات
+             وجدول الشهر والزكاة وأدلة المناسك). -->
 
 
-
-
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnHomeQibla"
-            style="@style/NadiButton"
-            android:layout_width="match_parent"
-            android:layout_height="58dp"
-            android:layout_marginTop="14dp"
-            android:layout_marginBottom="0dp"
-            android:text="@string/more_qibla"
-            android:textColor="@color/row_ink"
-            android:textSize="16sp"
-            app:backgroundTint="@color/row_fill"
-            app:cornerRadius="12dp"
-            app:elevation="0dp"
-                android:textStyle="bold"/>
+        <!-- البوابات (القرآن، الأذكار، الورد، الختمة، الأدعية، الرقية، القبلة) بقت في
+             «الأقسام» وحدها، فما عادت تُكرَّر هنا: الرئيسية بطاقة الصلاة وسجلّها وآية اليوم. -->
 
         <TextView
             android:layout_width="match_parent"
@@ -465,6 +476,6 @@
         android:layout_marginTop="10dp"
         android:layout_marginStart="12dp"
         android:background="@drawable/bg_menu_button_small"
-        android:contentDescription="@string/more_title"
+        android:contentDescription="@string/menu_title"
         android:src="@drawable/ic_menu" />
 </com.temoogin.nadi.TezhipFrame>

@@ -15,7 +15,7 @@ import org.robolectric.RuntimeEnvironment
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
-import org.robolectric.shadows.ShadowAlertDialog
+import org.robolectric.shadows.ShadowDialog
 import java.io.File
 
 /** The marks, the list, and coming back to where he stopped. */
@@ -76,7 +76,9 @@ class MarksRenderTest {
         val activity = Robolectric.buildActivity(MushafActivity::class.java, intent).setup().get()
         println("MARKS " + Prefs(app).pageMarks())
         activity.findViewById<View>(R.id.btnMarksList).performClick()
-        val dialog = ShadowAlertDialog.getLatestAlertDialog()
+        // The marks list is drawn by NadiDialog, which builds a plain Dialog rather
+        // than an AlertDialog, so the AlertDialog shadow never sees it.
+        val dialog = ShadowDialog.getLatestDialog()
             ?: error("no marks dialog, marks=" + Prefs(app).pageMarks())
         val decor = dialog.window!!.decorView
         val d = activity.resources.displayMetrics.density

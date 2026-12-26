@@ -14,6 +14,7 @@ class SourcesActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        Accent.apply(this)
         setContentView(R.layout.activity_sources)
         Sources.fill(this, findViewById<LinearLayout>(R.id.colSources))
 
@@ -34,5 +35,10 @@ class SourcesActivity : AppCompatActivity() {
             }
             title.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, size)
         }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        Accent.check(this)
     }
 }

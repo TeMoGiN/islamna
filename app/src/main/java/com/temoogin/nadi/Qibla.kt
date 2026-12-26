@@ -39,6 +39,27 @@ object Qibla {
     /** «على القبلة» once he is within this many degrees. */
     const val ON_QIBLA_DEGREES = 4f
 
+    /**
+     * The heading the needle is drawn from.
+     *
+     * The compass reports the phone's heading from magnetic north; the qibla bearing is
+     * measured from true north; the difference is the local magnetic declination. It is
+     * computed on the device, offline, by Android's GeomagneticField, which is the World
+     * Magnetic Model and good to about a degree away from the poles.
+     *
+     * There is no double correction to guard against: Sensor.TYPE_ROTATION_VECTOR and
+     * getOrientation both report a magnetic heading, and this app is the only thing that
+     * adds the declination. Android exposes no true-north heading to correct twice.
+     */
+    fun trueHeading(magnetic: Double, latitude: Double, longitude: Double, atMillis: Long): Double {
+        val declination = android.hardware.GeomagneticField(
+            latitude.toFloat(), longitude.toFloat(), 0f, atMillis
+        ).declination.toDouble()
+        var heading = (magnetic + declination) % 360.0
+        if (heading < 0.0) heading += 360.0
+        return heading
+    }
+
     fun onQibla(heading: Float, qibla: Float): Boolean =
         abs(turn(heading, qibla)) <= ON_QIBLA_DEGREES
 }

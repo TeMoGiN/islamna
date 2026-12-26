@@ -151,14 +151,14 @@ class ReminderVoiceService : Service() {
         val channelId = CH_VOICE
         val manager = getSystemService(NotificationManager::class.java)
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && manager != null) {
-            if (manager.getNotificationChannel(channelId) == null) {
+            run {
                 manager.createNotificationChannel(
                     NotificationChannel(
                         channelId,
-                        getString(R.string.channel_reminder_voice),
+                        AppText.s(this, R.string.channel_reminder_voice),
                         NotificationManager.IMPORTANCE_LOW
                     ).apply {
-                        description = getString(R.string.channel_reminder_voice_desc)
+                        description = AppText.s(this@ReminderVoiceService, R.string.channel_reminder_voice_desc)
                         setSound(null, null)
                         enableVibration(false)
                     }
@@ -167,8 +167,8 @@ class ReminderVoiceService : Service() {
         }
         val notification = NotificationCompat.Builder(this, channelId)
             .setSmallIcon(R.drawable.ic_notification)
-            .setContentTitle(getString(R.string.reminder_voice_title))
-            .setContentText(getString(R.string.reminder_voice_body, prayerName(this, key)))
+            .setContentTitle(AppText.s(this, R.string.reminder_voice_title))
+            .setContentText(AppText.s(this, R.string.reminder_voice_body, prayerName(this, key)))
             .setPriority(NotificationCompat.PRIORITY_LOW)
             .setOngoing(true)
             .build()

@@ -7,15 +7,15 @@
     android:viewportHeight="40">
     <path
         android:pathData="M2,18 C2,8 8,2 18,2"
-        android:strokeColor="@color/nadi_orn"
+        android:strokeColor="?attr/nadiAccent"
         android:strokeWidth="1.4"
         android:fillColor="@android:color/transparent" />
     <path
         android:pathData="M8,18 C8,12 12,8 18,8"
-        android:strokeColor="@color/nadi_orn"
+        android:strokeColor="?attr/nadiAccent"
         android:strokeWidth="1.4"
         android:fillColor="@android:color/transparent" />
     <path
         android:pathData="M18,18 m-2.4,0 a2.4,2.4 0 1,0 4.8,0 a2.4,2.4 0 1,0 -4.8,0"
-        android:fillColor="@color/nadi_orn" />
+        android:fillColor="?attr/nadiAccent" />
 </vector>

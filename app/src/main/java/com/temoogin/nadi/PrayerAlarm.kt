@@ -51,38 +51,38 @@ object PrayerAlarm {
         // The adhan channel carries no sound of its own: a channel sound cannot be
         // stopped once the system starts it, and the recording runs past three
         // minutes. AdhanService plays it and its notification stops it.
-        if (manager.getNotificationChannel(AdhanService.CH_PLAY) == null) {
+        run {
             manager.createNotificationChannel(
                 NotificationChannel(
                     AdhanService.CH_PLAY,
-                    context.getString(R.string.channel_adhan_play),
+                    AppText.s(context, R.string.channel_adhan_play),
                     NotificationManager.IMPORTANCE_HIGH
                 ).apply {
-                    description = context.getString(R.string.channel_adhan_play_desc)
+                    description = AppText.s(context, R.string.channel_adhan_play_desc)
                     setSound(null, null)
                     enableVibration(true)
                 }
             )
         }
-        if (manager.getNotificationChannel(CH_NOTIFY) == null) {
+        run {
             val sound = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_ALARM)
                 ?: RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION)
             manager.createNotificationChannel(
-                NotificationChannel(CH_NOTIFY, context.getString(R.string.sound_notify), NotificationManager.IMPORTANCE_HIGH).apply {
-                    description = context.getString(R.string.channel_prayer_desc)
+                NotificationChannel(CH_NOTIFY, AppText.s(context, R.string.sound_notify), NotificationManager.IMPORTANCE_HIGH).apply {
+                    description = AppText.s(context, R.string.channel_prayer_desc)
                     if (sound != null) setSound(sound, attrs)
                     enableVibration(true)
                 }
             )
         }
-        if (manager.getNotificationChannel(CH_REMINDER) == null) {
+        run {
             val sound = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION)
             // HIGH, so the ten-minute reminder is a banner over whatever is on
             // screen rather than a card waiting in the shade. A new id, because a
             // channel's importance is fixed once it exists.
             manager.createNotificationChannel(
-                NotificationChannel(CH_REMINDER, context.getString(R.string.channel_reminder), NotificationManager.IMPORTANCE_HIGH).apply {
-                    description = context.getString(R.string.channel_reminder_desc)
+                NotificationChannel(CH_REMINDER, AppText.s(context, R.string.channel_reminder), NotificationManager.IMPORTANCE_HIGH).apply {
+                    description = AppText.s(context, R.string.channel_reminder_desc)
                     if (sound != null) setSound(sound, attrs)
                     enableVibration(false)
                 }
@@ -93,10 +93,10 @@ object PrayerAlarm {
         // new id and the old entry is only a dead line in the phone's settings.
         manager.deleteNotificationChannel("prayer_reminder")
 
-        if (manager.getNotificationChannel(CH_SILENT) == null) {
+        run {
             manager.createNotificationChannel(
-                NotificationChannel(CH_SILENT, context.getString(R.string.sound_silent), NotificationManager.IMPORTANCE_HIGH).apply {
-                    description = context.getString(R.string.channel_prayer_desc)
+                NotificationChannel(CH_SILENT, AppText.s(context, R.string.sound_silent), NotificationManager.IMPORTANCE_HIGH).apply {
+                    description = AppText.s(context, R.string.channel_prayer_desc)
                     setSound(null, null)
                     enableVibration(true)
                 }
@@ -131,7 +131,9 @@ object PrayerAlarm {
             cal.set(Calendar.SECOND, 0)
             cal.set(Calendar.MILLISECOND, 0)
             val midnight = cal.timeInMillis
-            val offset = tz.getOffset(midnight) / 3_600_000.0
+            // Noon, not midnight: a clock change lands in the small hours in every
+            // zone that has one, so noon is past it.
+            val offset = tz.getOffset(midnight + 12L * 3_600_000L) / 3_600_000.0
             val times = try {
                 PrayerMath.forDate(
                     cal.get(Calendar.YEAR), cal.get(Calendar.MONTH) + 1, cal.get(Calendar.DAY_OF_MONTH),
@@ -169,7 +171,7 @@ object PrayerAlarm {
                 Triple(4, context.getString(R.string.isha), ishaHours)
             )
             for ((idx, name, hours) in prayers) {
-                val at = midnight + Math.round(hours * 3_600_000.0)
+                val at = PrayerMath.instantOf(midnight, hours, tz)
                 if (at <= now + 30_000L) continue
                 val intent = Intent(context, PrayerReceiver::class.java).apply {
                     putExtra("key", PRAYER_KEYS[idx])
@@ -182,14 +184,41 @@ object PrayerAlarm {
                     context, REQ_BASE + idx + dayShift * 10, intent,
                     PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
                 )
-                book(context, manager, at, pending, alarmClockFallback = true)
+                book(context, manager, at, pending)
+
+                // تنبيهات الأذكار المربوطة بالمواقيت: الصباح بعد الفجر، المساء بعد العصر،
+                // وأذكار بعد الصلاة بعد كل واحدة من الخمس. بتتحرك مع المواقيت طول السنة.
+                run {
+                    val p = Prefs(context)
+                    val morning = AdhkarAlarm.item("morning")
+                    val evening = AdhkarAlarm.item("evening")
+                    val every = AdhkarAlarm.item("after_prayer")
+                    if (morning != null && idx == 0 && p.adhkarOn(morning.key)) {
+                        AdhkarAlarm.bookTied(
+                            context, morning,
+                            at + p.adhkarOffset(morning.key, 30) * 60_000L, idx
+                        )
+                    }
+                    if (evening != null && idx == 2 && p.adhkarOn(evening.key)) {
+                        AdhkarAlarm.bookTied(
+                            context, evening,
+                            at + p.adhkarOffset(evening.key, 30) * 60_000L, idx
+                        )
+                    }
+                    if (every != null && p.adhkarOn(every.key)) {
+                        AdhkarAlarm.bookTied(
+                            context, every,
+                            at + p.adhkarOffset(every.key, 10) * 60_000L, idx
+                        )
+                    }
+                }
 
                 // The reminders before it, on the same exact path, so they survive
                 // the phone sleeping just as the adhan does. Their times are the
                 // prayer's own time, offsets already applied above. Two of them: the
                 // card at the lead in Settings, then the card and the spoken sentence
                 // at the fixed five minutes.
-                for ((slot, lead) in reminderLeads(prefs.reminderMinutes()).withIndex()) {
+                for ((slot, lead) in reminderLeads(prefs.remindFor(PRAYER_KEYS[idx])).withIndex()) {
                     val remindAt = reminderAt(at, lead)
                     if (remindAt <= now + 30_000L) continue
                     val remindIntent = Intent(context, PrayerReceiver::class.java).apply {
@@ -206,7 +235,7 @@ object PrayerAlarm {
                         context, REQ_BASE + 50 + slot * 40 + idx + dayShift * 10, remindIntent,
                         PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
                     )
-                    book(context, manager, remindAt, remindPending, alarmClockFallback = false)
+                    book(context, manager, remindAt, remindPending)
                 }
             }
         }
@@ -228,8 +257,7 @@ object PrayerAlarm {
         context: Context,
         manager: AlarmManager,
         at: Long,
-        pending: PendingIntent,
-        alarmClockFallback: Boolean
+        pending: PendingIntent
     ) {
         // setAlarmClock first, and not as a fallback.
         //
@@ -308,7 +336,8 @@ object PrayerAlarm {
 /** The reminder ten minutes out: the prayer card's own information, quiet. */
 private fun showReminder(context: Context, name: String, time: String, lead: Int) {
     val minutes = TimeFormat.arabic(lead)
-    val whenText = context.getString(
+    val whenText = AppText.s(
+        context,
         if (lead <= 10) R.string.notif_reminder_in else R.string.notif_reminder_in_long, minutes
     )
     val views = android.widget.RemoteViews(context.packageName, R.layout.notification_reminder)
@@ -346,8 +375,8 @@ open class PrayerReceiver : BroadcastReceiver() {
      * The one thing a test stands in for: starting the audio. Everything else in
      * this receiver is the real path.
      */
-    protected open fun startAdhan(context: Context) {
-        AdhanService.start(context)
+    protected open fun startAdhan(context: Context, notifId: Int) {
+        AdhanService.start(context, notifId = notifId)
     }
 
     override fun onReceive(context: Context, intent: Intent) {
@@ -387,9 +416,20 @@ open class PrayerReceiver : BroadcastReceiver() {
             if (last > 0L && nowMs - last < 10 * 60_000L) return
             prefs.setLastAlert(key, nowMs)
         }
-        val wantsAdhan = prefs.sound() == Prefs.SOUND_ADHAN &&
+        // الصوت والتنبيه لكل صلاة على حدة: the prayer's own sound when he set one,
+        // the app-wide one otherwise, so the row he changed is the one that changes.
+        val sound = if (key.isEmpty()) prefs.sound() else prefs.soundFor(key)
+        // A call that is up or ringing when the prayer lands: no sound at all, just the
+        // card. The alarm stream is not ducked by the call, so playing would put the
+        // adhan in his ear over the person talking.
+        val inCall = runCatching {
+            val am = context.getSystemService(Context.AUDIO_SERVICE) as android.media.AudioManager
+            am.mode == android.media.AudioManager.MODE_IN_CALL ||
+                am.mode == android.media.AudioManager.MODE_RINGTONE
+        }.getOrDefault(false)
+        val wantsAdhan = sound == Prefs.SOUND_ADHAN && !inCall &&
             (key.isEmpty() || prefs.alarmOn(key))
-        val channel = PrayerAlarm.channelFor(prefs.sound())
+        val channel = if (inCall) PrayerAlarm.CH_SILENT else PrayerAlarm.channelFor(sound)
 
         val open = Intent(context, MainActivity::class.java)
         val contentIntent = PendingIntent.getActivity(
@@ -399,13 +439,13 @@ open class PrayerReceiver : BroadcastReceiver() {
 
         val notification = NotificationCompat.Builder(context, channel)
             .setSmallIcon(R.drawable.ic_notification)
-            .setContentTitle(context.getString(R.string.alert_title, name))
+            .setContentTitle(AppText.s(context, R.string.alert_title, name))
             // The adhan is a card now, not a screen: it comes down from the top and
             // stays in the shade with its own stop, so he can silence it without
             // leaving whatever he was doing.
             .addAction(
                 0,
-                context.getString(R.string.alert_stop),
+                AppText.s(context, R.string.alert_stop),
                 PendingIntent.getService(
                     context, 5,
                     Intent(context, AdhanService::class.java)
@@ -423,7 +463,7 @@ open class PrayerReceiver : BroadcastReceiver() {
             .setContentIntent(contentIntent)
             .apply {
                 if (android.os.Build.VERSION.SDK_INT < android.os.Build.VERSION_CODES.O) {
-                    when (prefs.sound()) {
+                    when (sound) {
                         // the service is playing it; the notification stays quiet
                         Prefs.SOUND_ADHAN -> setSound(null)
                         Prefs.SOUND_SILENT -> setSound(null)
@@ -454,7 +494,7 @@ open class PrayerReceiver : BroadcastReceiver() {
 
         if (wantsAdhan) {
             try {
-                startAdhan(context)
+                startAdhan(context, name.hashCode())
             } catch (t: Throwable) {
                 // Android 12+ can refuse a foreground service started from the
                 // background. The card is already on screen; give it a sound so the
@@ -481,11 +521,11 @@ open class PrayerReceiver : BroadcastReceiver() {
         nightRule: Boolean,
         contentIntent: PendingIntent
     ) {
-        val text = if (nightRule) context.getString(R.string.alert_body_night_rule, place, time)
-        else context.getString(R.string.alert_body, place, time)
+        val text = if (nightRule) AppText.s(context, R.string.alert_body_night_rule, place, time)
+        else AppText.s(context, R.string.alert_body, place, time)
         val fallback = NotificationCompat.Builder(context, PrayerAlarm.CH_NOTIFY)
             .setSmallIcon(R.drawable.ic_notification)
-            .setContentTitle(context.getString(R.string.alert_title, name))
+            .setContentTitle(AppText.s(context, R.string.alert_title, name))
             .setContentText(text)
             .setPriority(NotificationCompat.PRIORITY_HIGH)
             .setCategory(NotificationCompat.CATEGORY_ALARM)
@@ -532,6 +572,7 @@ class BootReceiver : BroadcastReceiver() {
         ) {
             PrayerAlarm.scheduleAll(context)
             AdhkarAlarm.scheduleAll(context)
+            MemoriseAlarm.schedule(context)
             // A new build is a new card. Without this the widget kept the layout of
             // the version before until some later alarm happened to repaint it, which
             // is why the card on the phone did not match the render that shipped.

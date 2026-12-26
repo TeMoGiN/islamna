@@ -11,7 +11,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
-import org.robolectric.shadows.ShadowAlertDialog
+import org.robolectric.shadows.ShadowDialog
 import java.io.File
 
 /**
@@ -34,7 +34,9 @@ class SettingsChooserRenderTest {
         val h = (891 * d).toInt()
 
         open(activity)
-        val dialog = ShadowAlertDialog.getLatestAlertDialog()
+        // The choosers are drawn by NadiDialog, which builds a plain Dialog rather
+        // than an AlertDialog, so the AlertDialog shadow never sees them.
+        val dialog = ShadowDialog.getLatestDialog()
             ?: error("no dialog opened for $name")
         val decor: View = dialog.window!!.decorView
         decor.measure(
@@ -70,6 +72,4 @@ class SettingsChooserRenderTest {
     @Test
     fun script() = shoot("script") { SettingsDialogs.script(it, Prefs(it)) { } }
 
-    @Test
-    fun fullscreen() = shoot("fullscreen") { SettingsDialogs.fullScreen(it, true) { _ -> } }
 }

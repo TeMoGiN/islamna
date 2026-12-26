@@ -12,6 +12,7 @@ class AboutActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        Accent.apply(this)
         setContentView(R.layout.activity_about)
 
         // The version comes from the installed package, never from a constant, so
@@ -41,5 +42,10 @@ class AboutActivity : AppCompatActivity() {
             }
             title.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, size)
         }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        Accent.check(this)
     }
 }

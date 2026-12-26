@@ -28,6 +28,12 @@ object Khatma {
         val month: String,
         /** Pages of the mushaf opened this month, counted once each. */
         val pages: Set<Int>,
+        /**
+         * Khatmas finished this month. A page counts once, so the page set alone can
+         * never hold more than 604: without this a target above one could not be
+         * reached, however much he read.
+         */
+        val done: Int = 0,
         /** Dates (yyyy-MM-dd) of the khatmas finished, oldest first. */
         val log: List<String>
     ) {
@@ -35,7 +41,7 @@ object Khatma {
         val isSet: Boolean get() = target > 0
         val daysInMonth: Int get() = monthLength(month)
         val dayOfMonth: Int get() = today()
-        val read: Int get() = pages.size
+        val read: Int get() = done * PAGES_PER_KHATMA + pages.size
         val monthGoal: Int get() = target * PAGES_PER_KHATMA
         val remaining: Int get() = (monthGoal - read).coerceAtLeast(0)
         val daysLeft: Int get() = (daysInMonth - dayOfMonth + 1).coerceAtLeast(1)
@@ -81,10 +87,10 @@ object Khatma {
         val log = readLog(p)
         if (p.getString("month", null) != month) {
             // A new month starts with nothing read; the finished khatmas stay.
-            p.edit().putString("month", month).putString("pages", "[]").apply()
-            return State(target, month, emptySet(), log)
+            p.edit().putString("month", month).putString("pages", "[]").putInt("done", 0).apply()
+            return State(target, month, emptySet(), 0, log)
         }
-        return State(target, month, readPages(p), log)
+        return State(target, month, readPages(p), p.getInt("done", 0).coerceAtLeast(0), log)
     }
 
     /**
@@ -102,13 +108,31 @@ object Khatma {
     fun recordPage(context: Context, page: Int) {
         if (page < 1 || page > PAGES_PER_KHATMA) return
         val s = state(context)
-        if (page in s.pages) return
-        val pages = s.pages.toMutableSet().apply { add(page) }
         val log = s.log.toMutableList()
-        val finished = pages.size / PAGES_PER_KHATMA
-        while (log.size < finished) log.add(todayKey())
+        var done = s.done
+        var pages = s.pages
+        // A full mushaf is a finished khatma: it goes to the log and the page set starts
+        // again, so a target above one can be reached. This also catches a set that was
+        // filled before the counter existed.
+        if (pages.size >= PAGES_PER_KHATMA) {
+            pages = emptySet()
+            done += 1
+            log.add(todayKey())
+        } else if (page in pages) {
+            return
+        }
+        var next = pages.toMutableSet().apply { add(page) }
+        // The 604th page finishes the khatma there and then: waiting for the next page
+        // to roll it over left the log, and so the finished count on the screen, one
+        // khatma behind until he opened the mushaf again.
+        if (next.size >= PAGES_PER_KHATMA) {
+            next = mutableSetOf()
+            done += 1
+            log.add(todayKey())
+        }
         sp(context).edit()
-            .putString("pages", JSONArray(pages.sorted()).toString())
+            .putString("pages", JSONArray(next.sorted()).toString())
+            .putInt("done", done)
             .putString("log", JSONArray(log).toString())
             .apply()
     }

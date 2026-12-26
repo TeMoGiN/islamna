@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- لون التمييز في التطبيق. ثلاثة أوجه للون واحد، وكل وجه له قيمته في النهاري
+         والليلي، لأن الدور الذي يلعبه اللون هو ما يحدد ما يحتاجه من تباين:
+
+         nadiAccent      اللون المرسوم على الورق: نص، أيقونة، خط رفيع. في الليلي يجب أن
+                         يفتح ليُقرأ على خلفية داكنة.
+         nadiAccentFill  اللون الذي يُملأ به سطح: شريحة، نقطة، زر. في الليلي يبقى غامقًا
+                         لأن النص فوقه فاتح.
+         nadiOnAccent    النص فوق السطح المملوء. -->
+    <attr name="nadiAccent" format="color" />
+    <attr name="nadiAccentFill" format="color" />
+    <attr name="nadiOnAccent" format="color" />
+    <!-- الدرجة الأغمق من التمييز: عناوين وأسماء تُكتب على الورق فتحتاج تباينًا أعلى. -->
+    <attr name="nadiAccentDeep" format="color" />
+    <attr name="nadiOutline" format="color" />
+    <attr name="nadiAccentOnDark" format="color" />
+    <!-- نسخة باهتة جدًا: خلفية شريحة أو مفتاح مضيء. -->
+    <attr name="nadiAccentSoft" format="color" />
+    <!-- التمييز بشفافية على الورق: نقطة تقدّم ناقصة. -->
+    <attr name="nadiAccentFaint" format="color" />
+</resources>

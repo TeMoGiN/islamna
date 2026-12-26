@@ -46,7 +46,7 @@ object WidgetData {
         val prayers = slots(context, dayTimes).filter { it.prayer }
 
         var base = today.timeInMillis
-        var target = prayers.firstOrNull { instant(base, it.hours) > now }
+        var target = prayers.firstOrNull { instant(base, it.hours, tz) > now }
         if (target == null) {
             // Every prayer of today has passed: the next one is tomorrow's fajr.
             val tomorrow = (today.clone() as Calendar).apply { add(Calendar.DAY_OF_MONTH, 1) }
@@ -55,7 +55,7 @@ object WidgetData {
             base = tomorrow.timeInMillis
         }
 
-        val leftMs = (instant(base, target.hours) - now).coerceAtLeast(0L)
+        val leftMs = (instant(base, target.hours, tz) - now).coerceAtLeast(0L)
         return WidgetState(
             hasCity = true,
             // The card follows the theme chosen inside the app. It used to follow the
@@ -99,8 +99,14 @@ object WidgetData {
         Slot("isha", context.getString(R.string.isha), t.isha, true)
     )
 
-    private fun timesOf(prefs: Prefs, city: City, day: Calendar, tz: TimeZone): DayTimes? {
-        val offset = tz.getOffset(day.timeInMillis) / 3_600_000.0
+    /**
+     * The day's times as the widget computes them. Internal rather than private so a
+     * test can hold them against the app's own calculation for every method: the two
+     * paths are one rule written twice, and the widget once drifted from it.
+     */
+    internal fun timesOf(prefs: Prefs, city: City, day: Calendar, tz: TimeZone): DayTimes? {
+        // Noon, not midnight: a clock change lands in the small hours, so noon is past it.
+        val offset = tz.getOffset(day.timeInMillis + 12L * 3_600_000L) / 3_600_000.0
         val method = prefs.method()
         val settings = PrayerMath.Settings(
             fajrAngle = method.fajrAngle,
@@ -112,7 +118,7 @@ object WidgetData {
             adjustMaghrib = prefs.adjust("maghrib"),
             adjustIsha = prefs.adjust("isha")
         )
-        return runCatching {
+        val times = runCatching {
             PrayerMath.forDate(
                 day.get(Calendar.YEAR),
                 day.get(Calendar.MONTH) + 1,
@@ -122,9 +128,17 @@ object WidgetData {
                 offset,
                 settings
             )
-        }.getOrNull()?.takeIf { it.valid }
+        }.getOrNull()?.takeIf { it.valid } ?: return null
+        // Umm al-Qura and Qatar fix isha by an interval after maghrib rather than by a
+        // twilight angle. The home screen honours that, so the widget has to as well or
+        // the two show different times for the same prayer.
+        return if (method.ishaAngle <= 0.0) {
+            times.copy(isha = PrayerMath.fixHour(times.maghrib + 1.5 + prefs.adjust("isha") / 60.0))
+        } else {
+            times
+        }
     }
 
-    private fun instant(midnight: Long, hours: Double): Long =
-        midnight + Math.round(hours * 3_600_000.0)
+    private fun instant(midnight: Long, hours: Double, tz: TimeZone): Long =
+        PrayerMath.instantOf(midnight, hours, tz)
 }

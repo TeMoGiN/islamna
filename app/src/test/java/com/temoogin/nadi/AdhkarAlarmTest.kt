@@ -17,8 +17,9 @@ import org.robolectric.annotation.Config
 import java.util.Calendar
 
 /**
- * The four adhkar reminders: booked on the same alarm path as the prayers, one
- * switch each, and a notification that opens the screen it belongs to.
+ * The five adhkar reminders: two he sets by the clock (sleep and waking) and three
+ * that ride on a prayer (morning on fajr, evening on asr, after-prayer on every
+ * prayer). One switch each, and a notification that opens the screen it belongs to.
  */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34])
@@ -40,8 +41,11 @@ class AdhkarAlarmTest {
         }
     }
 
+    /** The reminders booked at a clock time of their own: REQ_BASE + index. */
     private fun adhkarAlarms(): List<Triple<Int, Int, Int>> =
-        booked().filter { it.first in 6100..6103 }
+        booked().filter { it.first in 6100..6199 }
+
+    private fun untied() = AdhkarAlarm.ITEMS.filter { it.tied == null }
 
     @Test
     fun allFourAreOnByDefault() {
@@ -65,15 +69,22 @@ class AdhkarAlarmTest {
     }
 
     @Test
-    fun allFourAreBookedAtTheirOwnTimes() {
+    fun theClockRemindersAreBookedAtTheirOwnTimes() {
         val c = ctx()
         for (item in AdhkarAlarm.ITEMS) Prefs(c).setAdhkarOn(item.key, true)
         AdhkarAlarm.scheduleAll(c)
         val booked = adhkarAlarms()
-        assertEquals("four reminders booked", 4, booked.size)
-        val defaults = AdhkarAlarm.ITEMS.map { it.defaultHour to it.defaultMinute }
-        val actual = booked.sortedBy { it.first }.map { it.second to it.third }
+        // Only the two he sets by the clock: the other three are booked with the
+        // prayers by bookTied, so they must not appear on this path at all.
+        assertEquals("two clock reminders booked", untied().size, booked.size)
+        val defaults = untied().map { it.defaultHour to it.defaultMinute }
+        val actual = booked.map { it.second to it.third }
         assertEquals(defaults.sortedBy { it.first }, actual.sortedBy { it.first })
+        val morningCode = 6100 + AdhkarAlarm.indexOf("morning")
+        assertTrue(
+            "the tied morning reminder is not booked by the clock path",
+            booked.none { it.first == morningCode }
+        )
     }
 
     @Test
@@ -81,14 +92,16 @@ class AdhkarAlarmTest {
         val c = ctx()
         for (item in AdhkarAlarm.ITEMS) Prefs(c).setAdhkarOn(item.key, true)
         AdhkarAlarm.scheduleAll(c)
-        assertEquals(4, adhkarAlarms().size)
+        assertEquals(untied().size, adhkarAlarms().size)
 
         Prefs(c).setAdhkarOn("sleep", false)
         AdhkarAlarm.scheduleAll(c)
         val left = adhkarAlarms()
-        assertEquals("three left", 3, left.size)
+        assertEquals("one clock reminder left", untied().size - 1, left.size)
         val sleepCode = 6100 + AdhkarAlarm.indexOf("sleep")
         assertTrue("sleep is gone", left.none { it.first == sleepCode })
+        val wakingCode = 6100 + AdhkarAlarm.indexOf("waking")
+        assertTrue("waking is still there", left.any { it.first == wakingCode })
     }
 
     @Test
@@ -99,10 +112,12 @@ class AdhkarAlarmTest {
         val prayersBefore = booked().filter { it.first in 4200..4260 }
         assertTrue("prayer alarms exist", prayersBefore.isNotEmpty())
 
-        // put the morning reminder on a prayer's own minute
+        // Put a clock reminder on a prayer's own minute. "sleep" is the one to move:
+        // morning is tied to fajr now, so its time comes from the prayer itself and
+        // setting it by hand would do nothing.
         val prayerMinute = prayersBefore.first()
-        Prefs(c).setAdhkarTime("morning", prayerMinute.second, prayerMinute.third)
-        Prefs(c).setAdhkarOn("morning", true)
+        Prefs(c).setAdhkarTime("sleep", prayerMinute.second, prayerMinute.third)
+        Prefs(c).setAdhkarOn("sleep", true)
         AdhkarAlarm.scheduleAll(c)
 
         val after = booked()
@@ -111,7 +126,7 @@ class AdhkarAlarmTest {
         assertTrue(
             "the reminder is booked on that same minute",
             after.any {
-                it.first == 6100 + AdhkarAlarm.indexOf("morning") &&
+                it.first == 6100 + AdhkarAlarm.indexOf("sleep") &&
                     it.second == prayerMinute.second && it.third == prayerMinute.third
             }
         )
@@ -179,7 +194,10 @@ class AdhkarAlarmTest {
         BootReceiver().onReceive(c, Intent(Intent.ACTION_BOOT_COMPLETED))
         val all = booked()
         assertTrue("the prayers are back", all.any { it.first in 4200..4260 })
-        assertEquals("all four reminders are back", 4, all.count { it.first in 6100..6103 })
+        assertEquals("the two clock reminders are back", untied().size,
+            all.count { it.first in 6100..6199 })
+        assertTrue("the reminders that ride on a prayer are back too",
+            all.any { it.first in 6300..6399 })
     }
 
     @Test

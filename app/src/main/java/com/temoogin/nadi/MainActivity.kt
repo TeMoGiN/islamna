@@ -9,7 +9,7 @@ import android.view.Gravity
 import android.view.View
 import android.widget.LinearLayout
 import android.widget.TextView
-import androidx.appcompat.app.AppCompatActivity
+import android.widget.Toast
 import com.google.android.material.button.MaterialButton
 import java.util.Calendar
 import java.util.Locale
@@ -21,7 +21,7 @@ private const val REQ_LOCATION = 2
 /** سورة الكهف, the surah the Friday strip opens. */
 private const val KAHF_SURAH = 18
 
-class MainActivity : AppCompatActivity() {
+class MainActivity : SimpleBase() {
 
     private lateinit var prefs: Prefs
     private lateinit var tvNextName: TextView
@@ -31,6 +31,9 @@ class MainActivity : AppCompatActivity() {
     private var nextKeyShown: String? = null
     private lateinit var tvNextTime: TextView
     private lateinit var listTimes: LinearLayout
+    private lateinit var prayerLogLine: TextView
+    private lateinit var prayerPills: LinearLayout
+    private lateinit var prayerWeek: LinearLayout
 
     private val handler = Handler(Looper.getMainLooper())
     private val ticker = object : Runnable {
@@ -49,8 +52,114 @@ class MainActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        Accent.apply(this)
         prefs = Prefs(this)
         setContentView(R.layout.activity_main)
+        buildAdhanCard()
+        BottomNav.attach(this, BottomNav.HOME)
+
+        // سجل الصلاة: five pills he ticks himself, and the run of complete days under
+        // them. Everything stays on the phone.
+        prayerLogLine = findViewById(R.id.tvPrayerLogLine)
+        prayerPills = findViewById(R.id.rowPrayerPills)
+        prayerWeek = findViewById(R.id.rowPrayerWeek)
+        buildPrayerPills()
+
+        // آية اليوم: from the mushaf already on the phone, so the card costs nothing
+        // and works with the radio off. Gone when the text is not readable.
+        DailyVerse.today(this)?.let { (text, verse) ->
+            val card = findViewById<android.view.View>(R.id.cardAyah)
+            card.visibility = View.VISIBLE
+            findViewById<TextView>(R.id.tvDailyAyah).text = text
+            val name = Quran.index(this).firstOrNull { it.number == verse.surah }?.name ?: ""
+            findViewById<TextView>(R.id.tvDailyAyahRef).text =
+                getString(R.string.ayah_of_day_ref, name, arabicDigits(verse.ayah))
+            // الضغط على الآية يفتح تفسيرها: نفس شاشة التفسير اللي التطبيق بيبنيها،
+            // وبتاخد الآية المعروضة نفسها، فمافيش باب مؤقت يتشال بعدين.
+            card.setOnClickListener {
+                startActivity(
+                    Intent(this, TafsirActivity::class.java)
+                        .putExtra(TafsirActivity.EXTRA_SURAH, verse.surah)
+                        .putExtra(TafsirActivity.EXTRA_AYAH, verse.ayah)
+                )
+            }
+        }
+
+        // مدخل رمضان: سطر الحالة على اليمين، والضغط يفتح شاشة رمضان كاملة.
+        // خطة الحفظ: ورد اليوم والمراجعة المستحقة، والضغط يفتح الخطة.
+        // حديث اليوم: من الأربعين النووية اللي في التطبيق، والضغط يفتح الحديث نفسه.
+        run {
+            val item = DailyHadith.today(this)
+            if (item != null) {
+                val card = findViewById<android.view.View>(R.id.cardHadith)
+                card.visibility = View.VISIBLE
+                findViewById<TextView>(R.id.tvDailyHadith).text = item.text
+                findViewById<TextView>(R.id.tvDailyHadithRef).text = getString(
+                    R.string.hadith_of_day_ref, item.title, TimeFormat.arabic(item.n)
+                )
+                card.setOnClickListener {
+                    startActivity(
+                        Intent(this, NawawiActivity::class.java)
+                            .putExtra(NawawiActivity.EXTRA_NUMBER, item.n)
+                    )
+                }
+            }
+        }
+
+        // خطة الحفظ: الكارت بيظهر دايمًا بحالة مفهومة — مفيش خطة، أو خطة وورد
+        // اليوم، أو خطة خلصت سورتها. ما ينفعش يطلع فاضي في أي حالة.
+        run {
+            val card = findViewById<android.view.View>(R.id.cardPlan)
+            val line = findViewById<TextView>(R.id.tvPlanLine)
+            val sub = findViewById<TextView>(R.id.tvPlanSub)
+            val plan = Memorise.plan(this)
+            if (plan == null) {
+                line.text = getString(R.string.memorise_home_start)
+                sub.text = getString(R.string.memorise_home_start_sub)
+            } else {
+                val portion = Memorise.portion(this, plan)
+                val due = Memorise.due(this, plan)
+                val name = Quran.index(this).firstOrNull { it.number == plan.surah }?.name
+                    ?: getString(R.string.memorise_home_surah_fallback)
+                line.text = getString(
+                    R.string.memorise_home_line,
+                    name,
+                    if (portion.isEmpty()) getString(R.string.memorise_home_finished)
+                    else TimeFormat.arabic(portion.first()) + "–" + TimeFormat.arabic(portion.last())
+                )
+                sub.text = getString(
+                    R.string.memorise_home_sub,
+                    TimeFormat.arabic(due.size),
+                    TimeFormat.arabic(Memorise.progress(this, plan))
+                )
+            }
+            card.visibility = View.VISIBLE
+            card.setOnClickListener {
+                startActivity(Intent(this, MemoriseActivity::class.java))
+            }
+        }
+
+        // دعاء اليوم: من جوامع الدعاء، والضغط يفتح المجموعة عند الدعاء نفسه.
+        run {
+            val item = DailyDua.today(this)
+            if (item != null) {
+                val card = findViewById<android.view.View>(R.id.cardDua)
+                card.visibility = View.VISIBLE
+                findViewById<TextView>(R.id.tvDailyDua).text = item.text
+                findViewById<TextView>(R.id.tvDailyDuaRef).text = getString(R.string.dua_of_day_ref)
+                card.setOnClickListener {
+                    startActivity(
+                        Intent(this, AdhkarActivity::class.java)
+                            .putExtra(AdhkarActivity.EXTRA_KIND, Adhkar.KIND_JAWAMI)
+                    )
+                }
+            }
+        }
+
+        findViewById<android.view.View>(R.id.cardRamadan).setOnClickListener {
+            startActivity(Intent(this, RamadanActivity::class.java))
+        }
+        findViewById<TextView>(R.id.tvRamadanCardLine).text = RamadanTools.headline(this)
         // A new install gets the welcome screen once, over the app that is
         // already built underneath it: dismissing it leaves the app running.
         WelcomeActivity.showIfFirstRun(this, Prefs(this))
@@ -80,74 +189,122 @@ class MainActivity : AppCompatActivity() {
             // real percentage, instead of starting silently behind a closed strip.
             banner.text = getString(R.string.update_dl_inline, TimeFormat.arabic(0))
             banner.visibility = View.VISIBLE
-            UpdateCheck.resumeFound(this)
+            UpdateFeature.resumeFound(this)
             handler.removeCallbacks(downloadTicker)
             handler.post(downloadTicker)
         }
-        UpdateCheck.quiet(this) { version ->
+        UpdateFeature.quiet(this) { version ->
             banner.text = getString(R.string.update_banner_body, version)
             banner.visibility = View.VISIBLE
         }
 
-        findViewById<MaterialButton>(R.id.btnMorning).setOnClickListener {
-            startActivity(Intent(this, AdhkarActivity::class.java).putExtra(AdhkarActivity.EXTRA_KIND, Adhkar.KIND_MORNING))
-        }
-        findViewById<MaterialButton>(R.id.btnEvening).setOnClickListener {
-            startActivity(Intent(this, AdhkarActivity::class.java).putExtra(AdhkarActivity.EXTRA_KIND, Adhkar.KIND_EVENING))
-        }
-        findViewById<MaterialButton>(R.id.btnSleep).setOnClickListener {
-            startActivity(Intent(this, AdhkarActivity::class.java).putExtra(AdhkarActivity.EXTRA_KIND, Adhkar.KIND_SLEEP))
-        }
-        findViewById<MaterialButton>(R.id.btnAfterPrayer).setOnClickListener {
-            startActivity(Intent(this, AdhkarActivity::class.java).putExtra(AdhkarActivity.EXTRA_KIND, Adhkar.KIND_AFTER_PRAYER))
-        }
-        findViewById<MaterialButton>(R.id.btnWaking).setOnClickListener {
-            startActivity(Intent(this, AdhkarActivity::class.java).putExtra(AdhkarActivity.EXTRA_KIND, Adhkar.KIND_WAKING))
-        }
-        findViewById<MaterialButton>(R.id.btnKhatma).setOnClickListener {
-            startActivity(Intent(this, KhatmaActivity::class.java))
-        }
-        findViewById<MaterialButton>(R.id.btnRuqyah).setOnClickListener {
-            startActivity(Intent(this, RuqyahActivity::class.java))
-        }
-        findViewById<MaterialButton>(R.id.btnJawami).setOnClickListener {
-            startActivity(Intent(this, AdhkarActivity::class.java).putExtra(AdhkarActivity.EXTRA_KIND, Adhkar.KIND_JAWAMI))
-        }
-        findViewById<MaterialButton>(R.id.btnProphetic).setOnClickListener {
-            startActivity(Intent(this, AdhkarActivity::class.java).putExtra(AdhkarActivity.EXTRA_KIND, Adhkar.KIND_PROPHETIC))
-        }
-        findViewById<android.view.View>(R.id.btnHomeWird).setOnClickListener {
-            startActivity(android.content.Intent(this, WirdActivity::class.java))
-        }
-        findViewById<android.view.View>(R.id.btnHomeQibla).setOnClickListener {
-            startActivity(android.content.Intent(this, QiblaActivity::class.java))
-        }
-        // The entry carries the name only; progress («٣ من ٥») lives inside the wird
-        // screen, per Adel.
-        findViewById<android.widget.TextView>(R.id.btnHomeWird).text =
-            getString(R.string.wird_title)
-        findViewById<MaterialButton>(R.id.btnQuran).setOnClickListener {
-            // One reference only: the bookmark. Looking at another page, or opening
-            // a surah from the index, must not move where this button takes him.
-            // Until he places a mark, it falls back to the page he was last on.
-            val intent = Intent(this, MushafActivity::class.java)
-            prefs.bookmark()?.let { mark ->
-                intent.putExtra(
-                    MushafActivity.EXTRA_PAGE,
-                    Mushaf.pageOf(this, mark.first, mark.second)
-                )
+        // أيقونة ☰ فوق: الإعدادات. الأقسام ليها زرها في الشريط السفلي، فمافيش
+        // داعي تفتح نفس الشاشة من مكانين.
+        // ☰: a menu of three — الإعدادات، التحديثات، عن التطبيق — instead of jumping
+        // straight into Settings, so the three doors he asked for sit together.
+        findViewById<android.view.View>(R.id.btnMenu).setOnClickListener {
+            NadiDialog.choice(
+                this,
+                getString(R.string.menu_title),
+                listOf(
+                    getString(R.string.settings_title),
+                    getString(R.string.updates_title),
+                    getString(R.string.about_title)
+                ),
+                -1
+            ) { which ->
+                when (which) {
+                    0 -> startActivity(android.content.Intent(this, SettingsActivity::class.java))
+                    1 -> UpdateFeature.run(this)
+                    else -> startActivity(android.content.Intent(this, AboutActivity::class.java))
+                }
             }
-            startActivity(intent)
         }
-        findViewById<android.view.View>(R.id.btnMenu).setOnClickListener { MoreActivity.open(this) }
 
         render()
         PrayerAlarm.scheduleAll(this)
         // the same for the adhkar: opening the app is enough to book them again
         AdhkarAlarm.scheduleAll(this)
+        HomeLayout.apply(this, Prefs(this))
+        MemoriseAlarm.schedule(this)
         FridayKahfAlarm.scheduleAll(this)
         askNotificationPermission()
         ensurePlace()
+    }
+
+    /** The five prayers as pills: tapped to tick, tapped again to clear. */
+    private fun buildPrayerPills() {
+        val names = listOf(
+            PrayerLog.KEYS[0] to R.string.fajr,
+            PrayerLog.KEYS[1] to R.string.dhuhr,
+            PrayerLog.KEYS[2] to R.string.asr,
+            PrayerLog.KEYS[3] to R.string.maghrib,
+            PrayerLog.KEYS[4] to R.string.isha
+        )
+        prayerPills.removeAllViews()
+        for ((key, label) in names) {
+            val pill = TextView(this)
+            pill.text = getString(label)
+            pill.textSize = 12f
+            pill.gravity = android.view.Gravity.CENTER
+            pill.setPadding(0, dpPill(7), 0, dpPill(7))
+            pill.setOnClickListener {
+                PrayerLog.setPrayed(this, key, !PrayerLog.prayed(this, key))
+                refreshPrayerLog()
+            }
+            val lp = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
+            lp.marginStart = dpPill(2)
+            lp.marginEnd = dpPill(2)
+            prayerPills.addView(pill, lp)
+        }
+        refreshPrayerLog()
+    }
+
+    private fun refreshPrayerLog() {
+        for (i in 0 until prayerPills.childCount) {
+            val pill = prayerPills.getChildAt(i) as TextView
+            val key = PrayerLog.KEYS[i]
+            val on = PrayerLog.prayed(this, key)
+            pill.background = androidx.core.content.ContextCompat.getDrawable(
+                this, if (on) R.drawable.bg_pill_on else R.drawable.bg_pill_off
+            )
+            pill.setTextColor(if (on) Accent.color(this, R.attr.nadiOnAccent) else getColor(R.color.tasbih_chip_off_text))
+        }
+        // The last seven days as seven marks: full for a complete day, half for a
+        // partial one, empty for a day with nothing ticked. The list comes today-first
+        // and the layout is right-to-left, so today is added first and lands rightmost.
+        prayerWeek.removeAllViews()
+        for (count in PrayerLog.lastSeven(this)) {
+            val mark = View(this)
+            mark.background = androidx.core.content.ContextCompat.getDrawable(
+                this,
+                when {
+                    count >= 5 -> R.drawable.bg_dot_full
+                    count > 0 -> R.drawable.bg_dot_partial
+                    else -> R.drawable.bg_dot_empty
+                }
+            )
+            val lp = LinearLayout.LayoutParams(0, dpPill(9), 1f)
+            lp.marginStart = dpPill(3)
+            lp.marginEnd = dpPill(3)
+            prayerWeek.addView(mark, lp)
+        }
+
+        val done = PrayerLog.countToday(this)
+        val run = PrayerLog.streak(this)
+        prayerLogLine.text = if (run > 0) {
+            getString(R.string.prayer_log_line_run, arabicDigits(done), arabicDigits(5), arabicDigits(run))
+        } else {
+            getString(R.string.prayer_log_line, arabicDigits(done), arabicDigits(5))
+        }
+    }
+
+    private fun dpPill(value: Int): Int = (value * resources.displayMetrics.density).toInt()
+
+    private fun arabicDigits(n: Int): String {
+        val sb = StringBuilder()
+        for (c in n.toString()) sb.append(if (c in '0'..'9') ('\u0660' + (c - '0')) else c)
+        return sb.toString()
     }
 
     /** If the last run ended in a crash, offer to send the report once. */
@@ -165,6 +322,7 @@ class MainActivity : AppCompatActivity() {
      * city list in memory; nothing is sent anywhere and no service is called.
      */
     private fun ensurePlace() {
+        if (prefs.cityIsManual()) return
         if (prefs.hasCity()) return
         if (Locator.hasPermission(this)) {
             resolvePlace()
@@ -174,7 +332,13 @@ class MainActivity : AppCompatActivity() {
             .setTitle(R.string.place_title)
             .setMessage(R.string.place_message)
             .setPositiveButton(R.string.place_allow) { _, _ ->
-                requestPermissions(arrayOf(android.Manifest.permission.ACCESS_COARSE_LOCATION), REQ_LOCATION)
+                requestPermissions(
+                    arrayOf(
+                        android.Manifest.permission.ACCESS_COARSE_LOCATION,
+                        android.Manifest.permission.ACCESS_FINE_LOCATION
+                    ),
+                    REQ_LOCATION
+                )
             }
             .setNegativeButton(R.string.place_manual) { _, _ -> pickCountry() }
             .show()
@@ -186,8 +350,8 @@ class MainActivity : AppCompatActivity() {
         if (grantResults.isNotEmpty() && grantResults[0] == android.content.pm.PackageManager.PERMISSION_GRANTED) {
             resolvePlace()
         } else {
-            // No permission: fall back to the phone's timezone, then to the list.
-            placeFromTimeZone()
+            // No permission: keep whatever place is already settled, and say so.
+            placeUnavailable()
         }
     }
 
@@ -198,8 +362,22 @@ class MainActivity : AppCompatActivity() {
             return
         }
         Locator.requestFix(this) { loc ->
-            if (loc != null) placeAt(loc.latitude, loc.longitude) else placeFromTimeZone()
+            if (loc != null) placeAt(loc.latitude, loc.longitude) else placeUnavailable()
         }
+    }
+
+    /**
+     * No fix, so no city can be claimed. A place already settled — by hand or by an
+     * earlier fix — stays exactly as it is; the only guess left is the phone's own
+     * time zone, and that one is said out loud instead of happening quietly.
+     */
+    private fun placeUnavailable() {
+        if (prefs.hasCity()) {
+            Toast.makeText(this, R.string.place_not_found_keeping, Toast.LENGTH_LONG).show()
+            return
+        }
+        placeFromTimeZone()
+        Toast.makeText(this, R.string.place_not_found_guess, Toast.LENGTH_LONG).show()
     }
 
     private fun placeAt(latitude: Double, longitude: Double) {
@@ -226,14 +404,14 @@ class MainActivity : AppCompatActivity() {
     private val downloadTicker = object : Runnable {
         override fun run() {
             val banner = findViewById<TextView>(R.id.updateBanner) ?: return
-            val percent = UpdateService.progressPercent
-            if (UpdateService.handedOff) {
+            val percent = UpdateFeature.progressPercent
+            if (UpdateFeature.handedOff) {
                 // the file is verified and Android's installer is up
                 banner.text = getString(R.string.update_handoff)
                 banner.visibility = View.VISIBLE
                 return
             }
-            if (UpdateService.running || percent >= 0) {
+            if (UpdateFeature.running || percent >= 0) {
                 banner.text = getString(R.string.update_dl_inline, TimeFormat.arabic(percent.coerceAtLeast(0)))
                 banner.visibility = View.VISIBLE
                 handler.postDelayed(this, 700)
@@ -243,16 +421,80 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
+    /**
+     * بطاقة الأذان: while the adhan is sounding this card sits on the home screen with a
+     * stop button on it, so silencing it never means pulling the notification shade.
+     */
+    private var adhanCard: android.view.View? = null
+    private val adhanTick = object : Runnable {
+        override fun run() {
+            val card = adhanCard ?: return
+            card.visibility = if (AdhanService.playing) android.view.View.VISIBLE else android.view.View.GONE
+            card.postDelayed(this, 700)
+        }
+    }
+
+    private fun buildAdhanCard() {
+        if (adhanCard != null) return
+        val card = LinearLayout(this)
+        card.orientation = LinearLayout.HORIZONTAL
+        card.gravity = Gravity.CENTER_VERTICAL
+        card.setBackgroundResource(R.drawable.bg_adhan_card)
+        val pad = dp(14)
+        card.setPadding(pad, pad, pad, pad)
+        card.visibility = android.view.View.GONE
+        card.isClickable = true
+        card.setOnClickListener { stopAdhanNow() }
+
+        val line = TextView(this)
+        line.text = getString(R.string.adhan_card_line)
+        line.textSize = 15f
+        line.setTypeface(line.typeface, android.graphics.Typeface.BOLD)
+        line.setTextColor(getColor(R.color.tezhip_ink))
+        card.addView(line, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f))
+
+        val stop = TextView(this)
+        stop.text = getString(R.string.adhan_card_stop)
+        stop.textSize = 15f
+        stop.setTypeface(stop.typeface, android.graphics.Typeface.BOLD)
+        stop.gravity = Gravity.CENTER
+        stop.setPadding(dp(18), dp(12), dp(18), dp(12))
+        stop.setBackgroundResource(R.drawable.bg_pill_on)
+        stop.setTextColor(Accent.color(this, R.attr.nadiOnAccent))
+        stop.isClickable = true
+        stop.setOnClickListener { stopAdhanNow() }
+        card.addView(stop)
+
+        val params = android.widget.FrameLayout.LayoutParams(
+            android.widget.FrameLayout.LayoutParams.MATCH_PARENT,
+            android.widget.FrameLayout.LayoutParams.WRAP_CONTENT
+        )
+        params.gravity = Gravity.BOTTOM
+        params.setMargins(dp(12), 0, dp(12), dp(84))
+        (findViewById<android.view.ViewGroup>(android.R.id.content)).addView(card, params)
+        adhanCard = card
+    }
+
+    private fun stopAdhanNow() {
+        startService(
+            android.content.Intent(this, AdhanService::class.java).setAction(AdhanService.ACTION_STOP)
+        )
+        adhanCard?.visibility = android.view.View.GONE
+    }
+
     override fun onResume() {
         visible = true
-        UpdateCheck.offerInstall(this)
+        adhanCard?.let { it.post(adhanTick) }
+        UpdateFeature.offerInstall(this)
         super.onResume()
+        Accent.check(this)
         // A city or a method changed on another screen while this one was in the
         // background: the times, the countdown and the widget all follow it.
         if (renderedPlace != null && renderedPlace != placeKey()) {
             render()
             PrayerAlarm.scheduleAll(this)
             PrayerWidgetProvider.refresh(this)
+            AyahWidgetProvider.refresh(this)
         }
         handler.removeCallbacks(ticker)
         handler.post(ticker)
@@ -265,6 +507,7 @@ class MainActivity : AppCompatActivity() {
 
     override fun onPause() {
         visible = false
+        adhanCard?.removeCallbacks(adhanTick)
         handler.removeCallbacks(downloadTicker)
         super.onPause()
         handler.removeCallbacks(ticker)
@@ -288,7 +531,9 @@ class MainActivity : AppCompatActivity() {
 
     private fun timesFor(city: City, method: CalcMethod, hanafi: Boolean, cal: Calendar): DayTimes? {
         val tz = tzOf(city)
-        val offset = tz.getOffset(cal.timeInMillis) / 3_600_000.0
+        // Noon, not midnight: a clock change lands in the small hours in every zone
+        // that has one, so noon is past it.
+        val offset = tz.getOffset(cal.timeInMillis + 12L * 3_600_000L) / 3_600_000.0
         val settings = PrayerMath.Settings(
             fajrAngle = method.fajrAngle,
             ishaAngle = if (method.ishaAngle <= 0.0) 17.5 else method.ishaAngle,
@@ -382,7 +627,7 @@ class MainActivity : AppCompatActivity() {
 
     
     private fun instantOf(midnightMillis: Long, hours: Double): Long =
-        midnightMillis + Math.round(hours * 3_600_000.0)
+        PrayerMath.instantOf(midnightMillis, hours, TimeZone.getTimeZone(prefs.city().timeZone))
 
     // ---------- rendering ----------
 
@@ -405,6 +650,11 @@ class MainActivity : AppCompatActivity() {
         val today = midnight(tz)
         val t = timesFor(city, method, hanafi, today)
         dayTimes = t
+        panelIsDark = Sky.override?.dark ?: if (Prefs(this).dark()) true else {
+            val c = java.util.Calendar.getInstance()
+            Sky.forHours(c.get(java.util.Calendar.HOUR_OF_DAY) +
+                c.get(java.util.Calendar.MINUTE) / 60.0, t).dark
+        }
         if (t == null || !t.valid) {
             tvNextName.text = getString(R.string.err_unknown)
             tvCountdown.text = ""
@@ -443,7 +693,8 @@ class MainActivity : AppCompatActivity() {
         TodayLine.fill(
             findViewById(R.id.rowTodayTimes), this, t, prefs.hour24(),
             nextKeyShown,
-            getColor(R.color.nadi_accent), getColor(R.color.nadi_text_secondary),
+            if (panelDark()) 0xFFF3E7C8.toInt() else Accent.color(this),
+            if (panelDark()) 0xFF9FB0B8.toInt() else getColor(R.color.nadi_text_secondary),
             { key -> prefs.alarmOn(key) },
             { key ->
                 prefs.setAlarmOn(key, !prefs.alarmOn(key))
@@ -475,13 +726,8 @@ class MainActivity : AppCompatActivity() {
             // Sunrise is a time in the list, not a prayer: it is never marked, and
             // it only takes the same faded look once its time has gone.
             nameView.setTextColor(
-                getColor(
-                    when {
-                        isNext -> R.color.nadi_accent
-                        s.isPrayer -> R.color.nadi_text
-                        else -> R.color.nadi_text_secondary
-                    }
-                )
+                if (isNext) Accent.color(this)
+                else getColor(if (s.isPrayer) R.color.nadi_text else R.color.nadi_text_secondary)
             )
             // The name keeps only the width its text needs, so the switch can sit right
             // beside it; the time is pushed to the far edge by the spacer below.
@@ -510,15 +756,17 @@ class MainActivity : AppCompatActivity() {
                 val side = dp((19 + prefs.fontStep() * 2).coerceIn(15, 27))
                 val icon = AdhanMark(this)
                 icon.on = on
-                icon.accentColor = getColor(R.color.nadi_accent)
-                icon.quietColor = getColor(R.color.nadi_text_secondary)
+                icon.accentColor = if (panelDark()) 0xFFF3E7C8.toInt() else Accent.color(this)
+                icon.quietColor =
+                    if (panelDark()) 0xFF9FB0B8.toInt() else getColor(R.color.nadi_text_secondary)
                 mark.addView(icon, LinearLayout.LayoutParams(side, side))
 
                 val word = TextView(this)
                 word.text = getString(if (on) R.string.alarm_on else R.string.alarm_off)
                 word.textSize = (12.5f + prefs.fontStep()).coerceIn(9f, 18f)
                 word.setTextColor(
-                    getColor(if (on) R.color.nadi_accent else R.color.nadi_text_secondary)
+                    if (on) (if (panelDark()) 0xFFF3E7C8.toInt() else Accent.color(this))
+                    else (if (panelDark()) 0xFF9FB0B8.toInt() else getColor(R.color.nadi_text_secondary))
                 )
                 val wlp = LinearLayout.LayoutParams(
                     LinearLayout.LayoutParams.WRAP_CONTENT,
@@ -546,7 +794,7 @@ class MainActivity : AppCompatActivity() {
             val timeView = TextView(this)
             timeView.text = TimeFormat.clock(s.hours, prefs.hour24())
             timeView.textSize = rowSp
-            timeView.setTextColor(getColor(if (isNext) R.color.nadi_accent else R.color.nadi_text))
+            timeView.setTextColor(if (isNext) Accent.color(this) else getColor(R.color.nadi_text))
             if (isNext) timeView.setTypeface(timeView.typeface, android.graphics.Typeface.BOLD)
             row.addView(timeView)
 
@@ -557,7 +805,7 @@ class MainActivity : AppCompatActivity() {
             listTimes.addView(row)
 
             val line = View(this)
-            line.setBackgroundColor(getColor(R.color.nadi_outline))
+            line.setBackgroundColor(Accent.color(this, R.attr.nadiOutline))
             listTimes.addView(line, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 1))
         }
 
@@ -573,7 +821,7 @@ class MainActivity : AppCompatActivity() {
             nameView.text = getString(R.string.tomorrow) + "  ·  " + tomorrowSlot.name
             nameView.textSize = (19.5f + prefs.fontStep() * 2f).coerceIn(13f, 24f)
             nameView.setTypeface(nameView.typeface, android.graphics.Typeface.BOLD)
-            nameView.setTextColor(getColor(R.color.nadi_accent))
+            nameView.setTextColor(Accent.color(this))
             // The name keeps only the width its text needs, so the switch can sit right
             // beside it; the time is pushed to the far edge by the spacer below.
             row.addView(
@@ -591,7 +839,7 @@ class MainActivity : AppCompatActivity() {
             val timeView = TextView(this)
             timeView.text = TimeFormat.clock(tomorrowSlot.hours, prefs.hour24())
             timeView.textSize = (19.5f + prefs.fontStep() * 2f).coerceIn(13f, 24f)
-            timeView.setTextColor(getColor(R.color.nadi_accent))
+            timeView.setTextColor(Accent.color(this))
             timeView.setTypeface(timeView.typeface, android.graphics.Typeface.BOLD)
             row.addView(timeView)
             listTimes.addView(row)
@@ -643,18 +891,30 @@ class MainActivity : AppCompatActivity() {
         cal.timeInMillis = now
         val hour = cal.get(Calendar.HOUR_OF_DAY) + cal.get(Calendar.MINUTE) / 60.0 +
             cal.get(Calendar.SECOND) / 3600.0
-        val look = Sky.forHours(hour, dayTimes)
+        // ليل التطبيق يغلب الساعة: في السمة الليلية مايظهرش بانل نهاري فاتح.
+        val look = Sky.override
+            ?: if (Prefs(this).dark()) Sky.NIGHT_PANEL else Sky.forHours(hour, dayTimes)
         findViewById<SkyCard>(R.id.cardSky).setLook(look)
         val ink = if (look.dark) 0xFFF7F3E9.toInt() else 0xFF15201A.toInt()
         val dim = if (look.dark) 0xFFC9D3E2.toInt() else 0xFF5E6F65.toInt()
-        val accent = if (look.dark) 0xFF8FD3BA.toInt() else 0xFF1B7F4B.toInt()
+        // On the dark hero panel the accent has to be its pale form; in a themed
+        // app that pale form follows the accent too, so no green survives a teal theme.
+        // على البانل الغامق مايطلعش أخضر على فاتح: العدّاد والهلال بلون فاتح واضح.
+        val accent = if (look.dark) 0xFFF3E7C8.toInt() else Accent.color(this)
         findViewById<TextView>(R.id.tvNextLabel).setTextColor(dim)
         TodayLine.recolor(findViewById(R.id.rowTodayTimes), ink, dim, accent, nextKeyShown)
         findViewById<TextView>(R.id.tvTimesHint)?.setTextColor(dim)
         tvNextName.setTextColor(ink)
         tvNextTime.setTextColor(dim)
-        tvCountdown.setTextColor(accent)
+        tvCountdown.setTextColor(if (look.dark) 0xFFF7F3E9.toInt() else accent)
     }
+
+    // On the dark hero panel the adhan crescents and their word have to be light ink:
+    // a green disc on a deep green ground disappears.
+    private fun panelDark(): Boolean = panelIsDark
+
+    /** Set by render() from the same look paintSky will use, so the ink matches the ground. */
+    private var panelIsDark: Boolean = false
 
     private fun dp(v: Int): Int = (v * resources.displayMetrics.density).toInt()
 

@@ -31,8 +31,8 @@ val signer = ((findProperty("signer") as String?) ?: signingProps.getProperty("s
 //   gradle assembleRelease                      -> com.temoogin.nadi, the app
 //   gradle assembleRelease -PappId=com.temoogin.islamna -PversionName=1.0.42   (old line, history)
 val appId = (findProperty("appId") as String?) ?: "com.temoogin.nadi"
-val buildVersionCode = (findProperty("versionCode") as String?)?.toInt() ?: 75
-val buildVersionName = (findProperty("versionName") as String?) ?: "0.26.1"
+val buildVersionCode = (findProperty("versionCode") as String?)?.toInt() ?: 155
+val buildVersionName = (findProperty("versionName") as String?) ?: "0.28.61"
 
 android {
     namespace = "com.temoogin.nadi"
@@ -44,6 +44,7 @@ android {
         targetSdk = 34
         versionCode = buildVersionCode
         versionName = buildVersionName
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
     signingConfigs {
@@ -69,6 +70,25 @@ android {
                     keyPassword = signingProps.getProperty("debugKeyPassword") ?: "android"
                 }
             }
+        }
+    }
+
+    /**
+     * Two editions of one app.
+     *
+     * full:     «إسلامنا» as it is published, following its own releases.
+     * memorial: a standalone copy with its own package and name, so it installs
+     *           beside the original and never touches its data. It carries no
+     *           update code at all: nothing in it phones home for a version.
+     */
+    flavorDimensions += "edition"
+    productFlavors {
+        create("full") {
+            dimension = "edition"
+        }
+        create("memorial") {
+            dimension = "edition"
+            applicationId = "com.temoogin.islamna.memorial"
         }
     }
 
@@ -110,6 +130,10 @@ dependencies {
 
     testImplementation("junit:junit:4.13.2")
     testImplementation("org.robolectric:robolectric:4.14.1")
+
+    // Instrumented: the foreground-service window, which Robolectric cannot see.
+    androidTestImplementation("androidx.test.ext:junit:1.2.1")
+    androidTestImplementation("androidx.test:runner:1.6.2")
 }
 
 /**

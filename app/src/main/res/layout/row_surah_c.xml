@@ -54,7 +54,7 @@
             android:layout_height="wrap_content"
             android:layout_marginEnd="10dp"
             android:text="@string/surah_mark_here"
-            android:textColor="@color/nadi_accent"
+            android:textColor="?attr/nadiAccent"
             android:textSize="12.5sp"
             android:visibility="gone" />
 
@@ -65,6 +65,20 @@
             android:textColor="@color/tezhip_gold_deep"
             android:textSize="12.5sp" />
     </LinearLayout>
+
+    <!-- How far into this surah he has read, from the pages he opened. Gone for a
+         surah he has not started, so the list stays quiet. -->
+    <ProgressBar
+        android:id="@+id/surahProgressC"
+        style="?android:attr/progressBarStyleHorizontal"
+        android:layout_width="match_parent"
+        android:layout_height="3dp"
+        android:layout_marginTop="6dp"
+        android:max="100"
+        android:progress="0"
+        android:progressBackgroundTint="@color/tezhip_gold_light"
+        android:progressTint="?attr/nadiAccent"
+        android:visibility="gone" />
 
     <View
         android:layout_width="match_parent"

@@ -24,6 +24,11 @@ import java.util.Calendar
 object AdhkarAlarm {
 
     const val CH_ADHKAR = "adhkar_reminder_high"
+    /** نغمة هادئة: the channel the reminders use unless he picks silent. */
+    const val SOUND_QUIET = "quiet"
+    private const val CH_QUIET = "adhkar_quiet"
+    private const val CH_QUIET_STILL = "adhkar_quiet_still"
+    private const val CH_SILENT = "adhkar_silent"
     private const val REQ_BASE = 6100
     private const val NOTIF_BASE = 77000
 
@@ -33,15 +38,20 @@ object AdhkarAlarm {
         val titleRes: Int,
         val kind: String,
         val defaultHour: Int,
-        val defaultMinute: Int
+        val defaultMinute: Int,
+        /** "fajr" / "asr" / "every": booked from the prayer times, not from a clock. */
+        val tied: String? = null
     )
 
     val ITEMS = listOf(
-        Item("waking", R.string.waking_adhkar, Adhkar.KIND_WAKING, 7, 0),
-        Item("morning", R.string.morning_adhkar, Adhkar.KIND_MORNING, 7, 35),
-        Item("evening", R.string.evening_adhkar, Adhkar.KIND_EVENING, 17, 0),
-        Item("sleep", R.string.sleep_adhkar, Adhkar.KIND_SLEEP, 22, 30)
+        Item("morning", R.string.morning_adhkar, Adhkar.KIND_MORNING, 7, 35, tied = "fajr"),
+        Item("evening", R.string.evening_adhkar, Adhkar.KIND_EVENING, 17, 0, tied = "asr"),
+        Item("after_prayer", R.string.adhkar_after_prayer, Adhkar.KIND_AFTER_PRAYER, 0, 0, tied = "every"),
+        Item("sleep", R.string.sleep_adhkar, Adhkar.KIND_SLEEP, 22, 30),
+        Item("waking", R.string.waking_adhkar, Adhkar.KIND_WAKING, 7, 0)
     )
+
+    fun item(key: String): Item? = ITEMS.firstOrNull { it.key == key }
 
     fun indexOf(key: String): Int = ITEMS.indexOfFirst { it.key == key }
 
@@ -49,34 +59,100 @@ object AdhkarAlarm {
 
     fun minute(prefs: Prefs, item: Item): Int = prefs.adhkarMinute(item.key, item.defaultMinute)
 
-    /** "٧:٣٥ ص" for the settings row. */
+    /**
+     * The time the row shows: the clock time for a reminder he set by hand, and the
+     * prayer's own time plus his offset for the two tied to fajr and asr.
+     */
     fun label(context: Context, item: Item): String {
         val prefs = Prefs(context)
+        if (item.tied == "every") {
+            val off = prefs.adhkarOffset(item.key, 10)
+            return context.getString(R.string.adhkar_after_every_prayer, TimeFormat.arabic(off))
+        }
+        val times = if (item.tied != null) todayTimes(context) else null
+        if (times != null && times.valid) {
+            val base = if (item.tied == "fajr") times.fajr else times.asr
+            val at = PrayerMath.fixHour(base + prefs.adhkarOffset(item.key, 30) / 60.0)
+            return TimeFormat.clock(at, prefs.hour24())
+        }
         return TimeFormat.clock(hour(prefs, item) + minute(prefs, item) / 60.0, prefs.hour24())
+    }
+
+    /** Today's times, computed the same way the prayer screen and the alarm compute them. */
+    fun todayTimes(context: Context): DayTimes? = try {
+        val prefs = Prefs(context)
+        val city = prefs.city()
+        val method = prefs.method()
+        val tz = java.util.TimeZone.getTimeZone(city.timeZone)
+        val cal = Calendar.getInstance(tz)
+        val offset = tz.getOffset(cal.timeInMillis) / 3_600_000.0
+        PrayerMath.forDate(
+            cal.get(Calendar.YEAR), cal.get(Calendar.MONTH) + 1, cal.get(Calendar.DAY_OF_MONTH),
+            city.latitude, city.longitude, offset,
+            PrayerMath.Settings(
+                fajrAngle = method.fajrAngle,
+                ishaAngle = if (method.ishaAngle <= 0.0) 17.5 else method.ishaAngle,
+                asrFactor = if (prefs.hanafi()) 2.0 else 1.0,
+                adjustFajr = prefs.adjust("fajr"),
+                adjustDhuhr = prefs.adjust("dhuhr"),
+                adjustAsr = prefs.adjust("asr"),
+                adjustMaghrib = prefs.adjust("maghrib"),
+                adjustIsha = prefs.adjust("isha")
+            )
+        )
+    } catch (t: Throwable) {
+        null
+    }
+
+    /** Books one reminder at a prayer's own time (fajr, asr, or each of the five). */
+    fun bookTied(context: Context, item: Item, at: Long, slot: Int) {
+        val manager = context.getSystemService(AlarmManager::class.java) ?: return
+        val intent = Intent(context, AdhkarReceiver::class.java).apply {
+            putExtra("key", item.key)
+            putExtra("kind", item.kind)
+            putExtra("title", AppText.s(context, item.titleRes))
+        }
+        val pending = PendingIntent.getBroadcast(
+            context, REQ_BASE + 200 + indexOf(item.key) * 10 + slot, intent,
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+        )
+        PrayerAlarm.book(context, manager, at, pending)
     }
 
     /** A channel of its own: these are reminders, not the adhan. */
     fun ensureChannel(context: Context) {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return
         val manager = context.getSystemService(NotificationManager::class.java) ?: return
-        if (manager.getNotificationChannel(CH_ADHKAR) != null) return
-        val attrs = AudioAttributes.Builder()
-            .setUsage(AudioAttributes.USAGE_NOTIFICATION)
-            .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
-            .build()
-        val sound = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION)
-        manager.createNotificationChannel(
-            NotificationChannel(
-                CH_ADHKAR,
-                context.getString(R.string.channel_adhkar),
-                // HIGH is what makes it a heads-up banner rather than a card in the shade
-                NotificationManager.IMPORTANCE_HIGH
-            ).apply {
-                description = context.getString(R.string.channel_adhkar_desc)
-                if (sound != null) setSound(sound, attrs)
-                enableVibration(false)
-            }
-        )
+        fun make(id: String, sound: Boolean, vibrate: Boolean) {
+            manager.createNotificationChannel(
+                NotificationChannel(id, AppText.s(context, R.string.channel_adhkar), NotificationManager.IMPORTANCE_HIGH).apply {
+                    description = AppText.s(context, R.string.channel_adhkar_desc)
+                    if (sound) {
+                        val uri = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION)
+                        val attrs = AudioAttributes.Builder()
+                            .setUsage(AudioAttributes.USAGE_NOTIFICATION)
+                            .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
+                            .build()
+                        if (uri != null) setSound(uri, attrs)
+                    } else {
+                        setSound(null, null)
+                    }
+                    enableVibration(vibrate)
+                }
+            )
+        }
+        // A channel's sound and vibration are fixed once it exists, so each of the
+        // three combinations he can pick has its own channel.
+        make(CH_QUIET, sound = true, vibrate = true)
+        make(CH_QUIET_STILL, sound = true, vibrate = false)
+        make(CH_SILENT, sound = false, vibrate = false)
+    }
+
+    /** The channel the reminder actually posts on, from his sound and vibration. */
+    fun channelFor(prefs: Prefs): String = when {
+        prefs.adhkarSound() == Prefs.SOUND_SILENT -> CH_SILENT
+        prefs.adhkarVibrate() -> CH_QUIET
+        else -> CH_QUIET_STILL
     }
 
     /**
@@ -90,13 +166,15 @@ object AdhkarAlarm {
         val manager = context.getSystemService(AlarmManager::class.java) ?: return
         val now = System.currentTimeMillis()
         for ((idx, item) in ITEMS.withIndex()) {
+            // المربوطة بالصلاة بيجدولها مسار الأذان نفسه، مع كل صلاة.
+            if (item.tied != null) continue
             val pending = pendingFor(context, idx, item)
             if (!prefs.adhkarOn(item.key)) {
                 manager.cancel(pending)
                 continue
             }
             val at = nextAt(hour(prefs, item), minute(prefs, item), now)
-            PrayerAlarm.book(context, manager, at, pending, alarmClockFallback = false)
+            PrayerAlarm.book(context, manager, at, pending)
         }
     }
 
@@ -116,7 +194,7 @@ object AdhkarAlarm {
         val intent = Intent(context, AdhkarReceiver::class.java).apply {
             putExtra("key", item.key)
             putExtra("kind", item.kind)
-            putExtra("title", context.getString(item.titleRes))
+            putExtra("title", AppText.s(context, item.titleRes))
         }
         return PendingIntent.getBroadcast(
             context, REQ_BASE + idx, intent,
@@ -179,8 +257,8 @@ class AdhkarReceiver : BroadcastReceiver() {
         // collapsed card shows the first line; the rest is there when it is pulled
         // open, rather than cut off in the middle.
         val lines = AdhkarAlarm.verseLines(context)
-        val body = if (lines.isEmpty()) context.getString(R.string.notif_adhkar_body) else lines.first()
-        val notification = NotificationCompat.Builder(context, AdhkarAlarm.CH_ADHKAR)
+        val body = if (lines.isEmpty()) AppText.s(context, R.string.notif_adhkar_body) else lines.first()
+        val notification = NotificationCompat.Builder(context, AdhkarAlarm.channelFor(prefs))
             .setSmallIcon(R.drawable.ic_notification)
             .setContentTitle(title)
             .setContentText(body)

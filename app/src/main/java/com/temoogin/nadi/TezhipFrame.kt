@@ -26,14 +26,15 @@ class TezhipFrame @JvmOverloads constructor(
     /** inset from the edge in dp, stroke width in dp, colour */
     private val rules = listOf(
         Triple(5f, 1.2f, R.color.tezhip_gold),
-        Triple(8f, 1.0f, R.color.nadi_accent)
+        // -1 marks the rule that takes the theme's accent instead of a fixed colour.
+        Triple(8f, 1.0f, -1)
     )
 
     private val paints = rules.map { (_, stroke, colorRes) ->
         Paint(Paint.ANTI_ALIAS_FLAG).apply {
             style = Paint.Style.STROKE
             strokeWidth = stroke * density
-            color = context.getColor(colorRes)
+            color = if (colorRes == -1) Accent.color(context) else context.getColor(colorRes)
         }
     }
 

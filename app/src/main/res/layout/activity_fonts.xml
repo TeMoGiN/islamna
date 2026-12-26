@@ -69,7 +69,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginStart="10dp"
                     android:text="@string/fonts_selected"
-                    android:textColor="@color/nadi_accent"
+                    android:textColor="?attr/nadiAccent"
                     android:textSize="14sp"
                     android:visibility="gone" />
             </LinearLayout>
@@ -116,7 +116,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginStart="10dp"
                     android:text="@string/fonts_selected"
-                    android:textColor="@color/nadi_accent"
+                    android:textColor="?attr/nadiAccent"
                     android:textSize="14sp"
                     android:visibility="gone" />
             </LinearLayout>
@@ -163,7 +163,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginStart="10dp"
                     android:text="@string/fonts_selected"
-                    android:textColor="@color/nadi_accent"
+                    android:textColor="?attr/nadiAccent"
                     android:textSize="14sp"
                     android:visibility="gone" />
             </LinearLayout>
@@ -209,7 +209,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginStart="10dp"
                     android:text="@string/fonts_selected"
-                    android:textColor="@color/nadi_accent"
+                    android:textColor="?attr/nadiAccent"
                     android:textSize="14sp"
                     android:visibility="gone" />
             </LinearLayout>

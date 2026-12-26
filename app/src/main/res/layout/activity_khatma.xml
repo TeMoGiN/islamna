@@ -107,9 +107,9 @@
                             android:layout_height="52dp"
                             android:layout_weight="1"
                             android:text="@string/khatma_target_save"
-                            android:textColor="@color/row_ink"
+                            android:textColor="?attr/nadiOnAccent"
                             android:textSize="17sp"
-                            app:backgroundTint="@color/row_fill"
+                            app:backgroundTint="?attr/nadiAccentFill"
                             app:cornerRadius="12dp"
                             app:elevation="0dp" />
 
@@ -188,7 +188,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="10dp"
-                        android:textColor="@color/nadi_accent"
+                        android:textColor="?attr/nadiAccent"
                         android:textSize="17sp"
                         android:textStyle="bold" />
                 </LinearLayout>

@@ -2,6 +2,7 @@ package com.temoogin.nadi
 
 import android.content.Context
 import android.graphics.Canvas
+import android.graphics.Color
 import android.graphics.Paint
 import android.graphics.Path
 import android.graphics.RectF
@@ -26,34 +27,38 @@ class QiblaView(context: Context, attrs: AttributeSet? = null) : View(context, a
     var hasSensor: Boolean = true
         set(value) { field = value; invalidate() }
 
+    // The rose takes the app's own colours rather than fixed ones: the page behind it
+    // is tezhip_paper, which turns dark with the night theme, and a cream face painted
+    // into the view would have stayed cream on a dark page.
+    private val accent = context.getColor(R.color.nadi_accent)
     private val ring = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.STROKE
-        color = 0xFFC8A24A.toInt()
+        color = context.getColor(R.color.tezhip_gold)
         strokeWidth = 6f
     }
     private val tick = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.STROKE
-        color = 0xFF8C6B2F.toInt()
+        color = context.getColor(R.color.tezhip_gold_deep)
         strokeWidth = 3f
     }
     private val needle = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = 0xFF1B7F4B.toInt()
+        color = accent
         style = Paint.Style.FILL
     }
     private val needleBack = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = 0x331B7F4B.toInt()
+        color = Color.argb(0x33, Color.red(accent), Color.green(accent), Color.blue(accent))
         style = Paint.Style.FILL
     }
     private val face = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = 0xFFFBF4E3.toInt()
+        color = context.getColor(R.color.tezhip_paper)
         style = Paint.Style.FILL
     }
     private val letter = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = 0xFF8C6B2F.toInt()
+        color = context.getColor(R.color.tezhip_gold_deep)
         textAlign = Paint.Align.CENTER
     }
     private val kaaba = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = 0xFF15201A.toInt()
+        color = context.getColor(R.color.tezhip_ink)
         style = Paint.Style.FILL
     }
 

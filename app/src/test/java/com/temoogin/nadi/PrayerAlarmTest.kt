@@ -30,7 +30,7 @@ class PrayerAlarmTest {
         var started = 0
         var notificationAtStart = -1
         var throwOnStart = false
-        override fun startAdhan(context: Context) {
+        override fun startAdhan(context: Context, notifId: Int) {
             started++
             notificationAtStart = shadowOf(
                 context.getSystemService(NotificationManager::class.java)

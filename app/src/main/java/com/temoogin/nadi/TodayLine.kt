@@ -80,7 +80,7 @@ object TodayLine {
             time.textSize = 15f
             time.setTypeface(time.typeface, android.graphics.Typeface.BOLD)
             time.gravity = Gravity.CENTER
-            time.setTextColor(if (isNext) accent else android.graphics.Color.parseColor("#2E3B33"))
+            time.setTextColor(if (isNext) accent else context.getColor(R.color.nadi_text_secondary))
             if (isNext) time.setTypeface(time.typeface, android.graphics.Typeface.BOLD)
             time.maxLines = 1
             col.addView(time, LinearLayout.LayoutParams(

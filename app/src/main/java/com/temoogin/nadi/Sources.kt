@@ -80,13 +80,28 @@ object Sources {
         tv.text = text
         tv.textSize = size
         tv.gravity = Gravity.START
-        tv.setTextColor(activity.getColor(colorRes))
+        tv.setTextColor(
+            when (colorRes) {
+                R.color.nadi_accent -> Accent.color(activity)
+                R.color.nadi_accent_dark -> Accent.color(activity, R.attr.nadiAccentDeep)
+                else -> activity.getColor(colorRes)
+            }
+        )
         if (bold) tv.setTypeface(tv.typeface, android.graphics.Typeface.BOLD)
         tv.setLineSpacing(0f, spacing)
         return tv
     }
 
     private fun entries(activity: Activity): List<Entry> = listOf(
+        Entry(
+            activity.getString(R.string.sources_rights_title),
+            activity.getString(R.string.sources_rights_body)
+        ),
+        Entry(
+            activity.getString(R.string.sources_tafsir_title),
+            activity.getString(R.string.sources_tafsir_body),
+            activity.getString(R.string.sources_tafsir_terms)
+        ),
         Entry(
             activity.getString(R.string.sources_quran_title),
             activity.getString(R.string.sources_quran_body),

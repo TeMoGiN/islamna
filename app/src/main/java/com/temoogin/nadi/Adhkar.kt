@@ -35,6 +35,9 @@ object Adhkar {
     const val KIND_PROPHETIC = "prophetic"
     const val KIND_RUQYAH = "ruqyah"
 
+    /** أذكاري: what he writes himself, read in the same screen as the book's adhkar. */
+    const val KIND_CUSTOM = "custom"
+
     private val cache = HashMap<String, List<Item>>()
 
     /**
@@ -44,6 +47,8 @@ object Adhkar {
      * app's own times say has just passed.
      */
     fun set(context: Context, kind: String, prayer: String? = null): List<Item> {
+        // أذكاري changes whenever he edits it, so it is read fresh and never cached.
+        if (kind == KIND_CUSTOM) return CustomAdhkar.items(context)
         val passed = if (kind == KIND_AFTER_PRAYER) (prayer ?: LastPrayer.key(context)) else ""
         val cacheKey = kind + "|" + passed
         cache[cacheKey]?.let { return it }

@@ -1,6 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
     <style name="Theme.Nadi" parent="Theme.MaterialComponents.NoActionBar">
+        <!-- The same attribute set as the day theme. A style defined here replaces the
+             one in values/ entirely, so anything it leaves out is undefined at night —
+             and a layout that asks for ?attr/nadiAccent then fails to inflate. The
+             colour names below have their own night values, so only the mapping is
+             repeated here, not the colours. -->
+        <item name="nadiAccent">@color/accent_green</item>
+        <item name="nadiAccentFill">@color/fill_green</item>
+        <item name="nadiAccentDeep">@color/deep_green</item>
+        <item name="nadiAccentSoft">@color/soft_green</item>
+        <item name="nadiAccentFaint">@color/faint_green</item>
+        <item name="nadiOnAccent">@color/on_accent</item>
+        <item name="nadiOutline">@color/nadi_outline</item>
+        <item name="nadiAccentOnDark">@color/accent_on_dark_green</item>
         <item name="colorPrimary">@color/nadi_accent</item>
         <item name="colorPrimaryVariant">@color/nadi_accent_dark</item>
         <item name="colorOnPrimary">#06231A</item>
@@ -14,5 +27,7 @@
         <item name="android:textColorSecondary">@color/nadi_text_secondary</item>
         <item name="android:windowLightStatusBar" tools:targetApi="m">false</item>
         <item name="android:windowLightNavigationBar" tools:targetApi="o_mr1">false</item>
+        <item name="android:textViewStyle">@style/NadiText</item>
+        <item name="materialButtonStyle">@style/NadiButton</item>
     </style>
 </resources>

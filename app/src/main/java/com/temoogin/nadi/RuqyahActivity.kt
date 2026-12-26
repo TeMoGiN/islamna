@@ -14,6 +14,7 @@ class RuqyahActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        Accent.apply(this)
         setContentView(R.layout.activity_ruqyah)
 
         val column = findViewById<LinearLayout>(R.id.columnRuqyah)
@@ -27,7 +28,8 @@ class RuqyahActivity : AppCompatActivity() {
             val tv = TextView(this)
             tv.text = text
             tv.textSize = captionSize + 1f
-            tv.setTextColor(getColor(R.color.nadi_accent_dark))
+            tv.setTextColor(Accent.color(this, R.attr.nadiAccentDeep))
+            tv.gravity = Gravity.CENTER
             tv.setPadding(0, dp(18), 0, dp(6))
             column.addView(tv)
         }
@@ -59,6 +61,7 @@ class RuqyahActivity : AppCompatActivity() {
             val head = TextView(this)
             head.text = if (reference.isEmpty()) title else "$title  ·  $reference"
             head.textSize = 14f
+            head.gravity = Gravity.CENTER
             head.setTextColor(getColor(R.color.nadi_text_secondary))
             box.addView(head)
 
@@ -68,6 +71,7 @@ class RuqyahActivity : AppCompatActivity() {
             tv.textSize = bodySize
             TextSpacing.apply(tv)
             tv.setTextColor(getColor(R.color.tezhip_ink))
+            tv.gravity = Gravity.CENTER
             tv.setPadding(0, dp(6), 0, 0)
             box.addView(tv)
 
@@ -151,7 +155,7 @@ class RuqyahActivity : AppCompatActivity() {
         guide.text = getString(R.string.ruqyah_guidance_body)
         guide.textSize = bodySize - 1f
         TextSpacing.apply(guide)
-        guide.gravity = Gravity.START
+        guide.gravity = Gravity.CENTER
         guide.setTextColor(getColor(R.color.nadi_text))
         column.addView(guide)
     }
@@ -164,4 +168,9 @@ class RuqyahActivity : AppCompatActivity() {
     }
 
     private fun dp(v: Int): Int = (v * resources.displayMetrics.density).toInt()
+
+    override fun onResume() {
+        super.onResume()
+        Accent.check(this)
+    }
 }

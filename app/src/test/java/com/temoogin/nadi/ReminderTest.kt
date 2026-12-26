@@ -19,7 +19,7 @@ class ReminderTest {
 
     private class Silent : PrayerReceiver() {
         var started = false
-        override fun startAdhan(context: Context) { started = true }
+        override fun startAdhan(context: Context, notifId: Int) { started = true }
     }
 
     private fun ctx(): Context = RuntimeEnvironment.getApplication()

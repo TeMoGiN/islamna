@@ -5,60 +5,33 @@ import android.os.Bundle
 import android.view.View
 import androidx.appcompat.app.AppCompatActivity
 
-/** المزيد: the side drawer holding الإعدادات, المصادر and نبذة عننا. */
+/**
+ * المزيد: the side drawer. It carries الإعدادات only — everything that used to open from
+ * here (عن التطبيق، المصادر، الخطوط، التحديث، متابعة القراءة، الوضع الميسّر، ألوان التطبيق)
+ * is a row inside الإعدادات now, so each one still has exactly one door.
+ */
 class MoreActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        Accent.apply(this)
         setContentView(R.layout.activity_more)
 
         findViewById<View>(R.id.scrim).setOnClickListener { close() }
         findViewById<View>(R.id.btnCloseMore).setOnClickListener { close() }
-        findViewById<View>(R.id.rowAbout).setOnClickListener { openAbout() }
-        findViewById<View>(R.id.rowFonts).setOnClickListener {
-            startActivity(android.content.Intent(this, FontsActivity::class.java))
-        }
-
-        val resume = findViewById<android.widget.TextView>(R.id.rowResume)
-        val mark = Prefs(this).bookmark()
-        if (mark != null) {
-            val name = Quran.index(this).firstOrNull { it.number == mark.first }?.name ?: ""
-            val digits = StringBuilder()
-            for (c in mark.second.toString()) digits.append(if (c in '0'..'9') ('\u0660' + (c - '0')) else c)
-            resume.text = getString(R.string.resume_title) + " · " +
-                getString(R.string.resume_line, name, digits.toString())
-            resume.visibility = View.VISIBLE
-            resume.setOnClickListener {
-                val intent = Intent(this, MushafActivity::class.java)
-                intent.putExtra(
-                    MushafActivity.EXTRA_PAGE,
-                    Mushaf.pageOf(this, mark.first, mark.second)
-                )
-                startActivity(intent)
-                close()
-            }
-        }
         findViewById<View>(R.id.rowSettings).setOnClickListener {
             startActivity(Intent(this, SettingsActivity::class.java))
-            close()
-        }
-        findViewById<View>(R.id.rowUpdate).setOnClickListener { UpdateCheck.run(this) }
-        findViewById<View>(R.id.rowSources).setOnClickListener {
-            startActivity(Intent(this, SourcesActivity::class.java))
             close()
         }
     }
 
     override fun onResume() {
         super.onResume()
+        Accent.check(this)
         // Coming back from Android's install-permission screen: carry on by itself.
-        UpdateCheck.resume(this)
+        UpdateFeature.resume(this)
     }
 
-    private fun openAbout() {
-        startActivity(Intent(this, AboutActivity::class.java))
-        close()
-    }
 
     private fun close() {
         finish()

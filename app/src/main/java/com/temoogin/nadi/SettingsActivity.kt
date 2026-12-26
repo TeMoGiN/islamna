@@ -12,34 +12,32 @@ class SettingsActivity : AppCompatActivity() {
     private lateinit var rows: LinearLayout
 
     /** The system's answer when the rows were last built, to notice it changing. */
-    private var canFullScreenShown: Boolean? = null
+
+    /** The bookmark the rows were built with, so a new one shows on the next resume. */
+    private var builtMark: Pair<Int, Int>? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        Accent.apply(this)
         setContentView(R.layout.activity_settings)
         prefs = Prefs(this)
         rows = findViewById(R.id.colSettings)
-        canFullScreenShown = ScreenPolicy.canFullScreen(this)
         build()
         // the times may have changed since the last open; book them again
         AdhkarAlarm.scheduleAll(this)
     }
 
-    /**
-     * He leaves for the system page to allow the full-screen alerts and comes back:
-     * the answer can only have changed while he was away, so the rows are rebuilt the
-     * moment it does. Without this the "required" row stayed on screen after granting.
-     */
+    /** A verse marked while this screen was behind another one has to appear as
+     *  «متابعة القراءة» the moment he comes back, not only after a cold open. */
     override fun onResume() {
         super.onResume()
-        val now = ScreenPolicy.canFullScreen(this)
-        val shown = canFullScreenShown
-        canFullScreenShown = now
-        if (shown != null && shown != now) build()
+        Accent.check(this)
+        if (prefs.bookmark() != builtMark) build()
     }
 
     private fun build() {
         rows.removeAllViews()
+        builtMark = prefs.bookmark()
         val city = prefs.city()
 
         // Only when the permission is actually missing: the prayer alert cannot be
@@ -91,6 +89,23 @@ class SettingsActivity : AppCompatActivity() {
             }
         }
 
+        row(
+            getString(R.string.set_riwayah),
+            if (prefs.riwayah() == "warsh") getString(R.string.riwayah_warsh)
+            else getString(R.string.riwayah_hafs)
+        ) {
+            SettingsDialogs.riwayah(this, prefs) { recreate() }
+        }
+        // تلوين التجويد: مفتاح واحد، وقاعدته إن اللي مش متأكدين منه مايتلوّنش.
+        row(
+            getString(R.string.set_tajweed),
+            if (prefs.tajweed()) getString(R.string.on) else getString(R.string.off),
+            getString(R.string.set_tajweed_hint)
+        ) {
+            val on = !prefs.tajweed()
+            prefs.setTajweed(on)
+            if (on) SettingsDialogs.tajweedLegend(this) { recreate() } else recreate()
+        }
         row(getString(R.string.set_city), city.name) {
             SettingsDialogs.country(this, prefs) {
                 PrayerAlarm.scheduleAll(this)
@@ -130,21 +145,21 @@ class SettingsActivity : AppCompatActivity() {
         }
         if (!PowerHelp.isExempt(this)) {
             row(getString(R.string.set_battery_title), getString(R.string.set_battery_hint)) {
-                android.app.AlertDialog.Builder(this)
-                    .setTitle(R.string.set_battery_title)
-                    .setMessage(R.string.set_battery_body)
-                    .setPositiveButton(R.string.set_battery_open) { _, _ ->
-                        if (!PowerHelp.ask(this)) {
-                            android.app.AlertDialog.Builder(this)
-                                .setTitle(R.string.set_battery_title)
-                                .setMessage(R.string.set_battery_manual)
-                                .setPositiveButton(R.string.fonts_close, null)
-                                .show()
-                        }
+                NadiDialog.message(
+                    this,
+                    getString(R.string.set_battery_title),
+                    getString(R.string.set_battery_body),
+                    getString(R.string.set_battery_open)
+                ) {
+                    if (!PowerHelp.ask(this)) {
+                        NadiDialog.message(
+                            this,
+                            getString(R.string.set_battery_title),
+                            getString(R.string.set_battery_manual),
+                            getString(R.string.fonts_close)
+                        )
                     }
-                    .setNeutralButton(R.string.fonts_close) { _, _ -> }
-                    .setNegativeButton(R.string.cancel, null)
-                    .show()
+                }
             }
         }
         row(getString(R.string.set_script), QuranScripts.label(this, prefs.quranScript())) {
@@ -164,8 +179,12 @@ class SettingsActivity : AppCompatActivity() {
             if (currentLanguage() == "en") getString(R.string.language_en) else getString(R.string.language_ar)
         ) {
             SettingsDialogs.language(this, currentLanguage() == "en") { english ->
+                val tag = if (english) "en" else "ar"
+                // Kept in prefs as well: a notification is built outside any activity
+                // and cannot read AppCompat's locale, so it reads this instead.
+                prefs.setLanguage(tag)
                 androidx.appcompat.app.AppCompatDelegate.setApplicationLocales(
-                    androidx.core.os.LocaleListCompat.forLanguageTags(if (english) "en" else "ar")
+                    androidx.core.os.LocaleListCompat.forLanguageTags(tag)
                 )
                 recreate()
             }
@@ -229,73 +248,139 @@ class SettingsActivity : AppCompatActivity() {
         hlp.bottomMargin = dp(8)
         rows.addView(hint, hlp)
 
+        // The four reminders moved to their own screen: one card here opens it,
+        // where each reminder has its switch, its time, and the sound settings.
+        val card = LinearLayout(this)
+        card.orientation = LinearLayout.HORIZONTAL
+        card.gravity = android.view.Gravity.CENTER_VERTICAL
+        card.setBackgroundResource(R.drawable.bg_tezhip_card)
         val pad = dp(14)
-        for (item in AdhkarAlarm.ITEMS) {
-            val card = LinearLayout(this)
-            card.orientation = LinearLayout.HORIZONTAL
-            card.gravity = android.view.Gravity.CENTER_VERTICAL
-            card.setBackgroundResource(R.drawable.bg_tezhip_card)
-            card.setPadding(pad, pad, pad, pad)
-            val clp = LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT,
-                LinearLayout.LayoutParams.WRAP_CONTENT
-            )
-            clp.bottomMargin = dp(10)
-            card.layoutParams = clp
+        card.setPadding(pad, pad, pad, pad)
+        val clp = LinearLayout.LayoutParams(
+            LinearLayout.LayoutParams.MATCH_PARENT,
+            LinearLayout.LayoutParams.WRAP_CONTENT
+        )
+        clp.bottomMargin = dp(10)
+        card.layoutParams = clp
 
-            val label = TextView(this)
-            label.text = getString(item.titleRes)
-            label.textSize = 15f
-            label.setTextColor(getColor(R.color.tezhip_ink))
-            card.addView(
-                label,
-                LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
-            )
+        val texts = LinearLayout(this)
+        texts.orientation = LinearLayout.VERTICAL
+        val label = TextView(this)
+        label.text = getString(R.string.settings_adhkar_reminders)
+        label.textSize = 15f
+        label.setTextColor(getColor(R.color.tezhip_ink))
+        texts.addView(label)
+        val sub = TextView(this)
+        sub.text = getString(R.string.settings_adhkar_reminders_sub)
+        sub.textSize = 12.5f
+        sub.setTextColor(getColor(R.color.nadi_text_secondary))
+        texts.addView(sub)
+        card.addView(texts, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f))
 
-            // the time, with a chevron: this is the part that opens the picker
-            val timeBox = LinearLayout(this)
-            timeBox.orientation = LinearLayout.HORIZONTAL
-            timeBox.gravity = android.view.Gravity.CENTER_VERTICAL
-            val shown = TextView(this)
-            shown.text = AdhkarAlarm.label(this, item)
-            shown.textSize = 13.5f
-            shown.setTextColor(getColor(R.color.nadi_accent))
-            timeBox.addView(shown)
-            val chevron = androidx.appcompat.widget.AppCompatImageView(this)
-            chevron.setImageResource(R.drawable.ic_chevron)
-            val cp = LinearLayout.LayoutParams(dp(13), dp(13))
-            cp.marginStart = dp(4)
-            timeBox.addView(chevron, cp)
-            timeBox.isClickable = true
-            timeBox.setPadding(dp(4), dp(8), dp(4), dp(8))
-            timeBox.setOnClickListener { pickAdhkarTime(item) }
-            card.addView(timeBox)
-
-            // the switch, on its own touch target so it never fights the picker
-            val holder = android.widget.FrameLayout(this)
-            holder.isClickable = true
-            val hp2 = LinearLayout.LayoutParams(dp(52), dp(44))
-            hp2.marginStart = dp(6)
-            holder.layoutParams = hp2
-            val sw = TasbihSwitch(this)
-            sw.checked = prefs.adhkarOn(item.key)
-            sw.accentColor = getColor(R.color.nadi_accent)
-            sw.softColor = getColor(R.color.nadi_accent_soft)
-            sw.quietColor = getColor(R.color.nadi_text_secondary)
-            holder.addView(
-                sw,
-                android.widget.FrameLayout.LayoutParams(dp(44), dp(24), android.view.Gravity.CENTER)
-            )
-            holder.setOnClickListener {
-                val next = !prefs.adhkarOn(item.key)
-                prefs.setAdhkarOn(item.key, next)
-                sw.checked = next
-                AdhkarAlarm.scheduleAll(this)
-            }
-            card.addView(holder)
-
-            rows.addView(card)
+        val chevron = androidx.appcompat.widget.AppCompatImageView(this)
+        chevron.setImageResource(R.drawable.ic_chevron)
+        card.addView(chevron, LinearLayout.LayoutParams(dp(14), dp(14)))
+        card.isClickable = true
+        card.setOnClickListener {
+            startActivity(android.content.Intent(this, AdhkarRemindersActivity::class.java))
         }
+        rows.addView(card)
+
+        // تخصيص الرئيسية: إظهار/إخفاء كروت الرئيسية وترتيبها.
+        val homeCard = LinearLayout(this)
+        homeCard.orientation = LinearLayout.HORIZONTAL
+        homeCard.gravity = android.view.Gravity.CENTER_VERTICAL
+        homeCard.setBackgroundResource(R.drawable.bg_tezhip_card)
+        homeCard.setPadding(pad, pad, pad, pad)
+        val hclp = LinearLayout.LayoutParams(
+            LinearLayout.LayoutParams.MATCH_PARENT,
+            LinearLayout.LayoutParams.WRAP_CONTENT
+        )
+        hclp.bottomMargin = dp(10)
+        homeCard.layoutParams = hclp
+        val homeTexts = LinearLayout(this)
+        homeTexts.orientation = LinearLayout.VERTICAL
+        val homeLabel = TextView(this)
+        homeLabel.text = getString(R.string.settings_home_customise)
+        homeLabel.textSize = 15f
+        homeLabel.setTextColor(getColor(R.color.tezhip_ink))
+        homeTexts.addView(homeLabel)
+        val homeSub = TextView(this)
+        homeSub.text = getString(R.string.settings_home_customise_sub)
+        homeSub.textSize = 12.5f
+        homeSub.setTextColor(getColor(R.color.nadi_text_secondary))
+        homeTexts.addView(homeSub)
+        homeCard.addView(homeTexts, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f))
+        val homeChevron = androidx.appcompat.widget.AppCompatImageView(this)
+        homeChevron.setImageResource(R.drawable.ic_chevron)
+        homeCard.addView(homeChevron, LinearLayout.LayoutParams(dp(14), dp(14)))
+        homeCard.isClickable = true
+        homeCard.setOnClickListener {
+            startActivity(android.content.Intent(this, HomeCustomiseActivity::class.java))
+        }
+        rows.addView(homeCard)
+
+        entries()
+    }
+
+
+    /**
+     * المدخلات: what the drawer used to open. The drawer now carries الإعدادات only, so
+     * every door that lived there is a row here instead — one door each, none lost.
+     */
+    private fun entries() {
+        row(getString(R.string.sources_title), "", null) {
+            startActivity(android.content.Intent(this, SourcesActivity::class.java))
+        }
+        row(getString(R.string.fonts_title), "", null) {
+            startActivity(android.content.Intent(this, FontsActivity::class.java))
+        }
+        val mark = prefs.bookmark()
+        if (mark != null) {
+            val name = Quran.index(this).firstOrNull { it.number == mark.first }?.name ?: ""
+            row(
+                getString(R.string.resume_title),
+                getString(R.string.resume_line, name, TimeFormat.arabic(mark.second)),
+                null
+            ) {
+                startActivity(
+                    android.content.Intent(this, MushafActivity::class.java)
+                        .putExtra(MushafActivity.EXTRA_PAGE, Mushaf.pageOf(this, mark.first, mark.second))
+                )
+            }
+        }
+        row(
+            getString(R.string.simple_mode),
+            getString(if (prefs.simpleMode()) R.string.on else R.string.off),
+            getString(R.string.simple_mode_sub)
+        ) {
+            prefs.setSimpleMode(!prefs.simpleMode())
+            recreate()
+        }
+        row(getString(R.string.accent_title), accentName(), null) { pickAccent() }
+    }
+
+    private fun accentName(): String = when (prefs.accent()) {
+        1 -> getString(R.string.accent_teal)
+        2 -> getString(R.string.accent_gold)
+        else -> getString(R.string.accent_green)
+    }
+
+    /** سمة التطبيق: three accents, the same three the sections screen offered. */
+    private fun pickAccent() {
+        val names = arrayOf(
+            getString(R.string.accent_green),
+            getString(R.string.accent_teal),
+            getString(R.string.accent_gold)
+        )
+        android.app.AlertDialog.Builder(this)
+            .setTitle(R.string.accent_title)
+            .setSingleChoiceItems(names, prefs.accent()) { dialog, which ->
+                prefs.setAccent(which)
+                dialog.dismiss()
+                recreate()
+            }
+            .show()
     }
 
     private fun pickAdhkarTime(item: AdhkarAlarm.Item) {
@@ -387,7 +472,7 @@ class SettingsActivity : AppCompatActivity() {
         val shown = TextView(this)
         shown.text = value
         shown.textSize = 13.5f
-        shown.setTextColor(getColor(R.color.nadi_accent))
+        shown.setTextColor(Accent.color(this))
         // A value never grows past its share of the row, so a longer string in a
         // future translation cannot squeeze the label out again.
         shown.maxLines = 2
@@ -456,7 +541,7 @@ class SettingsActivity : AppCompatActivity() {
         close.text = getString(R.string.more_close)
         close.textSize = 13f
         close.gravity = android.view.Gravity.CENTER
-        close.setTextColor(getColor(R.color.nadi_accent))
+        close.setTextColor(Accent.color(this))
         close.isClickable = true
         close.setOnClickListener { finish() }
         val lp = LinearLayout.LayoutParams(

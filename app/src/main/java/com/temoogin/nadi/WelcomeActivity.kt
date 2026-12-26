@@ -31,6 +31,7 @@ class WelcomeActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        Accent.apply(this)
         setContentView(R.layout.activity_welcome)
         prefs = Prefs(this)
         fontList = findViewById(R.id.fontList)
@@ -192,6 +193,7 @@ class WelcomeActivity : AppCompatActivity() {
 
     override fun onResume() {
         super.onResume()
+        Accent.check(this)
         // Coming back from a system screen: show what is actually granted now.
         if (permList.childCount > 0) {
             permList.removeAllViews()

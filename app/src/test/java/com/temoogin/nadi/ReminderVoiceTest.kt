@@ -84,8 +84,10 @@ class ReminderVoiceTest {
         for (key in PrayerAlarm.PRAYER_KEYS) {
             val mine = booked.filter { it.first.getStringExtra("key") == key }
             val prayer = mine.firstOrNull { it.third == 0 } ?: continue
-            val reminders = mine.filter { it.third > 0 }
             val prayerAt = prayer.second
+            // Only the reminders that belong to this prayer: the schedule books today
+            // and tomorrow, so filtering by the key alone picks up both pairs.
+            val reminders = mine.filter { it.third > 0 && prayerAt - it.second in 1..700_000L }
             val times = reminders.map { it.second }.toSet()
             assertEquals(
                 "the reminders for $key are not at ten and five minutes: $times vs $prayerAt",

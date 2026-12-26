@@ -28,6 +28,7 @@ class AdhanSoundActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        Accent.apply(this)
         setContentView(R.layout.activity_adhan_sounds)
         prefs = Prefs(this)
         list = findViewById(R.id.listAdhanSounds)
@@ -44,9 +45,17 @@ class AdhanSoundActivity : AppCompatActivity() {
 
     private fun build() {
         list.removeAllViews()
-        val chosen = prefs.adhanSound()
-
-        // The bundled recording: no download, no network, always there.
+        // The downloadable muezzins are still out of this screen; the four recordings that
+        // ship inside the app are here, and the choice between them is kept.
+        val packed = AdhanSounds.packed(this)
+        // A stored choice this build cannot play — a downloaded recording whose file is
+        // gone, or a bundled one the build does not carry — falls back to the default,
+        // so the screen always shows exactly one recording as chosen.
+        var chosen = prefs.adhanSound()
+        if (chosen != AdhanSounds.BUNDLED && packed.none { it.id == chosen }) {
+            prefs.setAdhanSound(AdhanSounds.BUNDLED)
+            chosen = AdhanSounds.BUNDLED
+        }
         list.addView(
             card(
                 id = AdhanSounds.BUNDLED,
@@ -57,29 +66,17 @@ class AdhanSoundActivity : AppCompatActivity() {
                 sound = null
             )
         )
-
-        for (sound in AdhanSounds.all(this)) {
+        for (sound in packed) {
             list.addView(
                 card(
                     id = sound.id,
-                    title = if (sound.muezzin.isEmpty()) sound.mosque
-                    else getString(R.string.adhan_at_mosque, sound.muezzin, sound.mosque),
-                    note = "",
+                    title = getString(sound.titleRes),
+                    note = getString(R.string.adhan_packed_note),
                     chosen = chosen == sound.id,
-                    downloaded = AdhanSounds.isDownloaded(this, sound.id),
-                    sound = sound
+                    downloaded = true,
+                    sound = null
                 )
             )
-        }
-
-        if (AdhanSounds.all(this).isEmpty()) {
-            val empty = TextView(this)
-            empty.text = getString(R.string.adhan_empty)
-            empty.setTextColor(getColor(R.color.nadi_text_secondary))
-            empty.textSize = 13f
-            empty.gravity = Gravity.CENTER
-            empty.setPadding(0, dp(14), 0, 0)
-            list.addView(empty)
         }
     }
 
@@ -126,7 +123,7 @@ class AdhanSoundActivity : AppCompatActivity() {
 
         val status = TextView(this)
         status.text = if (chosen) getString(R.string.adhan_selected) else ""
-        status.setTextColor(getColor(R.color.nadi_accent))
+        status.setTextColor(Accent.color(this))
         status.textSize = 13f
         status.setTypeface(status.typeface, android.graphics.Typeface.BOLD)
         row.addView(
@@ -140,7 +137,7 @@ class AdhanSoundActivity : AppCompatActivity() {
         row.addView(progress, LinearLayout.LayoutParams(dp(90), dp(10)).apply { marginEnd = dp(8) })
 
         val action = TextView(this)
-        action.setTextColor(getColor(R.color.nadi_accent))
+        action.setTextColor(Accent.color(this))
         action.textSize = 14f
         action.setPadding(dp(10), dp(8), dp(10), dp(8))
         action.text = when {
@@ -226,10 +223,14 @@ class AdhanSoundActivity : AppCompatActivity() {
         )
         try {
             val file = AdhanSounds.playable(this, id)
+            val raw = AdhanSounds.rawOf(this, id)
             if (file != null) {
                 player.setDataSource(file.absolutePath)
             } else {
-                resources.openRawResourceFd(R.raw.adhan)?.use { afd ->
+                // A bundled recording: the one he picked, or the default when this build
+                // does not carry it.
+                val chosen = if (raw != 0) raw else R.raw.adhan
+                resources.openRawResourceFd(chosen)?.use { afd ->
                     player.setDataSource(afd.fileDescriptor, afd.startOffset, afd.length)
                 } ?: throw IllegalStateException("no recording")
             }
@@ -266,5 +267,10 @@ class AdhanSoundActivity : AppCompatActivity() {
             playingId = null
             build()
         }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        Accent.check(this)
     }
 }

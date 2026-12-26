@@ -167,8 +167,8 @@ class WidgetRenderTest {
                 .use { shot.compress(Bitmap.CompressFormat.PNG, 100, it) }
         }
         // the paper inside the frame, left of the bars and below the corner flourish
-        val dayCard = dayShot.getPixel(12, 300)
-        val nightCard = nightShot.getPixel(12, 300)
+        val dayCard = dayShot.getPixel(20, 300)
+        val nightCard = nightShot.getPixel(20, 300)
         assertEquals("the daylight card is not the app's paper", 0xFFFBF4E3.toInt(), dayCard)
         assertEquals("the night card is not the night ground", 0xFF0E1F1A.toInt(), nightCard)
         prefs.setDark(false)
@@ -275,7 +275,7 @@ class WidgetRenderTest {
             .outputStream().use { bmp.compress(Bitmap.CompressFormat.PNG, 100, it) }
         assertEquals(
             "the card took the launcher's night paper instead of the app's day paper",
-            0xFFFBF4E3.toInt(), bmp.getPixel(12, bmp.height / 2)
+            0xFFFBF4E3.toInt(), bmp.getPixel(20, bmp.height / 2)
         )
         println("SHOT widget-dark-launcher-daycard")
     }

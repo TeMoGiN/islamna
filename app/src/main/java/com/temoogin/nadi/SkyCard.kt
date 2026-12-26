@@ -123,6 +123,19 @@ class SkyCard @JvmOverloads constructor(
             paint.color = Color.argb((l.scrim * 255f).toInt(), 0, 0, 0)
             canvas.drawRect(0f, 0f, w, h, paint)
         }
+
+        // On a night card the sky covers the card's own frame, so the gold edge is
+        // drawn back on top of it: the panel keeps the tezhip border it has by day.
+        if (l.dark) {
+            val d = resources.displayMetrics.density
+            paint.shader = null
+            paint.style = Paint.Style.STROKE
+            paint.strokeWidth = 1.2f * d
+            paint.color = 0xFFC9A961.toInt()
+            val inset = 1.6f * d
+            canvas.drawRoundRect(inset, inset, w - inset, h - inset, 6f * d, 6f * d, paint)
+            paint.style = Paint.Style.FILL
+        }
         canvas.restore()
     }
 }

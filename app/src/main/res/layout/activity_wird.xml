@@ -63,7 +63,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="10dp"
                 android:layout_marginTop="12dp"
-                android:progressTint="@color/nadi_accent"
+                android:progressTint="?attr/nadiAccent"
                 android:progressBackgroundTint="@color/tezhip_gold_light" />
 
             <TextView
@@ -72,7 +72,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
                 android:gravity="center"
-                android:textColor="@color/nadi_accent_dark"
+                android:textColor="?attr/nadiAccentDeep"
                 android:textSize="17sp" />
         </LinearLayout>
 

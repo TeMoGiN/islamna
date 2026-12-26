@@ -13,19 +13,155 @@ import com.google.android.material.button.MaterialButton
  */
 object SettingsDialogs {
 
+    /**
+     * إعدادات صلاة واحدة، من صفها في شاشة الصلاة: أذانها وحده، صوته، والتنبيه قبلها.
+     * كل سطر يفتح اختياره هو، والحفظ فوري، فالصف والرئيسية بيتغيّروا وهم مفتوحين.
+     */
+    fun prayer(
+        activity: AppCompatActivity,
+        prefs: Prefs,
+        key: String,
+        title: String,
+        onChanged: () -> Unit
+    ) {
+        val density = activity.resources.displayMetrics.density
+        fun dp(v: Int) = (v * density).toInt()
+        val column = LinearLayout(activity).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(18), dp(6), dp(18), dp(6))
+        }
+        val sounds = arrayOf(Prefs.SOUND_ADHAN, Prefs.SOUND_NOTIFY, Prefs.SOUND_SILENT)
+        val soundLabels = arrayOf(
+            activity.getString(R.string.sound_adhan),
+            activity.getString(R.string.sound_notify),
+            activity.getString(R.string.sound_silent)
+        )
+        val leads = intArrayOf(0, 5, 10, 15, 20)
+        var adhanLine: TextView? = null
+        var soundLine: TextView? = null
+        var remindLine: TextView? = null
+
+        fun paint() {
+            adhanLine?.text = activity.getString(
+                R.string.prayer_settings_adhan,
+                activity.getString(
+                    if (prefs.alarmOn(key)) R.string.prayer_settings_on else R.string.prayer_settings_off
+                )
+            )
+            val s = sounds.indexOf(prefs.soundFor(key)).let { if (it < 0) 1 else it }
+            soundLine?.text = activity.getString(R.string.prayer_settings_sound, soundLabels[s])
+            remindLine?.text = activity.getString(
+                R.string.prayer_settings_remind,
+                activity.getString(R.string.prayer_settings_minutes, TimeFormat.arabic(prefs.remindFor(key)))
+            )
+        }
+
+        fun line(action: () -> Unit): TextView {
+            val tv = TextView(activity)
+            tv.textSize = 15f
+            tv.setTypeface(tv.typeface, android.graphics.Typeface.BOLD)
+            tv.setTextColor(activity.getColor(R.color.tezhip_ink))
+            tv.setPadding(dp(14), dp(13), dp(14), dp(13))
+            tv.setBackgroundResource(R.drawable.bg_section_tile)
+            val lp = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT
+            )
+            lp.bottomMargin = dp(8)
+            tv.layoutParams = lp
+            tv.setOnClickListener { action() }
+            column.addView(tv)
+            return tv
+        }
+
+        adhanLine = line {
+            prefs.setAlarmOn(key, !prefs.alarmOn(key))
+            paint()
+            onChanged()
+        }
+        soundLine = line {
+            val current = sounds.indexOf(prefs.soundFor(key)).let { if (it < 0) 1 else it }
+            chooser(activity, R.string.prayer_settings_sound_title, soundLabels.toList(), current) { picked ->
+                prefs.setSoundFor(key, sounds[picked])
+                paint()
+                onChanged()
+            }
+        }
+        remindLine = line {
+            val current = leads.indexOf(prefs.remindFor(key)).let { if (it < 0) 2 else it }
+            chooser(
+                activity,
+                R.string.prayer_settings_remind_title,
+                leads.map { activity.getString(R.string.prayer_settings_minutes, TimeFormat.arabic(it)) },
+                current
+            ) { picked ->
+                prefs.setRemindFor(key, leads[picked])
+                paint()
+                onChanged()
+            }
+        }
+        paint()
+        NadiDialog.custom(
+            activity,
+            title,
+            column,
+            null,
+            activity.getString(R.string.prayer_settings_close)
+        )
+    }
+
+    /** A short list of choices drawn the app's way; the reminders screen uses it too. */
+    fun choose(
+        activity: AppCompatActivity,
+        titleRes: Int,
+        options: List<String>,
+        current: Int,
+        onPick: (Int) -> Unit
+    ) = chooser(activity, titleRes, options, current, onPick)
+
     fun country(activity: AppCompatActivity, prefs: Prefs, onChanged: () -> Unit) {
         CityPicker.open(activity, prefs, onChanged)
     }
 
+    /** شرح الألوان أول ما التلوين يتفتح، علشان ما حدش يتوه في صفحة ملوّنة. */
+    fun tajweedLegend(activity: AppCompatActivity, onDone: () -> Unit) {
+        NadiDialog.message(
+            activity,
+            activity.getString(R.string.tajweed_legend_title),
+            activity.getString(R.string.tajweed_legend_body),
+            activity.getString(R.string.on)
+        ) { onDone() }
+    }
+
+    /** حفص أو ورش: بيغيّر اللي فتحه «المصحف». */
+    fun riwayah(activity: AppCompatActivity, prefs: Prefs, onChanged: () -> Unit) {
+        val keys = listOf("hafs", "warsh")
+        val labels = listOf(
+            activity.getString(R.string.riwayah_hafs),
+            activity.getString(R.string.riwayah_warsh)
+        )
+        NadiDialog.choice(
+            activity,
+            activity.getString(R.string.set_riwayah),
+            labels,
+            keys.indexOf(prefs.riwayah())
+        ) { which ->
+            prefs.setRiwayah(keys[which])
+            onChanged()
+        }
+    }
+
     fun method(activity: AppCompatActivity, prefs: Prefs, onChanged: () -> Unit) {
         val methods = CalcMethod.values()
-        AlertDialog.Builder(activity)
-            .setTitle(R.string.choose_method)
-            .setItems(methods.map { it.label(activity) }.toTypedArray()) { _, which ->
-                prefs.setMethod(methods[which])
-                onChanged()
-            }
-            .show()
+        val labels = methods.map { it.label(activity) }
+        NadiDialog.choice(
+            activity,
+            activity.getString(R.string.choose_method),
+            labels,
+            methods.indexOf(prefs.method())
+        ) { which ->
+            prefs.setMethod(methods[which])
+            onChanged()
+        }
     }
 
     /** Per-prayer minute offsets, for a mosque that runs a little off the calculation. */
@@ -41,7 +177,7 @@ object SettingsDialogs {
         )
         val column = LinearLayout(activity)
         column.orientation = LinearLayout.VERTICAL
-        column.setPadding(dp(18), dp(8), dp(18), dp(4))
+        column.setPadding(0, 0, 0, 0)
         for ((key, label) in prayers) {
             val row = LinearLayout(activity)
             row.orientation = LinearLayout.HORIZONTAL
@@ -60,12 +196,14 @@ object SettingsDialogs {
             show()
             value.textSize = 15f
             value.gravity = Gravity.CENTER
-            value.setTextColor(activity.getColor(R.color.nadi_accent_dark))
+            value.setTextColor(Accent.color(activity, R.attr.nadiAccentDeep))
             row.addView(value, LinearLayout.LayoutParams(dp(64), LinearLayout.LayoutParams.WRAP_CONTENT))
             val minus = MaterialButton(activity, null, com.google.android.material.R.attr.materialButtonOutlinedStyle)
             minus.text = "−"
             minus.textSize = 16f
             minus.isAllCaps = false
+            minus.strokeColor = android.content.res.ColorStateList.valueOf(Accent.color(activity))
+            minus.setTextColor(Accent.color(activity))
             minus.setOnClickListener {
                 prefs.setAdjust(key, (prefs.adjust(key) - 1).coerceIn(-30, 30))
                 show()
@@ -75,6 +213,8 @@ object SettingsDialogs {
             plus.text = "+"
             plus.textSize = 16f
             plus.isAllCaps = false
+            plus.strokeColor = android.content.res.ColorStateList.valueOf(Accent.color(activity))
+            plus.setTextColor(Accent.color(activity))
             plus.setOnClickListener {
                 prefs.setAdjust(key, (prefs.adjust(key) + 1).coerceIn(-30, 30))
                 show()
@@ -82,13 +222,15 @@ object SettingsDialogs {
             val params = LinearLayout.LayoutParams(dp(56), LinearLayout.LayoutParams.WRAP_CONTENT)
             params.marginStart = dp(6)
             row.addView(plus, params)
-            column.addView(row)
+            name.setTextColor(activity.getColor(R.color.tezhip_ink))
+            column.addView(NadiDialog.tile(activity, row))
         }
-        AlertDialog.Builder(activity)
-            .setTitle(R.string.choose_adjust)
-            .setView(column)
-            .setPositiveButton(R.string.done) { _, _ -> onChanged() }
-            .show()
+        NadiDialog.custom(
+            activity,
+            activity.getString(R.string.choose_adjust),
+            column,
+            activity.getString(R.string.done)
+        ) { onChanged() }
     }
 
     /**
@@ -112,9 +254,9 @@ object SettingsDialogs {
 
         val column = LinearLayout(activity).apply {
             orientation = LinearLayout.VERTICAL
-            setPadding(dp(8), dp(8), dp(8), dp(8))
         }
         val buttons = arrayOfNulls<android.widget.ImageButton>(kinds.size)
+        val labels2 = arrayOfNulls<TextView>(kinds.size)
         val checks = arrayOfNulls<TextView>(kinds.size)
 
         fun refresh() {
@@ -126,6 +268,14 @@ object SettingsDialogs {
                 buttons[i]?.contentDescription = activity.getString(
                     if (i == playing) R.string.preview_stop else R.string.preview_play
                 )
+                val chosen = i == selected
+                (labels2[i])?.setTextColor(
+                    if (chosen) Accent.color(activity) else activity.getColor(R.color.tezhip_ink)
+                )
+                labels2[i]?.setTypeface(
+                    labels2[i]?.typeface,
+                    if (chosen) android.graphics.Typeface.BOLD else android.graphics.Typeface.NORMAL
+                )
             }
         }
 
@@ -133,7 +283,7 @@ object SettingsDialogs {
             val row = LinearLayout(activity).apply { orientation = LinearLayout.HORIZONTAL }
             val check = TextView(activity).apply {
                 textSize = 16f
-                setTextColor(activity.getColor(R.color.nadi_accent))
+                setTextColor(Accent.color(activity))
                 width = dp(24)
             }
             val label = TextView(activity).apply {
@@ -170,21 +320,23 @@ object SettingsDialogs {
             }
             checks[i] = check
             buttons[i] = play
-            column.addView(row)
+            labels2[i] = label
+            row.setPadding(0, dp(4), 0, dp(4))
+            column.addView(NadiDialog.tile(activity, row))
         }
         refresh()
 
-        val dialog = AlertDialog.Builder(activity)
-            .setTitle(R.string.choose_sound)
-            .setView(column)
-            .setPositiveButton(R.string.done) { _, _ -> onChanged() }
-            .setNegativeButton(R.string.cancel, null)
-            .create()
+        val dialog = NadiDialog.custom(
+            activity,
+            activity.getString(R.string.choose_sound),
+            column,
+            activity.getString(R.string.done),
+            activity.getString(R.string.cancel)
+        ) { onChanged() }
         dialog.setOnDismissListener {
             preview.stop()
             playing = -1
         }
-        dialog.show()
     }
 
     /** The writing style: one list, the chosen one marked. */
@@ -192,15 +344,15 @@ object SettingsDialogs {
         val ids = QuranScripts.all
         val labels = ids.map { QuranScripts.label(activity, it) }.toTypedArray()
         val current = ids.indexOf(prefs.quranScript()).let { if (it < 0) 0 else it }
-        AlertDialog.Builder(activity)
-            .setTitle(R.string.set_script)
-            .setSingleChoiceItems(labels, current) { dialog, which ->
-                prefs.setQuranScript(ids[which])
-                dialog.dismiss()
-                onChanged()
-            }
-            .setNegativeButton(R.string.cancel, null)
-            .show()
+        NadiDialog.choice(
+            activity,
+            activity.getString(R.string.set_script),
+            labels.toList(),
+            current
+        ) { which ->
+            prefs.setQuranScript(ids[which])
+            onChanged()
+        }
     }
 
     fun reminder(activity: AppCompatActivity, prefs: Prefs, onChanged: () -> Unit) {
@@ -218,7 +370,7 @@ object SettingsDialogs {
                 val chosen = minutes[i] == now
                 row.alpha = if (chosen) 1f else 0.62f
                 row.setTextColor(
-                    if (chosen) activity.getColor(R.color.nadi_accent_dark)
+                    if (chosen) Accent.color(activity, R.attr.nadiAccentDeep)
                     else activity.getColor(R.color.tezhip_ink)
                 )
             }
@@ -265,86 +417,9 @@ object SettingsDialogs {
         current: Int,
         onPick: (Int) -> Unit
     ) {
-        val density = activity.resources.displayMetrics.density
-        fun dp(v: Int) = (v * density).toInt()
-        val column = LinearLayout(activity).apply {
-            orientation = LinearLayout.VERTICAL
-            setPadding(dp(14), dp(14), dp(14), dp(6))
-            minimumWidth = (activity.resources.displayMetrics.widthPixels * 0.82f).toInt()
-            setBackgroundResource(R.drawable.bg_tezhip_dialog)
+        NadiDialog.choice(activity, activity.getString(titleRes), options, current) { which ->
+            onPick(which)
         }
-        val head = TextView(activity).apply {
-            text = activity.getString(titleRes)
-            textSize = 15f
-            setTextColor(activity.getColor(R.color.tezhip_ink))
-            gravity = Gravity.CENTER
-        }
-        val headLp = LinearLayout.LayoutParams(
-            LinearLayout.LayoutParams.MATCH_PARENT,
-            LinearLayout.LayoutParams.WRAP_CONTENT
-        )
-        headLp.bottomMargin = dp(12)
-        column.addView(head, headLp)
-        val checks = mutableListOf<TextView>()
-        for (i in options.indices) {
-            val card = LinearLayout(activity).apply {
-                orientation = LinearLayout.HORIZONTAL
-                gravity = Gravity.CENTER_VERTICAL
-                setBackgroundResource(R.drawable.bg_tezhip_card)
-                setPadding(dp(14), dp(12), dp(14), dp(12))
-            }
-            val lp = LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT,
-                LinearLayout.LayoutParams.WRAP_CONTENT
-            )
-            lp.bottomMargin = dp(8)
-            card.layoutParams = lp
-            val check = TextView(activity).apply {
-                textSize = 16f
-                setTextColor(activity.getColor(R.color.nadi_accent))
-                width = dp(26)
-            }
-            val label = TextView(activity).apply {
-                text = options[i]
-                textSize = 16f
-                setTextColor(activity.getColor(R.color.tezhip_ink))
-            }
-            card.addView(check)
-            card.addView(
-                label,
-                LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
-            )
-            card.isClickable = true
-            checks.add(check)
-            column.addView(card)
-        }
-        for (i in checks.indices) checks[i].text = if (i == current) "\u2713" else ""
-
-        val cancel = TextView(activity).apply {
-            text = activity.getString(R.string.update_cancel)
-            textSize = 14f
-            setTextColor(activity.getColor(R.color.nadi_accent))
-            gravity = Gravity.CENTER
-            setPadding(0, dp(10), 0, dp(6))
-        }
-        column.addView(cancel)
-
-        val dialog = AlertDialog.Builder(activity)
-            .setView(column)
-            .create()
-        for (i in options.indices) {
-            // the heading sits at index 0, so the options start at 1
-            column.getChildAt(i + 1).setOnClickListener {
-                onPick(i)
-                dialog.dismiss()
-            }
-        }
-        cancel.setOnClickListener { dialog.dismiss() }
-        // The panel is the card itself, so the platform's sheet behind it goes away.
-        dialog.window?.setBackgroundDrawable(
-            android.graphics.drawable.ColorDrawable(android.graphics.Color.TRANSPARENT)
-        )
-        dialog.show()
     }
 
     /** عربي or English, applied on the choice and not before. */
@@ -373,27 +448,17 @@ object SettingsDialogs {
         ) { which -> onPick(which == 1) }
     }
 
-    /** Whether the adhan takes the screen when the phone is locked, or only notifies. */
-    fun fullScreen(activity: AppCompatActivity, on: Boolean, onPick: (Boolean) -> Unit) {
-        chooser(
-            activity,
-            R.string.set_fullscreen,
-            listOf(
-                activity.getString(R.string.set_fullscreen_on),
-                activity.getString(R.string.set_fullscreen_off)
-            ),
-            if (on) 0 else 1
-        ) { which -> onPick(which == 0) }
-    }
 
     fun asr(activity: AppCompatActivity, prefs: Prefs, onChanged: () -> Unit) {
         val options = arrayOf(activity.getString(R.string.asr_standard), activity.getString(R.string.asr_hanafi))
-        AlertDialog.Builder(activity)
-            .setTitle(R.string.choose_asr)
-            .setItems(options) { _, which ->
-                prefs.setHanafi(which == 1)
-                onChanged()
-            }
-            .show()
+        NadiDialog.choice(
+            activity,
+            activity.getString(R.string.choose_asr),
+            options.toList(),
+            if (prefs.hanafi()) 1 else 0
+        ) { which ->
+            prefs.setHanafi(which == 1)
+            onChanged()
+        }
     }
 }

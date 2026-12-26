@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The tasbih face: a disc with the gold ring of the mushaf plate. The fill is a
+     colour reference, not a literal, so the night palette swaps the disc without a
+     second drawable and the ring never sits at full brightness on a dark screen. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="oval">
+    <solid android:color="@color/tasbih_ring_face" />
+    <stroke
+        android:width="5dp"
+        android:color="@color/tezhip_gold" />
+</shape>

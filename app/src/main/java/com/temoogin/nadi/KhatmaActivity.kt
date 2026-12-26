@@ -23,6 +23,7 @@ class KhatmaActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        Accent.apply(this)
         setContentView(R.layout.activity_khatma)
         grid = findViewById(R.id.gridKhatmaJuz)
         logList = findViewById(R.id.listKhatmaLog)
@@ -31,6 +32,7 @@ class KhatmaActivity : AppCompatActivity() {
 
     override fun onResume() {
         super.onResume()
+        Accent.check(this)
         refresh()
     }
 
@@ -73,9 +75,7 @@ class KhatmaActivity : AppCompatActivity() {
             else -> getString(R.string.khatma_onpace)
         }
         pace.setTextColor(
-            ContextCompat.getColor(
-                this, if (ahead < -1) R.color.tezhip_gold_deep else R.color.nadi_accent
-            )
+            if (ahead < -1) getColor(R.color.tezhip_gold_deep) else Accent.color(this)
         )
         buildGrid(state)
         buildLog(state)

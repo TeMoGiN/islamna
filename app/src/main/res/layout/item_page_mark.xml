@@ -23,6 +23,6 @@
         android:paddingStart="12dp"
         android:paddingEnd="12dp"
         android:text="@string/mark_remove"
-        android:textColor="@color/nadi_accent"
+        android:textColor="?attr/nadiAccent"
         android:textSize="14.5sp" />
 </LinearLayout>

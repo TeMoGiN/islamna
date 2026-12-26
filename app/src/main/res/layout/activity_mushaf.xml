@@ -43,7 +43,7 @@
                 android:layout_weight="1"
                 android:background="@drawable/bg_tezhip_card"
                 android:gravity="center"
-                android:textColor="@color/nadi_accent"
+                android:textColor="?attr/nadiAccent"
                 android:textSize="13sp"
                 android:visibility="gone" />
         </LinearLayout>
@@ -244,7 +244,7 @@
                 android:paddingStart="8dp"
                 android:paddingEnd="8dp"
                 android:text="@string/mode_reading"
-                android:textColor="@color/nadi_accent"
+                android:textColor="?attr/nadiAccent"
                 android:textSize="15sp" />
 
             <TextView
@@ -257,7 +257,7 @@
                 android:paddingStart="6dp"
                 android:paddingEnd="6dp"
                 android:text="@string/font_smaller"
-                android:textColor="@color/nadi_accent"
+                android:textColor="?attr/nadiAccent"
                 android:textSize="14sp"
                 android:textStyle="bold" />
 
@@ -271,7 +271,7 @@
                 android:paddingStart="6dp"
                 android:paddingEnd="6dp"
                 android:text="@string/font_larger"
-                android:textColor="@color/nadi_accent"
+                android:textColor="?attr/nadiAccent"
                 android:textSize="14sp"
                 android:textStyle="bold" />
 

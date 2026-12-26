@@ -34,6 +34,7 @@ class FontsActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        Accent.apply(this)
         setContentView(R.layout.activity_fonts)
         val prefs = Prefs(this)
         val ayah = getString(R.string.home_ayah)
@@ -64,5 +65,10 @@ class FontsActivity : AppCompatActivity() {
         for ((viewId, fontId) in picked) {
             findViewById<View>(viewId).visibility = if (fontId == id) View.VISIBLE else View.GONE
         }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        Accent.check(this)
     }
 }

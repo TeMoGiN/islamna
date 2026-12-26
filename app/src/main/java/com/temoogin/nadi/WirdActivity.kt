@@ -13,6 +13,7 @@ class WirdActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        Accent.apply(this)
         setContentView(R.layout.activity_wird)
 
         val targets = listOf(
@@ -58,6 +59,7 @@ class WirdActivity : AppCompatActivity() {
 
     override fun onResume() {
         super.onResume()
+        Accent.check(this)
         refresh()
     }
 

@@ -22,6 +22,8 @@
     <color name="nadi_text">#F2F7F3</color>
     <color name="nadi_text_secondary">#B4C9BC</color>
     <color name="nadi_outline">#2A4636</color>
+    <color name="outline_teal">#1E3B3C</color>
+    <color name="outline_gold">#3D3524</color>
     <color name="nadi_icon_bg">#0E1F1A</color>
     <color name="nadi_orn">#6EE7A0</color>
     <color name="nadi_orn_fill">#15291F</color>
@@ -40,4 +42,31 @@
     <color name="band_soft_ground">#14352C</color>
     <color name="band_soft_deep">#1D4A3D</color>
     <color name="band_soft_panel">#2E2718</color>
+
+    <!-- المسبحة at night: a deep green disc instead of the cream one, and a gold
+         count that reads on it. The chips above keep their own fixed colours. -->
+    <color name="tasbih_ring_face">#123A31</color>
+    <color name="tasbih_count">#E9D49B</color>
+
+    <color name="tile_face">#15291F</color>
+
+
+    <!-- في الليلي اللون بيفتح، فالنص فوقه بيغمق عشان التباين يفضل ٤.٥:١ -->
+    <color name="accent_green">#6EE7A0</color>
+    <color name="fill_green">#1B7F4B</color>
+    <color name="deep_green">#9BF0BE</color>
+    <color name="soft_green">#1E3D2C</color>
+    <color name="faint_green">#9CC9A8</color>
+    <color name="on_accent">#FBF4E3</color>
+    <color name="accent_teal">#6FD3D6</color>
+    <color name="fill_teal">#0F6F73</color>
+    <color name="deep_teal">#A9ECEE</color>
+    <color name="soft_teal">#16383A</color>
+    <color name="faint_teal">#3C716F</color>
+    <color name="accent_gold">#E9D49B</color>
+    <color name="fill_gold">#7A5C22</color>
+    <color name="deep_gold">#F5E7C6</color>
+    <color name="soft_gold">#3A2F1B</color>
+    <color name="faint_gold">#737254</color>
+    <color name="nadi_banner_ink">#F3E7C8</color>
 </resources>

@@ -1,5 +1,6 @@
 package com.temoogin.nadi
 
+import android.content.Intent
 import android.os.Bundle
 import android.view.MotionEvent
 import android.widget.LinearLayout
@@ -26,6 +27,11 @@ class MushafActivity : AppCompatActivity() {
     /** True while the page was asked for by number, from the surah index. */
     /** The page he jumped to from the index, while that jump is still a visit. */
     private var visitPage = 0
+
+    /** True when the next render is his own reading place and may be written as such.
+     *  Opening on a page he asked to look at is a visit; turning a page or jumping to
+     *  his own mark makes it his place again. */
+    private var visitWritePending = true
     private var shownScript = ""
     private lateinit var tvHeaderJuz: TextView
     private lateinit var tvHeaderSurah: TextView
@@ -39,6 +45,8 @@ class MushafActivity : AppCompatActivity() {
     private lateinit var boxSurahBand: android.view.View
     private lateinit var boxBasmalah: android.view.View
     private lateinit var tvBody: TextView
+    /** حالة التلوين اللي الصفحة اترسمت بيها، علشان نعرف لو اتغيّرت من الإعدادات. */
+    private var shownTajweed = false
 
     /** The page's own top padding, before the marks are given their room. */
     private var basePadTop = 0
@@ -52,6 +60,7 @@ class MushafActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        Accent.apply(this)
         setContentView(R.layout.activity_mushaf)
         scrollPage = findViewById(R.id.scrollPage)
         tvFooterJuz = findViewById(R.id.tvFooterJuz)
@@ -108,11 +117,16 @@ class MushafActivity : AppCompatActivity() {
 
     override fun onResume() {
         super.onResume()
+        Accent.check(this)
         // Back from the face picker: take the new face without leaving the page.
         val face = prefs.quranFont()
         val script = prefs.quranScript()
         ReadingTools.refresh(this, prefs)
-        if (face != shownFont || script != shownScript) {
+        // التلوين مفتاحه في الإعدادات: لو اتغيّر وهو راجع للمصحف، الصفحة بتترسم
+        // تاني فورًا. من غير ده الصفحة المفتوحة كانت بتفضل من غير ألوان.
+        val tajweed = prefs.tajweed()
+        if (face != shownFont || script != shownScript || tajweed != shownTajweed) {
+            shownTajweed = tajweed
             applyFace()
             render()
         }
@@ -132,6 +146,9 @@ class MushafActivity : AppCompatActivity() {
         // Opened from the surah list or the resume row: go straight to that page.
         // Otherwise carry on from the page he last read.
         val wanted = intent.getIntExtra(EXTRA_PAGE, 0)
+        // A page named in the intent is somewhere he asked to look; opening without one
+        // is him coming back to where he was, and that is his place.
+        visitWritePending = wanted <= 0
         pageIndex = if (wanted > 0) {
             all.indexOfFirst { it.number == wanted }.let { if (it >= 0) it else 0 }
         } else {
@@ -142,6 +159,8 @@ class MushafActivity : AppCompatActivity() {
 
         // The same two choices as الإعدادات, right above the page.
         ReadingTools.bind(this, prefs) {
+            // Same page, same place: only the face or the script changed.
+            capturePlace()
             applyFace()
             render()
         }
@@ -151,14 +170,12 @@ class MushafActivity : AppCompatActivity() {
         btnMarksList.setOnClickListener { showMarks() }
         btnResume.setOnClickListener { jumpTo(leftAt) }
 
-        findViewById<TextView>(R.id.btnFontUp).setOnClickListener {
-            prefs.setQuranStep(prefs.quranStep() + 1)
-            recreate()
-        }
-        findViewById<TextView>(R.id.btnFontDown).setOnClickListener {
-            prefs.setQuranStep(prefs.quranStep() - 1)
-            recreate()
-        }
+        // Zooming redraws this same page in place. It never recreates the screen: a
+        // recreation rebuilds from the intent that opened it, so a page he reached by
+        // turning came back as the page he first arrived on, and the reading place in
+        // the page was lost with it.
+        findViewById<TextView>(R.id.btnFontUp).setOnClickListener { zoom(1) }
+        findViewById<TextView>(R.id.btnFontDown).setOnClickListener { zoom(-1) }
 
         findViewById<android.view.View>(R.id.btnPrevPage).setOnClickListener { turn(-1) }
         findViewById<android.view.View>(R.id.btnNextPage).setOnClickListener { turn(1) }
@@ -223,6 +240,7 @@ class MushafActivity : AppCompatActivity() {
         val index = all.indexOfFirst { it.number == pageNumber }
         if (index < 0) return
         pageIndex = index
+        visitWritePending = true
         render()
     }
 
@@ -230,11 +248,12 @@ class MushafActivity : AppCompatActivity() {
     private fun showMarks() {
         val marks = prefs.pageMarks()
         if (marks.isEmpty()) {
-            android.app.AlertDialog.Builder(this)
-                .setTitle(R.string.mark_list_title)
-                .setMessage(R.string.mark_none)
-                .setPositiveButton(R.string.mark_close, null)
-                .show()
+            NadiDialog.message(
+                this,
+                getString(R.string.mark_list_title),
+                getString(R.string.mark_none),
+                getString(R.string.mark_close)
+            )
             return
         }
         val rows = marks.map { number ->
@@ -242,6 +261,8 @@ class MushafActivity : AppCompatActivity() {
         }
         val inflater = android.view.LayoutInflater.from(this)
         val adapter = object : android.widget.BaseAdapter() {
+            var onRemoved: (() -> Unit)? = null
+
             override fun getCount(): Int = rows.size
             override fun getItem(position: Int): Any = rows[position]
             override fun getItemId(position: Int): Long = rows[position].first.toLong()
@@ -259,16 +280,25 @@ class MushafActivity : AppCompatActivity() {
                         Toast.LENGTH_SHORT
                     ).show()
                     render()
-                    (it.parent?.parent as? android.app.Dialog)?.dismiss()
+                    onRemoved?.invoke()
                 }
                 return row
             }
         }
-        android.app.AlertDialog.Builder(this)
-            .setTitle(R.string.mark_list_title)
-            .setAdapter(adapter) { _, which -> jumpTo(rows[which].first) }
-            .setNegativeButton(R.string.mark_close, null)
-            .show()
+        val list = android.widget.ListView(this)
+        list.adapter = adapter
+        list.divider = null
+        list.setOnItemClickListener { _, _, which, _ -> jumpTo(rows[which].first) }
+        val dialog = NadiDialog.custom(
+            this,
+            getString(R.string.mark_list_title),
+            list,
+            null,
+            getString(R.string.mark_close)
+        )
+        // The row's own remove button closes the card itself: the view hierarchy does
+        // not lead back to the dialog, so the dialog is handed to it directly.
+        adapter.onRemoved = { dialog.dismiss() }
     }
 
     // ---- page turning by finger -------------------------------------------------
@@ -377,10 +407,16 @@ class MushafActivity : AppCompatActivity() {
             // out in the direction of the drag, then the new page in from the other side
             val out = if (wantsNext) width else -width
             boxPage.animate().translationX(out).setDuration(150).withEndAction {
-                pageIndex = (pageIndex + if (wantsNext) 1 else -1).coerceIn(0, all.lastIndex)
-                render()
-                boxPage.translationX = -out
-                boxPage.animate().translationX(0f).setDuration(170).start()
+                // The turn lands on the next frame instead of inside the animation
+                // callback: render() replaces the page's text and padding, and doing
+                // that while the framework is still walking the tree for this frame is
+                // what crashes the traversal.
+                boxPage.post {
+                    pageIndex = (pageIndex + if (wantsNext) 1 else -1).coerceIn(0, all.lastIndex)
+                    render()
+                    boxPage.translationX = -out
+                    boxPage.animate().translationX(0f).setDuration(170).start()
+                }
             }.start()
         } else {
             boxPage.animate().translationX(0f).setDuration(140).start()
@@ -391,27 +427,133 @@ class MushafActivity : AppCompatActivity() {
         val next = (pageIndex + delta).coerceIn(0, all.lastIndex)
         if (next == pageIndex) return
         pageIndex = next
+        visitWritePending = true
         render()
     }
 
+    /** Where the eye is, held across a redraw: the line's first character and how far
+     *  into that line, so the same words stay under the eye at the new size. A fraction
+     *  of the whole page's height would drift, because the height itself changes. */
+    private var anchorOffset = -1
+    private var anchorFrac = 0f
+    private var keepPlace = false
+
+    private fun baseSpFor(page: Mushaf.Page): Float = when {
+        ayahCountOf(page) <= 6 -> 24f
+        ayahCountOf(page) <= 8 -> 22f
+        ayahCountOf(page) <= 10 -> 20f
+        ayahCountOf(page) <= 13 -> 18.5f
+        else -> 17.5f
+    }
+
+    private fun textSizeFor(page: Mushaf.Page, step: Int): Float =
+        (baseSpFor(page) + step * 2.5f).coerceIn(12f, 44f)
+
+    private fun capturePlace() {
+        val layout = tvBody.layout ?: return
+        val place = ReadingAnchor.capture(layout, scrollPage.scrollY)
+        anchorOffset = place.offset
+        anchorFrac = place.fraction
+        keepPlace = true
+    }
+
+    /** Redraw the page at the next size without moving the reader. At the floor and the
+     *  ceiling the size does not change, so nothing is redrawn and nothing moves. */
+    /** A button at the end of its range is dimmed and stops taking taps, so a tap that
+     *  cannot change anything never reads as a button that stopped working. */
+    private fun updateZoomButtons() {
+        val page = all[pageIndex]
+        val step = prefs.quranStep()
+        val size = textSizeFor(page, step)
+        // A screen that carries no zoom buttons is not a crash.
+        val up = findViewById<TextView>(R.id.btnFontUp) ?: return
+        val down = findViewById<TextView>(R.id.btnFontDown) ?: return
+        // The step itself is what runs out: past the ends of the range the stored step
+        // stops changing, so a tap would redraw nothing and read as a dead button.
+        val nextUp = (step + 1).coerceIn(Prefs.STEP_MIN, Prefs.STEP_MAX)
+        val nextDown = (step - 1).coerceIn(Prefs.STEP_MIN, Prefs.STEP_MAX)
+        val canUp = nextUp != step && textSizeFor(page, nextUp) != size
+        val canDown = nextDown != step && textSizeFor(page, nextDown) != size
+        // Only when it actually changes: setting alpha marks the view's attributes for
+        // collection, and doing that on every draw is both waste and a way to land in the
+        // middle of a traversal. If a layout is running, it waits for the next frame.
+        val apply = {
+            if (up.isEnabled != canUp) {
+                up.isEnabled = canUp
+                up.alpha = if (canUp) 1f else 0.35f
+            }
+            if (down.isEnabled != canDown) {
+                down.isEnabled = canDown
+                down.alpha = if (canDown) 1f else 0.35f
+            }
+        }
+        if (up.isInLayout || down.isInLayout) up.post(apply) else apply()
+    }
+
+    private fun zoom(delta: Int) {
+        val page = all[pageIndex]
+        val step = prefs.quranStep()
+        val before = textSizeFor(page, step)
+        val next = (step + delta).coerceIn(Prefs.STEP_MIN, Prefs.STEP_MAX)
+        if (next == step || textSizeFor(page, next) == before) return
+        capturePlace()
+        prefs.setQuranStep(next)
+        render()
+    }
+
+    private fun restorePlace() {
+        scrollPage.post {
+            val layout = tvBody.layout
+            if (layout != null && anchorOffset >= 0) {
+                val y = ReadingAnchor.restore(layout, ReadingAnchor.Place(anchorOffset, anchorFrac))
+                val max = (tvBody.height - scrollPage.height).coerceAtLeast(0)
+                scrollPage.scrollTo(0, y.coerceIn(0, max))
+            }
+            keepPlace = false
+        }
+    }
+
+    /** Read by the zoom tests: the page on screen, and the first character of the line
+     *  at the top of the scroll. Both are what "the same place" means on this screen. */
+    internal fun pageOnScreen(): Int = if (all.isEmpty()) 0 else all[pageIndex].number
+
+    internal fun topLineOffset(): Int {
+        val layout = tvBody.layout ?: return -1
+        return layout.getLineStart(layout.getLineForVertical(scrollPage.scrollY))
+    }
+
+    internal fun bodyTextSize(): Float = tvBody.textSize
+
     private fun render() {
         val page = all[pageIndex]
+        // Whether this render is his reading place. Opening the mushaf on a page he
+        // asked to look at (the index, a surah, الكهف) is a visit: writing it would
+        // move his place to the page he only glanced at, and the next open would
+        // start there instead of where he stopped reading.
+        val writingPlace = visitWritePending
         // Opened from the index to look at another page: that is a visit, not a
         // move of his place, so the position he stopped on stays where it was.
         // Where he is is where he is: the position is written for every page he
         // lands on, so the resume chip and the marks list always read live state.
-        prefs.setLastPage(page.number)
+        if (writingPlace) prefs.setLastPage(page.number)
+        SurahProgress.record(this, page.number)
         // The daily wird counts the page the first time he opens it today, and
         // says so the moment the target is met — once, on that day.
         val wird = Wird.record(this, page.number)
         // The khatma counts what he actually reads, but only once he has stayed on the
         // page long enough to be reading it rather than flipping past it to a surah.
         countIfRead(page.number)
-        if (wird.doneToday && Wird.announceOnce(this)) showWirdDone()
+        if (wird.doneToday && Wird.announceOnce(this)) {
+            // A dialog is a window change; it goes after this frame, not inside it.
+            scrollPage.post { showWirdDone() }
+        }
         updateMarkChips(page)
 
         tvFooterJuz.text = getString(R.string.mushaf_juz, TimeFormat.arabic(page.juz))
-        tvFooter.text = getString(R.string.mushaf_page, TimeFormat.arabic(page.number))
+        tvFooter.text = if (prefs.tajweed())
+            getString(R.string.mushaf_page, TimeFormat.arabic(page.number)) + " · " +
+                getString(R.string.mushaf_tajweed_legend)
+        else getString(R.string.mushaf_page, TimeFormat.arabic(page.number))
         tvHeaderJuz.text = getString(R.string.mushaf_juz, TimeFormat.arabic(page.juz))
         tvHeaderPage.text = getString(R.string.mushaf_page, TimeFormat.arabic(page.number))
 
@@ -439,23 +581,19 @@ class MushafActivity : AppCompatActivity() {
         // follows the ayah count and the reader's own size overrides it.
         // A readable floor, then the page scrolls: 17.5sp is the smallest we
         // will set Quran text, because unreadable type is worse than a scroll.
-        val baseSp = when {
-            ayahCountOf(page) <= 6 -> 24f
-            ayahCountOf(page) <= 8 -> 22f
-            ayahCountOf(page) <= 10 -> 20f
-            ayahCountOf(page) <= 13 -> 18.5f
-            else -> 17.5f
-        }
+        val baseSp = baseSpFor(page)
         // The reader's own size overrides the page's base, over a wider range than
         // the rest of the app: eleven steps up from the default, floored at a size
         // that is still readable and topped where the page fills the screen.
-        tvBody.textSize = (baseSp + prefs.quranStep() * 2.5f).coerceIn(12f, 44f)
+        tvBody.textSize = textSizeFor(page, prefs.quranStep())
         // The page is set from the face's own marks at whatever size this is.
         TextSpacing.apply(tvBody)
         // The basmalah is drawn by its own ornament box above the page text, so
         // nothing is added to the body here.
 
         ayahRanges.clear()
+        val tajweedOn = prefs.tajweed()
+        shownTajweed = tajweedOn
         val spanned = android.text.SpannableStringBuilder()
         val narrow = androidx.core.content.ContextCompat.getDrawable(this, R.drawable.tezhip_rosette)
         val wide = androidx.core.content.ContextCompat.getDrawable(this, R.drawable.tezhip_rosette_wide)
@@ -472,6 +610,17 @@ class MushafActivity : AppCompatActivity() {
             if (ayah - 1 in ayahs.indices) {
                 val verseStart = spanned.length
                 spanned.append(ayahs[ayah - 1])
+                // تلوين التجويد: قواعد مستخرجة من النص نفسه (Tajweed.kt)، والمدى
+                // بيتزح بمقدار ما اتكتب قبل الآية على الصفحة.
+                if (tajweedOn) {
+                    for (span in Tajweed.spans(ayahs[ayah - 1])) {
+                        spanned.setSpan(
+                            android.text.style.ForegroundColorSpan(tajweedColor(span.rule)),
+                            verseStart + span.start, verseStart + span.end,
+                            android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
+                        )
+                    }
+                }
                 spanned.append("  ")
                 val start = spanned.length
                 val number = TimeFormat.arabic(ayah)
@@ -579,8 +728,17 @@ class MushafActivity : AppCompatActivity() {
         // ascent, and the top of the frame cut them. The room comes out of the
         // page's padding only: the line pitch and the Madinah match are not
         // touched.
-        val room = TextSpacing.roomAboveFirstLine(tvBody.paint, spanned) +
-            (4 * resources.displayMetrics.density).toInt()
+        //
+        // It is measured on the FIRST line alone. Measuring the whole page gives the
+        // union of every line's ink, which is not what sits at the top edge: at the
+        // larger sizes that came out too small and the first line was cut under the
+        // head of the page.
+        val firstLineEnd = spanned.indexOf('\n').let { if (it < 0) spanned.length else it }
+        val room = maxOf(
+            TextSpacing.roomAboveFirstLine(tvBody.paint, spanned.subSequence(0, firstLineEnd))
+                .toFloat(),
+            6f * resources.displayMetrics.density
+        ).toInt() + (6 * resources.displayMetrics.density).toInt()
         tvBody.setPaddingRelative(
             tvBody.paddingStart, basePadTop + room, tvBody.paddingEnd, basePadBottom
         )
@@ -592,10 +750,16 @@ class MushafActivity : AppCompatActivity() {
         // It is set now and once more after the layout pass, while this page is still
         // the one shown, because the text only has its new height after it is laid out.
         val shown = page.number
-        scrollPage.scrollTo(0, 0)
-        scrollPage.post {
-            if (all[pageIndex].number == shown) scrollPage.scrollTo(0, 0)
+        if (keepPlace) {
+            // Same page, new size: the reader stays on the same words.
+            restorePlace()
+        } else {
+            scrollPage.scrollTo(0, 0)
+            scrollPage.post {
+                if (all[pageIndex].number == shown) scrollPage.scrollTo(0, 0)
+            }
         }
+        updateZoomButtons()
     }
 
     /** «تم تحقيق الورد اليومي»: said once, on the page that completes the wird. */
@@ -626,27 +790,84 @@ class MushafActivity : AppCompatActivity() {
 
     /** وضع علامة / إزالة العلامة, on the verse he tapped in the page view. */
     private fun markDialog(surah: Int, ayah: Int, tapX: Float, tapY: Float) {
+        MarkPopup.show(this, tvBody, tapX, tapY, verseActions(surah, ayah))
+    }
+
+    /**
+     * The actions on a tapped verse, in the order he sees them. Kept apart from the
+     * popup so the list can be checked on its own, without a screen or a tap.
+     */
+    internal fun verseActions(surah: Int, ayah: Int): List<Pair<String, () -> Unit>> {
         val current = prefs.bookmark()
         val marked = current != null && current.first == surah && current.second == ayah
-        if (marked) {
-            MarkPopup.show(this, tvBody, tapX, tapY, getString(R.string.bookmark_remove)) {
-                prefs.clearBookmark()
+        val kept = Favourites.isFavourite(this, surah, ayah)
+        val actions = ArrayList<Pair<String, () -> Unit>>()
+
+        // وضع العلامة أو إزالتها: العلامة الواحدة التي يعود إليها من الشاشة الرئيسية.
+        actions.add(
+            getString(if (marked) R.string.bookmark_remove else R.string.bookmark_put) to {
+                if (marked) {
+                    prefs.clearBookmark()
+                    android.widget.Toast.makeText(
+                        this, getString(R.string.bookmark_removed),
+                        android.widget.Toast.LENGTH_SHORT
+                    ).show()
+                } else {
+                    prefs.setBookmark(surah, ayah)
+                    android.widget.Toast.makeText(
+                        this, getString(R.string.bookmark_set, TimeFormat.arabic(ayah)),
+                        android.widget.Toast.LENGTH_SHORT
+                    ).show()
+                }
+                render()
+            }
+        )
+
+        // المفضلة: كما يشاء من الآيات، لا واحدة فقط.
+        actions.add(
+            getString(
+                if (kept) R.string.favourite_remove else R.string.favourite_add
+            ) to {
+                val now = Favourites.toggle(this, surah, ayah)
                 android.widget.Toast.makeText(
-                    this, getString(R.string.bookmark_removed),
+                    this,
+                    getString(
+                        if (now) R.string.favourite_added else R.string.favourite_removed,
+                        TimeFormat.arabic(ayah)
+                    ),
                     android.widget.Toast.LENGTH_SHORT
                 ).show()
                 render()
             }
-        } else {
-            MarkPopup.show(this, tvBody, tapX, tapY, getString(R.string.bookmark_put)) {
-                prefs.setBookmark(surah, ayah)
-                android.widget.Toast.makeText(
-                    this, getString(R.string.bookmark_set, TimeFormat.arabic(ayah)),
-                    android.widget.Toast.LENGTH_SHORT
-                ).show()
-                render()
+        )
+
+        actions.add(
+            getString(R.string.share_verse_as_image) to { ShareVerse.share(this, surah, ayah) }
+        )
+
+        // التفسير لكل آية في كل سورة: نفس شاشة التفسير، بالآية اللي ضغط عليها.
+        actions.add(
+            getString(R.string.study_tafsir_title) to {
+                startActivity(
+                    Intent(this, TafsirActivity::class.java)
+                        .putExtra(TafsirActivity.EXTRA_SURAH, surah)
+                        .putExtra(TafsirActivity.EXTRA_AYAH, ayah)
+                )
             }
-        }
+        )
+
+        // معاني الكلمات: المعنى والغريب والتحليل الصرفي للآية نفسها.
+        actions.add(
+            getString(R.string.maany_menu) to {
+                startActivity(
+                    Intent(this, MaanyActivity::class.java)
+                        .putExtra(MaanyActivity.EXTRA_SURAH, surah)
+                        .putExtra(MaanyActivity.EXTRA_AYAH, ayah)
+                )
+            }
+        )
+
+        return actions
     }
 
     /**
@@ -654,6 +875,16 @@ class MushafActivity : AppCompatActivity() {
      * the share of the box width the ornament was designed for, so the piece and
      * its text keep their proportions on any screen.
      */
+    /** ألوان التجويد: خمس قواعد، كل واحدة بلون ثابت وواضح على ورق المصحف. */
+    private fun tajweedColor(rule: String): Int = when (rule) {
+        Tajweed.GHUNNAH -> 0xFF6A1B9A.toInt()
+        Tajweed.IKHFA -> 0xFF00695C.toInt()
+        Tajweed.IDGHAM -> 0xFFAD1457.toInt()
+        Tajweed.IQLAB -> 0xFF1565C0.toInt()
+        Tajweed.QALQALA -> 0xFFB71C1C.toInt()
+        else -> 0xFF000000.toInt()
+    }
+
     private fun sizeBox(box: android.view.View, ratio: Float, label: TextView? = null, textRatio: Float = 0f) {
         box.post {
             val width = (box.parent as? android.view.View)?.width ?: box.width

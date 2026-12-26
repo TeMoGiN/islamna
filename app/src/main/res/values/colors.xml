@@ -44,4 +44,43 @@
     <color name="band_soft_ground">#13584C</color>
     <color name="band_soft_deep">#0B3A32</color>
     <color name="band_soft_panel">#E9D49B</color>
+
+    <!-- المسبحة: colours that do not flip with the theme, so the chips keep their
+         contrast in both palettes, plus the disc fill that does change at night. -->
+    <color name="tasbih_ring_face">#FFFDF6</color>
+    <color name="tasbih_count">#1B7F4B</color>
+    <color name="tasbih_chip_on_bg">#1B7F4B</color>
+    <color name="tasbih_chip_on_text">#FBF4E3</color>
+    <color name="tasbih_chip_off_bg">#E9D49B</color>
+    <color name="tasbih_chip_off_text">#2B2216</color>
+
+    <!-- The card face used by every tile I added: cream by day, the night surface at
+         night, so no card stays bright white under the night palette. -->
+    <color name="tile_face">#FFFDF6</color>
+
+    <!-- ألوان السمات البديلة -->
+
+    <!-- ألوان السمات: لكل سمة لونها ونصها وخلفيتها الهادئة -->
+    <color name="accent_green">#1B7F4B</color>
+    <color name="fill_green">#1B7F4B</color>
+    <color name="deep_green">#0F5C34</color>
+    <color name="soft_green">#DFF3E6</color>
+    <color name="faint_green">#9CC9A8</color>
+    <color name="on_accent">#FBF4E3</color>
+    <color name="accent_teal">#0F6F73</color>
+    <color name="fill_teal">#0F6F73</color>
+    <color name="deep_teal">#0A4F52</color>
+    <color name="accent_on_dark_green">#8FD3BA</color>
+    <color name="accent_on_dark_teal">#A9DBDC</color>
+    <color name="accent_on_dark_gold">#E4CE9A</color>
+    <color name="outline_teal">#CFE4E5</color>
+    <color name="outline_gold">#E9DEC2</color>
+    <color name="soft_teal">#D7EDEE</color>
+    <color name="faint_teal">#9DBFB6</color>
+    <color name="accent_gold">#7A5C22</color>
+    <color name="fill_gold">#7A5C22</color>
+    <color name="deep_gold">#5C4317</color>
+    <color name="soft_gold">#F3EAD2</color>
+    <color name="faint_gold">#C7B796</color>
+    <color name="nadi_banner_ink">#FBF4E3</color>
 </resources>

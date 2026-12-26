@@ -111,12 +111,12 @@ object FridayKahfAlarm {
             if (!notificationsAllowed(context)) return
             val manager = context.getSystemService(NotificationManager::class.java) ?: return
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O &&
-                manager.getNotificationChannel(CHANNEL) == null
+                true
             ) {
                 manager.createNotificationChannel(
                     NotificationChannel(
                         CHANNEL,
-                        context.getString(R.string.kahf_channel),
+                        AppText.s(context, R.string.kahf_channel),
                         NotificationManager.IMPORTANCE_DEFAULT
                     )
                 )
@@ -129,8 +129,8 @@ object FridayKahfAlarm {
             )
             val notification = NotificationCompat.Builder(context, CHANNEL)
                 .setSmallIcon(R.drawable.ic_notification)
-                .setContentTitle(context.getString(R.string.kahf_notification_title))
-                .setContentText(context.getString(R.string.kahf_notification_body))
+                .setContentTitle(AppText.s(context, R.string.kahf_notification_title))
+                .setContentText(AppText.s(context, R.string.kahf_notification_body))
                 .setContentIntent(open)
                 .setAutoCancel(true)
                 .setOnlyAlertOnce(true)

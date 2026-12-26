@@ -31,22 +31,35 @@ object CityPicker {
         val search = EditText(activity).apply {
             hint = activity.getString(R.string.city_search_hint)
             setSingleLine(true)
-            setPadding((16 * d).toInt(), (10 * d).toInt(), (8 * d).toInt(), (10 * d).toInt())
+            setTextColor(activity.getColor(R.color.tezhip_ink))
+            setHintTextColor(activity.getColor(R.color.nadi_text_secondary))
+            background = activity.getDrawable(R.drawable.bg_tezhip_card)
+            textSize = 15.5f
+            minHeight = (44 * d).toInt()
+            setPadding((10 * d).toInt(), (10 * d).toInt(), (10 * d).toInt(), (10 * d).toInt())
         }
-        top.addView(search, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
+        val searchBox = LinearLayout(activity).apply { orientation = LinearLayout.VERTICAL }
+        searchBox.addView(TextView(activity).apply {
+            text = activity.getString(R.string.city_search_hint)
+            textSize = 13f
+            setTextColor(activity.getColor(R.color.tezhip_gold_deep))
+        })
+        searchBox.addView(search, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT))
+        top.addView(searchBox, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
         val browse = TextView(activity).apply {
             text = activity.getString(R.string.choose_country)
             setPadding((8 * d).toInt(), (10 * d).toInt(), (16 * d).toInt(), (10 * d).toInt())
-            setTextColor(activity.getColor(R.color.nadi_accent))
+            setTextColor(Accent.color(activity))
         }
         top.addView(browse)
-        column.addView(top)
+        column.addView(NadiDialog.tile(activity, top))
 
         val results = ListView(activity)
-        column.addView(
-            results,
-            LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, (380 * d).toInt())
+        val listParams = LinearLayout.LayoutParams(
+            ViewGroup.LayoutParams.MATCH_PARENT,
+            (8 * 56 * d).toInt()
         )
+        column.addView(results, listParams)
 
         val empty = TextView(activity).apply {
             text = activity.getString(R.string.city_search_none)
@@ -61,13 +74,14 @@ object CityPicker {
         val labels = ArrayList<String>()
         val adapter = object : ArrayAdapter<String>(activity, android.R.layout.simple_list_item_1, labels) {
             override fun getView(position: Int, convertView: View?, parent: ViewGroup): View {
-                val v = super.getView(position, convertView, parent) as TextView
                 val c = shown.getOrNull(position)
-                if (c != null) {
-                    v.text = "${c.name} — ${c.country}"
-                    v.textSize = 15.5f
+                val text = TextView(activity).apply {
+                    this.text = if (c != null) "${c.name} — ${c.country}" else labels[position]
+                    textSize = 15.5f
+                    setTextColor(activity.getColor(R.color.tezhip_ink))
+                    setPadding((4 * d).toInt(), (2 * d).toInt(), (4 * d).toInt(), (2 * d).toInt())
                 }
-                return v
+                return NadiDialog.tile(activity, text)
             }
         }
         results.adapter = adapter
@@ -90,15 +104,17 @@ object CityPicker {
             empty.visibility = if (shown.isEmpty() && q.isNotEmpty()) View.VISIBLE else View.GONE
         }
 
-        val dialog = AlertDialog.Builder(activity)
-            .setTitle(R.string.choose_city)
-            .setView(column)
-            .setNegativeButton(R.string.cancel, null)
-            .create()
+        val dialog = NadiDialog.custom(
+            activity,
+            activity.getString(R.string.choose_city),
+            column,
+            null,
+            activity.getString(R.string.cancel)
+        )
 
         results.setOnItemClickListener { _, _, position, _ ->
             shown.getOrNull(position)?.let { city ->
-                prefs.setCity(city)
+                prefs.setCityManual(city)
                 prefs.setMethod(CalcMethod.forCountry(city.code))
                 dialog.dismiss()
                 onChanged()
@@ -107,14 +123,16 @@ object CityPicker {
         // Browsing by country, for a place whose name he does not know.
         browse.setOnClickListener {
             val countries = Cities.countries(activity)
-            AlertDialog.Builder(activity)
-                .setTitle(R.string.choose_country)
-                .setItems(countries.toTypedArray()) { _, which ->
-                    country = countries[which]
-                    search.setText("")
-                    refresh()
-                }
-                .show()
+            NadiDialog.choice(
+                activity,
+                activity.getString(R.string.choose_country),
+                countries,
+                countries.indexOf(country)
+            ) { which ->
+                country = countries[which]
+                search.setText("")
+                refresh()
+            }
         }
         search.addTextChangedListener(object : TextWatcher {
             override fun afterTextChanged(s: Editable?) = refresh()

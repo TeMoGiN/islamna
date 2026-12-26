@@ -31,12 +31,12 @@ object KhatmaReminder {
 
         val manager = context.getSystemService(NotificationManager::class.java) ?: return
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O &&
-            manager.getNotificationChannel(CHANNEL) == null
+            true
         ) {
             manager.createNotificationChannel(
                 NotificationChannel(
                     CHANNEL,
-                    context.getString(R.string.khatma_channel),
+                    AppText.s(context, R.string.khatma_channel),
                     NotificationManager.IMPORTANCE_DEFAULT
                 )
             )
@@ -49,7 +49,7 @@ object KhatmaReminder {
         val share = ((state.remaining.toDouble()) / state.daysLeft).toInt().coerceAtLeast(1)
         val notification = NotificationCompat.Builder(context, CHANNEL)
             .setSmallIcon(R.drawable.ic_notification)
-            .setContentTitle(context.getString(R.string.khatma_reminder_title))
+            .setContentTitle(AppText.s(context, R.string.khatma_reminder_title))
             .setContentText(
                 context.getString(
                     R.string.khatma_reminder_body,

@@ -8,7 +8,6 @@ import android.view.ViewGroup
 import android.widget.BaseAdapter
 import android.widget.ListView
 import android.widget.TextView
-import androidx.appcompat.app.AppCompatActivity
 
 /**
  * قائمة السور: the app's own band at the top, then the surahs set as a mushaf page —
@@ -17,11 +16,13 @@ import androidx.appcompat.app.AppCompatActivity
  * own row, and the bookmark sits in the line under the title, so both are on screen
  * without a second screen.
  */
-class QuranActivity : AppCompatActivity() {
+class QuranActivity : SimpleBase() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        Accent.apply(this)
         setContentView(R.layout.activity_quran)
+        BottomNav.attach(this, BottomNav.QURAN)
 
         val prefs = Prefs(this)
         val surahs = Quran.index(this)
@@ -99,12 +100,17 @@ class QuranActivity : AppCompatActivity() {
             val here = surah.number == lastSurah
             row.findViewById<TextView>(R.id.surahNameC).apply {
                 text = surah.name
-                setTextColor(getColor(if (here) R.color.nadi_accent_dark else R.color.tezhip_ink))
+                setTextColor(if (here) Accent.color(this@QuranActivity, R.attr.nadiAccentDeep) else getColor(R.color.tezhip_ink))
             }
             row.findViewById<TextView>(R.id.surahCountC).text = SurahLabels.ayahs(surah.ayahCount)
             row.findViewById<TextView>(R.id.surahNumberC).text = arabicNumber(surah.number)
             row.findViewById<TextView>(R.id.surahMarkC).visibility =
                 if (here) View.VISIBLE else View.GONE
+            val percent = SurahProgress.percent(this@QuranActivity, surah.number)
+            row.findViewById<android.widget.ProgressBar>(R.id.surahProgressC).apply {
+                visibility = if (percent > 0) View.VISIBLE else View.GONE
+                progress = percent
+            }
             return row
         }
     }
@@ -114,4 +120,9 @@ class QuranActivity : AppCompatActivity() {
         for (c in n.toString()) sb.append(if (c in '0'..'9') ('\u0660' + (c - '0')) else c)
         return sb.toString()
     }
+    override fun onResume() {
+        super.onResume()
+        Accent.check(this)
+    }
+
 }

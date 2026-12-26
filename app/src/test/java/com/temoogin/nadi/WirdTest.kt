@@ -40,15 +40,26 @@ class WirdTest {
         assertFalse(Wird.status(c, "2026-12-13").doneToday)
     }
 
+    private fun dayBefore(day: String): String {
+        val format = java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.US)
+        val cal = java.util.Calendar.getInstance()
+        cal.time = format.parse(day)!!
+        cal.add(java.util.Calendar.DAY_OF_MONTH, -1)
+        return format.format(cal.time)
+    }
+
     @Test
     fun finishingTwoDaysInARowGrowsTheStreak() {
         val c = ctx()
         Wird.setTarget(c, 1)
-        Wird.record(c, 5, "2026-12-11")
-        Wird.record(c, 6, "2026-12-12")
+        // The streak is grown against yesterday's own date, so the days have to be
+        // relative to the day the test runs.
+        val today = Wird.today()
+        Wird.record(c, 5, dayBefore(today))
+        Wird.record(c, 6, today)
         assertEquals(2, Wird.streak(c))
         // and a missed day starts it again at one
-        Wird.record(c, 9, "2026-12-15")
+        Wird.record(c, 9, "2000-01-01")
         assertEquals(1, Wird.streak(c))
     }
 

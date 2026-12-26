@@ -17,8 +17,6 @@ import android.os.PowerManager
 object ScreenPolicy {
 
     internal var idleOverride: Boolean? = null
-    internal var allowedOverride: Boolean? = null
-
     /** True when nothing is being used: the screen is off, or the phone is locked. */
     fun isIdle(context: Context): Boolean {
         idleOverride?.let { return it }
@@ -27,20 +25,5 @@ object ScreenPolicy {
         val locked = keyguard?.isKeyguardLocked == true
         val interactive = power?.isInteractive != false
         return locked || !interactive
-    }
-
-    /**
-     * Whether the system will let this app put a screen over what is showing.
-     * From Android 14 the answer can be no, and the app has to ask first.
-     */
-    fun canFullScreen(context: Context): Boolean {
-        allowedOverride?.let { return it }
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.UPSIDE_DOWN_CAKE) return true
-        return try {
-            context.getSystemService(NotificationManager::class.java)
-                ?.canUseFullScreenIntent() == true
-        } catch (t: Throwable) {
-            false
-        }
     }
 }

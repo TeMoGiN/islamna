@@ -1,0 +1,27 @@
+{
+  "_note": "PLACEHOLDER. Sample structure only: the topic titles and the tafsir sentences here are written by us to exercise the screens. No real tafsir or topic classification text may be shipped until the source and its licence are settled.",
+  "topics": [
+    {
+      "id": "sabr",
+      "title": "الصبر",
+      "verses": [ {"surah": 2, "ayah": 153}, {"surah": 3, "ayah": 200}, {"surah": 39, "ayah": 10} ]
+    },
+    {
+      "id": "dhikr",
+      "title": "الذكر",
+      "verses": [ {"surah": 13, "ayah": 28}, {"surah": 2, "ayah": 152}, {"surah": 33, "ayah": 41} ]
+    },
+    {
+      "id": "tawakkul",
+      "title": "التوكل",
+      "verses": [ {"surah": 65, "ayah": 3}, {"surah": 8, "ayah": 61}, {"surah": 3, "ayah": 159} ]
+    }
+  ],
+  "tafsir": [
+    {
+      "surah": 18,
+      "ayah": 10,
+      "text": "نص تجريبي فقط، مكتوب عندنا لاختبار الشاشة، وليس تفسيرًا معتمدًا ولا منقولًا من مصدر. سيحلّ النصُّ الحقيقي محلَّه عند وصول المصدر المرخَّص، دون أي تغيير في الشاشة."
+    }
+  ]
+}

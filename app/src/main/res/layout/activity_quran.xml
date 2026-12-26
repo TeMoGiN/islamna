@@ -54,7 +54,7 @@
             android:paddingTop="9dp"
             android:paddingEnd="12dp"
             android:paddingBottom="9dp"
-            android:textColor="@color/nadi_accent_dark"
+            android:textColor="?attr/nadiAccentDeep"
             android:textSize="15sp"
             android:visibility="gone" />
 

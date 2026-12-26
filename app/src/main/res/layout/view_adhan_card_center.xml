@@ -26,7 +26,7 @@
         android:layout_height="wrap_content"
         android:includeFontPadding="false"
         android:text="العشاء"
-        android:textColor="@color/nadi_accent"
+        android:textColor="?attr/nadiAccent"
         android:textSize="34sp"
         android:textStyle="bold" />
 

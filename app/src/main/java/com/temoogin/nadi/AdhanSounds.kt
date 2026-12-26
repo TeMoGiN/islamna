@@ -55,6 +55,29 @@ object AdhanSounds {
 
     fun byId(context: Context, id: String): Sound? = all(context).firstOrNull { it.id == id }
 
+    /**
+     * A recording that ships inside the app. The raw resource is looked up by name rather
+     * than referenced as `R.raw.*`, so a build that does not carry the file still compiles
+     * and simply does not list it — the screen never offers a recording it cannot play.
+     */
+    data class Packed(val id: String, val titleRes: Int, val rawName: String)
+
+    private val packedList = listOf(
+        Packed("haram", R.string.adhan_name_haram, "adhan_haram"),
+        Packed("refaat", R.string.adhan_name_refaat, "adhan_refaat"),
+        Packed("nufais", R.string.adhan_name_nufais, "adhan_nufais"),
+        Packed("basit", R.string.adhan_name_basit, "adhan_basit")
+    )
+
+    /** The bundled recordings this build actually carries, in the order they are shown. */
+    fun packed(context: Context): List<Packed> = packedList.filter { rawOf(context, it.id) != 0 }
+
+    /** The raw resource of a bundled recording, or 0 when this build does not carry it. */
+    fun rawOf(context: Context, id: String): Int {
+        val name = packedList.firstOrNull { it.id == id }?.rawName ?: return 0
+        return context.resources.getIdentifier(name, "raw", context.packageName)
+    }
+
     fun file(context: Context, id: String): File = File(File(context.filesDir, DIR), "$id.m4a")
 
     /** The file to play for [id], or null when the bundled recording is what plays. */

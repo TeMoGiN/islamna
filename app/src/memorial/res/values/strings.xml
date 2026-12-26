@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Its own name, so the launcher shows which copy is which. -->
+    <string name="app_name">إسلامنا - صدقة جارية</string>
+
+    <!-- His own words, with his spelling and his line breaks. -->
+    <string name="about_dedication">صدقه جاريه على روح الحاج محمد يس الجازوى\nوالحاج طاهر يس الجازوى\nنسألكم الدعاء بالرحمه والمغفره</string>
+
+    <!-- This copy follows no releases, so it must not claim that it does. -->
+    <string name="sources_app_body">إسلامنا تطبيق حر مفتوح المصدر برخصة GPL-3.0. كل ما فيه — المصحف والأذكار والأدعية وأوقات الصلاة والقبلة والورد — يعمل بدون إنترنت. هذا الإصدار لا يتصل بأي خادم، ولا يتحقق من أي تحديث، ولا يوجد فيه أي تتبّع ولا إعلانات. الشيفرة المصدرية كاملة على github.com/TeMoGiN/islamna.</string>
+</resources>
