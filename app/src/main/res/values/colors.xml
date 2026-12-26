@@ -83,4 +83,9 @@
     <color name="soft_gold">#F3EAD2</color>
     <color name="faint_gold">#C7B796</color>
     <color name="nadi_banner_ink">#FBF4E3</color>
+    <color name="r2_gold">#C9A24B</color>
+    <color name="r2_gold_deep">#8A6A28</color>
+    <color name="page_paper">#FBF4E3</color>
+    <color name="page_ink">#2A2013</color>
+    <color name="page_ink_dim">#6B4A16</color>
 </resources>

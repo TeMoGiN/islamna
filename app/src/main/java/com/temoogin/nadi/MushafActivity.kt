@@ -170,6 +170,18 @@ class MushafActivity : AppCompatActivity() {
         btnMarksList.setOnClickListener { showMarks() }
         btnResume.setOnClickListener { jumpTo(leftAt) }
 
+        // The bar the mockup draws: listen, the page's tools, and the marks.
+        findViewById<android.view.View>(R.id.btnListen).setOnClickListener {
+            val page = all[pageIndex]
+            startActivity(
+                android.content.Intent(this, ListenActivity::class.java)
+                    .putExtra(ListenActivity.EXTRA_SURAH, page.firstSurah)
+                    .putExtra(ListenActivity.EXTRA_AYAH, page.firstAyah)
+            )
+        }
+        findViewById<android.view.View>(R.id.btnMarks).setOnClickListener { showMarks() }
+        findViewById<android.view.View>(R.id.btnAa).setOnClickListener { showPageTools() }
+
         // Zooming redraws this same page in place. It never recreates the screen: a
         // recreation rebuilds from the intent that opened it, so a page he reached by
         // turning came back as the page he first arrived on, and the reading place in
@@ -242,6 +254,48 @@ class MushafActivity : AppCompatActivity() {
         pageIndex = index
         visitWritePending = true
         render()
+    }
+
+    /** The Aa button: the page's own tools in one place — the text size, the face, the
+     *  script, and the way into the surah index. */
+    private fun showPageTools() {
+        val rows = listOf(
+            getString(R.string.font_larger) to { findViewById<android.view.View>(R.id.btnFontUp).performClick() },
+            getString(R.string.font_smaller) to { findViewById<android.view.View>(R.id.btnFontDown).performClick() },
+            getString(R.string.font_pick) to { startActivity(android.content.Intent(this, FontsActivity::class.java)) },
+            getString(R.string.script_pick) to {
+                SettingsDialogs.script(this, prefs) {
+                    ReadingTools.refresh(this, prefs)
+                    applyFace()
+                    capturePlace()
+                    render()
+                }
+            },
+            getString(R.string.mode_reading) to { startActivity(android.content.Intent(this, QuranActivity::class.java)) }
+        )
+        val box = android.widget.LinearLayout(this)
+        box.orientation = android.widget.LinearLayout.VERTICAL
+        box.setBackgroundResource(R.drawable.bg_r2_card_paper)
+        val pad = (14 * resources.displayMetrics.density).toInt()
+        box.setPadding(pad, pad, pad, pad)
+        val dialog = android.app.Dialog(this)
+        dialog.requestWindowFeature(android.view.Window.FEATURE_NO_TITLE)
+        dialog.setContentView(box)
+        dialog.window?.setBackgroundDrawableResource(android.R.color.transparent)
+        rows.forEach { (label, action) ->
+            val row = TextView(this)
+            row.text = label
+            row.textSize = 16f
+            row.gravity = android.view.Gravity.CENTER
+            row.setTextColor(getColor(R.color.page_ink))
+            row.setPadding(0, pad, 0, pad)
+            row.setOnClickListener {
+                dialog.dismiss()
+                action()
+            }
+            box.addView(row)
+        }
+        dialog.show()
     }
 
     /** His marks, each with the surah it opens, a way to jump to it and a way to drop it. */
@@ -556,6 +610,12 @@ class MushafActivity : AppCompatActivity() {
         else getString(R.string.mushaf_page, TimeFormat.arabic(page.number))
         tvHeaderJuz.text = getString(R.string.mushaf_juz, TimeFormat.arabic(page.juz))
         tvHeaderPage.text = getString(R.string.mushaf_page, TimeFormat.arabic(page.number))
+        // One line under the name, as the mockup has it: the juz and the page, nothing else.
+        findViewById<TextView>(R.id.tvHeaderSub).text = getString(
+            R.string.mushaf_head_sub,
+            TimeFormat.arabic(page.juz),
+            TimeFormat.arabic(page.number)
+        )
 
         val startsSurah = page.firstAyah == 1
         // One rule everywhere: the band carries the surah name when a surah

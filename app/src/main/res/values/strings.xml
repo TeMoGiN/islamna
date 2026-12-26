@@ -803,4 +803,11 @@
     <string name="listen_error">تعذّر التشغيل. تحقّق من الاتصال، أو حمّل السورة للاستماع بدون إنترنت.</string>
     <string name="adhan_card_stop">إيقاف الأذان</string>
     <string name="adhan_card_line">الأذان يُشتغل الآن</string>
+    <string name="mushaf_title">المصحف</string>
+    <string name="mushaf_head_sub">الجزء %1$s · الصفحة %2$s</string>
+    <string name="tools_aa">Aa</string>
+    <string name="tools_title">أدوات الصفحة</string>
+    <string name="marks_title">العلامات</string>
+    <string name="font_pick">الخط</string>
+    <string name="script_pick">الرسم</string>
 </resources>

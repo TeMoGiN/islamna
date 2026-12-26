@@ -9,7 +9,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/tezhip_paper"
+    android:background="@color/page_paper"
     android:padding="4dp">
 
     <LinearLayout
@@ -23,11 +23,14 @@
         android:paddingBottom="12dp"
         android:clipChildren="true">
 
+        <!-- The face and the script are reached from Aa in the bar below, as the mockup
+             has it. The chips stay in the tree so the reading tools keep working. -->
         <include
             layout="@layout/view_reading_tools"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="2dp" />
+            android:layout_height="0dp"
+            android:layout_marginBottom="0dp"
+            android:visibility="gone" />
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -48,27 +51,61 @@
                 android:visibility="gone" />
         </LinearLayout>
 
+        <!-- The mosque head from the mockup: one soft illustration in its gold arch,
+             then the screen's own name and the page it is showing. -->
+        <ImageView
+            android:id="@+id/ivMosqueHead"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:adjustViewBounds="true"
+            android:contentDescription="@null"
+            android:scaleType="fitXY"
+            android:src="@drawable/mushaf_header" />
+
+        <TextView
+            android:id="@+id/tvMushafTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/lateef"
+            android:gravity="center"
+            android:includeFontPadding="false"
+            android:paddingTop="2dp"
+            android:text="@string/mushaf_title"
+            android:textColor="@color/r2_gold"
+            android:textSize="26sp" />
+
+        <TextView
+            android:id="@+id/tvHeaderSub"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:paddingBottom="4dp"
+            android:textColor="@color/page_ink"
+            android:textSize="12.5sp" />
+
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:gravity="center_vertical"
             android:orientation="horizontal"
             android:paddingStart="13dp"
-            android:paddingEnd="13dp">
+            android:paddingEnd="13dp"
+            android:visibility="gone">
 
             <TextView
                 android:id="@+id/tvHeaderJuz"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:textColor="@color/tezhip_ink"
+                android:textColor="@color/page_ink"
                 android:textSize="12.5sp" />
 
             <TextView
                 android:id="@+id/tvHeaderSurah"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:textColor="@color/tezhip_ink"
+                android:textColor="@color/page_ink"
                 android:textSize="14sp"
                 android:visibility="gone" />
 
@@ -78,7 +115,7 @@
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:gravity="end"
-                android:textColor="@color/tezhip_ink"
+                android:textColor="@color/page_ink"
                 android:textSize="12.5sp" />
         </LinearLayout>
 
@@ -107,7 +144,7 @@
                 android:includeFontPadding="false"
                 android:paddingTop="5dp"
                 android:paddingBottom="5dp"
-                android:textColor="@color/tezhip_ink"
+                android:textColor="@color/page_ink"
                 android:textSize="25.5sp" />
         </LinearLayout>
 
@@ -133,7 +170,7 @@
                 android:gravity="center"
                 android:includeFontPadding="false"
                 android:text="@string/basmalah"
-                android:textColor="@color/tezhip_ink"
+                android:textColor="@color/page_ink"
                 android:textSize="18.5sp" />
 
             <ImageView
@@ -171,7 +208,7 @@
                 android:justificationMode="inter_word"
                 android:paddingStart="13dp"
                 android:paddingEnd="13dp"
-                android:textColor="@color/tezhip_ink"
+                android:textColor="@color/page_ink"
                 android:textDirection="rtl"
                 android:textSize="20.5sp"
                 tools:targetApi="o" />
@@ -191,7 +228,7 @@
                 android:layout_height="wrap_content"
                 android:paddingStart="16dp"
                 android:paddingEnd="4dp"
-                android:textColor="@color/tezhip_ink"
+                android:textColor="@color/page_ink"
                 android:textSize="11.5sp" />
 
             <View
@@ -204,6 +241,7 @@
                  with the count in the label, and the two numbers stay on their sides. -->
             <TextView
                 android:id="@+id/btnMarksList"
+                android:visibility="gone"
                 android:layout_width="wrap_content"
                 android:layout_height="22dp"
                 android:background="@drawable/bg_tezhip_card"
@@ -224,103 +262,160 @@
                 android:layout_height="wrap_content"
                 android:paddingStart="4dp"
                 android:paddingEnd="16dp"
-                android:textColor="@color/tezhip_ink"
+                android:textColor="@color/page_ink"
                 android:textSize="11.5sp" />
         </LinearLayout>
 
+        <!-- One bar, as the mockup has it: the two page turns at the ends, and the
+             page's own tools between them — listen, the text size and face, and the
+             marks. Nothing else competes with them. -->
         <LinearLayout
             android:id="@+id/rowControls"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
+            android:layout_height="48dp"
+            android:layout_marginTop="2dp"
             android:gravity="center_vertical"
             android:orientation="horizontal">
 
             <TextView
+                android:id="@+id/btnPrevPage"
+                android:layout_width="0dp"
+                android:layout_height="44dp"
+                android:layout_weight="1"
+                android:gravity="start|center_vertical"
+                android:maxLines="1"
+                android:paddingStart="6dp"
+                android:paddingEnd="4dp"
+                android:text="@string/page_prev_short"
+                android:textColor="@color/page_ink"
+                android:textSize="14sp" />
+
+            <ImageButton
+                android:id="@+id/btnMarks"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:background="@null"
+                android:contentDescription="@string/marks_title"
+                android:padding="11dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/ic_bookmark"
+                app:tint="@color/page_ink" />
+
+            <TextView
+                android:id="@+id/btnAa"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:background="@null"
+                android:contentDescription="@string/tools_title"
+                android:gravity="center"
+                android:text="@string/tools_aa"
+                android:textColor="@color/page_ink"
+                android:textSize="17sp"
+                android:textStyle="bold" />
+
+            <ImageButton
+                android:id="@+id/btnListen"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:background="@null"
+                android:contentDescription="@string/listen_title"
+                android:padding="10dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/ic_play"
+                app:tint="@color/page_ink" />
+
+            <TextView
+                android:id="@+id/btnNextPage"
+                android:layout_width="0dp"
+                android:layout_height="44dp"
+                android:layout_weight="1"
+                android:gravity="end|center_vertical"
+                android:maxLines="1"
+                android:paddingStart="4dp"
+                android:paddingEnd="6dp"
+                android:text="@string/page_next_short"
+                android:textColor="@color/page_ink"
+                android:textSize="14sp" />
+        </LinearLayout>
+
+        <!-- The old bar's controls stay in the tree so nothing that reaches them is
+             lost; they are reached from the Aa button now. -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:orientation="horizontal"
+            android:visibility="gone">
+
+            <TextView
                 android:id="@+id/btnReadingMode"
                 android:layout_width="wrap_content"
-                android:layout_height="40dp"
-                android:gravity="center"
-                android:paddingStart="8dp"
-                android:paddingEnd="8dp"
-                android:text="@string/mode_reading"
-                android:textColor="?attr/nadiAccent"
-                android:textSize="15sp" />
+                android:layout_height="40dp" />
 
             <TextView
                 android:id="@+id/btnFontDown"
                 android:layout_width="wrap_content"
-                android:layout_height="40dp"
-                android:gravity="center"
-                android:maxLines="1"
-                android:minWidth="44dp"
-                android:paddingStart="6dp"
-                android:paddingEnd="6dp"
-                android:text="@string/font_smaller"
-                android:textColor="?attr/nadiAccent"
-                android:textSize="14sp"
-                android:textStyle="bold" />
+                android:layout_height="40dp" />
 
             <TextView
                 android:id="@+id/btnFontUp"
                 android:layout_width="wrap_content"
-                android:layout_height="40dp"
-                android:gravity="center"
-                android:maxLines="1"
-                android:minWidth="44dp"
-                android:paddingStart="6dp"
-                android:paddingEnd="6dp"
-                android:text="@string/font_larger"
-                android:textColor="?attr/nadiAccent"
-                android:textSize="14sp"
-                android:textStyle="bold" />
+                android:layout_height="40dp" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnShareTrace"
                 style="@style/NadiButtonText"
                 android:layout_width="wrap_content"
                 android:layout_height="40dp"
-                android:text="@string/share_trace"
-                android:textSize="14sp"
                 android:visibility="gone" />
-
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnPrevPage"
-                style="@style/NadiButtonOutlined"
-                android:layout_width="0dp"
-                android:layout_height="40dp"
-                android:layout_marginStart="8dp"
-                android:layout_weight="1"
-                android:insetLeft="0dp"
-                android:insetRight="0dp"
-                android:maxLines="1"
-                android:minWidth="0dp"
-                android:paddingStart="6dp"
-                android:paddingEnd="6dp"
-                android:text="@string/page_prev_short"
-                android:textSize="14sp"
-                app:autoSizeMaxTextSize="12sp"
-                app:autoSizeMinTextSize="9sp"
-                app:autoSizeTextType="uniform" />
-
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnNextPage"
-                style="@style/NadiButtonOutlined"
-                android:layout_width="0dp"
-                android:layout_height="40dp"
-                android:layout_marginStart="6dp"
-                android:layout_weight="1"
-                android:insetLeft="0dp"
-                android:insetRight="0dp"
-                android:maxLines="1"
-                android:minWidth="0dp"
-                android:paddingStart="6dp"
-                android:paddingEnd="6dp"
-                android:text="@string/page_next_short"
-                android:textSize="14sp"
-                app:autoSizeMaxTextSize="12sp"
-                app:autoSizeMinTextSize="9sp"
-                app:autoSizeTextType="uniform" />
         </LinearLayout>
     </LinearLayout>
+
+    <!-- The page's own frame, as the mockup draws it: a gold rule just inside the edge
+         with a bracket and a flourish at each corner. It sits over the page, so it never
+         takes room from the text. -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clickable="false"
+        android:focusable="false"
+        android:importantForAccessibility="no"
+        android:padding="6dp">
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@drawable/bg_mushaf_page_rule" />
+
+        <ImageView
+            android:layout_width="20dp"
+            android:layout_height="20dp"
+            android:layout_gravity="top|start"
+            android:contentDescription="@null"
+            android:src="@drawable/ic_corner_tl"
+            app:tint="@color/r2_gold" />
+
+        <ImageView
+            android:layout_width="20dp"
+            android:layout_height="20dp"
+            android:layout_gravity="top|end"
+            android:contentDescription="@null"
+            android:src="@drawable/ic_corner_tr"
+            app:tint="@color/r2_gold" />
+
+        <ImageView
+            android:layout_width="20dp"
+            android:layout_height="20dp"
+            android:layout_gravity="bottom|start"
+            android:contentDescription="@null"
+            android:src="@drawable/ic_corner_bl"
+            app:tint="@color/r2_gold" />
+
+        <ImageView
+            android:layout_width="20dp"
+            android:layout_height="20dp"
+            android:layout_gravity="bottom|end"
+            android:contentDescription="@null"
+            android:src="@drawable/ic_corner_br"
+            app:tint="@color/r2_gold" />
+    </FrameLayout>
 </com.temoogin.nadi.TezhipFrame>
