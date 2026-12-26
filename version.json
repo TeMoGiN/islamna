@@ -1,12 +1,12 @@
 {
-  "versionName": "0.29.1",
-  "versionCode": 162,
+  "versionName": "0.29.2",
+  "versionCode": 163,
   "applicationId": "com.temoogin.nadi",
   "minSdk": 24,
   "targetSdk": 34,
   "compileSdk": 34,
-  "url": "https://github.com/TeMoGiN/islamna/releases/download/v0.29.1/islamna-nadi-0.29.1.apk",
-  "size": 29414131,
-  "sha256": "b393642c4646ed0b26bbbc32e911aeb3907d571f0f055b972b5205740d004244",
-  "notes": "إصلاح: زر التكبير بيبهت ويتعطّل عند آخر المدى؛ فتح المصحف بيرجع لآخر موضع قراءة (الصفحة المفتوحة للاطّلاع ما بتمسحش الموضع)؛ الأقسام بتفتح على آخر موضع مش على العلامة؛ أول سطر في الصفحات اللي من غير شريط سورة ما بقاش يتقطع تحت الترويسة."
+  "url": "https://github.com/TeMoGiN/islamna/releases/download/v0.29.2/islamna-nadi-0.29.2.apk",
+  "size": 29415435,
+  "sha256": "7a826192f2fcaaf1dc43d0b6bc9c101c4463043ec1a2b19445288ff83eaee2f1",
+  "notes": "إصلاح كراش إعادة ترتيب بلوكات الرئيسية (تغيير شجرة العرض بقى بعد الفريم مش جواه)، وتأجيل رسم الصفحة الجديدة ونافذة الورد في المصحف لآخر الفريم، وحماية null في أزرار التكبير."
 }
