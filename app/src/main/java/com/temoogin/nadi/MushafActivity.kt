@@ -130,7 +130,8 @@ class MushafActivity : AppCompatActivity() {
         if (face != shownFont || script != shownScript || tajweed != shownTajweed) {
             shownTajweed = tajweed
             // A new face or a new colouring is a redraw of the page he is on, not a
-            // jump back to its first line.
+            // jump back to its first line: the place is read before the new metrics
+            // draw it, or the redraw starts the page from its head.
             capturePlace()
             applyFace()
             render()
