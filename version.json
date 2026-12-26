@@ -1,12 +1,12 @@
 {
-  "versionName": "0.29.8",
-  "versionCode": 169,
+  "versionName": "0.29.9",
+  "versionCode": 170,
   "applicationId": "com.temoogin.nadi",
   "minSdk": 24,
   "targetSdk": 34,
   "compileSdk": 34,
-  "url": "https://github.com/TeMoGiN/islamna/releases/download/v0.29.8/islamna-nadi-0.29.8.apk",
-  "size": 29426967,
-  "sha256": "ff48c6daccfaa90c7a06d48e760cd02bd5de34635053d73aedd9e1237bc55955",
-  "notes": "التحديث بقى يفتح شاشة التثبيت: شاشة التأكيد بتتفتح من النظام نفسه. ولو أندرويد رفض التثبيت، بتظهر رسالة بالسبب مع زر لصلاحية «تثبيت تطبيقات غير معروفة» وزر يفتح ملف التحديث، والسبب بيتسجل في «عن التطبيق». وملف التحديث مابيتحذفش غير لما التثبيت ينجح."
+  "url": "https://github.com/TeMoGiN/islamna/releases/download/v0.29.9/islamna-nadi-0.29.9.apk",
+  "size": 29428891,
+  "sha256": "b19d85f644856667d12b55c033366cb612899d79fd6d26c27edfef9f31a7b72e",
+  "notes": "فحص التحديث مابقاش يسكت: لو الاتصال فشل، الشاشة الرئيسية بتقول «آخر فحص للتحديث فشل — اضغط للمحاولة». وشاشة التحديثات بتقول نتيجة آخر فحص. ومعاه إصلاح شاشة التثبيت من 0.29.8."
 }
