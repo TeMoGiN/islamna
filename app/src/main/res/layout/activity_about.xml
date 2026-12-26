@@ -104,6 +104,16 @@
                 android:gravity="center"
                 android:textColor="@color/nadi_text_secondary"
                 android:textSize="14sp" />
+
+            <TextView
+                android:id="@+id/tvUpdateNote"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:gravity="center"
+                android:textColor="@color/tezhip_ink"
+                android:textSize="11.5sp"
+                android:visibility="gone" />
         </LinearLayout>
     </LinearLayout>
 </com.temoogin.nadi.TezhipFrame>

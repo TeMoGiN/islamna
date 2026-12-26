@@ -806,4 +806,18 @@
     <string name="mark_put">علامة</string>
     <string name="mark_put_done">مُعلَّمة</string>
     <string name="mark_added">وُضعت العلامة على الصفحة %1$s</string>
+    <string name="update_err_no_screen">شاشة التثبيت ما فتحتش</string>
+    <string name="update_err_cancelled">التثبيت اتلغى</string>
+    <string name="update_err_blocked">أندرويد منع التثبيت</string>
+    <string name="update_err_conflict">فيه نسخة تانية من التطبيق بتتعارض مع التثبيت</string>
+    <string name="update_err_incompatible">الملف مش متوافق مع الجهاز</string>
+    <string name="update_err_invalid">الملف مش سليم</string>
+    <string name="update_err_storage">مفيش مساحة كافية للتثبيت</string>
+    <string name="update_err_other">التثبيت فشل</string>
+    <string name="update_install_help_title">التثبيت محتاج صلاحية</string>
+    <string name="update_install_allow">افتح صلاحية التثبيت</string>
+    <string name="update_install_open_file">افتح ملف التحديث</string>
+    <string name="update_last_error_label">آخر محاولة تحديث</string>
+    <string name="update_install_help_body">أندرويد ما فتحش شاشة التثبيت. جرّب واحد من الاتنين: افتح صلاحية «تثبيت تطبيقات غير معروفة» للتطبيق، أو افتح ملف التحديث نفسه وسيبه يثبّت من بره.</string>
+    <string name="update_err_no_file">ملف التحديث مش موجود على الجهاز</string>
 </resources>

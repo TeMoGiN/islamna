@@ -358,6 +358,13 @@ class Prefs(context: Context) {
      */
     fun updateOffered(): String? = sp.getString("update_offered", null)
 
+    /** Why the last install attempt did not go through, in his language. */
+    fun updateLastError(): String? = sp.getString("update_last_error", null)
+
+    fun setUpdateLastError(value: String?) {
+        sp.edit().putString("update_last_error", value).commit()
+    }
+
     fun setUpdateOffered(value: String?) {
         sp.edit().putString("update_offered", value).apply()
     }

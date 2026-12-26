@@ -317,18 +317,22 @@ object UpdateCheck {
         val file = File(path)
         val verdict = UpdateVerify.check(activity, file)
         if (!verdict.ok) {
-            // A file from an earlier check is not an error he caused: drop it
-            // quietly. Only a file this check downloaded is worth a word.
-            file.delete()
-            Prefs(activity).setUpdateFile(null, null)
             val installed = versionName(activity)
-            Log.i(TAG, "dropped a downloaded update: " + verdict.detail)
+            Log.i(TAG, "a downloaded update did not pass: " + verdict.detail)
             if (verdict.detail.startsWith("versionCode")) {
+                // The file is the build he has just installed: the install went
+                // through, so the copy on disk has done its job.
+                file.delete()
+                Prefs(activity).setUpdateFile(null, null)
                 // The usual case is the file he just installed: after the update the app
                 // comes back once with the same version still on disk, and a dialog
                 // saying "you are on the latest version" reads as if nothing happened.
                 Log.i(TAG, "cleared the installed update file: " + verdict.detail)
             } else {
+                // Any other refusal is not his doing and not the file's fault yet: it
+                // stays on disk so «افتح ملف التحديث» can still hand it over, and the
+                // reason is written where it can be read instead of vanishing with it.
+                Prefs(activity).setUpdateLastError(verdict.detail)
                 badDownload(activity, verdict.detail)
             }
             return
@@ -396,7 +400,10 @@ object UpdateCheck {
             // The file was already checked and accepted; what failed here is the
             // hand-off to Android. Saying "not a valid copy" would be a lie.
             android.util.Log.w("IslamnaUpdate", "the install could not start: " + t)
-            if (context is AppCompatActivity) message(context, context.getString(R.string.update_install_failed))
+            Prefs(context).setUpdateLastError(
+                context.getString(R.string.update_err_no_screen) + " — " + (t.message ?: t.javaClass.simpleName)
+            )
+            if (context is AppCompatActivity) installHelp(context)
         }
     }
 
@@ -440,10 +447,14 @@ object UpdateCheck {
                         session.fsync(out)
                     }
                 }
-                val result = Intent(context, InstallResultReceiver::class.java)
+                // The answer goes to an activity, not a broadcast: a broadcast that
+                // starts the system's confirmation screen is refused on newer Android,
+                // which is how an update could download and then simply vanish.
+                val result = Intent(context, InstallPromptActivity::class.java)
+                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                 val flags = PendingIntent.FLAG_UPDATE_CURRENT or
                     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) PendingIntent.FLAG_MUTABLE else 0
-                val pending = PendingIntent.getBroadcast(context, id, result, flags)
+                val pending = PendingIntent.getActivity(context, id, result, flags)
                 session.commit(pending.intentSender)
             }
             Log.i("IslamnaUpdate", "install session $id committed")
@@ -452,6 +463,9 @@ object UpdateCheck {
             return true
         } catch (t: Throwable) {
             Log.w("IslamnaUpdate", "install session failed, falling back: ${t.message}")
+            Prefs(context).setUpdateLastError(
+                context.getString(R.string.update_err_other) + " — " + (t.message ?: t.javaClass.simpleName)
+            )
             return false
         }
     }
@@ -462,6 +476,68 @@ object UpdateCheck {
     private fun offerKey(context: Context, file: File): String {
         val tag = runCatching { Prefs(context).updateFileTag() }.getOrNull() ?: ""
         return file.absolutePath + "#" + tag
+    }
+
+    /**
+     * The install could not start. He gets the reason and the two things that can
+     * fix it: the system's own «تثبيت تطبيقات غير معروفة» screen for this app, and
+     * the downloaded file itself so the system installer can still take it.
+     */
+    internal fun installHelp(activity: AppCompatActivity) {
+        val reason = Prefs(activity).updateLastError()
+        val body = buildString {
+            append(activity.getString(R.string.update_install_help_body))
+            if (!reason.isNullOrBlank()) {
+                append("\n\n")
+                append(activity.getString(R.string.update_last_error_label))
+                append(": ")
+                append(reason)
+            }
+        }
+        // Two ways out, both of them the system's own: the permission screen, and the
+        // file itself. Nothing here decides for him, and nothing fails in silence.
+        android.app.AlertDialog.Builder(activity)
+            .setTitle(activity.getString(R.string.update_install_help_title))
+            .setMessage(body)
+            .setPositiveButton(activity.getString(R.string.update_install_allow)) { d, _ ->
+                d.dismiss()
+                openUnknownSources(activity)
+            }
+            .setNegativeButton(activity.getString(R.string.update_install_open_file)) { d, _ ->
+                d.dismiss()
+                openDownloadedApk(activity)
+            }
+            .setNeutralButton(activity.getString(R.string.mark_close)) { d, _ -> d.dismiss() }
+            .show()
+    }
+
+    /** The file on disk, handed to whatever app takes APK files. */
+    internal fun openDownloadedApk(activity: AppCompatActivity): Boolean {
+        val path = Prefs(activity).updateFilePath()
+        if (path.isNullOrBlank()) {
+            Prefs(activity).setUpdateLastError(activity.getString(R.string.update_err_no_file))
+            return false
+        }
+        val file = File(path)
+        if (!file.exists()) {
+            Prefs(activity).setUpdateLastError(activity.getString(R.string.update_err_no_file))
+            return false
+        }
+        return runCatching {
+            val uri = FileProvider.getUriForFile(activity, activity.packageName + ".updates", file)
+            activity.startActivity(
+                Intent(Intent.ACTION_VIEW).apply {
+                    setDataAndType(uri, "application/vnd.android.package-archive")
+                    addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                }
+            )
+            true
+        }.getOrElse {
+            Prefs(activity).setUpdateLastError(
+                activity.getString(R.string.update_err_no_screen) + " — " + (it.message ?: "")
+            )
+            false
+        }
     }
 
     private fun message(activity: AppCompatActivity, text: String) {

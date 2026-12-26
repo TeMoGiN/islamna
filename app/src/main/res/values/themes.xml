@@ -98,4 +98,11 @@
         <item name="android:textColor">@color/tezhip_ink</item>
         <item name="android:textSize">15sp</item>
     </style>
+    <!-- The installer's answer screen: no window of ours, just the system's own. -->
+    <style name="Theme.Nadi.Transparent" parent="Theme.Nadi">
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowAnimationStyle">@null</item>
+    </style>
 </resources>
