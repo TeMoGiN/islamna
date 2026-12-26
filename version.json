@@ -1,12 +1,12 @@
 {
-  "versionName": "0.29.7",
-  "versionCode": 168,
+  "versionName": "0.29.8",
+  "versionCode": 169,
   "applicationId": "com.temoogin.nadi",
   "minSdk": 24,
   "targetSdk": 34,
   "compileSdk": 34,
-  "url": "https://github.com/TeMoGiN/islamna/releases/download/v0.29.7/islamna-nadi-0.29.7.apk",
-  "size": 29417503,
-  "sha256": "75069280efbfbfa0a1948c862a57d973d5551ac4f0a9687cc2f98e2e24503c1b",
-  "notes": "الفتح على العلامة بقى شغال في كل الحالات: تشغيل بارد، رجوع من الخلفية، وبعد التحديث. العلامة القديمة اللي اتعملت قبل 0.29.6 بقت بتفتح كمان، ورقم صفحة برّه المدى بيتقصّ بدل ما يتجاهل."
+  "url": "https://github.com/TeMoGiN/islamna/releases/download/v0.29.8/islamna-nadi-0.29.8.apk",
+  "size": 29426967,
+  "sha256": "ff48c6daccfaa90c7a06d48e760cd02bd5de34635053d73aedd9e1237bc55955",
+  "notes": "التحديث بقى يفتح شاشة التثبيت: شاشة التأكيد بتتفتح من النظام نفسه. ولو أندرويد رفض التثبيت، بتظهر رسالة بالسبب مع زر لصلاحية «تثبيت تطبيقات غير معروفة» وزر يفتح ملف التحديث، والسبب بيتسجل في «عن التطبيق». وملف التحديث مابيتحذفش غير لما التثبيت ينجح."
 }
