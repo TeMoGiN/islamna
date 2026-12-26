@@ -1,12 +1,12 @@
 {
-  "versionName": "0.29.6",
-  "versionCode": 167,
+  "versionName": "0.29.7",
+  "versionCode": 168,
   "applicationId": "com.temoogin.nadi",
   "minSdk": 24,
   "targetSdk": 34,
   "compileSdk": 34,
-  "url": "https://github.com/TeMoGiN/islamna/releases/download/v0.29.6/islamna-nadi-0.29.6.apk",
-  "size": 29417379,
-  "sha256": "2c4981df04a9a1d5bd5475895487b6fce950ed388998e181b83064a65ea8d9aa",
-  "notes": "فتح المصحف أو القرآن بقى يروح على آخر علامة عملتها؛ ولو مفيش علامة يروح على آخر موضع قراءة. والضغط على أي علامة في القائمة بينقلك لصفحتها ويقفل القائمة."
+  "url": "https://github.com/TeMoGiN/islamna/releases/download/v0.29.7/islamna-nadi-0.29.7.apk",
+  "size": 29417503,
+  "sha256": "75069280efbfbfa0a1948c862a57d973d5551ac4f0a9687cc2f98e2e24503c1b",
+  "notes": "الفتح على العلامة بقى شغال في كل الحالات: تشغيل بارد، رجوع من الخلفية، وبعد التحديث. العلامة القديمة اللي اتعملت قبل 0.29.6 بقت بتفتح كمان، ورقم صفحة برّه المدى بيتقصّ بدل ما يتجاهل."
 }
