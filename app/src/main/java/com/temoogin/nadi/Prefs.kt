@@ -281,6 +281,22 @@ class Prefs(context: Context) {
     fun isPageMarked(page: Int): Boolean = pageMarks().contains(page)
 
     /** Marks the page, or unmarks it when it is already marked. Returns the new state. */
+    /** The mark he made last — a page mark or a verse bookmark. 0 means no mark. */
+    fun newestMarkPage(): Int = sp.getInt("mark_newest_page", 0)
+
+    fun setNewestMarkPage(page: Int) {
+        sp.edit()
+            .putInt("mark_newest_page", page)
+            .putLong("mark_newest_at", System.currentTimeMillis())
+            .commit()
+    }
+
+    /** The newest mark is gone: the one before it takes over, or there is none. */
+    fun forgetNewestMark(page: Int) {
+        if (sp.getInt("mark_newest_page", 0) != page) return
+        sp.edit().putInt("mark_newest_page", pageMarks().lastOrNull() ?: 0).commit()
+    }
+
     fun togglePageMark(page: Int): Boolean {
         val now = pageMarks().toMutableList()
         val marked = if (now.contains(page)) {
@@ -291,6 +307,7 @@ class Prefs(context: Context) {
             true
         }
         sp.edit().putString(KEY_PAGE_MARKS, now.joinToString(",")).commit()
+        if (marked) setNewestMarkPage(page) else forgetNewestMark(page)
         return marked
     }
 

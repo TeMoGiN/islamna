@@ -171,8 +171,15 @@ class MushafActivity : AppCompatActivity() {
         // A page named in the intent is somewhere he asked to look; opening without one
         // is him coming back to where he was, and that is his place.
         visitWritePending = wanted <= 0
+        // Opening the mushaf goes to the mark he made last when there is one, and to
+        // the place he stopped at when there is not. The place is still written as he
+        // reads, so removing the mark falls back to it.
+        val newestMark = prefs.newestMarkPage()
+        val markIndex = if (newestMark > 0) all.indexOfFirst { it.number == newestMark } else -1
         pageIndex = if (wanted > 0) {
             all.indexOfFirst { it.number == wanted }.let { if (it >= 0) it else 0 }
+        } else if (markIndex >= 0) {
+            markIndex
         } else {
             (prefs.lastPage() - 1).coerceIn(0, all.lastIndex)
         }
@@ -343,7 +350,11 @@ class MushafActivity : AppCompatActivity() {
                     // The verse bookmark is removed as a bookmark; a page mark as a mark.
                     val mark = prefs.bookmark()
                     if (mark != null && Mushaf.pageOf(this@MushafActivity, mark.first, mark.second) == number) {
+                        val was = prefs.bookmark()
                         prefs.clearBookmark()
+                        if (was != null) {
+                            prefs.forgetNewestMark(Mushaf.pageOf(this@MushafActivity, was.first, was.second))
+                        }
                     } else {
                         prefs.togglePageMark(number)
                     }
@@ -361,7 +372,6 @@ class MushafActivity : AppCompatActivity() {
         val list = android.widget.ListView(this)
         list.adapter = adapter
         list.divider = null
-        list.setOnItemClickListener { _, _, which, _ -> jumpTo(rows[which].first) }
         val dialog = NadiDialog.custom(
             this,
             getString(R.string.mark_list_title),
@@ -369,6 +379,12 @@ class MushafActivity : AppCompatActivity() {
             null,
             getString(R.string.mark_close)
         )
+        // A tap on a mark takes him there and closes the list: the page changes behind
+        // the sheet, so leaving the sheet open made the tap look like nothing happened.
+        list.setOnItemClickListener { _, _, which, _ ->
+            dialog.dismiss()
+            jumpTo(rows[which].first)
+        }
         // The row's own remove button closes the card itself: the view hierarchy does
         // not lead back to the dialog, so the dialog is handed to it directly.
         adapter.onRemoved = { dialog.dismiss() }
@@ -894,6 +910,7 @@ class MushafActivity : AppCompatActivity() {
                     ).show()
                 } else {
                     prefs.setBookmark(surah, ayah)
+                    prefs.setNewestMarkPage(Mushaf.pageOf(this, surah, ayah))
                     android.widget.Toast.makeText(
                         this, getString(R.string.bookmark_set, TimeFormat.arabic(ayah)),
                         android.widget.Toast.LENGTH_SHORT
