@@ -127,6 +127,10 @@ class MushafActivity : AppCompatActivity() {
         val tajweed = prefs.tajweed()
         if (face != shownFont || script != shownScript || tajweed != shownTajweed) {
             shownTajweed = tajweed
+            // A new face or writing style draws this page again at its own metrics. The
+            // reader stays on the same words: without this the redraw started the page
+            // from its head, so coming back from the face picker sent him to the top.
+            capturePlace()
             applyFace()
             render()
         }
