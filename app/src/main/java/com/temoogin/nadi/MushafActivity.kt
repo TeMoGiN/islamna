@@ -62,6 +62,8 @@ class MushafActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         Accent.apply(this)
         setContentView(R.layout.activity_mushaf)
+        // The five doors stay in place on the page too, as the mockup has it.
+        BottomNav.attach(this, BottomNav.QURAN)
         scrollPage = findViewById(R.id.scrollPage)
         tvFooterJuz = findViewById(R.id.tvFooterJuz)
         tvFooter = findViewById(R.id.tvFooterPage)
@@ -127,6 +129,9 @@ class MushafActivity : AppCompatActivity() {
         val tajweed = prefs.tajweed()
         if (face != shownFont || script != shownScript || tajweed != shownTajweed) {
             shownTajweed = tajweed
+            // A new face or a new colouring is a redraw of the page he is on, not a
+            // jump back to its first line.
+            capturePlace()
             applyFace()
             render()
         }
@@ -164,6 +169,15 @@ class MushafActivity : AppCompatActivity() {
             applyFace()
             render()
         }
+        // The chips sit on this screen's paper page, not on the night page the other
+        // reading screens show, so they take the page ink and the paper face here and
+        // keep the dark card everywhere else.
+        listOf(R.id.tvToolsFont, R.id.tvToolsScript).forEach { id ->
+            findViewById<TextView>(id).apply {
+                setTextColor(getColor(R.color.page_ink))
+                setBackgroundResource(R.drawable.bg_r2_card_paper)
+            }
+        }
 
         btnMarksList = findViewById(R.id.btnMarksList)
         btnResume = findViewById(R.id.btnResume)
@@ -189,6 +203,12 @@ class MushafActivity : AppCompatActivity() {
         findViewById<TextView>(R.id.btnFontUp).setOnClickListener { zoom(1) }
         findViewById<TextView>(R.id.btnFontDown).setOnClickListener { zoom(-1) }
 
+        // The outlined buttons carry the theme accent from their style, and a style beats
+        // a layout attribute, so the page ink has to be set on them here: on the paper
+        // page the night accent is a pale green that nearly vanishes.
+        listOf(R.id.btnPrevPage, R.id.btnNextPage, R.id.btnShareTrace).forEach { id ->
+            findViewById<TextView>(id).setTextColor(getColor(R.color.page_ink))
+        }
         findViewById<android.view.View>(R.id.btnPrevPage).setOnClickListener { turn(-1) }
         findViewById<android.view.View>(R.id.btnNextPage).setOnClickListener { turn(1) }
 
@@ -461,16 +481,10 @@ class MushafActivity : AppCompatActivity() {
             // out in the direction of the drag, then the new page in from the other side
             val out = if (wantsNext) width else -width
             boxPage.animate().translationX(out).setDuration(150).withEndAction {
-                // The turn lands on the next frame instead of inside the animation
-                // callback: render() replaces the page's text and padding, and doing
-                // that while the framework is still walking the tree for this frame is
-                // what crashes the traversal.
-                boxPage.post {
-                    pageIndex = (pageIndex + if (wantsNext) 1 else -1).coerceIn(0, all.lastIndex)
-                    render()
-                    boxPage.translationX = -out
-                    boxPage.animate().translationX(0f).setDuration(170).start()
-                }
+                pageIndex = (pageIndex + if (wantsNext) 1 else -1).coerceIn(0, all.lastIndex)
+                render()
+                boxPage.translationX = -out
+                boxPage.animate().translationX(0f).setDuration(170).start()
             }.start()
         } else {
             boxPage.animate().translationX(0f).setDuration(140).start()
@@ -505,9 +519,12 @@ class MushafActivity : AppCompatActivity() {
 
     private fun capturePlace() {
         val layout = tvBody.layout ?: return
-        val place = ReadingAnchor.capture(layout, scrollPage.scrollY)
-        anchorOffset = place.offset
-        anchorFrac = place.fraction
+        val y = scrollPage.scrollY
+        val line = layout.getLineForVertical(y).coerceIn(0, (layout.lineCount - 1).coerceAtLeast(0))
+        val top = layout.getLineTop(line)
+        val bottom = layout.getLineBottom(line)
+        anchorOffset = layout.getLineStart(line)
+        anchorFrac = if (bottom > top) ((y - top).toFloat() / (bottom - top)).coerceIn(0f, 1f) else 0f
         keepPlace = true
     }
 
@@ -519,29 +536,16 @@ class MushafActivity : AppCompatActivity() {
         val page = all[pageIndex]
         val step = prefs.quranStep()
         val size = textSizeFor(page, step)
-        // A screen that carries no zoom buttons is not a crash.
-        val up = findViewById<TextView>(R.id.btnFontUp) ?: return
-        val down = findViewById<TextView>(R.id.btnFontDown) ?: return
-        // The step itself is what runs out: past the ends of the range the stored step
-        // stops changing, so a tap would redraw nothing and read as a dead button.
+        val up = findViewById<TextView>(R.id.btnFontUp)
+        val down = findViewById<TextView>(R.id.btnFontDown)
         val nextUp = (step + 1).coerceIn(Prefs.STEP_MIN, Prefs.STEP_MAX)
         val nextDown = (step - 1).coerceIn(Prefs.STEP_MIN, Prefs.STEP_MAX)
         val canUp = nextUp != step && textSizeFor(page, nextUp) != size
         val canDown = nextDown != step && textSizeFor(page, nextDown) != size
-        // Only when it actually changes: setting alpha marks the view's attributes for
-        // collection, and doing that on every draw is both waste and a way to land in the
-        // middle of a traversal. If a layout is running, it waits for the next frame.
-        val apply = {
-            if (up.isEnabled != canUp) {
-                up.isEnabled = canUp
-                up.alpha = if (canUp) 1f else 0.35f
-            }
-            if (down.isEnabled != canDown) {
-                down.isEnabled = canDown
-                down.alpha = if (canDown) 1f else 0.35f
-            }
-        }
-        if (up.isInLayout || down.isInLayout) up.post(apply) else apply()
+        up.isEnabled = canUp
+        down.isEnabled = canDown
+        up.alpha = if (canUp) 1f else 0.35f
+        down.alpha = if (canDown) 1f else 0.35f
     }
 
     private fun zoom(delta: Int) {
@@ -559,9 +563,12 @@ class MushafActivity : AppCompatActivity() {
         scrollPage.post {
             val layout = tvBody.layout
             if (layout != null && anchorOffset >= 0) {
-                val y = ReadingAnchor.restore(layout, ReadingAnchor.Place(anchorOffset, anchorFrac))
-                val max = (tvBody.height - scrollPage.height).coerceAtLeast(0)
-                scrollPage.scrollTo(0, y.coerceIn(0, max))
+                val line = layout.getLineForOffset(
+                    anchorOffset.coerceIn(0, layout.text.length)
+                ).coerceIn(0, (layout.lineCount - 1).coerceAtLeast(0))
+                val top = layout.getLineTop(line)
+                val bottom = layout.getLineBottom(line)
+                scrollPage.scrollTo(0, (top + anchorFrac * (bottom - top)).toInt())
             }
             keepPlace = false
         }
@@ -580,16 +587,11 @@ class MushafActivity : AppCompatActivity() {
 
     private fun render() {
         val page = all[pageIndex]
-        // Whether this render is his reading place. Opening the mushaf on a page he
-        // asked to look at (the index, a surah, الكهف) is a visit: writing it would
-        // move his place to the page he only glanced at, and the next open would
-        // start there instead of where he stopped reading.
-        val writingPlace = visitWritePending
         // Opened from the index to look at another page: that is a visit, not a
         // move of his place, so the position he stopped on stays where it was.
         // Where he is is where he is: the position is written for every page he
         // lands on, so the resume chip and the marks list always read live state.
-        if (writingPlace) prefs.setLastPage(page.number)
+        if (visitWritePending) prefs.setLastPage(page.number)
         SurahProgress.record(this, page.number)
         // The daily wird counts the page the first time he opens it today, and
         // says so the moment the target is met — once, on that day.
@@ -597,10 +599,7 @@ class MushafActivity : AppCompatActivity() {
         // The khatma counts what he actually reads, but only once he has stayed on the
         // page long enough to be reading it rather than flipping past it to a surah.
         countIfRead(page.number)
-        if (wird.doneToday && Wird.announceOnce(this)) {
-            // A dialog is a window change; it goes after this frame, not inside it.
-            scrollPage.post { showWirdDone() }
-        }
+        if (wird.doneToday && Wird.announceOnce(this)) showWirdDone()
         updateMarkChips(page)
 
         tvFooterJuz.text = getString(R.string.mushaf_juz, TimeFormat.arabic(page.juz))
@@ -622,7 +621,25 @@ class MushafActivity : AppCompatActivity() {
         // starts on this page, and the header carries it when one continues.
         if (startsSurah) {
             boxSurahBand.visibility = android.view.View.VISIBLE
-            tvSurahBand.text = page.surahNames.first()
+            // The plate carries the name and, under it, one quiet line: where the surah
+            // was revealed and how many ayahs it has. One line, never two labels.
+            val name = page.surahNames.first()
+            val place = getString(
+                if (SurahRevelation.isMakki(page.firstSurah)) R.string.mushaf_makki
+                else R.string.mushaf_madani
+            )
+            val sub = getString(
+                R.string.mushaf_surah_sub,
+                place,
+                TimeFormat.arabic(Quran.index(this).firstOrNull { it.number == page.firstSurah }?.ayahCount ?: 0)
+            )
+            val plate = android.text.SpannableStringBuilder(name).append("\n").append(sub)
+            plate.setSpan(
+                android.text.style.RelativeSizeSpan(0.46f),
+                name.length + 1, plate.length,
+                android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
+            )
+            tvSurahBand.text = plate
             tvHeaderSurah.visibility = android.view.View.GONE
             boxBasmalah.visibility =
                 if (Quran.hasBasmalah(this, page.firstSurah)) android.view.View.VISIBLE else android.view.View.GONE
@@ -655,9 +672,9 @@ class MushafActivity : AppCompatActivity() {
         val tajweedOn = prefs.tajweed()
         shownTajweed = tajweedOn
         val spanned = android.text.SpannableStringBuilder()
-        val narrow = androidx.core.content.ContextCompat.getDrawable(this, R.drawable.tezhip_rosette)
-        val wide = androidx.core.content.ContextCompat.getDrawable(this, R.drawable.tezhip_rosette_wide)
-        val inkColor = androidx.core.content.ContextCompat.getColor(this, R.color.tezhip_ink)
+        val narrow = androidx.core.content.ContextCompat.getDrawable(this, R.drawable.tezhip_rosette_gold)
+        val wide = androidx.core.content.ContextCompat.getDrawable(this, R.drawable.tezhip_rosette_wide_gold)
+        val inkColor = androidx.core.content.ContextCompat.getColor(this, R.color.page_ink)
 
         var surah = page.firstSurah
         var ayah = page.firstAyah
@@ -788,11 +805,9 @@ class MushafActivity : AppCompatActivity() {
         // ascent, and the top of the frame cut them. The room comes out of the
         // page's padding only: the line pitch and the Madinah match are not
         // touched.
-        //
-        // It is measured on the FIRST line alone. Measuring the whole page gives the
-        // union of every line's ink, which is not what sits at the top edge: at the
-        // larger sizes that came out too small and the first line was cut under the
-        // head of the page.
+        // Measured on the FIRST line alone: the whole page gives the union of every
+        // line's ink, which at the larger sizes came out too small and cut the first
+        // line under the head of the page.
         val firstLineEnd = spanned.indexOf('\n').let { if (it < 0) spanned.length else it }
         val room = maxOf(
             TextSpacing.roomAboveFirstLine(tvBody.paint, spanned.subSequence(0, firstLineEnd))

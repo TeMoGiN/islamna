@@ -83,9 +83,27 @@
     <color name="soft_gold">#F3EAD2</color>
     <color name="faint_gold">#C7B796</color>
     <color name="nadi_banner_ink">#FBF4E3</color>
+    <!-- Round-2 design tokens: the ground, the paper, the gold and the two inks.
+         Day values keep the app's cream page; the night file carries the green
+         ground and the cream cards the redesign is drawn with. -->
+    <color name="r2_ground">#FBF4E3</color>
+    <color name="r2_ground_deep">#F4EAD0</color>
+    <color name="r2_paper">#FFFDF6</color>
+    <color name="r2_paper_deep">#F7EFD9</color>
     <color name="r2_gold">#C9A24B</color>
     <color name="r2_gold_deep">#8A6A28</color>
+    <color name="r2_ink">#2A2118</color>
+    <color name="hijri_day_ink">#1B7F4B</color>
+    <color name="r2_ink_dim">#6B4A16</color>
+    <color name="r2_on_ground">#15201A</color>
+    <color name="r2_on_ground_dim">#5E6F65</color>
+    <color name="r2_rule">#33A87F2E</color>
+    <color name="r2_ground_transparent">#00FBF4E3</color>
+    <color name="r2_ink_paper">#2A2013</color>
+    <color name="r2_ink_paper_dim">#6B4A16</color>
     <color name="page_paper">#FBF4E3</color>
     <color name="page_ink">#2A2013</color>
     <color name="page_ink_dim">#6B4A16</color>
+    <color name="page_band">#A8802F</color>
+    <color name="mushaf_title_green">#0E3B2C</color>
 </resources>

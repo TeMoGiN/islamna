@@ -69,9 +69,27 @@
     <color name="soft_gold">#3A2F1B</color>
     <color name="faint_gold">#737254</color>
     <color name="nadi_banner_ink">#F3E7C8</color>
+    <!-- Round-2 design tokens, night: deep green ground, cream paper cards, gold
+         as line and accent only, and two inks — one for the ground, one for the
+         paper. Contrast is checked against the surface each one sits on. -->
+    <color name="r2_ground">#0C2C23</color>
+    <color name="r2_ground_deep">#08201A</color>
+    <color name="r2_paper">#F5EAD1</color>
+    <color name="r2_paper_deep">#E8D7B3</color>
     <color name="r2_gold">#C9A557</color>
     <color name="r2_gold_deep">#A87F2E</color>
+    <color name="r2_ink">#EDE4CE</color>
+    <color name="hijri_day_ink">#1B7F4B</color>
+    <color name="r2_ink_dim">#B7A98C</color>
+    <color name="r2_on_ground">#E7DFC8</color>
+    <color name="r2_on_ground_dim">#8FA79A</color>
+    <color name="r2_rule">#4DC9A557</color>
+    <color name="r2_ground_transparent">#000C2C23</color>
+    <color name="r2_ink_paper">#2A2013</color>
+    <color name="r2_ink_paper_dim">#6B4A16</color>
     <color name="page_paper">#FBF4E3</color>
     <color name="page_ink">#2A2013</color>
     <color name="page_ink_dim">#6B4A16</color>
+    <color name="page_band">#A8802F</color>
+    <color name="mushaf_title_green">#0E3B2C</color>
 </resources>

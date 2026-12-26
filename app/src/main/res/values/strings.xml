@@ -810,4 +810,7 @@
     <string name="marks_title">العلامات</string>
     <string name="font_pick">الخط</string>
     <string name="script_pick">الرسم</string>
+    <string name="mushaf_makki">مكية</string>
+    <string name="mushaf_madani">مدنية</string>
+    <string name="mushaf_surah_sub">%1$s · %2$s آيات</string>
 </resources>
