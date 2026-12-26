@@ -1,12 +1,12 @@
 {
-  "versionName": "0.29.5",
-  "versionCode": 166,
+  "versionName": "0.29.6",
+  "versionCode": 167,
   "applicationId": "com.temoogin.nadi",
   "minSdk": 24,
   "targetSdk": 34,
   "compileSdk": 34,
-  "url": "https://github.com/TeMoGiN/islamna/releases/download/v0.29.5/islamna-nadi-0.29.5.apk",
-  "size": 29417355,
-  "sha256": "221270b74e3b20a25c430f579017ab565059769a302a4d86018de649dd9df334",
-  "notes": "العلامات بقت تشتغل: زر «علامة» على صفحة المصحف يعلّم الصفحة أو يشيل العلامة، والعدّاد «العلامات (n)» بقى يعرض العلامات المحفوظة فعلًا + علامة الآية. وكمان المصحف بيفتح على آخر صفحة وآخر سطر وقف عندهم."
+  "url": "https://github.com/TeMoGiN/islamna/releases/download/v0.29.6/islamna-nadi-0.29.6.apk",
+  "size": 29417379,
+  "sha256": "2c4981df04a9a1d5bd5475895487b6fce950ed388998e181b83064a65ea8d9aa",
+  "notes": "فتح المصحف أو القرآن بقى يروح على آخر علامة عملتها؛ ولو مفيش علامة يروح على آخر موضع قراءة. والضغط على أي علامة في القائمة بينقلك لصفحتها ويقفل القائمة."
 }
