@@ -820,4 +820,6 @@
     <string name="update_last_error_label">آخر محاولة تحديث</string>
     <string name="update_install_help_body">أندرويد ما فتحش شاشة التثبيت. جرّب واحد من الاتنين: افتح صلاحية «تثبيت تطبيقات غير معروفة» للتطبيق، أو افتح ملف التحديث نفسه وسيبه يثبّت من بره.</string>
     <string name="update_err_no_file">ملف التحديث مش موجود على الجهاز</string>
+    <string name="update_check_failed_banner">آخر فحص للتحديث فشل — اضغط للمحاولة</string>
+    <string name="update_check_last_failed">آخر محاولة فحص فشلت — تحقّق من الاتصال.</string>
 </resources>

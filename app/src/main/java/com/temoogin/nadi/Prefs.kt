@@ -358,6 +358,18 @@ class Prefs(context: Context) {
      */
     fun updateOffered(): String? = sp.getString("update_offered", null)
 
+    /** What the last update check came back with: a version, or that it failed. */
+    fun updateCheckNote(): String? = sp.getString("update_check_note", null)
+
+    fun updateCheckAt(): Long = sp.getLong("update_check_at", 0L)
+
+    fun setUpdateCheckNote(note: String?) {
+        sp.edit()
+            .putString("update_check_note", note)
+            .putLong("update_check_at", System.currentTimeMillis())
+            .commit()
+    }
+
     /** Why the last install attempt did not go through, in his language. */
     fun updateLastError(): String? = sp.getString("update_last_error", null)
 

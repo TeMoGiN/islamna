@@ -52,6 +52,10 @@ object UpdateCheck {
             return
         }
         val current = versionName(activity)
+        val note = Prefs(activity).updateCheckNote()
+        if (note == "failed") {
+            message(activity, activity.getString(R.string.update_check_last_failed))
+        }
         val wait = busy(activity, activity.getString(R.string.update_checking))
         Thread {
             try {
@@ -62,10 +66,12 @@ object UpdateCheck {
                     when {
                         found == null -> {
                             clearPending(activity)
+                            Prefs(activity).setUpdateCheckNote("latest:" + current)
                             message(activity, activity.getString(R.string.update_latest, current))
                         }
                         compare(found.first, current) <= 0 -> {
                             clearPending(activity)
+                            Prefs(activity).setUpdateCheckNote("latest:" + current)
                             message(activity, activity.getString(R.string.update_latest, current))
                         }
                         found.second == null ->
@@ -74,6 +80,7 @@ object UpdateCheck {
                     }
                 }
             } catch (t: Throwable) {
+                Prefs(activity).setUpdateCheckNote("failed")
                 main.post {
                     wait.dismiss()
                     message(activity, activity.getString(R.string.update_failed))
@@ -114,12 +121,22 @@ object UpdateCheck {
                 val newest = newestOfThisApp(fetch(feed), current) ?: return@Thread
                 val apk = newest.second ?: return@Thread
                 prefs.setLastUpdateCheck(now)
+                // What this check found, kept: on a slow connection the silent check
+                // can fail with nothing on screen to say so, and then nothing shows at
+                // all. The note is what the home screen reads to say «آخر فحص فشل».
+                prefs.setUpdateCheckNote(
+                    if (compare(newest.first, current) > 0) "newer:" + newest.first
+                    else "latest:" + current
+                )
                 if (compare(newest.first, current) <= 0) return@Thread
                 foundTag = newest.first
                 foundApk = apk
                 main.post { found(newest.first) }
             } catch (t: Throwable) {
-                // Silent by design: a launch must never wait on the network.
+                // A launch must never wait on the network, but it must not lie either:
+                // the failure is written down and the home screen offers another try.
+                Log.w(TAG, "the quiet update check failed: " + t.message)
+                prefs.setUpdateCheckNote("failed")
             }
         }.start()
     }
@@ -200,7 +217,7 @@ object UpdateCheck {
     }.getOrDefault("")
 
     /** Compares dotted versions numerically; a non-numeric part counts as zero. */
-    private fun compare(a: String, b: String): Int {
+    internal fun compare(a: String, b: String): Int {
         val x = a.split('.', '-', '+')
         val y = b.split('.', '-', '+')
         for (i in 0 until maxOf(x.size, y.size)) {
