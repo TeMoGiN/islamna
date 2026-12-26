@@ -813,4 +813,7 @@
     <string name="mushaf_makki">مكية</string>
     <string name="mushaf_madani">مدنية</string>
     <string name="mushaf_surah_sub">%1$s · %2$s آيات</string>
+    <string name="mark_put">علامة</string>
+    <string name="mark_put_done">مُعلَّمة</string>
+    <string name="mark_added">وُضعت العلامة على الصفحة %1$s</string>
 </resources>
