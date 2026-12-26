@@ -213,6 +213,21 @@
                 android:textColor="@color/tezhip_gold_deep"
                 android:textSize="13sp" />
 
+            <!-- The mark itself: the empty list told him «اضغط «علامة» على الصفحة»,
+                 and there was no such button, so a mark could never be made. -->
+            <TextView
+                android:id="@+id/btnMarkPage"
+                android:layout_width="wrap_content"
+                android:layout_height="22dp"
+                android:layout_marginStart="8dp"
+                android:background="@drawable/bg_tezhip_card"
+                android:gravity="center"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp"
+                android:text="@string/mark_put"
+                android:textColor="@color/tezhip_gold_deep"
+                android:textSize="13sp" />
+
             <View
                 android:layout_width="0dp"
                 android:layout_height="1dp"

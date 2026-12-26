@@ -803,4 +803,7 @@
     <string name="listen_error">تعذّر التشغيل. تحقّق من الاتصال، أو حمّل السورة للاستماع بدون إنترنت.</string>
     <string name="adhan_card_stop">إيقاف الأذان</string>
     <string name="adhan_card_line">الأذان يُشتغل الآن</string>
+    <string name="mark_put">علامة</string>
+    <string name="mark_put_done">مُعلَّمة</string>
+    <string name="mark_added">وُضعت العلامة على الصفحة %1$s</string>
 </resources>

@@ -19,6 +19,7 @@ class MushafActivity : AppCompatActivity() {
     private lateinit var prefs: Prefs
     private var shownFont = ""
     private lateinit var btnMarksList: TextView
+    private lateinit var btnMarkPage: TextView
     private lateinit var btnResume: TextView
     private lateinit var boxPage: android.view.View
     /** The page he stopped on before this screen opened, for «أكمل من …». */
@@ -198,6 +199,22 @@ class MushafActivity : AppCompatActivity() {
         btnMarksList = findViewById(R.id.btnMarksList)
         btnResume = findViewById(R.id.btnResume)
         btnMarksList.setOnClickListener { showMarks() }
+        // «علامة»: the page on screen, marked or unmarked, written the moment it is
+        // tapped so it survives leaving the screen and the app.
+        btnMarkPage = findViewById(R.id.btnMarkPage)
+        btnMarkPage.setOnClickListener {
+            val number = all[pageIndex].number
+            val marked = prefs.togglePageMark(number)
+            Toast.makeText(
+                this,
+                getString(
+                    if (marked) R.string.mark_added else R.string.mark_deleted,
+                    TimeFormat.arabic(number)
+                ),
+                Toast.LENGTH_SHORT
+            ).show()
+            render()
+        }
         btnResume.setOnClickListener { jumpTo(leftAt) }
 
         // Zooming redraws this same page in place. It never recreates the screen: a
@@ -247,10 +264,30 @@ class MushafActivity : AppCompatActivity() {
         }
     }
 
+    /**
+     * The pages he marked. Two things are his mark: a page he marked with «علامة», and
+     * the verse bookmark — which is a mark he made and which the chip never counted, so
+     * a bookmark read as «العلامات (٠)». Nothing already saved is moved or dropped.
+     */
+    private fun markedPages(): List<Int> {
+        val marks = prefs.pageMarks().toMutableList()
+        val mark = prefs.bookmark()
+        if (mark != null) {
+            val page = Mushaf.pageOf(this, mark.first, mark.second)
+            if (page > 0 && !marks.contains(page)) marks.add(0, page)
+        }
+        return marks
+    }
+
     /** The two mark chips and the resume chip, from the page actually on screen. */
     private fun updateMarkChips(page: Mushaf.Page) {
         btnMarksList.text = getString(
-            R.string.mark_list, TimeFormat.arabic(prefs.pageMarks().size)
+            R.string.mark_list, TimeFormat.arabic(markedPages().size)
+        )
+        // The button says what it will do to this page, and the list beside it counts
+        // what is actually saved.
+        btnMarkPage.text = getString(
+            if (prefs.isPageMarked(page.number)) R.string.mark_put_done else R.string.mark_put
         )
         // «أكمل من» is the place he left, offered only while he is still standing
         // on the page he jumped to: turning a page makes that page his place and
@@ -276,7 +313,7 @@ class MushafActivity : AppCompatActivity() {
 
     /** His marks, each with the surah it opens, a way to jump to it and a way to drop it. */
     private fun showMarks() {
-        val marks = prefs.pageMarks()
+        val marks = markedPages()
         if (marks.isEmpty()) {
             NadiDialog.message(
                 this,
@@ -303,7 +340,13 @@ class MushafActivity : AppCompatActivity() {
                     R.string.mark_line, TimeFormat.arabic(number), surah
                 )
                 row.findViewById<TextView>(R.id.btnMarkRemove).setOnClickListener {
-                    prefs.togglePageMark(number)
+                    // The verse bookmark is removed as a bookmark; a page mark as a mark.
+                    val mark = prefs.bookmark()
+                    if (mark != null && Mushaf.pageOf(this@MushafActivity, mark.first, mark.second) == number) {
+                        prefs.clearBookmark()
+                    } else {
+                        prefs.togglePageMark(number)
+                    }
                     Toast.makeText(
                         this@MushafActivity,
                         getString(R.string.mark_deleted, TimeFormat.arabic(number)),
