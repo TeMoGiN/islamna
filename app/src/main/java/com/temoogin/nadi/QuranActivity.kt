@@ -54,14 +54,24 @@ class QuranActivity : SimpleBase() {
 
         // «متابعة القراءة»: his bookmark when there is one, and the way back into the
         // mushaf when there is not, so the page view is never more than one tap away.
+        // «متابعة القراءة»: the mark he made last when there is one — a page mark or a
+        // verse bookmark — and the place he stopped at when there is not. The same rule
+        // the mushaf itself opens on, so the two never disagree.
         val resume = findViewById<TextView>(R.id.rowResume)
         val mark = prefs.bookmark()
+        val newest = prefs.newestMarkPage()
         resume.visibility = View.VISIBLE
-        if (mark != null) {
-            val name = surahs.firstOrNull { it.number == mark.first }?.name ?: ""
-            resume.text = getString(R.string.resume_title) + " · " +
-                getString(R.string.resume_line, name, arabicNumber(mark.second))
-            resume.setOnClickListener { openMushafAt(Mushaf.pageOf(this, mark.first, mark.second)) }
+        if (newest > 0) {
+            val markPage = mark?.let { Mushaf.pageOf(this, it.first, it.second) }
+            if (markPage == newest) {
+                val name = surahs.firstOrNull { it.number == mark!!.first }?.name ?: ""
+                resume.text = getString(R.string.resume_title) + " · " +
+                    getString(R.string.resume_line, name, arabicNumber(mark!!.second))
+            } else {
+                resume.text = getString(R.string.resume_title) + " · " +
+                    getString(R.string.resume_page, arabicNumber(newest))
+            }
+            resume.setOnClickListener { openMushafAt(newest) }
         } else {
             resume.text = getString(R.string.resume_title) + " · " +
                 getString(R.string.resume_page, arabicNumber(lastPage))
