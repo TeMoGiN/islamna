@@ -341,6 +341,24 @@ class Prefs(context: Context) {
 
     fun lastPage(): Int = sp.getInt("quran_page", 1)
 
+    /** The page he stopped on, the first character of the line at the top of the
+     *  scroll, and how far into that line. Offset -1 means nothing is saved. */
+    fun placePage(): Int = sp.getInt("quran_place_page", 0)
+
+    fun placeOffset(): Int = sp.getInt("quran_place_offset", -1)
+
+    fun placeFraction(): Float = sp.getFloat("quran_place_frac", 0f)
+
+    fun setReadingPlace(page: Int, offset: Int, fraction: Float) {
+        // commit() for the same reason as the page: the place has to be on disk before
+        // the process can go away.
+        sp.edit()
+            .putInt("quran_place_page", page)
+            .putInt("quran_place_offset", offset)
+            .putFloat("quran_place_frac", fraction)
+            .commit()
+    }
+
     fun setLastPage(page: Int) {
         // commit(), not apply(): the page has to be on disk before the process can
         // be killed, or the next open lands a page back from where he stopped.

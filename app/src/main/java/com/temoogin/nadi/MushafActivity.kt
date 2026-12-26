@@ -136,6 +136,23 @@ class MushafActivity : AppCompatActivity() {
         }
     }
 
+    override fun onPause() {
+        super.onPause()
+        // Where he actually stopped, written on the way out: a page he reached from the
+        // surah list or from a mark is where he was reading, and it is what the next
+        // open has to come back to.
+        savePlace()
+    }
+
+    /** The place on screen, page and line, kept for the next open. */
+    private fun savePlace() {
+        if (all.isEmpty() || tvBody.layout == null) return
+        capturePlace()
+        val page = all[pageIndex].number
+        prefs.setLastPage(page)
+        prefs.setReadingPlace(page, anchorOffset, anchorFrac)
+    }
+
     private fun open() {
         all = Mushaf.pages(this)
         if (all.isEmpty()) {
@@ -157,6 +174,15 @@ class MushafActivity : AppCompatActivity() {
             all.indexOfFirst { it.number == wanted }.let { if (it >= 0) it else 0 }
         } else {
             (prefs.lastPage() - 1).coerceIn(0, all.lastIndex)
+        }
+
+        // Coming back to the page he stopped on: the line he was on goes back under
+        // his eye, not the page's head. The offset belongs to this page's text, so it
+        // is only used for the page it was taken from.
+        if (prefs.placePage() == all[pageIndex].number && prefs.placeOffset() >= 0) {
+            anchorOffset = prefs.placeOffset()
+            anchorFrac = prefs.placeFraction()
+            keepPlace = true
         }
 
         applyFace()
@@ -528,6 +554,9 @@ class MushafActivity : AppCompatActivity() {
 
     internal fun bodyTextSize(): Float = tvBody.textSize
 
+    /** Read by the reopen tests: the line the screen is holding for this page. */
+    internal fun heldOffset(): Int = anchorOffset
+
     private fun render() {
         val page = all[pageIndex]
         // Whether this render is his reading place. Opening the mushaf on a page he
@@ -539,7 +568,11 @@ class MushafActivity : AppCompatActivity() {
         // move of his place, so the position he stopped on stays where it was.
         // Where he is is where he is: the position is written for every page he
         // lands on, so the resume chip and the marks list always read live state.
-        if (writingPlace) prefs.setLastPage(page.number)
+        if (writingPlace) {
+            prefs.setLastPage(page.number)
+            // A page he turned to starts at its head, so that is the place for it.
+            prefs.setReadingPlace(page.number, 0, 0f)
+        }
         SurahProgress.record(this, page.number)
         // The daily wird counts the page the first time he opens it today, and
         // says so the moment the target is met — once, on that day.

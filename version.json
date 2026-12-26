@@ -1,12 +1,12 @@
 {
-  "versionName": "0.29.3",
-  "versionCode": 164,
+  "versionName": "0.29.4",
+  "versionCode": 165,
   "applicationId": "com.temoogin.nadi",
   "minSdk": 24,
   "targetSdk": 34,
   "compileSdk": 34,
-  "url": "https://github.com/TeMoGiN/islamna/releases/download/v0.29.3/islamna-nadi-0.29.3.apk",
-  "size": 29415699,
-  "sha256": "41834defb345909a7306891f8117263f13eb0288e6e41db8809adc50c477c330",
-  "notes": "إصلاح نافذة التثبيت اللي كانت ترجع تظهر مع كل رجوع للتطبيق: العرض بقى يتسجّل مرة واحدة، ونتيجة المثبّت (نجاح/إلغاء) بتمسح العرض؛ وإعادة العرض من زر «التحديثات» فقط، وجلسة تثبيت واحدة في المرة."
+  "url": "https://github.com/TeMoGiN/islamna/releases/download/v0.29.4/islamna-nadi-0.29.4.apk",
+  "size": 29416191,
+  "sha256": "c7c950ef5bfc093c7729a93fde9e4e7eabc35908c560abe608d8a129a1e62a36",
+  "notes": "المصحف بيفتح على آخر موضع قراءة: الصفحة اللي وقف عندها والسطر اللي كان بيقرأه، حتى لو دخل من قائمة السور أو من علامة. الموضع بيتحفظ عند الخروج من الشاشة، وبيرجع بعد قفل التطبيق وبعد التحديث."
 }
