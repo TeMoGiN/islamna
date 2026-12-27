@@ -44,6 +44,11 @@ class PrayerActivity : SimpleBase() {
         val prefs = Prefs(this)
         val times = todayTimes(prefs)
         val list = findViewById<LinearLayout>(R.id.listPrayerTimes)
+        // The rows are rebuilt on every return to this screen, and a rebuild that starts
+        // from an empty list throws the page back to its top. He comes back here to read
+        // the bottom of the page, so the place he left it at is kept.
+        val scroller = findViewById<android.widget.ScrollView>(R.id.prayerScroll)
+        val keepScroll = scroller?.scrollY ?: 0
         list.removeAllViews()
         if (times == null || !times.valid) {
             findViewById<TextView>(R.id.tvPrayerNote).text = getString(R.string.prayer_no_times)
@@ -132,6 +137,7 @@ class PrayerActivity : SimpleBase() {
         findViewById<View>(R.id.tileBattery).setOnClickListener {
             if (!PowerHelp.ask(this)) PowerHelp.appDetails(this)
         }
+        if (keepScroll > 0) scroller?.post { scroller.scrollTo(0, keepScroll) }
     }
 
     private fun todayTimes(prefs: Prefs): DayTimes? {
