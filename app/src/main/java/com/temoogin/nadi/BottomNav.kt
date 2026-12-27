@@ -25,6 +25,19 @@ object BottomNav {
     const val ADHKAR = "adhkar"
     const val SECTIONS = "sections"
 
+    /** The strip's own height, and the air it leaves between the last card and itself. */
+    private const val BAR_DP = 56
+    private const val CLEARANCE_DP = 20
+
+    /** The container a drag on the strip is handed to: the screen's own scrolling view. */
+    private fun firstScroller(view: View): View? {
+        if (view is ScrollView || view is android.widget.ListView) return view
+        if (view is ViewGroup) {
+            for (i in 0 until view.childCount) firstScroller(view.getChildAt(i))?.let { return it }
+        }
+        return null
+    }
+
     fun attach(activity: AppCompatActivity, current: String) {
         val content = activity.findViewById<ViewGroup>(android.R.id.content) ?: return
         val root = content.getChildAt(0) as? ViewGroup ?: return
@@ -37,13 +50,27 @@ object BottomNav {
         // scrolling container under the root has to carry the bar's height at its
         // bottom, wherever it sits in the tree: the surah list is a ListView and the
         // adhkar page keeps its ScrollView inside a LinearLayout, and both were losing
-        // their last line to the bar.
-        val pad = (56 * activity.resources.displayMetrics.density).toInt()
+        // their last line to the bar. The extra clearance on top of the bar's own height
+        // is what a page whose content is only a hair taller than the screen scrolls
+        // through: with none, صفحة الصلاة could be moved 21dp and no further.
+        val density = activity.resources.displayMetrics.density
+        val pad = ((BAR_DP + CLEARANCE_DP) * density).toInt()
         clearForBar(root, pad)
 
+        // A drag that starts on the strip belongs to the page under it: the strip has
+        // nothing scrollable inside it, so without this the bottom of every screen is a
+        // dead zone where the page does not move.
+        val holder = BarDragThrough(activity, firstScroller(root))
+        holder.addView(
+            bar,
+            FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT
+            )
+        )
         if (root is FrameLayout) {
             root.addView(
-                bar,
+                holder,
                 FrameLayout.LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT,
                     ViewGroup.LayoutParams.WRAP_CONTENT,
@@ -51,7 +78,7 @@ object BottomNav {
                 )
             )
         } else {
-            root.addView(bar)
+            root.addView(holder)
         }
 
         paint(activity, bar, current)

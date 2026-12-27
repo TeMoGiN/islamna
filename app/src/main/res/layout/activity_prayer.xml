@@ -8,6 +8,7 @@
     android:padding="4dp">
 
     <ScrollView
+        android:id="@+id/prayerScroll"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:fillViewport="true"
