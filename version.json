@@ -1,12 +1,12 @@
 {
-  "versionName": "0.29.9",
-  "versionCode": 170,
+  "versionName": "0.29.10",
+  "versionCode": 171,
   "applicationId": "com.temoogin.nadi",
   "minSdk": 24,
   "targetSdk": 34,
   "compileSdk": 34,
-  "url": "https://github.com/TeMoGiN/islamna/releases/download/v0.29.9/islamna-nadi-0.29.9.apk",
-  "size": 29428891,
-  "sha256": "b19d85f644856667d12b55c033366cb612899d79fd6d26c27edfef9f31a7b72e",
-  "notes": "فحص التحديث مابقاش يسكت: لو الاتصال فشل، الشاشة الرئيسية بتقول «آخر فحص للتحديث فشل — اضغط للمحاولة». وشاشة التحديثات بتقول نتيجة آخر فحص. ومعاه إصلاح شاشة التثبيت من 0.29.8."
+  "url": "https://github.com/TeMoGiN/islamna/releases/download/v0.29.10/islamna-nadi-0.29.10.apk",
+  "size": 29430183,
+  "sha256": "e5f3f51becf627c5522bd67ed3a5c9e3b616db15b110570c5584f283b52b2770",
+  "notes": "صفحة الصلاة بقت بتتحرك من أي مكان: السحب على الشريط السفلي بقى بيمشي الصفحة، وآخر بطاقة بقت فوق الشريط بمسافة، والموضع بيفضل زي ما هو لما الشاشة تتبني تاني."
 }
