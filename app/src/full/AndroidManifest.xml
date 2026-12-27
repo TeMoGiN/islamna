@@ -23,6 +23,14 @@
             android:name=".InstallResultReceiver"
             android:exported="false" />
 
+        <!-- The installer's answer comes here, so the system itself starts the
+             confirmation screen: a broadcast cannot start it on newer Android. -->
+        <activity
+            android:name=".InstallPromptActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:theme="@style/Theme.Nadi.Transparent" />
+
         <service
             android:name=".UpdateService"
             android:exported="false"

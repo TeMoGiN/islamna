@@ -1,12 +1,12 @@
 {
-  "versionName": "0.29.6",
-  "versionCode": 167,
+  "versionName": "0.29.9",
+  "versionCode": 170,
   "applicationId": "com.temoogin.nadi",
   "minSdk": 24,
   "targetSdk": 34,
   "compileSdk": 34,
-  "url": "https://github.com/TeMoGiN/islamna/releases/download/v0.29.6/islamna-nadi-0.29.6.apk",
-  "size": 29417379,
-  "sha256": "2c4981df04a9a1d5bd5475895487b6fce950ed388998e181b83064a65ea8d9aa",
-  "notes": "فتح المصحف أو القرآن بقى يروح على آخر علامة عملتها؛ ولو مفيش علامة يروح على آخر موضع قراءة. والضغط على أي علامة في القائمة بينقلك لصفحتها ويقفل القائمة."
+  "url": "https://github.com/TeMoGiN/islamna/releases/download/v0.29.9/islamna-nadi-0.29.9.apk",
+  "size": 29428891,
+  "sha256": "b19d85f644856667d12b55c033366cb612899d79fd6d26c27edfef9f31a7b72e",
+  "notes": "فحص التحديث مابقاش يسكت: لو الاتصال فشل، الشاشة الرئيسية بتقول «آخر فحص للتحديث فشل — اضغط للمحاولة». وشاشة التحديثات بتقول نتيجة آخر فحص. ومعاه إصلاح شاشة التثبيت من 0.29.8."
 }

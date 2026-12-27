@@ -25,6 +25,15 @@ class AboutActivity : AppCompatActivity() {
                 getString(R.string.about_version, version)
         }
 
+        // The last update attempt, when it did not go through: the reason he can read
+        // instead of guessing why nothing happened.
+        Prefs(this).updateLastError()?.takeIf { it.isNotBlank() }?.let { reason ->
+            findViewById<TextView>(R.id.tvUpdateNote).apply {
+                visibility = android.view.View.VISIBLE
+                text = getString(R.string.update_last_error_label) + ": " + reason
+            }
+        }
+
         val box = findViewById<android.view.View>(R.id.boxBand)
         val title = findViewById<TextView>(R.id.tvTitle)
         box.post {

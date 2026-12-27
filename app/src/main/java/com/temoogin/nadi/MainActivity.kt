@@ -197,6 +197,17 @@ class MainActivity : SimpleBase() {
             banner.text = getString(R.string.update_banner_body, version)
             banner.visibility = View.VISIBLE
         }
+        // The check runs quietly, and a quiet check that failed used to leave nothing at
+        // all on screen: on a slow connection that is exactly what «الزر لا يطلع» is.
+        // A failed check now says so in the same strip, and the tap tries again.
+        if (Prefs(this).updateCheckNote() == "failed") {
+            banner.text = getString(R.string.update_check_failed_banner)
+            banner.visibility = View.VISIBLE
+            banner.setOnClickListener {
+                banner.visibility = View.GONE
+                UpdateFeature.run(this)
+            }
+        }
 
         // أيقونة ☰ فوق: الإعدادات. الأقسام ليها زرها في الشريط السفلي، فمافيش
         // داعي تفتح نفس الشاشة من مكانين.
