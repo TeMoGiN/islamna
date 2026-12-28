@@ -55,8 +55,18 @@ class AdhkarActivity : SimpleBase() {
             else -> getString(R.string.morning_adhkar)
         }
 
-        // The size and the face are set in الإعدادات now: this page starts with its
-        // title, as he asked, and the size is still remembered across the app.
+        // The size, the same way as the count: two words at the head of the page, part
+        // of the page, so they leave with it when he reads and come back with it.
+        findViewById<TextView>(R.id.btnFontUp)?.setOnClickListener {
+            capturePlace()
+            prefs.setFontStep(prefs.fontStep() + 1)
+            build()
+        }
+        findViewById<TextView>(R.id.btnFontDown)?.setOnClickListener {
+            capturePlace()
+            prefs.setFontStep(prefs.fontStep() - 1)
+            build()
+        }
         findViewById<MaterialButton>(R.id.btnReset).setOnClickListener {
             capturePlace()
             for (i in Adhkar.set(this, kind).indices) prefs.setCount(kind, i, 0)

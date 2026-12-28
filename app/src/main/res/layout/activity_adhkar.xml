@@ -53,19 +53,52 @@
                 android:layout_height="wrap_content"
                 android:orientation="vertical">
 
-                <!-- «س من ص»: first thing under the title, small and on its own, and
-                     part of the page rather than a bar over it — it scrolls away with the
-                     page and comes back with it. -->
-                <TextView
-                    android:id="@+id/tvProgress"
+                <!-- The head of the page: the count and the two size words, one small
+                     block under the title. It is part of the page, not a bar over it, so
+                     it scrolls away as he reads and comes back when he scrolls up. -->
+                <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:gravity="center"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
                     android:paddingTop="2dp"
-                    android:paddingBottom="6dp"
-                    android:textColor="@color/tezhip_ink"
-                    android:textSize="12sp"
-                    android:alpha="0.75" />
+                    android:paddingBottom="6dp">
+
+                    <TextView
+                        android:id="@+id/tvProgress"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:textColor="@color/tezhip_ink"
+                        android:textSize="12sp"
+                        android:alpha="0.75" />
+
+                    <TextView
+                        android:id="@+id/btnFontDown"
+                        android:layout_width="wrap_content"
+                        android:layout_height="36dp"
+                        android:gravity="center"
+                        android:minWidth="52dp"
+                        android:paddingStart="8dp"
+                        android:paddingEnd="8dp"
+                        android:text="@string/font_smaller"
+                        android:textColor="@color/tezhip_ink"
+                        android:textSize="12.5sp"
+                        android:alpha="0.85" />
+
+                    <TextView
+                        android:id="@+id/btnFontUp"
+                        android:layout_width="wrap_content"
+                        android:layout_height="36dp"
+                        android:gravity="center"
+                        android:minWidth="52dp"
+                        android:paddingStart="8dp"
+                        android:paddingEnd="8dp"
+                        android:text="@string/font_larger"
+                        android:textColor="@color/tezhip_ink"
+                        android:textSize="12.5sp"
+                        android:alpha="0.85" />
+                </LinearLayout>
 
                 <LinearLayout
                     android:id="@+id/listAdhkar"
