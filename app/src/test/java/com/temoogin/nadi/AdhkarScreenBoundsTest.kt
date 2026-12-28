@@ -51,7 +51,9 @@ class AdhkarScreenBoundsTest {
         )
         root.layout(0, 0, w, h)
 
-        for (id in intArrayOf(R.id.tvProgress, R.id.tvDone, R.id.btnReset, R.id.listAdhkar)) {
+        // The progress line left this page with the size buttons; the block that
+        // remains at the end of the page is checked here.
+        for (id in intArrayOf(R.id.tvDone, R.id.btnReset, R.id.listAdhkar)) {
             val v = activity.findViewById<View>(id)
             val text = (v as? TextView)?.text?.toString().orEmpty()
             println(

@@ -12,7 +12,8 @@ class AdhkarActivity : SimpleBase() {
     private lateinit var prefs: Prefs
     private lateinit var kind: String
     private lateinit var list: LinearLayout
-    private lateinit var tvProgress: TextView
+    /** The progress line, when this screen still shows one; the adhkar page does not. */
+    private var tvProgress: TextView? = null
     private lateinit var tvDone: TextView
     private var quranFont: android.graphics.Typeface? = null
     private var adhkarFace: android.graphics.Typeface? = null
@@ -37,8 +38,9 @@ class AdhkarActivity : SimpleBase() {
         shownFont = prefs.quranFont()
         shownScript = prefs.quranScript()
         list = findViewById(R.id.listAdhkar)
-        scroller = list.parent as? ScrollView
-        tvProgress = findViewById(R.id.tvProgress)
+        // The list now sits inside a column with the counter block under it, so the
+        // scroll view is found by its own id instead of through the list's parent.
+        scroller = findViewById(R.id.adhkarScroll)
         tvDone = findViewById(R.id.tvDone)
 
         findViewById<TextView>(R.id.tvTitle).text = when (kind) {
@@ -52,30 +54,24 @@ class AdhkarActivity : SimpleBase() {
             else -> getString(R.string.morning_adhkar)
         }
 
-        // A new size rebuilds the cards in place and keeps the card he is reading where
-        // it is: rebuilding alone threw the list back to its first card.
-        findViewById<TextView>(R.id.btnFontUp).setOnClickListener {
-            capturePlace()
-            prefs.setFontStep(prefs.fontStep() + 1)
-            build()
-        }
-        findViewById<TextView>(R.id.btnFontDown).setOnClickListener {
-            capturePlace()
-            prefs.setFontStep(prefs.fontStep() - 1)
-            build()
-        }
+        // The size and the face are set in الإعدادات now: this page starts with its
+        // title, as he asked, and the size is still remembered across the app.
         findViewById<MaterialButton>(R.id.btnReset).setOnClickListener {
             capturePlace()
             for (i in Adhkar.set(this, kind).indices) prefs.setCount(kind, i, 0)
             build()
         }
 
-        ReadingTools.bind(this, prefs) {
-            capturePlace()
-            quranFont = QuranFonts.faceFor(this, prefs.quranScript(), prefs.quranFont())
-            shownFont = prefs.quranFont()
-            shownScript = prefs.quranScript()
-            build()
+        // Only when this screen still carries the chips (the mushaf does): the adhkar
+        // page has none now, and binding to a missing view would fail.
+        if (findViewById<TextView>(R.id.tvToolsFont) != null) {
+            ReadingTools.bind(this, prefs) {
+                capturePlace()
+                quranFont = QuranFonts.faceFor(this, prefs.quranScript(), prefs.quranFont())
+                shownFont = prefs.quranFont()
+                shownScript = prefs.quranScript()
+                build()
+            }
         }
 
         build()
@@ -292,7 +288,7 @@ class AdhkarActivity : SimpleBase() {
     /** The done count and the banner, refreshed on the same tap that moves a counter. */
     private fun updateProgress(items: List<Adhkar.Item>) {
         val doneCount = items.indices.count { prefs.count(kind, it) >= items[it].repeat.coerceAtLeast(1) }
-        tvProgress.text = getString(R.string.adhkar_progress, digits(doneCount), digits(items.size))
+        tvProgress?.text = getString(R.string.adhkar_progress, digits(doneCount), digits(items.size))
         val complete = doneCount == items.size
         tvDone.visibility = if (complete) TextView.VISIBLE else TextView.GONE
         tvDone.text = when (kind) {
