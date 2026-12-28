@@ -53,6 +53,20 @@
                 android:layout_height="wrap_content"
                 android:orientation="vertical">
 
+                <!-- «س من ص»: first thing under the title, small and on its own, and
+                     part of the page rather than a bar over it — it scrolls away with the
+                     page and comes back with it. -->
+                <TextView
+                    android:id="@+id/tvProgress"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:paddingTop="2dp"
+                    android:paddingBottom="6dp"
+                    android:textColor="@color/tezhip_ink"
+                    android:textSize="12sp"
+                    android:alpha="0.75" />
+
                 <LinearLayout
                     android:id="@+id/listAdhkar"
                     android:layout_width="match_parent"

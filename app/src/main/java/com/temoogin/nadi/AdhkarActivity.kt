@@ -12,7 +12,7 @@ class AdhkarActivity : SimpleBase() {
     private lateinit var prefs: Prefs
     private lateinit var kind: String
     private lateinit var list: LinearLayout
-    /** The progress line, when this screen still shows one; the adhkar page does not. */
+    /** «س من ص», at the head of the page: it scrolls away with the page, never pinned. */
     private var tvProgress: TextView? = null
     private lateinit var tvDone: TextView
     private var quranFont: android.graphics.Typeface? = null
@@ -42,6 +42,7 @@ class AdhkarActivity : SimpleBase() {
         // scroll view is found by its own id instead of through the list's parent.
         scroller = findViewById(R.id.adhkarScroll)
         tvDone = findViewById(R.id.tvDone)
+        tvProgress = findViewById(R.id.tvProgress)
 
         findViewById<TextView>(R.id.tvTitle).text = when (kind) {
             Adhkar.KIND_EVENING -> getString(R.string.evening_adhkar)
