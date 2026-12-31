@@ -61,6 +61,7 @@ class SectionsActivity : SimpleBase() {
     private fun groups(): List<Pair<Int, List<Door>>> = listOf(
         R.string.sec_group_read to listOf(
             Door(R.string.sec_quran, R.string.sec_quran_sub) { it.open(QuranActivity::class.java) },
+            Door(R.string.qasas_title, R.string.qasas_sub) { it.open(QasasActivity::class.java) },
             Door(R.string.sec_mushaf, R.string.sec_mushaf_sub) { it.openMushaf() },
             Door(R.string.sec_favourites, R.string.sec_favourites_sub) {
                 it.open(FavouritesActivity::class.java)

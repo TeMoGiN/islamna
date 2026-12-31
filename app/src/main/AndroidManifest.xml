@@ -43,7 +43,9 @@
             android:screenOrientation="portrait" />
 
         <activity
-            android:name=".PrayerLogActivity"
+            android:name=".QasasActivity" />
+        <activity
+            android:name=".QasasLessonActivity"
             android:exported="false"
             android:screenOrientation="portrait" />
 

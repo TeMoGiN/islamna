@@ -126,6 +126,12 @@
     <string name="settings_title">الإعدادات</string>
     <string name="settings_intro">المدينة وطريقة الحساب وشكل الوقت.</string>
     <string name="settings_sub">كل ما يخص التطبيق في مكان واحد</string>
+    <string name="qasas_title">القصص</string>
+    <string name="qasas_sub">قصص الأنبياء والسير</string>
+    <string name="qasas_meta">%1$s · %2$s · تُقرأ</string>
+    <string name="qasas_start">ابدأ من الحلقة %1$s</string>
+    <string name="qasas_lesson_meta">الحلقة %1$s · %2$s</string>
+    <string name="qasas_refs">المواضع: %1$s</string>
     <string name="set_group_notify">التنبيهات</string>
     <string name="set_group_reading">القراءة</string>
     <string name="set_group_adhan">الأذان</string>
