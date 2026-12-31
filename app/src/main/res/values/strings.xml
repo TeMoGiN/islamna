@@ -453,6 +453,7 @@
     <string name="sec_ruqyah_sub">آيات وأدعية</string>
     <string name="sec_morning">أذكار الصباح</string>
     <string name="sec_morning_sub">بعد الفجر</string>
+    <string name="sec_count_sub">%1$s · %2$s</string>
     <string name="sec_evening">أذكار المساء</string>
     <string name="sec_evening_sub">بعد العصر</string>
     <string name="sec_qibla">القبلة</string>

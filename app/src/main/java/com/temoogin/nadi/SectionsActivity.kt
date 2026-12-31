@@ -25,30 +25,19 @@ class SectionsActivity : SimpleBase() {
         val list = findViewById<LinearLayout>(R.id.listSections)
         for ((heading, doors) in groups()) {
             list.addView(headingView(heading))
-            var row: LinearLayout? = null
-            doors.forEachIndexed { index, door ->
-                if (index % 2 == 0) {
-                    row = LinearLayout(this).apply {
-                        orientation = LinearLayout.HORIZONTAL
-                        layoutParams = LinearLayout.LayoutParams(
-                            LinearLayout.LayoutParams.MATCH_PARENT,
-                            LinearLayout.LayoutParams.WRAP_CONTENT
-                        ).apply { topMargin = dp(8) }
-                    }
-                    list.addView(row)
-                }
-                val tile = LayoutInflater.from(this).inflate(R.layout.row_section_tile, row, false)
+            // One door per row, full width, as the approved sections screen draws it.
+            for (door in doors) {
+                val tile = LayoutInflater.from(this).inflate(R.layout.row_section_tile, list, false)
                 tile.findViewById<TextView>(R.id.tileTitle).setText(door.title)
                 tile.findViewById<TextView>(R.id.tileSub).setText(door.sub)
                 tile.setOnClickListener { door.open(this) }
-                val lp = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
-                if (index % 2 == 0) lp.marginEnd = dp(5) else lp.marginStart = dp(5)
-                row?.addView(tile, lp)
-            }
-            // An odd group leaves its last door at half width with an empty half beside
-            // it, so the grid keeps one rhythm instead of one wide tile at the end.
-            if (doors.size % 2 == 1) {
-                row?.addView(View(this), LinearLayout.LayoutParams(0, 1, 1f))
+                list.addView(
+                    tile,
+                    LinearLayout.LayoutParams(
+                        LinearLayout.LayoutParams.MATCH_PARENT,
+                        LinearLayout.LayoutParams.WRAP_CONTENT
+                    ).apply { topMargin = dp(8) }
+                )
             }
         }
     }

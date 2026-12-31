@@ -14,7 +14,12 @@ import android.widget.TextView
  */
 class AdhkarSectionsActivity : SimpleBase() {
 
-    private class Door(val title: Int, val sub: Int, val open: (AdhkarSectionsActivity) -> Unit)
+    private class Door(
+        val title: Int,
+        val sub: Int,
+        val kind: String?,
+        val open: (AdhkarSectionsActivity) -> Unit
+    )
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -24,45 +29,50 @@ class AdhkarSectionsActivity : SimpleBase() {
 
         val list = findViewById<LinearLayout>(R.id.listAdhkarSections)
         val doors = doors()
-        var row: LinearLayout? = null
-        doors.forEachIndexed { index, door ->
-            if (index % 2 == 0) {
-                row = LinearLayout(this).apply {
-                    orientation = LinearLayout.HORIZONTAL
-                    layoutParams = LinearLayout.LayoutParams(
-                        LinearLayout.LayoutParams.MATCH_PARENT,
-                        LinearLayout.LayoutParams.WRAP_CONTENT
-                    ).apply { topMargin = dp(8) }
-                }
-                list.addView(row)
-            }
-            val tile = LayoutInflater.from(this).inflate(R.layout.row_section_tile, row, false)
+        // The approved screen is one door per row, full width, in the order he reads
+        // them: morning, evening, sleep, after the prayer, waking, then the rest.
+        doors.forEach { door ->
+            val tile = LayoutInflater.from(this).inflate(R.layout.row_section_tile, list, false)
             tile.findViewById<TextView>(R.id.tileTitle).setText(door.title)
-            tile.findViewById<TextView>(R.id.tileSub).setText(door.sub)
+            // «٢٥ ذكرًا · بعد الفجر»: the count is the app's own adhkar file, read the
+            // same way the reading screen reads it, so the door never promises a number
+            // the section does not hold.
+            val count = door.kind?.let { Adhkar.set(this, it).size } ?: 0
+            tile.findViewById<TextView>(R.id.tileSub).text =
+                if (count > 0) getString(
+                    R.string.sec_count_sub,
+                    adhkarCount(count),
+                    getString(door.sub)
+                ) else getString(door.sub)
             tile.setOnClickListener { door.open(this) }
-            val lp = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
-            if (index % 2 == 0) lp.marginEnd = dp(5) else lp.marginStart = dp(5)
-            row?.addView(tile, lp)
-        }
-        // An odd count leaves the last tile at half width with an empty half beside it,
-        // so the grid keeps one rhythm instead of one wide tile at the end.
-        if (doors.size % 2 == 1) {
-            row?.addView(View(this), LinearLayout.LayoutParams(0, 1, 1f))
+            list.addView(
+                tile,
+                LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT,
+                    LinearLayout.LayoutParams.WRAP_CONTENT
+                ).apply { topMargin = dp(8) }
+            )
         }
     }
 
+    /** «٢٥ ذكرًا» for the count the section actually holds. */
+    private fun adhkarCount(n: Int): String {
+        val word = if (n in 3..10) "أذكار" else "ذكرًا"
+        return TimeFormat.arabic(n) + " " + word
+    }
+
     private fun doors(): List<Door> = listOf(
-        Door(R.string.morning_adhkar, R.string.sec_morning_sub) { it.open(Adhkar.KIND_MORNING) },
-        Door(R.string.evening_adhkar, R.string.sec_evening_sub) { it.open(Adhkar.KIND_EVENING) },
-        Door(R.string.after_prayer_adhkar, R.string.sec_after_prayer_sub) {
+        Door(R.string.morning_adhkar, R.string.sec_morning_sub, Adhkar.KIND_MORNING) { it.open(Adhkar.KIND_MORNING) },
+        Door(R.string.evening_adhkar, R.string.sec_evening_sub, Adhkar.KIND_EVENING) { it.open(Adhkar.KIND_EVENING) },
+        Door(R.string.sleep_adhkar, R.string.sec_sleep_sub, Adhkar.KIND_SLEEP) { it.open(Adhkar.KIND_SLEEP) },
+        Door(R.string.after_prayer_adhkar, R.string.sec_after_prayer_sub, Adhkar.KIND_AFTER_PRAYER) {
             it.open(Adhkar.KIND_AFTER_PRAYER)
         },
-        Door(R.string.waking_adhkar, R.string.sec_waking_sub) { it.open(Adhkar.KIND_WAKING) },
-        Door(R.string.sleep_adhkar, R.string.sec_sleep_sub) { it.open(Adhkar.KIND_SLEEP) },
-        Door(R.string.jawami_adhkar, R.string.sec_jawami_sub) { it.open(Adhkar.KIND_JAWAMI) },
-        Door(R.string.prophetic_adhkar, R.string.sec_prophetic_sub) { it.open(Adhkar.KIND_PROPHETIC) },
-        Door(R.string.ruqyah_title, R.string.sec_ruqyah_sub) { it.startActivity(Intent(it, RuqyahActivity::class.java)) },
-        Door(R.string.custom_adhkar, R.string.custom_adhkar_sub) {
+        Door(R.string.waking_adhkar, R.string.sec_waking_sub, Adhkar.KIND_WAKING) { it.open(Adhkar.KIND_WAKING) },
+        Door(R.string.jawami_adhkar, R.string.sec_jawami_sub, Adhkar.KIND_JAWAMI) { it.open(Adhkar.KIND_JAWAMI) },
+        Door(R.string.ruqyah_title, R.string.sec_ruqyah_sub, Adhkar.KIND_RUQYAH) { it.startActivity(Intent(it, RuqyahActivity::class.java)) },
+        Door(R.string.prophetic_adhkar, R.string.sec_prophetic_sub, Adhkar.KIND_PROPHETIC) { it.open(Adhkar.KIND_PROPHETIC) },
+        Door(R.string.custom_adhkar, R.string.custom_adhkar_sub, Adhkar.KIND_CUSTOM) {
             it.startActivity(Intent(it, CustomAdhkarActivity::class.java))
         }
     )
