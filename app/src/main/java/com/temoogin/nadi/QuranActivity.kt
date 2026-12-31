@@ -42,11 +42,7 @@ class QuranActivity : SimpleBase() {
         list.visibility = View.VISIBLE
 
         // The count is the app's own index, not a number typed into a string.
-        subtitle.text = getString(
-            R.string.surah_list_count,
-            arabicNumber(surahs.size),
-            arabicNumber(surahs.sumOf { it.ayahCount })
-        )
+        subtitle.text = getString(R.string.surah_index_sub, arabicNumber(surahs.size))
 
         // The surah he was last in, taken from the page he last left off at.
         val lastPage = prefs.lastPage()
@@ -105,14 +101,21 @@ class QuranActivity : SimpleBase() {
 
         override fun getView(position: Int, convertView: View?, parent: ViewGroup): View {
             val row = convertView
-                ?: LayoutInflater.from(parent.context).inflate(R.layout.row_surah_c, parent, false)
+                ?: LayoutInflater.from(parent.context).inflate(R.layout.row_surah_index, parent, false)
             val surah = items[position]
             val here = surah.number == lastSurah
             row.findViewById<TextView>(R.id.surahNameC).apply {
-                text = surah.name
+                text = getString(R.string.surah_name_prefixed, surah.name)
                 setTextColor(if (here) Accent.color(this@QuranActivity, R.attr.nadiAccentDeep) else getColor(R.color.tezhip_ink))
             }
-            row.findViewById<TextView>(R.id.surahCountC).text = SurahLabels.ayahs(surah.ayahCount)
+            // «مَكِّيَّة · ٧ آيَات» — the revelation from SurahRevelation, the count from
+            // the index the app already carries. Nothing typed by hand.
+            val place = getString(
+                if (SurahRevelation.isMakki(surah.number)) R.string.surah_meta_makkiya
+                else R.string.surah_meta_madaniya
+            )
+            row.findViewById<TextView>(R.id.surahCountC).text =
+                getString(R.string.surah_meta_line, place, SurahLabels.ayahs(surah.ayahCount))
             row.findViewById<TextView>(R.id.surahNumberC).text = arabicNumber(surah.number)
             row.findViewById<TextView>(R.id.surahMarkC).visibility =
                 if (here) View.VISIBLE else View.GONE

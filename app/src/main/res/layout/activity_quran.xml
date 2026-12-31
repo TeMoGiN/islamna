@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- قائمة السور: the app's own band at the top (the same plate Settings and the rest
-     carry), then the surahs as a mushaf page — paper, gold rules, the names in the
-     mushaf face, nothing boxed. -->
+<!-- فهرس السور: the approved index. The title, the count and the rule at the top,
+     then every surah in one card — the number in a pill, the name over its
+     revelation and ayah count, a gold hairline between rows. The bookmark line
+     stays under the rule, and the last-read mark stays on its surah's row. -->
 <com.temoogin.nadi.TezhipFrame xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
@@ -12,10 +13,10 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:orientation="vertical"
-        android:paddingStart="18dp"
-        android:paddingTop="14dp"
-        android:paddingEnd="18dp"
-        android:paddingBottom="8dp">
+        android:paddingStart="21dp"
+        android:paddingTop="26dp"
+        android:paddingEnd="21dp"
+        android:paddingBottom="4dp">
 
         <TextView
             android:id="@+id/tvQuranTitle"
@@ -23,17 +24,9 @@
             android:layout_height="wrap_content"
             android:fontFamily="@font/scheherazade_new"
             android:gravity="center"
-            android:text="@string/quran_title"
+            android:text="@string/surah_index_title"
             android:textColor="@color/tezhip_ink"
-            android:textSize="32sp" />
-
-        <ImageView
-            android:layout_width="match_parent"
-            android:layout_height="16dp"
-            android:layout_marginTop="2dp"
-            android:contentDescription="@null"
-            android:scaleType="fitXY"
-            android:src="@drawable/tezhip_foot_rule" />
+            android:textSize="26sp" />
 
         <TextView
             android:id="@+id/tvQuranSubtitle"
@@ -42,20 +35,26 @@
             android:layout_marginTop="2dp"
             android:gravity="center"
             android:textColor="@color/tezhip_gold_deep"
-            android:textSize="12.5sp" />
+            android:textSize="13sp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:gravity="center"
+            android:letterSpacing="0.4"
+            android:text="✳ ✳ ✳ ✳ ✳ ✳ ✳ ✳ ✳ ✳"
+            android:textColor="@color/tezhip_gold"
+            android:textSize="11sp" />
 
         <TextView
             android:id="@+id/rowResume"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:background="@drawable/bg_tezhip_card"
-            android:paddingStart="12dp"
-            android:paddingTop="9dp"
-            android:paddingEnd="12dp"
-            android:paddingBottom="9dp"
+            android:layout_marginTop="10dp"
+            android:gravity="center"
             android:textColor="?attr/nadiAccentDeep"
-            android:textSize="15sp"
+            android:textSize="13sp"
             android:visibility="gone" />
 
         <TextView
@@ -71,8 +70,9 @@
             android:id="@+id/listSurahs"
             android:layout_width="match_parent"
             android:layout_height="0dp"
-            android:layout_marginTop="4dp"
+            android:layout_marginTop="12dp"
             android:layout_weight="1"
+            android:background="@drawable/bg_section_tile"
             android:divider="@null"
             android:dividerHeight="0dp"
             android:scrollbars="none" />

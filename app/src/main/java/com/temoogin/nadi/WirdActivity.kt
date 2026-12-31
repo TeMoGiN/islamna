@@ -68,22 +68,39 @@ class WirdActivity : AppCompatActivity() {
         val count = findViewById<TextView>(R.id.tvWirdCount)
         val streak = findViewById<TextView>(R.id.tvWirdStreak)
         val bar = findViewById<ProgressBar>(R.id.prWird)
+        val next = findViewById<TextView>(R.id.tvWirdNext)
+        val month = findViewById<TextView>(R.id.tvWirdMonth)
 
         findViewById<android.widget.EditText>(R.id.etWirdTarget).hint =
             getString(R.string.wird_field_hint)
+
         if (status.target == Wird.TARGET_OFF) {
             count.text = getString(R.string.wird_off)
-            bar.max = 1
-            bar.progress = 0
+            next.text = getString(R.string.wird_off)
         } else {
             count.text = getString(
-                R.string.wird_count,
+                R.string.wird_count_today,
                 TimeFormat.arabic(status.read),
                 TimeFormat.arabic(status.target)
             )
-            bar.max = status.target
-            bar.progress = status.read.coerceAtMost(status.target)
+            next.text =
+                if (status.doneToday) getString(R.string.wird_done)
+                else getString(R.string.wird_next_page, TimeFormat.arabic(status.read + 1))
         }
+        pagesRow(status)
+
+        // الختمة: the month's goal and how much of it he has read, from Khatma's own
+        // record of the pages he opened. Nothing here is typed by hand.
+        val khatma = Khatma.state(this)
+        val goal = if (khatma.isSet) khatma.monthGoal else Khatma.PAGES_PER_KHATMA
+        month.text = getString(
+            R.string.wird_month_line,
+            TimeFormat.arabic(goal),
+            TimeFormat.arabic(khatma.read)
+        )
+        bar.max = goal.coerceAtLeast(1)
+        bar.progress = khatma.read.coerceAtMost(goal)
+
         streak.text = when {
             status.doneToday && status.streak > 1 ->
                 getString(R.string.wird_done_streak, TimeFormat.arabic(status.streak))
@@ -98,10 +115,6 @@ class WirdActivity : AppCompatActivity() {
             val button = findViewById<MaterialButton>(id)
             val chosen = status.target == pages
             button.isSelected = chosen
-            // The boxes sit on the page, not on a green panel: an unchosen one is the
-            // page's own cream inside the frame's gold line, and only the chosen one
-            // takes the green. Its number is dark ink on cream either way, so it stays
-            // readable at a glance.
             button.backgroundTintList = null
             button.setBackgroundResource(
                 if (chosen) R.drawable.bg_wird_chip_selected else R.drawable.bg_wird_chip
@@ -110,6 +123,38 @@ class WirdActivity : AppCompatActivity() {
             button.setTextColor(
                 if (chosen) getColor(R.color.tezhip_paper) else getColor(R.color.tezhip_ink)
             )
+        }
+    }
+
+    /** The pages of today's wird, one pill each, the read ones filled. */
+    private fun pagesRow(status: Wird.Status) {
+        val row = findViewById<android.widget.LinearLayout>(R.id.rowWirdPages)
+        row.removeAllViews()
+        val target = if (status.target == Wird.TARGET_OFF) 0 else status.target
+        val shown = target.coerceAtMost(20)
+        val d = resources.displayMetrics.density
+        val side = (30 * d).toInt()
+        for (i in 1..shown) {
+            val pill = TextView(this)
+            pill.text = TimeFormat.arabic(i)
+            pill.gravity = android.view.Gravity.CENTER
+            pill.textSize = 12f
+            pill.setTextColor(
+                getColor(if (i <= status.read) R.color.tezhip_paper else R.color.tezhip_ink)
+            )
+            pill.setBackgroundResource(
+                if (i <= status.read) R.drawable.bg_pill_on else R.drawable.bg_pill_off
+            )
+            val lp = android.widget.LinearLayout.LayoutParams(side, side)
+            lp.marginEnd = (6 * d).toInt()
+            row.addView(pill, lp)
+        }
+        if (target > shown) {
+            val more = TextView(this)
+            more.text = "…"
+            more.setTextColor(getColor(R.color.tezhip_gold_deep))
+            more.textSize = 12f
+            row.addView(more)
         }
     }
 }

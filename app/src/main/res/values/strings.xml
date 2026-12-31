@@ -282,6 +282,12 @@
     <string name="tools_font">الخط: %1$s</string>
     <string name="tools_script">الرسم: %1$s</string>
     <string name="wird_title">الورد اليومي</string>
+    <string name="wird_count_today">%1$s من %2$s صفحات اليوم</string>
+    <string name="wird_today_card">صفحات اليوم</string>
+    <string name="wird_next_page">اقرأ الصفحة %1$s لتكمل وردك</string>
+    <string name="wird_khatma_card">الختمة</string>
+    <string name="wird_month_line">هدف الشهر · %1$s صفحات · أنجزت %2$s</string>
+    <string name="wird_yesterday_card">ورد الأمس</string>
     <string name="wird_count">%1$s من %2$s صفحات</string>
     <string name="wird_off">اختر هدفك أدناه</string>
     <string name="wird_done">أتممت ورد اليوم ✓</string>
@@ -352,6 +358,12 @@
     <string name="widget_minutes">%1$s دقائق</string>
     <string name="widget_minute_many">%1$s دقيقة</string>
     <string name="surah_mark_here">آخر قراءة</string>
+    <string name="surah_index_title">المصحف</string>
+    <string name="surah_index_sub">فهرس السور · %1$s سورة</string>
+    <string name="surah_name_prefixed">سُورَةُ %1$s</string>
+    <string name="surah_meta_makkiya">مَكِّيَّة</string>
+    <string name="surah_meta_madaniya">مَدَنِيَّة</string>
+    <string name="surah_meta_line">%1$s · %2$s</string>
     <string name="surah_list_count">%1$s سورة · %2$s آية</string>
     <string name="verse_card_ref">سورة %1$s · آية %2$s</string>
     <string name="verse_card_action">آية كصورة</string>
