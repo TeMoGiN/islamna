@@ -38,7 +38,7 @@ class HomeOrderRenderTest {
             View.MeasureSpec.makeMeasureSpec(h, View.MeasureSpec.EXACTLY)
         )
         root.layout(0, 0, w, h)
-        val sky = a.findViewById<View>(R.id.cardSky)
+        val sky = a.findViewById<View>(R.id.cardNextPrayer)
         val log = a.findViewById<View>(R.id.cardPrayerLog)
         val hijri = a.findViewById<View>(R.id.tvHijri)
         println("ORDER $name sky=" + sky.top + " log=" + log.top + " hijri=" + hijri.top)

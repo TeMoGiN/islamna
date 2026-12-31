@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Design samples only: the small shared pieces the mock screens use. -->
+<resources>
+    <style name="MockCol">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:gravity">center</item>
+    </style>
+    <style name="MockTime">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textColor">@color/tezhip_ink</item>
+        <item name="android:textSize">12.5sp</item>
+    </style>
+    <style name="MockName">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">4dp</item>
+        <item name="android:textColor">@color/nadi_text_secondary</item>
+        <item name="android:textSize">11sp</item>
+    </style>
+    <style name="MockLogOn">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:background">@drawable/bg_pill_on</item>
+        <item name="android:gravity">center</item>
+        <item name="android:paddingTop">7dp</item>
+        <item name="android:paddingBottom">7dp</item>
+        <item name="android:textColor">@color/on_accent</item>
+        <item name="android:textSize">11.5sp</item>
+    </style>
+    <style name="MockLogOff">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:background">@drawable/bg_pill_off</item>
+        <item name="android:gravity">center</item>
+        <item name="android:paddingTop">7dp</item>
+        <item name="android:paddingBottom">7dp</item>
+        <item name="android:textColor">#4A3A16</item>
+        <item name="android:textSize">11.5sp</item>
+    </style>
+    <color name="mock_verse_ink">#2B2117</color>
+    <color name="mock_ground">#FBF4E3</color>
+    <color name="mock_widget_ground">#E2DCCC</color>
+    <color name="mock_verse_face">#F6ECD3</color>
+    <style name="MockPillOff">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:background">@drawable/bg_pill_off</item>
+        <item name="android:paddingStart">10dp</item>
+        <item name="android:paddingTop">4dp</item>
+        <item name="android:paddingEnd">10dp</item>
+        <item name="android:paddingBottom">4dp</item>
+        <item name="android:textColor">#4A3A16</item>
+        <item name="android:textSize">11.5sp</item>
+    </style>
+    <style name="MockLogSel">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:background">@drawable/bg_pill_sel</item>
+        <item name="android:gravity">center</item>
+        <item name="android:paddingTop">7dp</item>
+        <item name="android:paddingBottom">7dp</item>
+        <item name="android:textColor">@color/on_accent</item>
+        <item name="android:textSize">11.5sp</item>
+    </style>
+</resources>

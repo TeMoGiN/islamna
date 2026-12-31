@@ -20,9 +20,8 @@ object HomeLayout {
 
     // سجل الصلاة تحت جدول الصلوات مباشرة، والتاريخ الهجري بعده: الترتيب الافتراضي.
     val BLOCKS = listOf(
-        Block("hero", R.id.cardSky, R.string.home_block_prayer, R.string.home_block_prayer_sub, canHide = false),
+        Block("hero", R.id.cardNextPrayer, R.string.home_block_prayer, R.string.home_block_prayer_sub, canHide = false),
         Block("prayerlog", R.id.cardPrayerLog, R.string.home_block_log, R.string.home_block_log_sub),
-        Block("hijri", R.id.tvHijri, R.string.home_block_date, R.string.home_block_date_sub),
         Block("ramadan", R.id.cardRamadan, R.string.home_block_ramadan, R.string.home_block_ramadan_sub),
         Block("ayah", R.id.cardAyah, R.string.home_block_ayah, R.string.home_block_ayah_sub),
         Block("dua", R.id.cardDua, R.string.home_block_dua, R.string.home_block_dua_sub),

@@ -173,6 +173,27 @@ class MainActivity : SimpleBase() {
 
         // The Friday reminder for سورة الكهف: it sits at the top of the home screen
         // from midnight until Maghrib that day, and takes no room at all otherwise.
+        findViewById<android.view.View>(R.id.cardWirdRow)?.setOnClickListener {
+            startActivity(android.content.Intent(this, WirdActivity::class.java))
+        }
+        findViewById<android.view.View>(R.id.rowMorningAdhkar)?.setOnClickListener {
+            startActivity(
+                android.content.Intent(this, AdhkarActivity::class.java)
+                    .putExtra(AdhkarActivity.EXTRA_KIND, Adhkar.KIND_MORNING)
+            )
+        }
+        findViewById<android.view.View>(R.id.rowAdhanListen)?.setOnClickListener {
+            startActivity(android.content.Intent(this, AdhanSoundActivity::class.java))
+        }
+        findViewById<android.view.View>(R.id.rowContinueReading)?.setOnClickListener {
+            startActivity(android.content.Intent(this, MushafActivity::class.java))
+        }
+
+        // The six times open their own screen, where the day is laid out in full.
+        findViewById<android.view.View>(R.id.rowTodayTimes)?.setOnClickListener {
+            startActivity(android.content.Intent(this, PrayerTimesActivity::class.java))
+        }
+
         findViewById<TextView>(R.id.kahfBanner).setOnClickListener {
             startActivity(
                 Intent(this, MushafActivity::class.java)
@@ -675,6 +696,29 @@ class MainActivity : SimpleBase() {
         slots = buildSlots(t)
 
         // the Hijri date under the heading, from the phone's own Umm al-Qura calendar
+        // The approved header carries the weekday and the place beside the Hijri date.
+        val cityNow = prefs.city()
+        findViewById<TextView>(R.id.tvHomeDate)?.text = dateWords() + " · " + cityNow.name
+
+        // الورد: his own count, and the bar filled by the same fraction.
+        val wirdTarget = Wird.target(this)
+        val wirdRead = Wird.readToday(this)
+        findViewById<TextView>(R.id.tvWirdLine)?.text = if (wirdTarget > 0)
+            "${digits(wirdRead)} من ${digits(wirdTarget)} صفحات" else "لا ورد بعد"
+        findViewById<android.view.View>(R.id.wirdBar)?.let { bar ->
+            val width = findViewById<android.view.View>(R.id.cardWirdRow)?.width ?: 0
+            val share = if (wirdTarget > 0) wirdRead.toFloat() / wirdTarget else 0f
+            bar.layoutParams = (bar.layoutParams as android.widget.LinearLayout.LayoutParams).apply {
+                this.width = (width * share.coerceIn(0f, 1f)).toInt()
+            }
+            bar.requestLayout()
+        }
+
+        // متابعة القراءة: the page he left the mushaf at.
+        val page = prefs.bookmarkPage()
+        findViewById<TextView>(R.id.tvContinuePage)?.text =
+            if (page > 0) "الصفحة ${digits(page)} من المصحف" else "لم تبدأ القراءة بعد"
+
         findViewById<TextView>(R.id.tvHijri)?.text =
             Hijri.today(this, arabicDigits = java.util.Locale.getDefault().language != "en")
 
@@ -892,7 +936,8 @@ class MainActivity : SimpleBase() {
         } else {
             CountdownWords.text(this, leftMs)
         }
-        tvCountdown.text = CountdownLine.build(this, countdownText, target.name)
+        // The approved line carries the words alone; the prayer is named beside them.
+        tvCountdown.text = countdownText
         paintSky(now, tz)
     }
 
@@ -905,7 +950,8 @@ class MainActivity : SimpleBase() {
         // ليل التطبيق يغلب الساعة: في السمة الليلية مايظهرش بانل نهاري فاتح.
         val look = Sky.override
             ?: if (Prefs(this).dark()) Sky.NIGHT_PANEL else Sky.forHours(hour, dayTimes)
-        findViewById<SkyCard>(R.id.cardSky).setLook(look)
+        // The next prayer is a plain block in the approved design: there is no sky card
+        // to paint any more, and the ink below is all the look decides.
         val ink = if (look.dark) 0xFFF7F3E9.toInt() else 0xFF15201A.toInt()
         val dim = if (look.dark) 0xFFC9D3E2.toInt() else 0xFF5E6F65.toInt()
         // On the dark hero panel the accent has to be its pale form; in a themed
@@ -930,6 +976,12 @@ class MainActivity : SimpleBase() {
     private fun dp(v: Int): Int = (v * resources.displayMetrics.density).toInt()
 
     // ---------- pickers ----------
+
+    /** «الخميس ٣١ ديسمبر ٢٠٢٦» in the interface's own digits. */
+    private fun dateWords(): String {
+        val fmt = java.text.SimpleDateFormat("EEEE d MMMM yyyy", Locale("ar"))
+        return TimeFormat.arabicDigits(fmt.format(java.util.Date()))
+    }
 
     private fun digits(n: Int): String {
         val negative = n < 0

@@ -26,6 +26,14 @@ object TimeFormat {
         return arabic(h) + ":" + (if (m < 10) (if (english) "0" else "٠") else "") + arabic(m)
     }
 
+    /** A whole phrase in the interface's digits, for dates and counts built from text. */
+    fun arabicDigits(text: String): String {
+        if (!java.util.Locale.getDefault().language.startsWith("ar")) return text
+        val sb = StringBuilder()
+        for (c in text) sb.append(if (c in '0'..'9') ('\u0660' + (c - '0')) else c)
+        return sb.toString()
+    }
+
     /** Digits in the script of the interface: Arabic-Indic in Arabic, Western otherwise. */
     fun arabic(n: Int): String {
         val sb = StringBuilder()

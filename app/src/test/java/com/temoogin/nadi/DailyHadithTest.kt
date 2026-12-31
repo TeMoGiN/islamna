@@ -33,7 +33,7 @@ class DailyHadithTest {
     fun card() {
         val item = DailyHadith.today(RuntimeEnvironment.getApplication())
         ScreenShot.capture(MainActivity::class.java, "home-hadith") { activity ->
-            for (id in intArrayOf(R.id.cardAyah, R.id.cardDua, R.id.cardSky,
+            for (id in intArrayOf(R.id.cardAyah, R.id.cardDua, R.id.cardNextPrayer,
                                   R.id.cardPrayerLog, R.id.tvHijri, R.id.cardRamadan, R.id.cardPlan)) {
                 activity.findViewById<android.view.View>(id)?.visibility = android.view.View.GONE
             }

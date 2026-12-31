@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Design samples only: the night ground, the same deep green as the approved
+     night home. -->
+<resources>
+    <color name="mock_ground">#0E1F1A</color>
+    <color name="mock_widget_ground">#16241E</color>
+    <color name="mock_verse_face">#17332B</color>
+</resources>

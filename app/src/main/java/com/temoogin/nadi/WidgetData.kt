@@ -14,7 +14,17 @@ data class WidgetState(
     /** True when the app is set to the night theme: the card goes dark and carries the moon. */
     val dark: Boolean = false,
     /** Today's five prayers in order, each as name and clock time. */
-    val times: List<Pair<String, String>> = emptyList()
+    val times: List<Pair<String, String>> = emptyList(),
+    /** «٢٢ رجب ١٤٤٨» as the app writes it. */
+    val hijri: String = "",
+    /** The place the times are worked out for, as the app names it. */
+    val cityName: String = "",
+    /** The prayer after the next one, and its clock time: the ٤×٢ card names it. */
+    val followingName: String = "",
+    val followingTime: String = "",
+    /** الورد: pages read today out of the target, 0 when he has set none. */
+    val wirdRead: Int = 0,
+    val wirdTarget: Int = 0
 )
 
 /**
@@ -56,6 +66,16 @@ object WidgetData {
         }
 
         val leftMs = (instant(base, target.hours, tz) - now).coerceAtLeast(0L)
+        // The prayer after the next one: the ٤×٢ card names it under the countdown.
+        val tomorrowDay = (today.clone() as Calendar).apply { add(Calendar.DAY_OF_MONTH, 1) }
+        val tomorrowPrayers = WidgetData.timesOf(prefs, city, tomorrowDay, tz)
+            ?.let { slots(context, it).filter { s -> s.prayer } }
+        val following = when {
+            // After the last prayer of the day the next one is tomorrow's fajr, so the
+            // one after it is tomorrow's dhuhr, not a prayer of today that has passed.
+            base != today.timeInMillis -> tomorrowPrayers?.getOrNull(1)
+            else -> prayers.firstOrNull { it.hours > target!!.hours } ?: tomorrowPrayers?.firstOrNull()
+        }
         return WidgetState(
             hasCity = true,
             // The card follows the theme chosen inside the app. It used to follow the
@@ -66,7 +86,13 @@ object WidgetData {
             nextTime = TimeFormat.clock(target.hours, prefs.hour24()),
             countdown = countdownText(context, leftMs),
             minutesLeft = leftMs / MIN_MS,
-            times = prayers.map { it.name to TimeFormat.clock(it.hours, prefs.hour24()) }
+            times = prayers.map { it.name to TimeFormat.clock(it.hours, prefs.hour24()) },
+            hijri = Hijri.today(context, arabicDigits = true),
+            cityName = city.name,
+            followingName = following?.name ?: "",
+            followingTime = following?.let { TimeFormat.clock(it.hours, prefs.hour24()) } ?: "",
+            wirdRead = Wird.readToday(context),
+            wirdTarget = Wird.target(context)
         )
     }
 

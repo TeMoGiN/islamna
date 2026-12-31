@@ -32,6 +32,29 @@ object PrayerLog {
 
     fun countToday(context: Context): Int = KEYS.count { prayed(context, it) }
 
+    /** How many of the five were ticked on one calendar day, given its yyyy-MM-dd key. */
+    fun countFor(context: Context, day: String): Int =
+        KEYS.count { sp(context).getBoolean(day + "_" + it, false) }
+
+    /** Every day of one month: the day of the month and how many of the five were ticked. */
+    fun month(context: Context, year: Int, month: Int): List<Pair<Int, Int>> {
+        val cal = Calendar.getInstance()
+        cal.set(year, month, 1)
+        val days = cal.getActualMaximum(Calendar.DAY_OF_MONTH)
+        val fmt = SimpleDateFormat("yyyy-MM-dd", Locale.US)
+        return (1..days).map { day ->
+            cal.set(year, month, day)
+            day to countFor(context, fmt.format(cal.time))
+        }
+    }
+
+    /** The key of one day of one month, for the same read. */
+    fun dayKeyOf(year: Int, month: Int, day: Int): String {
+        val cal = Calendar.getInstance()
+        cal.set(year, month, day)
+        return SimpleDateFormat("yyyy-MM-dd", Locale.US).format(cal.time)
+    }
+
     /** How many of the five were ticked on the day [offset] days back, 0 for today. */
     fun countOn(context: Context, offset: Int): Int {
         val p = sp(context)

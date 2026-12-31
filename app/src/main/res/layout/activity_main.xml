@@ -22,6 +22,70 @@
         android:paddingEnd="21dp"
         android:paddingBottom="26dp">
 
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingBottom="72dp">
+
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="150dp"
+                android:layout_marginStart="10dp"
+                android:layout_marginTop="10dp"
+                android:layout_marginEnd="10dp">
+
+                <ImageView
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:contentDescription="مسجد محمد علي بالقلعة"
+                    android:scaleType="fitXY"
+                    android:src="@drawable/mosque_arch" />
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="@drawable/bg_mock_arch_outline" />
+
+            </FrameLayout>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:gravity="center"
+                android:text="إسلامنا"
+                android:textColor="@color/tezhip_ink"
+                android:textSize="30sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="3dp"
+                android:gravity="center"
+                android:id="@+id/tvHijri"
+                android:text="٢٢ رجب ١٤٤٨ هـ"
+                android:textColor="@color/tezhip_gold_deep"
+                android:textSize="12.5sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:gravity="center"
+                android:id="@+id/tvHomeDate"
+                android:text="الخميس ٣١ ديسمبر ٢٠٢٦ · الإسكندرية"
+                android:textColor="@color/nadi_text_secondary"
+                android:textSize="12.5sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:gravity="center"
+                android:letterSpacing="0.4"
+                android:text="✳ ✳ ✳ ✳ ✳ ✳ ✳ ✳ ✳ ✳"
+                android:textColor="@color/tezhip_gold"
+                android:textSize="11sp" />
+
         <!-- Friday only, until Maghrib: a reminder for سورة الكهف that opens it. -->
         <TextView
             android:id="@+id/kahfBanner"
@@ -76,22 +140,20 @@
             android:textSize="23sp"
                 android:textStyle="bold"/>
 
-        <com.temoogin.nadi.SkyCard
-            android:id="@+id/cardSky"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:background="@drawable/bg_tezhip_card"
-            android:clipToOutline="true">
-
+        <!-- الصلاة القادمة: a plain line and its countdown, then the six times. -->
         <LinearLayout
+            android:id="@+id/cardNextPrayer"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginStart="14dp"
+            android:layout_marginTop="10dp"
+            android:layout_marginEnd="14dp"
+            android:background="@drawable/bg_section_tile"
             android:orientation="vertical"
-            android:paddingStart="18dp"
-            android:paddingEnd="18dp"
-            android:paddingTop="10dp"
-            android:paddingBottom="18dp">
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
+            android:paddingTop="12dp"
+            android:paddingBottom="12dp">
 
             <TextView
                 android:id="@+id/tvNextLabel"
@@ -100,8 +162,8 @@
                 android:gravity="center"
                 android:text="@string/next_prayer"
                 android:textColor="@color/nadi_text_secondary"
-                android:textSize="17sp"
-                android:textStyle="bold"/>
+                android:textSize="11.5sp"
+                android:visibility="gone" />
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -117,8 +179,7 @@
                     android:layout_height="wrap_content"
                     android:gravity="center"
                     android:textColor="@color/nadi_text"
-                    android:textSize="35.5sp"
-                    android:textStyle="bold" />
+                    android:textSize="19sp" />
 
                 <TextView
                     android:id="@+id/tvNextTime"
@@ -126,20 +187,19 @@
                     android:layout_height="wrap_content"
                     android:layout_marginStart="8dp"
                     android:gravity="center"
-                    android:textColor="@color/nadi_text_secondary"
-                    android:textSize="35.5sp"
-                android:textStyle="bold"/>
+                    android:textColor="@color/nadi_text"
+                    android:textSize="19sp" />
             </LinearLayout>
 
             <TextView
                 android:id="@+id/tvCountdown"
-                android:layout_width="match_parent"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
-                android:gravity="center"
+                android:layout_marginStart="10dp"
+                android:gravity="start"
                 android:maxLines="1"
-                android:textColor="?attr/nadiAccent"
-                android:textSize="23sp"
+                android:textColor="@color/nadi_text_secondary"
+                android:textSize="12sp"
                 android:textStyle="bold" />
 
             <LinearLayout
@@ -158,105 +218,9 @@
                 android:text="@string/times_hint"
                 android:textColor="@color/nadi_text_secondary"
                 android:textSize="12sp"
-                android:textStyle="bold"/>
-        </LinearLayout>        </com.temoogin.nadi.SkyCard>
-
-        <!-- العدّ لرمضان: from the phone's own Umm al-Qura calendar, beside the date -->
-        <!-- عدّاد رمضان في مكان واحد: كارت رمضان تحت آية اليوم، لا تحت التاريخ الهجري. -->
-        <!-- سجل الصلاة: the day's five, ticked by hand, with the run of complete days.
-             Local only: it is his own record, not a score sent anywhere. -->
-        <LinearLayout
-            android:id="@+id/cardPrayerLog"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:background="@drawable/bg_section_tile"
-            android:orientation="vertical"
-            android:paddingStart="14dp"
-            android:paddingTop="11dp"
-            android:paddingEnd="14dp"
-            android:paddingBottom="11dp">
-
-            <TextView
-                android:id="@+id/tvPrayerLogLine"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:gravity="center"
-                android:textColor="@color/tezhip_ink"
-                android:textSize="13sp"
-                android:textStyle="bold" />
-
-            <LinearLayout
-                android:id="@+id/rowPrayerWeek"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:orientation="horizontal" />
-
-            <LinearLayout
-                android:id="@+id/rowPrayerPills"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:orientation="horizontal" />
+                android:textStyle="bold"
+                android:visibility="gone" />
         </LinearLayout>
-
-        <TextView
-            android:id="@+id/tvHijri"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:gravity="center"
-            android:textColor="@color/nadi_text_secondary"
-            android:textSize="16sp"
-                android:textStyle="bold"/>
-
-        <LinearLayout
-            android:id="@+id/cardRamadan"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
-            android:background="@drawable/bg_section_tile"
-            android:gravity="center_vertical"
-            android:orientation="horizontal"
-            android:paddingStart="14dp"
-            android:paddingTop="12dp"
-            android:paddingEnd="14dp"
-            android:paddingBottom="12dp">
-
-            <LinearLayout
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:orientation="vertical">
-
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="@string/ramadan_title"
-                    android:textColor="@color/tezhip_ink"
-                    android:textSize="15sp"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="3dp"
-                    android:text="@string/sec_ramadan_sub"
-                    android:textColor="@color/nadi_text_secondary"
-                    android:textSize="11sp" />
-            </LinearLayout>
-
-            <TextView
-                android:id="@+id/tvRamadanCardLine"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="10dp"
-                android:textColor="@color/tezhip_gold_deep"
-                android:textSize="12sp"
-                android:textStyle="bold" />
-        </LinearLayout>
-
         <!-- آية اليوم: the same verse all day, read from the mushaf the app already
              carries. It sits under the date so the first thing on the screen is the
              next prayer and the second is a verse. -->
@@ -303,6 +267,290 @@
                 android:textSize="11sp" />
         </LinearLayout>
 
+            <!-- الورد: what he has read today out of his own target. -->
+            <LinearLayout
+                android:id="@+id/cardWirdRow"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="14dp"
+                android:layout_marginTop="12dp"
+                android:layout_marginEnd="14dp"
+                android:background="@drawable/bg_section_tile"
+                android:clickable="true"
+                android:focusable="true"
+                android:orientation="vertical"
+                android:paddingStart="16dp"
+                android:paddingTop="12dp"
+                android:paddingEnd="16dp"
+                android:paddingBottom="12dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:gravity="start"
+                        android:text="ورد اليوم"
+                        android:textColor="@color/tezhip_ink"
+                        android:textSize="15sp" />
+
+                    <TextView
+                        android:id="@+id/tvWirdLine"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/nadi_text_secondary"
+                        android:textSize="11.5sp" />
+                </LinearLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="3dp"
+                    android:layout_marginTop="9dp"
+                    android:background="@color/tezhip_gold_light" />
+
+                <View
+                    android:id="@+id/wirdBar"
+                    android:layout_width="0dp"
+                    android:layout_height="3dp"
+                    android:layout_marginTop="-3dp"
+                    android:background="@color/tezhip_gold" />
+            </LinearLayout>
+
+            <!-- Three doors, the ones he opens every day. -->
+            <LinearLayout
+                android:id="@+id/rowMorningAdhkar"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="14dp"
+                android:layout_marginTop="12dp"
+                android:layout_marginEnd="14dp"
+                android:background="@drawable/bg_section_tile"
+                android:clickable="true"
+                android:focusable="true"
+                android:orientation="vertical"
+                android:paddingStart="18dp"
+                android:paddingTop="12dp"
+                android:paddingEnd="18dp"
+                android:paddingBottom="12dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:gravity="start"
+                        android:text="أذكار الصباح"
+                        android:textColor="@color/tezhip_ink"
+                        android:textSize="17sp" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="فتح"
+                        android:textColor="@color/tezhip_gold_deep"
+                        android:textSize="12.5sp" />
+                </LinearLayout>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:gravity="start"
+                    android:text="٢٥ ذكرًا · تُقرأ بعد الفجر"
+                    android:textColor="@color/nadi_text_secondary"
+                    android:textSize="12sp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/rowAdhanListen"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="14dp"
+                android:layout_marginTop="10dp"
+                android:layout_marginEnd="14dp"
+                android:background="@drawable/bg_section_tile"
+                android:clickable="true"
+                android:focusable="true"
+                android:orientation="vertical"
+                android:paddingStart="18dp"
+                android:paddingTop="12dp"
+                android:paddingEnd="18dp"
+                android:paddingBottom="12dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:gravity="start"
+                        android:text="استمع للأذان"
+                        android:textColor="@color/tezhip_ink"
+                        android:textSize="17sp" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="تشغيل"
+                        android:textColor="@color/tezhip_gold_deep"
+                        android:textSize="12.5sp" />
+                </LinearLayout>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:gravity="start"
+                    android:text="صوت الشيخ · يعمل دون إنترنت"
+                    android:textColor="@color/nadi_text_secondary"
+                    android:textSize="12sp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/rowContinueReading"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="14dp"
+                android:layout_marginTop="10dp"
+                android:layout_marginEnd="14dp"
+                android:background="@drawable/bg_section_tile"
+                android:clickable="true"
+                android:focusable="true"
+                android:orientation="vertical"
+                android:paddingStart="18dp"
+                android:paddingTop="12dp"
+                android:paddingEnd="18dp"
+                android:paddingBottom="12dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:gravity="start"
+                        android:text="متابعة القراءة"
+                        android:textColor="@color/tezhip_ink"
+                        android:textSize="17sp" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="فتح"
+                        android:textColor="@color/tezhip_gold_deep"
+                        android:textSize="12.5sp" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/tvContinuePage"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:gravity="start"
+                    android:textColor="@color/nadi_text_secondary"
+                    android:textSize="12sp" />
+            </LinearLayout>
+
+        <!-- سجل الصلاة: the day's five, ticked by hand, with the run of complete days.
+             Local only: it is his own record, not a score sent anywhere. -->
+        <LinearLayout
+            android:id="@+id/cardPrayerLog"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/bg_section_tile"
+            android:orientation="vertical"
+            android:paddingStart="14dp"
+            android:paddingTop="11dp"
+            android:paddingEnd="14dp"
+            android:paddingBottom="11dp">
+
+            <TextView
+                android:id="@+id/tvPrayerLogLine"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:textColor="@color/tezhip_ink"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+
+            <LinearLayout
+                android:id="@+id/rowPrayerWeek"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:orientation="horizontal" />
+
+            <LinearLayout
+                android:id="@+id/rowPrayerPills"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:orientation="horizontal" />
+        </LinearLayout>
+        <LinearLayout
+            android:id="@+id/cardRamadan"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:background="@drawable/bg_section_tile"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="14dp"
+            android:paddingTop="12dp"
+            android:paddingEnd="14dp"
+            android:paddingBottom="12dp">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/ramadan_title"
+                    android:textColor="@color/tezhip_ink"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="3dp"
+                    android:text="@string/sec_ramadan_sub"
+                    android:textColor="@color/nadi_text_secondary"
+                    android:textSize="11sp" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/tvRamadanCardLine"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:textColor="@color/tezhip_gold_deep"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+        </LinearLayout>
         <!-- دعاء اليوم: من جوامع الدعاء، واحد كل يوم، والضغط يفتح الشاشة كلها. -->
         <LinearLayout
             android:id="@+id/cardDua"
@@ -347,7 +595,6 @@
                 android:textColor="@color/nadi_text_secondary"
                 android:textSize="11sp" />
         </LinearLayout>
-
         <!-- حديث اليوم: من الأربعين النووية اللي في التطبيق، والضغط يفتح الحديث. -->
         <LinearLayout
             android:id="@+id/cardHadith"
@@ -388,7 +635,6 @@
                 android:textColor="@color/nadi_text_secondary"
                 android:textSize="11sp" />
         </LinearLayout>
-
         <!-- خطة الحفظ: ورد اليوم والمراجعة المستحقة، والضغط يفتح الخطة. -->
         <LinearLayout
             android:id="@+id/cardPlan"
@@ -430,26 +676,6 @@
                 android:textColor="@color/nadi_text_secondary"
                 android:textSize="12sp" />
         </LinearLayout>
-
-        <!-- مدخل رمضان: بيتحرك مع الشهر، ويفتح شاشة رمضان كاملة (الإمساكية والعبادات
-             وجدول الشهر والزكاة وأدلة المناسك). -->
-
-
-        <!-- البوابات (القرآن، الأذكار، الورد، الختمة، الأدعية، الرقية، القبلة) بقت في
-             «الأقسام» وحدها، فما عادت تُكرَّر هنا: الرئيسية بطاقة الصلاة وسجلّها وآية اليوم. -->
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="20dp"
-            android:visibility="gone"
-            android:gravity="center"
-            android:text="@string/today"
-            android:textColor="@color/tezhip_ink"
-            android:textSize="18.5sp"
-            android:textStyle="bold" />
-
-
 
         <LinearLayout
             android:id="@+id/listTimes"

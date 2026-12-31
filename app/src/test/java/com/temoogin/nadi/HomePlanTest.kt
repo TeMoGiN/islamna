@@ -36,7 +36,7 @@ class HomePlanTest {
     /** ينزل بالصفحة لكارت الخطة قبل التصوير. */
     private fun scrollToPlan(activity: android.app.Activity) {
         // اختبار بس: نخفي الكروت اللي فوق علشان كارت الخطة يبان كامل في الصورة.
-        for (id in intArrayOf(R.id.cardAyah, R.id.cardDua, R.id.cardSky,
+        for (id in intArrayOf(R.id.cardAyah, R.id.cardDua, R.id.cardNextPrayer,
                               R.id.cardPrayerLog, R.id.tvHijri, R.id.cardRamadan)) {
             activity.findViewById<android.view.View>(id)?.visibility = android.view.View.GONE
         }
