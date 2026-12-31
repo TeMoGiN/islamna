@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- الإعدادات: the approved screen. The heading and its line, the rule, then the
+     groups of rows — every row a label and its value, a hairline between rows. -->
 <com.temoogin.nadi.TezhipFrame xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
@@ -10,50 +12,46 @@
         android:layout_height="match_parent"
         android:orientation="vertical"
         android:paddingStart="21dp"
-        android:paddingTop="22dp"
+        android:paddingTop="26dp"
         android:paddingEnd="21dp"
-        android:paddingBottom="26dp">
+        android:paddingBottom="4dp">
 
-                <!-- The title in the app's new language: the mushaf face over the thin
-             ornamented gold rule, instead of a filled band. -->
-        <LinearLayout
-            android:id="@+id/boxBand"
+        <TextView
+            android:id="@+id/tvTitle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="6dp"
-            android:orientation="vertical">
-
-            <TextView
-                android:id="@+id/tvTitle"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:fontFamily="@font/scheherazade_new"
-                android:gravity="center"
-                android:text="@string/settings_title"
-                android:textColor="@color/tezhip_ink"
-                android:textSize="27.5sp" />
-
-            <ImageView
-                android:layout_width="match_parent"
-                android:layout_height="12dp"
-                android:contentDescription="@null"
-                android:scaleType="fitXY"
-                android:src="@drawable/tezhip_foot_rule" />
-        </LinearLayout>
+            android:fontFamily="@font/scheherazade_new"
+            android:gravity="center"
+            android:text="@string/settings_title"
+            android:textColor="@color/tezhip_ink"
+            android:textSize="26sp" />
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="8dp"
-            android:text="@string/settings_intro"
-            android:textColor="@color/tezhip_ink"
-            android:textSize="14.5sp" />
+            android:layout_marginTop="2dp"
+            android:gravity="center"
+            android:text="@string/settings_sub"
+            android:textColor="@color/tezhip_gold_deep"
+            android:textSize="13sp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:gravity="center"
+            android:letterSpacing="0.4"
+            android:text="✳ ✳ ✳ ✳ ✳ ✳ ✳ ✳ ✳ ✳"
+            android:textColor="@color/tezhip_gold"
+            android:textSize="11sp" />
 
         <ScrollView
             android:layout_width="match_parent"
             android:layout_height="0dp"
+            android:layout_marginTop="12dp"
             android:layout_weight="1"
-            android:scrollbars="vertical">
+            android:fillViewport="true"
+            android:scrollbars="none">
 
             <LinearLayout
                 android:id="@+id/colSettings"

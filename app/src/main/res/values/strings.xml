@@ -125,6 +125,12 @@
     <string name="more_close">إغلاق</string>
     <string name="settings_title">الإعدادات</string>
     <string name="settings_intro">المدينة وطريقة الحساب وشكل الوقت.</string>
+    <string name="settings_sub">كل ما يخص التطبيق في مكان واحد</string>
+    <string name="set_group_notify">التنبيهات</string>
+    <string name="set_group_reading">القراءة</string>
+    <string name="set_group_adhan">الأذان</string>
+    <string name="set_group_language">اللغة والوقت</string>
+    <string name="set_group_look">المظهر</string>
     <string name="mushaf_tajweed_legend">تلوين التجويد: غنة · إخفاء · إدغام · إقلاب · قلقلة</string>
     <string name="set_tajweed">تلوين التجويد</string>
     <string name="set_tajweed_hint">غنة، إقلاب، إخفاء، إدغام، قلقلة — مستخرجة من نص المصحف نفسه</string>

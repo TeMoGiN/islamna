@@ -40,6 +40,7 @@ class SettingsActivity : AppCompatActivity() {
         builtMark = prefs.bookmark()
         val city = prefs.city()
 
+        groupHead(R.string.set_group_notify)
         // Only when the permission is actually missing: the prayer alert cannot be
         // shown without it, and Android stops offering the prompt after two refusals,
         // so the app has to say it and offer the way to fix it.
@@ -89,6 +90,7 @@ class SettingsActivity : AppCompatActivity() {
             }
         }
 
+        groupHead(R.string.set_group_reading)
         row(
             getString(R.string.set_riwayah),
             if (prefs.riwayah() == "warsh") getString(R.string.riwayah_warsh)
@@ -165,6 +167,7 @@ class SettingsActivity : AppCompatActivity() {
         row(getString(R.string.set_script), QuranScripts.label(this, prefs.quranScript())) {
             SettingsDialogs.script(this, prefs) { recreate() }
         }
+        groupHead(R.string.set_group_adhan)
         row(getString(R.string.adhan_sounds_title), adhanSoundLabel()) {
             startActivity(android.content.Intent(this, AdhanSoundActivity::class.java))
         }
@@ -174,6 +177,7 @@ class SettingsActivity : AppCompatActivity() {
         // The adhan screen is gone: the adhan comes as a card that stays in the
         // notification shade, so there is no takeover left to switch on or off.
         addAdhkarSection()
+        groupHead(R.string.set_group_language)
         row(
             getString(R.string.set_language),
             if (currentLanguage() == "en") getString(R.string.language_en) else getString(R.string.language_ar)
@@ -198,6 +202,7 @@ class SettingsActivity : AppCompatActivity() {
                 recreate()
             }
         }
+        groupHead(R.string.set_group_look)
         // Night mode lives here and only here: the main screen carries no theme
         // button any more, per Adel.
         row(
@@ -227,8 +232,9 @@ class SettingsActivity : AppCompatActivity() {
     private fun addAdhkarSection() {
         val head = TextView(this)
         head.text = getString(R.string.set_adhkar_head)
-        head.textSize = 13f
-        head.setTextColor(getColor(R.color.nadi_text_secondary))
+        head.textSize = 13.5f
+        head.setTextColor(getColor(R.color.tezhip_gold_deep))
+        head.setTypeface(head.typeface, android.graphics.Typeface.BOLD)
         val hp = LinearLayout.LayoutParams(
             LinearLayout.LayoutParams.MATCH_PARENT,
             LinearLayout.LayoutParams.WRAP_CONTENT
@@ -267,7 +273,7 @@ class SettingsActivity : AppCompatActivity() {
         texts.orientation = LinearLayout.VERTICAL
         val label = TextView(this)
         label.text = getString(R.string.settings_adhkar_reminders)
-        label.textSize = 15f
+        label.textSize = 17f
         label.setTextColor(getColor(R.color.tezhip_ink))
         texts.addView(label)
         val sub = TextView(this)
@@ -417,19 +423,54 @@ class SettingsActivity : AppCompatActivity() {
         return if (tag.startsWith("en")) "en" else "ar"
     }
 
-    private fun row(title: String, value: String, hint: String? = null, onClick: () -> Unit) {
-        val item = LinearLayout(this)
-        item.orientation = LinearLayout.HORIZONTAL
-        item.gravity = android.view.Gravity.CENTER_VERTICAL
-        item.setBackgroundResource(R.drawable.bg_tezhip_card)
-        val pad = (14 * resources.displayMetrics.density).toInt()
-        item.setPadding(pad, pad, pad, pad)
+    /** A group heading, the way the approved screen sets it. */
+    private fun groupHead(res: Int) {
+        val head = TextView(this)
+        head.setText(res)
+        head.textSize = 13.5f
+        head.setTextColor(getColor(R.color.tezhip_gold_deep))
+        head.setTypeface(head.typeface, android.graphics.Typeface.BOLD)
         val lp = LinearLayout.LayoutParams(
             LinearLayout.LayoutParams.MATCH_PARENT,
             LinearLayout.LayoutParams.WRAP_CONTENT
         )
-        lp.bottomMargin = (10 * resources.displayMetrics.density).toInt()
-        item.layoutParams = lp
+        lp.topMargin = dp(16)
+        lp.bottomMargin = dp(6)
+        rows.addView(head, lp)
+    }
+
+    private fun row(title: String, value: String, hint: String? = null, onClick: () -> Unit) {
+        // The approved screen puts a run of rows in one card with a hairline between
+        // them, and starts a new card after a heading. So a row joins the card at the
+        // bottom of the column when that card is still the last thing there, and
+        // otherwise opens a card of its own.
+        val last = if (rows.childCount > 0) rows.getChildAt(rows.childCount - 1) else null
+        val box = if (last != null && last.tag == "rowbox") last as LinearLayout else
+            LinearLayout(this).apply {
+                orientation = LinearLayout.VERTICAL
+                setBackgroundResource(R.drawable.bg_section_tile)
+                tag = "rowbox"
+                layoutParams = LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT,
+                    LinearLayout.LayoutParams.WRAP_CONTENT
+                ).apply { bottomMargin = dp(10) }
+                rows.addView(this)
+            }
+        if (box.childCount > 0) {
+            val rule = android.view.View(this)
+            rule.setBackgroundColor(getColor(R.color.tezhip_gold_light))
+            box.addView(rule, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 1))
+        }
+
+        val item = LinearLayout(this)
+        item.orientation = LinearLayout.HORIZONTAL
+        item.gravity = android.view.Gravity.CENTER_VERTICAL
+        val pad = (14 * resources.displayMetrics.density).toInt()
+        item.setPadding(pad, pad, pad, pad)
+        item.layoutParams = LinearLayout.LayoutParams(
+            LinearLayout.LayoutParams.MATCH_PARENT,
+            LinearLayout.LayoutParams.WRAP_CONTENT
+        )
         item.isClickable = true
         item.setOnClickListener { onClick() }
 
@@ -446,7 +487,7 @@ class SettingsActivity : AppCompatActivity() {
 
         val label = TextView(this)
         label.text = title
-        label.textSize = 15f
+        label.textSize = 17f
         label.setTextColor(getColor(R.color.tezhip_ink))
         column.addView(
             label,
@@ -491,7 +532,7 @@ class SettingsActivity : AppCompatActivity() {
         cp.marginStart = dp(6)
         item.addView(chevron, cp)
 
-        rows.addView(item)
+        box.addView(item)
     }
 
     /** Where the times come from, and the Hijri note, at the foot of the list. */
