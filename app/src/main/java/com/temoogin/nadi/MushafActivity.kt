@@ -59,8 +59,15 @@ class MushafActivity : AppCompatActivity() {
     private var all: List<Mushaf.Page> = emptyList()
     private var cache = HashMap<Int, List<String>>()
 
+    /**
+     * A screen Android killed in the background and rebuilt is him coming back to what
+     * he was reading, not opening the mushaf: his place wins over the newest mark then.
+     */
+    private var rebuiltInBackground = false
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        rebuiltInBackground = savedInstanceState != null
         Accent.apply(this)
         setContentView(R.layout.activity_mushaf)
         scrollPage = findViewById(R.id.scrollPage)
@@ -135,14 +142,10 @@ class MushafActivity : AppCompatActivity() {
             applyFace()
             render()
         }
-        // Coming back to the app lands on his newest mark, the same rule a cold open
-        // uses. The first resume is the screen opening, which open() already placed, so
-        // a surah he tapped in the index still opens on that surah.
-        if (returnedOnce) {
-            val mark = prefs.newestMarkPage()
-            val index = if (mark > 0) all.indexOfFirst { it.number == mark } else -1
-            if (index >= 0 && index != pageIndex) jumpTo(mark)
-        }
+        // Coming back from another app stays on the page he was reading. Leaving for
+        // another app is not opening the mushaf, so the newest mark has no say here:
+        // onPause writes his place, and that is what he comes back to. The mark opens
+        // the mushaf on a cold start, and when the screen is rebuilt after a kill.
         returnedOnce = true
     }
 
@@ -182,8 +185,9 @@ class MushafActivity : AppCompatActivity() {
         visitWritePending = wanted <= 0
         // Opening the mushaf goes to the mark he made last when there is one, and to
         // the place he stopped at when there is not. The place is still written as he
-        // reads, so removing the mark falls back to it.
-        val newestMark = prefs.newestMarkPage()
+        // reads, so removing the mark falls back to it. A screen rebuilt after a
+        // background kill is not an open: his place decides there, mark or no mark.
+        val newestMark = if (rebuiltInBackground) 0 else prefs.newestMarkPage()
         val markIndex = if (newestMark > 0) {
             val exact = all.indexOfFirst { it.number == newestMark }
             // A page number outside the range is clamped into it, never dropped.
